@@ -1,18 +1,18 @@
 ---
 name: forgecad-image-replicator
-description: Build real ForgeCAD geometry from one or more reference images by treating images as evidence, inferring the object, then validating against both reference-matched and canonical views.
+description: Build real BNC ARC geometry from one or more reference images by treating images as evidence, inferring the object, then validating against both reference-matched and canonical views.
 forgecad-public: true
 ---
 
-# ForgeCAD Image Replicator
+# BNC ARC Image Replicator
 
-Use this skill when the user provides one or more images and wants a ForgeCAD model of the object shown.
+Use this skill when the user provides one or more images and wants a BNC ARC model of the object shown.
 
 The reference image is evidence. It is not the deliverable.
 
 The deliverable is a real parametric object that remains believable from front, back, side, top, bottom, and reference camera views. A model that matches one image but falls apart from other angles has failed, even if the comparison board looks close.
 
-If a reference image is cutaway, sectioned, exploded, partly hidden, or transparent, treat that as evidence about the complete object. Do not make the default ForgeCAD result a permanently cutaway or exploded display unless the user explicitly asked for a teaching/display model. Build the closed artifact first, then use ForgeCAD viewer/inspection tools to recreate explanatory views.
+If a reference image is cutaway, sectioned, exploded, partly hidden, or transparent, treat that as evidence about the complete object. Do not make the default BNC ARC result a permanently cutaway or exploded display unless the user explicitly asked for a teaching/display model. Build the closed artifact first, then use BNC ARC viewer/inspection tools to recreate explanatory views.
 
 ## Required Companion Skills
 
@@ -86,7 +86,7 @@ Reference matching is a validation step after the object exists.
 
 ## Renderer Camera Support
 
-ForgeCAD `render 3d` supports explicit camera control:
+BNC ARC `render 3d` supports explicit camera control:
 
 ```bash
 forgecad render 3d model.forge.js /tmp/render.png \
@@ -121,7 +121,7 @@ node skills/forgecad-image-replicator/scripts/compare_images.mjs \
   /tmp/<slug>-replicate/refs/front.png \
   /tmp/<slug>-replicate/render-front.png \
   /tmp/<slug>-replicate/compare-front.png \
-  --height 900 --labels "Reference,ForgeCAD"
+  --height 900 --labels "Reference,BNC ARC"
 ```
 
 Common helper options:
@@ -140,7 +140,7 @@ Use `--fit contain` by default. Use `--fit cover` only when both images already 
 A successful result:
 
 - has a written Real Object Brief
-- has parametric ForgeCAD geometry, not a billboard, facade, pasted texture, or one-view shell
+- has parametric BNC ARC geometry, not a billboard, facade, pasted texture, or one-view shell
 - makes sense from canonical views before reference matching
 - matches each usable reference image as closely as the evidence allows
 - includes honest hidden-side assumptions where the images are silent

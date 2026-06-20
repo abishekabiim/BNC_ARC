@@ -1,5 +1,5 @@
 /**
- * text2d with real fonts — professional typography in ForgeCAD.
+ * text2d with real fonts — professional typography in BNC ARC.
  *
  * Use `font: 'sans-serif'` for the bundled Inter font (works everywhere,
  * including the browser). Or pass a TTF/OTF file path for custom fonts.
@@ -9,7 +9,7 @@
 const title = text2d('Hello World', { size: 10, font: 'sans-serif' }).extrude(1.2);
 
 // 2. Mixed case with proper kerning and lowercase
-const subtitle = text2d('ForgeCAD v2.0 — Pro Typography', {
+const subtitle = text2d('BNC ARC v2.0 — Pro Typography', {
   size: 6, font: 'inter', align: 'center',
 }).extrude(0.8).color('#2196F3');
 

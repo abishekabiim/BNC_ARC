@@ -3,9 +3,9 @@ skill-group: cli
 skill-order: 1
 ---
 
-# ForgeCAD CLI
+# BNC ARC CLI
 
-Create projects, open local studios, run, inspect, export, publish, and sync `.forge.js` models from your terminal. Core workflows are included with a free ForgeCAD account; advanced exports and rendering are Pro.
+Create projects, open local studios, run, inspect, export, publish, and sync `.forge.js` models from your terminal. Core workflows are included with a free BNC ARC account; advanced exports and rendering are Pro.
 
 ## Quick Start
 
@@ -32,21 +32,21 @@ forgecad project push
 forgecad project open
 ```
 
-Most CLI commands require a ForgeCAD account. Run `forgecad login` and choose email/password or API token when prompted. Use `FORGECAD_TOKEN=fc_pat_... forgecad <command>` only for CI/CD and one-off automation. `forgecad studio` always requires an explicit project path; use `.` for the current project.
+Most CLI commands require a BNC ARC account. Run `forgecad login` and choose email/password or API token when prompted. Use `FORGECAD_TOKEN=fc_pat_... forgecad <command>` only for CI/CD and one-off automation. `forgecad studio` always requires an explicit project path; use `.` for the current project.
 
 You can also start from the hosted starter project with `forgecad project clone start-here`, then `cd start-here` and `forgecad studio .`.
 
 ## Editor
 
-ForgeCAD includes a local editor. Open it around a dedicated project folder, edit a `.forge.js` file, save, and the 3D view updates — parameters become interactive sliders.
+BNC ARC includes a local editor. Open it around a dedicated project folder, edit a `.forge.js` file, save, and the 3D view updates — parameters become interactive sliders.
 
 | Command | Description |
 |---------|-------------|
 | `studio <project-path> [project-path ...]` | Open the installed local editor around one or more project folders. |
-| `dev <project-path> [project-path ...]` | Start the Vite dev server for ForgeCAD source development. |
+| `dev <project-path> [project-path ...]` | Start the Vite dev server for BNC ARC source development. |
 | `web` | Start a local dev server in web/playground mode (no filesystem, localStorage only). |
 
-`forgecad studio <project-path>` is the normal installed-CLI command for users. `forgecad dev <project-path>` starts the Vite dev server and is mainly for ForgeCAD source development.
+`forgecad studio <project-path>` is the normal installed-CLI command for users. `forgecad dev <project-path>` starts the Vite dev server and is mainly for BNC ARC source development.
 
 <details>
 <summary>Common flags for studio / dev</summary>
@@ -379,7 +379,7 @@ Export to every format you need. Export actions are free to run; production outp
 | `export urdf` **\[Production\]** | URDF package | ROS / PyBullet / MuJoCo |
 | `export report` **\[Production\]** | PDF report | Multi-view report with BOM and dimensions |
 | `export cutting-layout` **\[Production\]** | PDF | Sheet cutting layout with cut sequence |
-| `link` | URL | Generate a ForgeCAD share link from a GitHub Gist URL or ID and copy it to clipboard. |
+| `link` | URL | Generate a BNC ARC share link from a GitHub Gist URL or ID and copy it to clipboard. |
 
 ```bash
 # Sheet material
@@ -419,11 +419,11 @@ forgecad export sdf rover.forge.js --output out/forge_scout
 
 ## Projects & Publishing
 
-ForgeCAD has a hosted platform at [forgecad.io](https://forgecad.io). The CLI connects a dedicated local project folder to it.
+BNC ARC has a hosted platform at [forgecad.io](https://forgecad.io). The CLI connects a dedicated local project folder to it.
 
-A project is a local folder linked to the hosted app by `forgecad.json`. Use `forgecad project clone <slug>` to download an existing hosted project into a local folder, or run `forgecad project init` inside a folder that should become a new ForgeCAD project. Open local projects with `forgecad studio <project-path>`.
+A project is a local folder linked to the hosted app by `forgecad.json`. Use `forgecad project clone <slug>` to download an existing hosted project into a local folder, or run `forgecad project init` inside a folder that should become a new BNC ARC project. Open local projects with `forgecad studio <project-path>`.
 
-Keep the project root small and intentional. Do not run the editor from `~`, downloads, desktop, or a huge source tree. ForgeCAD scans project files such as `.forge.js`, `.js`, and `.svg`; broad roots make local workflows and AI-agent context slow and confusing.
+Keep the project root small and intentional. Do not run the editor from `~`, downloads, desktop, or a huge source tree. BNC ARC scans project files such as `.forge.js`, `.js`, and `.svg`; broad roots make local workflows and AI-agent context slow and confusing.
 
 ### Get started
 
@@ -468,7 +468,7 @@ Shares are live references — always the current version, not a snapshot.
 
 | Command | Description |
 |---------|-------------|
-| `login` | Authenticate with ForgeCAD interactively. |
+| `login` | Authenticate with BNC ARC interactively. |
 | `logout` | Clear stored authentication credentials. |
 | `whoami` | Show the current user, server, and license status. |
 
@@ -476,7 +476,7 @@ Shares are live references — always the current version, not a snapshot.
 
 | Command | Description |
 |---------|-------------|
-| `project init` | Initialize the current directory as a ForgeCAD project and create it on the server. |
+| `project init` | Initialize the current directory as a BNC ARC project and create it on the server. |
 | `project clone` | Download a remote project into a new local directory. |
 | `project pull` | Download remote changes into the current project. |
 | `project push` | Upload local changes to the remote project. |
@@ -535,10 +535,10 @@ Shares are live references — always the current version, not a snapshot.
 
 ## AI Integration
 
-ForgeCAD files are plain JavaScript. AI coding agents should work inside an initialized project folder, write and iterate on local files, and use the CLI for evidence. See [AI Usage](AI/usage.md) for approved models, project-first setup, installable skills, quality prompts, and completion criteria.
+BNC ARC files are plain JavaScript. AI coding agents should work inside an initialized project folder, write and iterate on local files, and use the CLI for evidence. See [AI Usage](AI/usage.md) for approved models, project-first setup, installable skills, quality prompts, and completion criteria.
 
 ```bash
-# Install the full public ForgeCAD skill library
+# Install the full public BNC ARC skill library
 forgecad skill install
 
 # Target a specific local agent skill directory when needed
@@ -572,7 +572,7 @@ forgecad score reconstruction candidate.3mf --reference source.3mf --json --samp
 
 ### `forgecad compare 3d`
 
-Score geometric similarity between two ForgeCAD scripts or imported 3D assets.
+Score geometric similarity between two BNC ARC scripts or imported 3D assets.
 
 Runs both inputs headlessly, samples their triangle surfaces, feature edges, bounds, and volume. Use this to grade a reconstructed `.forge.js` model against a reference `.stl`, `.obj`, `.3mf`, `.step`, or `.stp` file. The overall 0-100 score uses multi-threshold bidirectional surface F-scores, sharp/boundary feature-edge F-scores, dimension agreement, volume IoU, and hard caps; JSON output includes threshold, feature, cap, and distance metrics for automation.
 
@@ -599,7 +599,7 @@ forgecad check print model.forge.js --expect-components 1 -p "Wall Thickness=3"
 
 ### `forgecad inspect mechanical-integrity`
 
-Inspect generated ForgeCAD models for mechanical integrity failures.
+Inspect generated BNC ARC models for mechanical integrity failures.
 
 Scans a Forge script or a folder of generated projects and runs a mechanical integrity inspection. The inspection flags timeouts, runtime errors, missing `verify.*` checks, missing executed mechanical-interface checks, fragmented named groups, uncontracted manual assemblies, optional positive-volume object collisions, and excessive physical component counts when requested. Markdown details include suggested repair patterns such as connector-authored mates, bolted service covers, pinned levers, captured slides, hinges, clevis joints, retained shafts, and seated bearings. When `--collisions` is enabled, the Markdown details list the largest overlapping object pairs by volume so agents can repair the highest-risk interfaces first. Exact collision checks use a default 40-pair bbox-overlap budget and 30s exact-check time budget; exhausting either budget fails the file instead of silently passing a partial check.
 
@@ -612,7 +612,7 @@ forgecad inspect mechanical-integrity path/to/generated-models --json --timeout-
 ```
 
 <details>
-<summary>Debug commands (ForgeCAD development)</summary>
+<summary>Debug commands (BNC ARC development)</summary>
 
 | Command | Description |
 |---------|-------------|

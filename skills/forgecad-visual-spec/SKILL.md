@@ -1,10 +1,10 @@
 ---
 name: forgecad-visual-spec
-description: Turn a concrete ForgeCAD artifact, build brief, HLD, or existing model into builder-honest image prompts for AI image models. Use when the user wants visual-spec renders that show the final product while keeping mechanisms, seams, hardware, and build cues visible instead of drifting into concept art.
+description: Turn a concrete BNC ARC artifact, build brief, HLD, or existing model into builder-honest image prompts for AI image models. Use when the user wants visual-spec renders that show the final product while keeping mechanisms, seams, hardware, and build cues visible instead of drifting into concept art.
 forgecad-public: true
 ---
 
-# ForgeCAD Visual Spec
+# BNC ARC Visual Spec
 
 Use this skill after the artifact is already concrete enough to visualize.
 
@@ -38,7 +38,7 @@ The image should not:
 
 Default to one `honest hero render`.
 
-That is the best first image for most ForgeCAD artifacts because it balances:
+That is the best first image for most BNC ARC artifacts because it balances:
 
 - final-product readability
 - mechanical honesty
@@ -120,7 +120,7 @@ Bias harder toward interfaces, seams, mounted actuators, and subsystem boundarie
 Use when the user wants assembly logic or modular breakdown.
 
 Keep the explosion restrained. Separate only major modules, not every screw.
-This is a visual-spec support image, not a default ForgeCAD modeling instruction; the CAD artifact should still be the complete assembled product.
+This is a visual-spec support image, not a default BNC ARC modeling instruction; the CAD artifact should still be the complete assembled product.
 
 ### Workshop Prototype Realism
 

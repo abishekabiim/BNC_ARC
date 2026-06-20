@@ -39,7 +39,7 @@ Options:
   --padding <px>            Outer padding (default: 16)
   --background <color>      Canvas background (default: #111111)
   --fit <contain|cover>     Fit mode inside equal panels (default: contain)
-  --labels <left,right>     Labels (default: Reference,ForgeCAD)
+  --labels <left,right>     Labels (default: Reference,BNC ARC)
   --no-labels               Disable label band
   --chrome-path <path>      Chrome or Chromium executable
   -h, --help                Show help`;
@@ -75,7 +75,7 @@ function parseArgs(argv) {
     padding: 16,
     background: '#111111',
     fit: 'contain',
-    labels: ['Reference', 'ForgeCAD'],
+    labels: ['Reference', 'BNC ARC'],
     chromePath: process.env.CHROME_PATH || null,
   };
 

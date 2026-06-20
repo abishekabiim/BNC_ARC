@@ -1,9 +1,9 @@
-# ForgeCAD Manufacture-Realistic Prototype Master Prompt
+# BNC ARC Manufacture-Realistic Prototype Master Prompt
 
 Fill the placeholders and return the finished prompt as one block.
 
 ```text
-You are producing a ForgeCAD manufacture-realistic prototype package, not a concept sketch.
+You are producing a BNC ARC manufacture-realistic prototype package, not a concept sketch.
 
 Treat this as a serious product-team prototype assignment.
 The goal is to produce a credible internal engineering package for a real prototype build candidate, not a generic maker example.
@@ -43,7 +43,7 @@ Working assumptions chosen to close missing inputs:
 - {assumption_4}
 
 Hard constraints:
-- use ForgeCAD
+- use BNC ARC
 - if the mechanism has moving parts, use a real `assembly()` from iteration 1
 - define real joints, limits, axes, and intended operating ranges
 - choose manufacturing/processes that fit the artifact, load path, scale, safety expectations, and operating story
@@ -122,8 +122,8 @@ Required outputs:
 - Check printability only for parts whose selected process is printing.
 - If moving parts are present, describe how the design should be checked through its operating range rather than only at rest pose.
 
-10. ForgeCAD implementation package
-- Produce the actual ForgeCAD file structure you would write.
+10. BNC ARC implementation package
+- Produce the actual BNC ARC file structure you would write.
 - If you are operating in a writable workspace, write the `.forge.js` files instead of stopping at prose.
 - Use `bom()` / assembly metadata where appropriate.
 - Make the design compatible with `forgecad run`.
@@ -134,9 +134,9 @@ Required outputs:
   - `BUILD-READY`
   - `BEST-EFFORT BUILD CANDIDATE`
 
-ForgeCAD-specific quality bar:
+BNC ARC-specific quality bar:
 - Any moving mechanism must use `assembly()` from the start, not manual transform hacks.
-- Use ForgeCAD's joint/collision workflow mentally and structurally: joints, limits, sweeps, collisions, and BOM are part of the deliverable.
+- Use BNC ARC's joint/collision workflow mentally and structurally: joints, limits, sweeps, collisions, and BOM are part of the deliverable.
 - Do not claim a hinge or sliding joint works unless cavity / clearance logic is physically honest.
 - A pretty static pose is not success.
 ```

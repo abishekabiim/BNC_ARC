@@ -1,12 +1,12 @@
 ---
 name: forgecad-component-model
-description: "Enforce the ForgeCAD Component Model when building multi-part assemblies. Parts build at origin, connectors position them, data flows down from parent. Use when building or reviewing any multi-file ForgeCAD project."
+description: "Enforce the BNC ARC Component Model when building multi-part assemblies. Parts build at origin, connectors position them, data flows down from parent. Use when building or reviewing any multi-file BNC ARC project."
 forgecad-public: true
 ---
 
 # Component Model — The React of CAD
 
-You are building a ForgeCAD multi-part assembly. Follow the Component Model strictly.
+You are building a BNC ARC multi-part assembly. Follow the Component Model strictly.
 
 ## The Core Principle
 

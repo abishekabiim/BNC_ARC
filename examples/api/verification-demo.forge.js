@@ -1,5 +1,5 @@
 /**
- * ForgeCAD Verification API — demo
+ * BNC ARC Verification API — demo
  *
  * Shows how to embed geometry assertions inside a .forge.js script.
  * Tests are non-fatal: the model renders even when checks fail.

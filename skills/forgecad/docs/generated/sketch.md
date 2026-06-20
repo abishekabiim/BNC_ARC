@@ -566,7 +566,7 @@ degrees(deg: number): number
 
 #### `radians()` — Convert radians to degrees.
 
-ForgeCAD's public API uses degrees throughout. Use this when you have a radian value (e.g. from `Math.atan2`) that you want to express in degrees.
+BNC ARC's public API uses degrees throughout. Use this when you have a radian value (e.g. from `Math.atan2`) that you want to express in degrees.
 
 ```ts
 radians(rad: number): number

@@ -6,7 +6,7 @@ forgecad-public: true
 
 # Low-Level Design (LLD)
 
-Create detailed, authoritative design documents for ForgeCAD models. This is the construction document — exact dimensions, constraints, parameters, and verification criteria.
+Create detailed, authoritative design documents for BNC ARC models. This is the construction document — exact dimensions, constraints, parameters, and verification criteria.
 
 ## Prerequisites
 
@@ -23,7 +23,7 @@ An LLD should read like you're describing the object to someone over the phone �
 - **Sensory richness**: Describe appearance, proportions, materials, feel
 - **Behavioral clarity**: How it functions, moves, interacts
 - **Technical precision**: Exact constraints, dimensions, and relationships
-- **No implementation assumptions**: The LLD knows nothing about ForgeCAD's capabilities
+- **No implementation assumptions**: The LLD knows nothing about BNC ARC's capabilities
 
 ## Output Location
 

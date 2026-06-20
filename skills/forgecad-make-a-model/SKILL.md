@@ -1,12 +1,12 @@
 ---
 name: forgecad-make-a-model
-description: Create manufacture-realistic prototype ForgeCAD (.forge.js) models in the active CAD project. Handles file placement, invokes the forgecad skill for API guidance, and validates the result.
+description: Create manufacture-realistic prototype BNC ARC (.forge.js) models in the active CAD project. Handles file placement, invokes the forgecad skill for API guidance, and validates the result.
 forgecad-public: true
 ---
 
 # Make a Model
 
-Create new ForgeCAD models in the user's active ForgeCAD project.
+Create new BNC ARC models in the user's active BNC ARC project.
 
 ## Default Output Standard
 
@@ -31,22 +31,22 @@ YYYY/MM/DD/folder/parts/*.forge.js — standalone/importable model parts
 YYYY/MM/DD/folder/lib/*.js        — pure helpers/constants only, no geometry return
 ```
 
-Use today's date for the directory. Use the user's current ForgeCAD project when one is available; otherwise use a clearly named local model folder.
+Use today's date for the directory. Use the user's current BNC ARC project when one is available; otherwise use a clearly named local model folder.
 
 ### Naming conventions
 
 - Use kebab-case for file and folder names: `parametric-lego.forge.js`
 - Use descriptive names that communicate what the model is
-- For any multi-file project, name the runnable ForgeCAD entry point `main.forge.js`
+- For any multi-file project, name the runnable BNC ARC entry point `main.forge.js`
 - Put renderable/importable parts and sub-assemblies in separate `.forge.js` files when splitting is justified; each should be standalone-runnable and importable with `require('./parts/name.forge.js', params)`.
-- Use plain `.js` files only for pure constants, math helpers, tables, or formatting code that does not construct and return ForgeCAD geometry.
+- Use plain `.js` files only for pure constants, math helpers, tables, or formatting code that does not construct and return BNC ARC geometry.
 - Do not create multiple `.forge.js` files merely for organization; split only for reusable parts, large self-contained components, or independent sub-assemblies.
 
 ## Workflow
 
-1. Load the ForgeCAD skill — always invoke the `forgecad` skill first to get API docs and authoring guidance. Read at minimum the Core API reference. If any two parts are intended to touch or mate in the final model, read the positioning guide immediately and default to connectors + `matchTo()`.
+1. Load the BNC ARC skill — always invoke the `forgecad` skill first to get API docs and authoring guidance. Read at minimum the Core API reference. If any two parts are intended to touch or mate in the final model, read the positioning guide immediately and default to connectors + `matchTo()`.
 2. Create the directory — `mkdir -p YYYY/MM/DD/[folder]` as needed.
-3. Write the model — create the `.forge.js` file(s) following ForgeCAD conventions:
+3. Write the model — create the `.forge.js` file(s) following BNC ARC conventions:
    - Treat the default build profile as `manufacture-realistic prototype`; choose and encode the artifact's manufacturing/process cues before adding styling detail
    - Declare `param()` / `boolParam()` for all tunable dimensions
    - If the model is split across files, use `main.forge.js` as the primary entry point, import renderable parts from neighboring `.forge.js` files, and keep only pure helpers/constants in plain `.js` modules
@@ -56,7 +56,7 @@ Use today's date for the directory. Use the user's current ForgeCAD project when
    - Build the complete physical artifact first: closed shells, installed covers, real part positions, and all meaningful internal structure in place
    - Make final mating geometry physically plausible: parts may touch, clear each other, or be boolean-joined, but should not unintentionally pass through each other
    - Model the physical artifact, not an educational diagram: no explanatory arrows, floating labels, section labels, legends, or text plaques unless the user explicitly requested a presentation/teaching view
-   - Do not make the default returned model a cutaway, sectioned shell, permanently exploded assembly, or hidden-parts teaching view. ForgeCAD gives the user viewer and inspection tools for slicing, exploding, hiding, and looking inside after the real CAD exists.
+   - Do not make the default returned model a cutaway, sectioned shell, permanently exploded assembly, or hidden-parts teaching view. BNC ARC gives the user viewer and inspection tools for slicing, exploding, hiding, and looking inside after the real CAD exists.
    - Return the final geometry (single shape, array, or named objects array)
    - Treat `fillet(shape, r)` and `chamfer(shape, r)` as experimental edge treatments: Manifold can produce incorrect results and OCCT can be very slow. Prefer simpler primitive profiles, lower segment counts, targeted edge selectors, and inspection before relying on the result.
 4. Validate — run `forgecad run <file>` to check for errors. For multi-file projects, always validate `main.forge.js`.
@@ -65,7 +65,7 @@ Use today's date for the directory. Use the user's current ForgeCAD project when
 
 ## Manufacturing Process Is Not Assumed
 
-Do not interpret every ForgeCAD model as a printable object.
+Do not interpret every BNC ARC model as a printable object.
 Choose the manufacturing/process cues that fit the artifact unless the user explicitly asked for a specific process. A manufacture-realistic prototype can be CNC-machined, bent sheet, tube-and-plate, wood/composite, molded-look low-volume, printed, or hybrid; the right answer depends on the load path and operating story.
 
 - For rideable products such as scooters, bikes, skateboards, carts, or mobility-adjacent devices, use realistic metal/composite/wood structural members, purchased wheels/bearings/axles/brakes/grips, and standard hardware unless the user asked for a printable toy/model.
@@ -120,7 +120,7 @@ When internals are hidden by the final exterior, verify them with exploration to
 
 ## Mechanical Assembly Contract
 
-For mechanical models, a ForgeCAD script is not done when it merely looks assembled. Every visible piece must have a believable physical reason to be where it is: fused material, contact faces, a screw stack, a pin in a bore, a tab in a slot, a gasket on a land, a bearing in a seat, a cable in a channel, or a named intentional ghost.
+For mechanical models, a BNC ARC script is not done when it merely looks assembled. Every visible piece must have a believable physical reason to be where it is: fused material, contact faces, a screw stack, a pin in a bore, a tab in a slot, a gasket on a land, a bearing in a seat, a cable in a channel, or a named intentional ghost.
 
 - For bespoke fixed assemblies that do not match an existing `lib.*` helper, start from `examples/api/static-assembly-connectors.forge.js`: build each part in local coordinates, pick one root part, place every other touching part with `matchTo()`, and verify the mate with `verify.connectorDistance(...)`. Do not use final `translate()` calls as assembly contracts.
 - If you use `assembly().addPart()`, do not treat `addFixed()`, `addRevolute()`, or `addPrismatic()` with a manual `frame: Transform.identity().translate(...)` as a physical contract. Manual joint frames are acceptable only as a temporary scaffold. Before delivery, convert mating interfaces to connectors with `connect()` / `match()` where the interfaces physically meet, or prove the manual joint with `forgecad debug assembly --fail-on warning` and documented geometry.
@@ -415,7 +415,7 @@ if (require.main === module) {
 
 Run with `node shared-dims.js` to see the full dimension summary. Don't write throwaway `node -e "require(...)..."` scripts — put the inspection logic in the source file itself where it stays up to date automatically.
 
-## ForgeCAD Quick Reference
+## BNC ARC Quick Reference
 
 The `forgecad` skill has full API docs.
 

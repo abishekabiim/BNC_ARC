@@ -716,7 +716,7 @@ bezierTo(cp1x: number, cp1y: number, cp2x: number, cp2y: number, x: number, y: n
 
 #### `close()` — Close the path and return a filled [`Sketch`](/docs/sketch#sketch).
 
-The winding of the polygon is automatically corrected to CCW (the expected orientation for ForgeCAD sketches). If the path contains multiple sub-paths (started with subsequent `moveTo` calls), the first sub-path is the outer contour and subsequent sub-paths become holes subtracted from it.
+The winding of the polygon is automatically corrected to CCW (the expected orientation for BNC ARC sketches). If the path contains multiple sub-paths (started with subsequent `moveTo` calls), the first sub-path is the outer contour and subsequent sub-paths become holes subtracted from it.
 
 Edge labels (assigned with `.label('name')`) are transferred to the resulting sketch and propagate through `extrude()`, `revolve()`, `loft()`, and `sweep()` into named faces on the resulting [`Shape`](/docs/core#shape).
 

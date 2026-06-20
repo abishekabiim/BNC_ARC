@@ -192,7 +192,7 @@ function generateVBeltPulleyDsl(params: PulleyParams): string {
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * Generates executable ForgeCAD DSL for a pulley.
+ * Generates executable BNC ARC DSL for a pulley.
  * Routes to the appropriate subtype generator based on params.pulleySubtype.
  * Returns "" for degenerate geometry — callers must check validateDsl().ok.
  * Pure function — same params produce identical output.

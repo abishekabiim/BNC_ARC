@@ -1,4 +1,4 @@
 interface:
-  display_name: "ForgeCAD Image Replicator"
+  display_name: "BNC ARC Image Replicator"
   short_description: "Build real CAD objects from images"
-  default_prompt: "Use $forgecad-image-replicator to infer the real object from these reference images and build a ForgeCAD model that holds up from all views."
+  default_prompt: "Use $forgecad-image-replicator to infer the real object from these reference images and build a BNC ARC model that holds up from all views."

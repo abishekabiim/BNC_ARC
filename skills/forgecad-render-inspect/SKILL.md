@@ -1,12 +1,12 @@
 ---
 name: forgecad-render-inspect
-description: Run and interpret ForgeCAD inspection bundles for model verification. Use when asked to inspect a ForgeCAD model, analyze an inspection bundle, validate collisions, wall thickness, connectivity, floating bodies, sections, masks, depth, normals, or Zebra stripes.
+description: Run and interpret BNC ARC inspection bundles for model verification. Use when asked to inspect a BNC ARC model, analyze an inspection bundle, validate collisions, wall thickness, connectivity, floating bodies, sections, masks, depth, normals, or Zebra stripes.
 forgecad-public: true
 ---
 
-# ForgeCAD Render Inspect
+# BNC ARC Render Inspect
 
-Use `forgecad inspect <evidence>` when a shaded viewport render is too ambiguous and you need structured evidence about a ForgeCAD model. The command writes a deterministic directory bundle containing evidence PNGs plus a root `manifest.json`.
+Use `forgecad inspect <evidence>` when a shaded viewport render is too ambiguous and you need structured evidence about a BNC ARC model. The command writes a deterministic directory bundle containing evidence PNGs plus a root `manifest.json`.
 
 This skill owns the inspection workflow: choosing evidence, generating the bundle, reading the manifest, visually inspecting the relevant PNGs, and turning the findings into model fixes or a verification report.
 
@@ -26,7 +26,7 @@ Routing:
 
 | Need | Skill |
 |------|-------|
-| Learn or use ForgeCAD APIs while authoring geometry | `forgecad` |
+| Learn or use BNC ARC APIs while authoring geometry | `forgecad` |
 | Create a new model in the personal model repo | `forgecad-make-a-model` |
 | Run and interpret inspection bundles | `forgecad-render-inspect` |
 | Debug the inspection command implementation itself | `forgecad` plus this skill's source map |
@@ -44,13 +44,13 @@ Routing:
    to list the available commands.
 
 4. Run the command.
-   In the ForgeCAD repo, prefer the built CLI when you want the current checkout:
+   In the BNC ARC repo, prefer the built CLI when you want the current checkout:
 
    ```bash
    node dist-cli/forgecad.js inspect collisions model.forge.js /tmp/model-collisions-inspect --camera iso --force --size 700
    ```
 
-   Outside the ForgeCAD repo, use the installed CLI:
+   Outside the BNC ARC repo, use the installed CLI:
 
    ```bash
    forgecad inspect collisions model.forge.js /tmp/model-collisions-inspect --camera iso --force --size 700

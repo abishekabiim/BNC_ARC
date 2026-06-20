@@ -16,7 +16,7 @@ import { reconstruct, type ReconstructResult } from "../../reconstruct";
  * mesh in `toMesh`. `init()` compiles the WASM once; all geometry calls are
  * synchronous afterwards.
  *
- * ForgeCAD operations (fillet, chamfer, extrude, revolve) delegate to the
+ * BNC ARC operations (fillet, chamfer, extrude, revolve) delegate to the
  * OcctOps implementation which uses the real OCCT APIs.
  */
 export class OpenCascadeKernel implements CadKernel<TopoDS_Shape> {
@@ -69,7 +69,7 @@ export class OpenCascadeKernel implements CadKernel<TopoDS_Shape> {
     this.k.dispose();
   }
 
-  /* ─── ForgeCAD operations ─────────────────────────────────────────────────── */
+  /* ─── BNC ARC operations ─────────────────────────────────────────────────── */
 
   fillet(solid: TopoDS_Shape, radius: number): TopoDS_Shape {
     return this.k.fillet(solid, radius);

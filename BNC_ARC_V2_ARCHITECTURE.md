@@ -1,4 +1,4 @@
-# ForgeCAD V2 — Master Architecture Document
+# BNC ARC V2 — Master Architecture Document
 
 **Version:** 2.0  
 **Status:** Authoritative — do not implement features that contradict this document without updating it first.

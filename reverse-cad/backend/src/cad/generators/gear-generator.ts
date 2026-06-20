@@ -164,7 +164,7 @@ function generateBevelGearDsl(params: GearParams): string {
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * Generates executable ForgeCAD DSL for a gear.
+ * Generates executable BNC ARC DSL for a gear.
  * Routes to the appropriate subtype generator based on params.gearSubtype.
  * Pure function — same params produce identical output.
  *

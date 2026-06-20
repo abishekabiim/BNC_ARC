@@ -57,7 +57,7 @@ combine(value: unknown, options?: CombineOptions): SdfShape
 
 ### `SdfShape`
 
-An immutable SDF expression. Supports SDF-specific operations (smooth booleans, domain warps, etc.), can be returned directly for native preview, and converts to a ForgeCAD Shape via `.toShape()` when materialization is needed.
+An immutable SDF expression. Supports SDF-specific operations (smooth booleans, domain warps, etc.), can be returned directly for native preview, and converts to a BNC ARC Shape via `.toShape()` when materialization is needed.
 
 #### `colorHex()` — Display color carried by this implicit leaf.
 
@@ -83,7 +83,7 @@ get explicitBounds(): SdfBounds | undefined
 clone(): SdfShape
 ```
 
-#### `toShape()` — Mesh this SDF into a ForgeCAD Shape through ForgeCAD's Surface Nets pipeline. Once converted, the result is a regular Shape — booleans, transforms, export all work.
+#### `toShape()` — Mesh this SDF into a BNC ARC Shape through BNC ARC's Surface Nets pipeline. Once converted, the result is a regular Shape — booleans, transforms, export all work.
 
 ```ts
 toShape(options?: SdfToShapeOptions): Shape
@@ -367,9 +367,9 @@ onion(layers: number, thickness: number): SdfShape
 
 SDF modeling — signed distance field primitives, smooth booleans, TPMS lattices, domain warps, and surface patterns.
 
-Return `SdfShape` values directly from a ForgeCAD script for native raymarch preview. Plain objects and arrays of SDF leaves are renderable too, so object keys become named preview parts.
+Return `SdfShape` values directly from a BNC ARC script for native raymarch preview. Plain objects and arrays of SDF leaves are renderable too, so object keys become named preview parts.
 
-Call `.toShape()` or `toShape(...)` only when you need a mesh-backed ForgeCAD Shape for export, mesh booleans, or mixed SDF/manifold projects. All shapes live as a lazy expression tree until that materialization boundary.
+Call `.toShape()` or `toShape(...)` only when you need a mesh-backed BNC ARC Shape for export, mesh booleans, or mixed SDF/manifold projects. All shapes live as a lazy expression tree until that materialization boundary.
 
 SDF is inherently implicit and sampled, not B-rep/exact geometry. Use it with caution when precision, tolerances, or exact export matter.
 
@@ -441,6 +441,6 @@ return {
 - `carve(base: SdfShape, cutters: SculptBlendInput, options?: SculptBlendOptions): SdfShape` — Smoothly subtract one or more cutter shapes from a base shape.
 - `keep(first?: SculptBlendArg, optionsOrShape?: SculptBlendArg, ...rest: SculptBlendArg[]): SdfShape` — Smoothly intersect one or more SDF shapes.
 - `polish(shape: SdfShape, input?: SculptPolishInput): SdfShape` — Apply a Sculpt material preset or direct material properties.
-- `material(input?: SculptPolishInput): ShapeMaterialProps & { color?: string; }` — Resolve a Sculpt material preset to ForgeCAD material properties.
+- `material(input?: SculptPolishInput): ShapeMaterialProps & { color?: string; }` — Resolve a Sculpt material preset to BNC ARC material properties.
 - `look(preset?: SculptLookPreset): SceneOptions` — Return a polished scene preset tuned for liquid SDF preview.
 - `knownMaterials(): SculptMaterialPreset[]` — List the built-in Sculpt material preset names.

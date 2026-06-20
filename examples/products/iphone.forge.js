@@ -1,5 +1,5 @@
 // iPhone — parametric model
-// Tests ForgeCAD's sketch→extrude + smoothing workflow
+// Tests BNC ARC's sketch→extrude + smoothing workflow
 
 // === Dimensions (roughly iPhone 15 Pro proportions) ===
 const w = Param.number("Width", 71.6, { min: 60, max: 80, unit: "mm" });

@@ -18,7 +18,7 @@ const DSL_SCOPE: ReadonlyArray<string> = [
   "union", "subtract",
   // transforms
   "translate", "rotateX", "rotateY", "rotateZ",
-  // ForgeCAD sketch / operations
+  // BNC ARC sketch / operations
   "sketch", "extrude", "revolve", "fillet", "chamfer",
   // pattern + mirror
   "linearPattern", "circularPattern", "mirror",

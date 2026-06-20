@@ -3,7 +3,7 @@
 # requires-python = ">=3.11"
 # ///
 
-"""Summarize a ForgeCAD inspection manifest."""
+"""Summarize a BNC ARC inspection manifest."""
 
 from __future__ import annotations
 

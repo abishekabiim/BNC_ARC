@@ -1,4 +1,4 @@
-# CAD-as-Code (ForgeCAD-style) — Prompt → 3D Model
+# CAD-as-Code (BNC ARC-style) — Prompt → 3D Model
 
 Type a prompt (e.g. **"Create a coffee mug"**) → an LLM adapter emits CAD DSL code → the
 browser executes it → a CSG solid renders live in a Three.js viewer. Edit the code and
@@ -90,7 +90,7 @@ reverse-cad/
 ```
 
 ## Scope
-Minimum ForgeCAD workflow only: prompt → DSL → execute → render, with box/cylinder/sphere/
+Minimum BNC ARC workflow only: prompt → DSL → execute → render, with box/cylinder/sphere/
 union/subtract (+ transforms). **No** STEP import, feature recognition, or reconstruction.
 
 > Note: the browser executor runs generated code via the Function constructor — fine for a

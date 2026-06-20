@@ -3,9 +3,9 @@ skill-group: core
 skill-order: 1
 ---
 
-# ForgeCAD Core Concepts
+# BNC ARC Core Concepts
 
-ForgeCAD scripts are JavaScript that returns geometry. The forge API is globally available — no imports needed.
+BNC ARC scripts are JavaScript that returns geometry. The forge API is globally available — no imports needed.
 
 ```javascript
 const width = param("Width", 50, { min: 20, max: 100, unit: "mm" });
@@ -14,7 +14,7 @@ return box(width, 30, 10);
 
 ## Injected Runtime Names
 
-ForgeCAD API functions and classes are injected into every `.forge.js` script. Use them directly; do not import or destructure ForgeCAD API names from helper files.
+BNC ARC API functions and classes are injected into every `.forge.js` script. Use them directly; do not import or destructure BNC ARC API names from helper files.
 
 ```javascript
 // BAD — `bom` and `bomToCsv` are already built-in runtime names.
@@ -36,13 +36,13 @@ Top-level declarations such as `const bom = ...`, `let scene = ...`, or `class S
 - Geometry operations are **immutable** — shapes, sketches, groups, imported assemblies, and wood boards return new values instead of modifying in place
 - Must return one of: `Shape`, `Sketch`, `ShapeGroup`, `Assembly`, `SolvedAssembly`, `SdfShape`, `Array` of renderables, `Array` of `{ name, tags?, shape?, sketch?, group?, color? }`, or a **metadata object** (see below)
 
-Top-level assembly scripts can return an unsolved `Assembly` directly; ForgeCAD solves it at default joint values for display. Return `assembly.solve(state)` when you want a specific pose. Do not call `.toGroup()` just to make an assembly render — use `.toGroup()` only when you specifically need `ShapeGroup` composition, group-style transforms, or named-child lookup.
+Top-level assembly scripts can return an unsolved `Assembly` directly; BNC ARC solves it at default joint values for display. Return `assembly.solve(state)` when you want a specific pose. Do not call `.toGroup()` just to make an assembly render — use `.toGroup()` only when you specifically need `ShapeGroup` composition, group-style transforms, or named-child lookup.
 
 ### Metadata Object Return
 
 A script can return a plain object whose values include renderable geometry alongside non-renderable metadata. All renderable entries (Shape, Sketch, ShapeGroup, Assembly, SolvedAssembly, SdfShape, or Array of named objects) are rendered; non-renderable entries are silently skipped. This is useful for multi-file projects where a part needs to publish interface data (bolt positions, dimensions) to other files:
 
-When importing project files, include the full extension in every relative path: `require('./motor-mount.forge.js')` for model files and `require('./helpers.js')` for plain helper modules. ForgeCAD resolves project imports by exact path and does not infer `.forge.js` or `.js` from `require('./motor-mount')`.
+When importing project files, include the full extension in every relative path: `require('./motor-mount.forge.js')` for model files and `require('./helpers.js')` for plain helper modules. BNC ARC resolves project imports by exact path and does not infer `.forge.js` or `.js` from `require('./motor-mount')`.
 
 ```javascript
 // motor-mount.forge.js — renders standalone, exports metadata via require()
@@ -107,7 +107,7 @@ You resolve labels to geometry with `.face(name)` or `.face(query)` — see the 
 
 ## Text vs Viewport Labels
 
-Default to no explanatory text inside CAD geometry. A ForgeCAD model should represent the physical artifact, not a labeled teaching diagram. Explain the design through file names, named return objects, comments, BOM entries, inspection bundles, and companion docs.
+Default to no explanatory text inside CAD geometry. A BNC ARC model should represent the physical artifact, not a labeled teaching diagram. Explain the design through file names, named return objects, comments, BOM entries, inspection bundles, and companion docs.
 
 Use `text2d()` only when the letters are part of the real object: raised branding, engraving, serial plates, keyboard legends, gauge ticks, connector labels, service arrows, scale markings, or exported manufacturing markings. `text2d()` builds filled sketch geometry from font outlines, so it can make exact/OCCT workflows slower.
 

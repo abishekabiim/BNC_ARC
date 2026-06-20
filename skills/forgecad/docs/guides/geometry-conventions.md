@@ -5,11 +5,11 @@ skill-order: 2
 
 # Geometry Conventions
 
-ForgeCAD wraps Manifold (mesh kernel) and Three.js (Y-up renderer). This doc captures convention mismatches and how ForgeCAD resolves them.
+BNC ARC wraps Manifold (mesh kernel) and Three.js (Y-up renderer). This doc captures convention mismatches and how BNC ARC resolves them.
 
 ## Winding Order
 
-CCW = positive area, CW = empty in Manifold's `CrossSection`. ForgeCAD auto-fixes at all entry points:
+CCW = positive area, CW = empty in Manifold's `CrossSection`. BNC ARC auto-fixes at all entry points:
 - `polygon(points)` — computes signed area (shoelace), reverses if CW
 - `path().close()` — same fix
 
@@ -17,7 +17,7 @@ CCW = positive area, CW = empty in Manifold's `CrossSection`. ForgeCAD auto-fixe
 
 ## Coordinate System (Z-up vs Y-up)
 
-Three.js is Y-up; ForgeCAD is Z-up. Fix applied at camera level (`camera.up = (0,0,1)`) — geometry coordinates are native Z-up. Never swap Y/Z in geometry.
+Three.js is Y-up; BNC ARC is Z-up. Fix applied at camera level (`camera.up = (0,0,1)`) — geometry coordinates are native Z-up. Never swap Y/Z in geometry.
 
 ## Revolution Axis
 
@@ -25,7 +25,7 @@ Three.js is Y-up; ForgeCAD is Z-up. Fix applied at camera level (`camera.up = (0
 
 ## Boolean Winding (3D)
 
-Manifold requires consistent outward face normals. ForgeCAD only creates meshes through Manifold's own constructors, which guarantee correct normals.
+Manifold requires consistent outward face normals. BNC ARC only creates meshes through Manifold's own constructors, which guarantee correct normals.
 
 ## Transform Order
 

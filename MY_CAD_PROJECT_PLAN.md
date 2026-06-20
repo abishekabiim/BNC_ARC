@@ -1,6 +1,6 @@
 # Code-First Parametric CAD — Build Plan
 
-A serious plan to build a ForgeCAD-style, browser-based, code-first parametric CAD product.
+A serious plan to build a BNC ARC-style, browser-based, code-first parametric CAD product.
 
 **Decisions locked:**
 - Platform: **Web / Browser-based** (SaaS-friendly, no install)
@@ -14,7 +14,7 @@ A serious plan to build a ForgeCAD-style, browser-based, code-first parametric C
 
 ## 1. What we are actually building
 
-ForgeCAD = thin friendly API + code runtime + 3D viewport, sitting on top of a geometry kernel.
+BNC ARC = thin friendly API + code runtime + 3D viewport, sitting on top of a geometry kernel.
 
 ```
 ┌───────────────────────────────────────────────┐
@@ -154,7 +154,7 @@ Each phase ends with a **demo-able milestone**. Do not skip ahead — Phase 1 pr
 | MVP (Phases 0–3): live parametric solids + booleans + export-ready core | **~4–5 months** |
 | Genuinely useful tool (through Phase 5) | **~8–10 months** |
 | Product with accounts + sharing (through Phase 6) | **~11–13 months** |
-| ForgeCAD-level depth (assemblies, constraints, generative) | **~2+ years** |
+| BNC ARC-level depth (assemblies, constraints, generative) | **~2+ years** |
 
 Solo-dev reality: protect scope. Ship MVP, get users, then expand. Do NOT build assemblies/constraints before the core loop is solid.
 
@@ -175,8 +175,8 @@ Solo-dev reality: protect scope. Ship MVP, get users, then expand. Do NOT build 
 ## 6. Legal / branding
 
 - Building the same *features* is fully legal — features/ideas are not copyrightable.
-- Do NOT copy ForgeCAD's proprietary code (it isn't public anyway).
-- Do NOT use the name "ForgeCAD" or their branding — pick an original name.
+- Do NOT copy BNC ARC's proprietary code (it isn't public anyway).
+- Do NOT use the name "BNC ARC" or their branding — pick an original name.
 - This repo's `examples/` and `skills/` are MIT — free to study and reuse.
 - OCCT is LGPL — fine for commercial use if linked as a library (WASM module). Read LGPL terms.
 

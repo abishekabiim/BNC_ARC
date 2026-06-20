@@ -4,7 +4,7 @@
  * Verifies that:
  *   1. All existing legacy operations (box, cylinder, sphere, union, subtract,
  *      translate, rotateX/Y/Z) continue to be accepted.
- *   2. All new ForgeCAD operations (sketch, extrude, revolve, fillet, chamfer,
+ *   2. All new BNC ARC operations (sketch, extrude, revolve, fillet, chamfer,
  *      circularPattern, linearPattern, mirror, Param.number) are accepted.
  *   3. extrude() and revolve() satisfy the primitive-check gate so DSL that
  *      uses only these (without box/cylinder/sphere) is still valid.
@@ -77,10 +77,10 @@ describe("validateDsl — existing operations remain valid", () => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 2. New ForgeCAD operations are accepted
+// 2. New BNC ARC operations are accepted
 // ─────────────────────────────────────────────────────────────────────────────
 
-describe("validateDsl — new ForgeCAD operations accepted", () => {
+describe("validateDsl — new BNC ARC operations accepted", () => {
   it("accepts extrude(sk, depth)", () => {
     const code = [
       'sk = sketch("xz")',

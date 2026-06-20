@@ -65,7 +65,7 @@ export interface CadKernel<H = unknown> {
   // render boundary
   toMesh(solid: H): MeshResult;
 
-  // ForgeCAD operations (optional — only OCCT kernel implements these)
+  // BNC ARC operations (optional — only OCCT kernel implements these)
   fillet?(solid: H, radius: number): H;
   chamfer?(solid: H, distance: number): H;
   /** Fillet only the specific edges identified by TopoName refs. Falls back to

@@ -1,12 +1,12 @@
 ---
 name: forgecad-blockout-model
-description: Create rough high-level ForgeCAD concept models from simple primitives to explore layout, proportions, motion, and part relationships without production detail. Use when asked for a quick model sketch, blockout, spatial mockup, or intuitive low-detail 3D concept.
+description: Create rough high-level BNC ARC concept models from simple primitives to explore layout, proportions, motion, and part relationships without production detail. Use when asked for a quick model sketch, blockout, spatial mockup, or intuitive low-detail 3D concept.
 forgecad-public: true
 ---
 
 # Block Out a Model
 
-Create lightweight ForgeCAD concept models. These are spatial planning artifacts: fast, legible, and intentionally approximate, but still grounded in the physical object rather than an annotated lesson diagram.
+Create lightweight BNC ARC concept models. These are spatial planning artifacts: fast, legible, and intentionally approximate, but still grounded in the physical object rather than an annotated lesson diagram.
 
 ## Trigger Boundary
 
@@ -30,7 +30,7 @@ Routing:
 |------|-------|
 | High-level 3D idea using simple masses | `forgecad-blockout-model` |
 | Written concept or architecture before CAD | `forgecad-high-level-spec` |
-| Accurate, detailed, parametric ForgeCAD model | `forgecad-make-a-model` |
+| Accurate, detailed, parametric BNC ARC model | `forgecad-make-a-model` |
 
 ## File Placement
 
@@ -41,7 +41,7 @@ YYYY/MM/DD/file.forge.js          - single-file blockout
 YYYY/MM/DD/folder/file.forge.js   - multi-file concept project
 ```
 
-Use today's date for the directory. Use the user's current ForgeCAD project when one is available; otherwise use a clearly named local model folder.
+Use today's date for the directory. Use the user's current BNC ARC project when one is available; otherwise use a clearly named local model folder.
 
 ### Naming
 

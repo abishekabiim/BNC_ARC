@@ -1,10 +1,10 @@
 ---
 name: forgecad-model-grader
-description: Analyze, verify, and grade ForgeCAD or CAD-as-code models against a user requirement, design brief, prompt, reference, or acceptance criteria. Use when asked to evaluate, judge, QA, benchmark, score, rate, or compare a CAD model; render it from multiple angles, run targeted inspections when needed, visually verify the evidence, and produce a 0-10 score with concise justification.
+description: Analyze, verify, and grade BNC ARC or CAD-as-code models against a user requirement, design brief, prompt, reference, or acceptance criteria. Use when asked to evaluate, judge, QA, benchmark, score, rate, or compare a CAD model; render it from multiple angles, run targeted inspections when needed, visually verify the evidence, and produce a 0-10 score with concise justification.
 forgecad-public: true
 ---
 
-# ForgeCAD Model Grader
+# BNC ARC Model Grader
 
 Grade the delivered CAD model against the requirement, not against what could be fixed later. Use renders and inspection evidence before assigning a score.
 
@@ -19,7 +19,7 @@ This skill is an evaluator workflow. Do not edit the model unless the user expli
    Decide what could make the model fail: wrong object, missing parts, weak silhouette, hidden internals absent, impossible assembly, collisions, floating bodies, wrong scale, thin walls, poor manufacturing cues, bad parameter behavior, or unclear visual identity.
 
 3. Run the model.
-   In the ForgeCAD repo, use the local build:
+   In the BNC ARC repo, use the local build:
 
    ```bash
    node dist-cli/forgecad.js run path/to/model.forge.js
@@ -77,7 +77,7 @@ Start from these dimensions, then apply the caps below:
 | Geometric completeness | 2 | Correct silhouette, proportions, visible details, part boundaries, internal structure when required, and no missing major components. |
 | Mechanical/manufacturing plausibility | 2 | Believable materials/process, real interfaces, clear load paths, fasteners/seats/clearances where needed, and no impossible assembly behavior. |
 | Validation health | 1 | Runs cleanly, renders from multiple views, and targeted inspections do not reveal major unaddressed issues. |
-| Code/model quality | 1 | Parametric clarity, readable organization, meaningful names, no debug junk, and appropriate use of ForgeCAD APIs. |
+| Code/model quality | 1 | Parametric clarity, readable organization, meaningful names, no debug junk, and appropriate use of BNC ARC APIs. |
 
 Interpretation:
 

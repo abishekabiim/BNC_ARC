@@ -1,7 +1,7 @@
 /**
  * constrained-sketch-basics.forge.js
  *
- * Demonstrates the ForgeCAD 2D constraint API: geometric and dimensional
+ * Demonstrates the BNC ARC 2D constraint API: geometric and dimensional
  * constraints on lines, circles, and points.
  */
 

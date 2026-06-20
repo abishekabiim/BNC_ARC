@@ -1,12 +1,12 @@
 ---
 name: forgecad-3d-reconstruction
-description: Reconstruct a parametric ForgeCAD model from an existing 3D CAD or mesh file such as STL, OBJ, 3MF, STEP, or STP; inspect the source asset directly, author real ForgeCAD geometry, and iteratively score the candidate with `forgecad score reconstruction`.
+description: Reconstruct a parametric BNC ARC model from an existing 3D CAD or mesh file such as STL, OBJ, 3MF, STEP, or STP; inspect the source asset directly, author real BNC ARC geometry, and iteratively score the candidate with `forgecad score reconstruction`.
 forgecad-public: true
 ---
 
-# ForgeCAD 3D Reconstruction
+# BNC ARC 3D Reconstruction
 
-Use this skill when the user provides an existing 3D file and wants a ForgeCAD model that recreates it as parametric CAD.
+Use this skill when the user provides an existing 3D file and wants a BNC ARC model that recreates it as parametric CAD.
 
 The reference asset is evidence, not the deliverable. The deliverable is a readable `.forge.js` model that runs, renders, inspects, and scores well against the source geometry.
 
@@ -50,8 +50,8 @@ Do not solve reconstruction by returning `importMesh("reference.stl")` or `impor
    - what must be exact, what may be approximate, and what should remain parametric
    - scoring tolerance and alignment policy
 
-4. Build the ForgeCAD candidate.
-   Model the real geometry, not a faceted copy. Start with a blockout that matches bbox and main masses, then add holes, cutouts, transitions, and details. Prefer high-level ForgeCAD APIs and blueprint-first intent over vertex chasing.
+4. Build the BNC ARC candidate.
+   Model the real geometry, not a faceted copy. Start with a blockout that matches bbox and main masses, then add holes, cutouts, transitions, and details. Prefer high-level BNC ARC APIs and blueprint-first intent over vertex chasing.
    Add `compareWith('./source-file.ext')` in the candidate script when the reference
    sits next to it, or use an appropriate relative path from the candidate file.
    This lets score and comparison-render commands take the candidate path alone.

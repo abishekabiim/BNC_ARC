@@ -134,7 +134,7 @@ function generateThrustDsl(params: BearingParams): string {
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * Generates executable ForgeCAD DSL for a bearing.
+ * Generates executable BNC ARC DSL for a bearing.
  * Routes to the appropriate subtype generator based on params.bearingSubtype.
  * Returns "" for degenerate geometry — callers must check validateDsl().ok.
  * Pure function — same params produce identical output.

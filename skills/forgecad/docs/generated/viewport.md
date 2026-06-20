@@ -286,7 +286,7 @@ return solved;
   min: 0, max: 0, default: 0 }
 ```
 
-Animation values are interpolated linearly between keyframes. ForgeCAD does **not** auto-wrap revolute values across `-180/180`. Keep keyframe values continuous — a `-180 -> 171` jump spins the part the long way around. Use `-180 -> -189` instead. Author high-speed multi-turn joints as accumulating angles (`0, 360, 720, ...`) with `continuous: true`.
+Animation values are interpolated linearly between keyframes. BNC ARC does **not** auto-wrap revolute values across `-180/180`. Keep keyframe values continuous — a `-180 -> 171` jump spins the part the long way around. Use `-180 -> -189` instead. Author high-speed multi-turn joints as accumulating angles (`0, 360, 720, ...`) with `continuous: true`.
 
 **Tick-based keyframes:** Omit `at` from all keyframes to auto-distribute by tick weight:
 

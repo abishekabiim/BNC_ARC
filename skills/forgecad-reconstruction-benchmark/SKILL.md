@@ -1,13 +1,13 @@
 ---
 name: forgecad-reconstruction-benchmark
-description: Solve ForgeCAD CAD reconstruction benchmark or RL episodes in a prepared workspace by rebuilding a visible reference asset as readable parametric ForgeCAD in the fixed submission path, using local scoring feedback and respecting sandbox limits.
+description: Solve BNC ARC CAD reconstruction benchmark or RL episodes in a prepared workspace by rebuilding a visible reference asset as readable parametric BNC ARC in the fixed submission path, using local scoring feedback and respecting sandbox limits.
 forgecad-public: true
 ---
 
-# ForgeCAD Reconstruction Benchmark
+# BNC ARC Reconstruction Benchmark
 
-Use this skill inside a prepared ForgeCAD reconstruction benchmark workspace.
-The task is to rebuild the supplied CAD reference as editable ForgeCAD source,
+Use this skill inside a prepared BNC ARC reconstruction benchmark workspace.
+The task is to rebuild the supplied CAD reference as editable BNC ARC source,
 not to wrap, embed, or copy the source asset.
 
 This is a benchmark adaptation of `forgecad-3d-reconstruction`: same evidence
@@ -34,16 +34,16 @@ Common files:
 
 - reference asset: `task/reference/*`
 - final answer: `submission/main.forge.js` unless `task/task.json` says otherwise
-- local ForgeCAD wrapper: `./bin/forgecad`
+- local BNC ARC wrapper: `./bin/forgecad`
 - local grader wrapper: `./bin/forgecad-rl-grade`
 - scratch outputs: `outputs/`
 
 Stay inside the prepared workspace. Use the local wrappers instead of global
-ForgeCAD commands.
+BNC ARC commands.
 
 ## Non-Negotiables
 
-- Final deliverable is readable parametric ForgeCAD source at the required
+- Final deliverable is readable parametric BNC ARC source at the required
   submission path.
 - The reference asset is evidence only. The final source must not call
   `importMesh`, `importStep`, `readFile`, `readFileSync`, or equivalent asset

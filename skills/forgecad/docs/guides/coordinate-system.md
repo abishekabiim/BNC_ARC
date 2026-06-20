@@ -5,7 +5,7 @@ skill-order: 1
 
 # Coordinate System Convention
 
-ForgeCAD uses a **Z-up** right-handed coordinate system.
+BNC ARC uses a **Z-up** right-handed coordinate system.
 
 ## Axes
 
@@ -28,9 +28,9 @@ ForgeCAD uses a **Z-up** right-handed coordinate system.
 
 ## GizmoViewcube Face Mapping
 
-Three.js BoxGeometry material indices vs ForgeCAD labels (Z-up remapping):
+Three.js BoxGeometry material indices vs BNC ARC labels (Z-up remapping):
 
-| Index | Three.js direction | ForgeCAD label |
+| Index | Three.js direction | BNC ARC label |
 |-------|--------------------|----------------|
 | 0     | +X                 | Right          |
 | 1     | −X                 | Left           |
@@ -39,7 +39,7 @@ Three.js BoxGeometry material indices vs ForgeCAD labels (Z-up remapping):
 | 4     | +Z                 | Top            |
 | 5     | −Z                 | Bottom         |
 
-Default drei labels are Y-up; ForgeCAD passes `faces={['Right','Left','Front','Back','Top','Bottom']}`.
+Default drei labels are Y-up; BNC ARC passes `faces={['Right','Left','Front','Back','Top','Bottom']}`.
 
 ## Grid
 

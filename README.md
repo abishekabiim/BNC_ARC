@@ -1,16 +1,16 @@
-# ForgeCAD Public Kit
+# BNC ARC Public Kit
 
 ![Robot Hand V2](<https://raw.githubusercontent.com/KoStard/ForgeCAD-assets/main/Robot%20Hand%20V2.gif>)
 
-Public examples, agent skills, docs links, and issue tracking for ForgeCAD.
+Public examples, agent skills, docs links, and issue tracking for BNC ARC.
 
-ForgeCAD is code-first parametric CAD for JavaScript/TypeScript: a normal `.forge.js` file becomes a live model with parameters, assemblies, validation, renders, inspections, and exports.
+BNC ARC is code-first parametric CAD for JavaScript/TypeScript: a normal `.forge.js` file becomes a live model with parameters, assemblies, validation, renders, inspections, and exports.
 
 This repository is the public companion kit. It is intentionally focused on assets people can use directly: example models, installable agent skills, public issues, docs links, and historical benchmark artifacts.
 
 TypeScript is the file format. The browser is the CAD system.
 
-[**Try ForgeCAD**](https://forgecad.io) • [Docs](https://forgecad.io/docs) • [Examples](examples) • [Agent skills](skills/README.md) • [Open an issue](https://github.com/KoStard/forgecad-public-kit/issues)
+[**Try BNC ARC**](https://forgecad.io) • [Docs](https://forgecad.io/docs) • [Examples](examples) • [Agent skills](skills/README.md) • [Open an issue](https://github.com/KoStard/forgecad-public-kit/issues)
 
 ## Start Here
 
@@ -32,7 +32,7 @@ TypeScript is the file format. The browser is the CAD system.
 | Public bug reports and feature requests | Account, billing, and usage systems |
 | Historical benchmark artifacts | Product roadmap execution and customer projects |
 
-The npm package, CLI, hosted app, and backend/application usage are governed by ForgeCAD's product terms. This public kit itself is MIT licensed.
+The npm package, CLI, hosted app, and backend/application usage are governed by BNC ARC's product terms. This public kit itself is MIT licensed.
 
 ## Get Started
 
@@ -53,7 +53,7 @@ forgecad studio .
 
 `forgecad login` guides you through email/password or API-token sign-in. Choose API token for GitHub/Google accounts.
 
-A ForgeCAD project is a dedicated local folder linked to the hosted app by `forgecad.json`. Use `forgecad project clone <slug>` to download an existing project, or run `forgecad project init` inside a folder you want to make into a new ForgeCAD project.
+A BNC ARC project is a dedicated local folder linked to the hosted app by `forgecad.json`. Use `forgecad project clone <slug>` to download an existing project, or run `forgecad project init` inside a folder you want to make into a new BNC ARC project.
 
 Create a new project locally:
 
@@ -85,7 +85,7 @@ forgecad studio examples path/to/another-project
 
 ## First Script
 
-Inside a cloned or initialized ForgeCAD project, drop this into `starter.forge.js`:
+Inside a cloned or initialized BNC ARC project, drop this into `starter.forge.js`:
 
 ```javascript
 const width = Param.number("Width", 90, { min: 50, max: 160, unit: "mm" });
@@ -110,11 +110,11 @@ forgecad studio .
 
 ## Repository Contents
 
-This repository is ForgeCAD's public companion kit for:
+This repository is BNC ARC's public companion kit for:
 
 - **Issues and discussion** — bugs, feature requests, questions, and public roadmap input.
 - **Examples** — ready-to-run `.forge.js` scripts under [`examples/`](examples).
-- **Agent skills** — the generated ForgeCAD modeling skill plus companion workflows under [`skills/`](skills/README.md).
+- **Agent skills** — the generated BNC ARC modeling skill plus companion workflows under [`skills/`](skills/README.md).
 - **Benchmarks** — examples of how current language models handle code-first CAD prompts.
 - **Docs links** — full user documentation lives at [forgecad.io/docs](https://forgecad.io/docs).
 
@@ -152,7 +152,7 @@ Run `forgecad doctor` if render or exact export dependencies need checking.
 
 ## AI And Agent Workflows
 
-ForgeCAD is built to work well with coding agents because CAD models are just code. The strongest loop is:
+BNC ARC is built to work well with coding agents because CAD models are just code. The strongest loop is:
 
 ```text
 agent edits .forge.js -> forgecad run -> forgecad inspect <evidence> -> iterate
@@ -160,7 +160,7 @@ agent edits .forge.js -> forgecad run -> forgecad inspect <evidence> -> iterate
 
 The full setup, approved model list, installed skills, flattened skill files, and completion criteria are in the [AI Usage guide](https://forgecad.io/docs/ai-usage).
 
-Install the ForgeCAD public skill library:
+Install the BNC ARC public skill library:
 
 ```bash
 forgecad skill install
@@ -188,7 +188,7 @@ The generated core modeling skill is checked in at [`skills/forgecad/SKILL.md`](
 Start the agent inside the initialized project folder and require command evidence:
 
 ```text
-Use the ForgeCAD skills. Work in this project folder. Build real ForgeCAD
+Use the BNC ARC skills. Work in this project folder. Build real BNC ARC
 geometry, validate with forgecad run, render or inspect the result, run
 parameter checks when relevant, and push with forgecad project push when done.
 ```
@@ -259,4 +259,4 @@ Full documentation is available at [forgecad.io/docs](https://forgecad.io/docs).
 
 ## License
 
-This public kit is available under the [MIT License](LICENSE). The ForgeCAD npm package, CLI, hosted app, and commercial/backend usage are covered separately by ForgeCAD's product terms and pricing at [forgecad.io/pricing](https://forgecad.io/pricing).
+This public kit is available under the [MIT License](LICENSE). The BNC ARC npm package, CLI, hosted app, and commercial/backend usage are covered separately by BNC ARC's product terms and pricing at [forgecad.io/pricing](https://forgecad.io/pricing).

@@ -1,10 +1,10 @@
 ---
 name: forgecad-prepare-prompt
-description: Turn a fuzzy physical product, mechanism, or CAD artifact request into a concrete manufacture-realistic prototype ForgeCAD build brief and a single master prompt for the modeling pass. Use when the engineering brief is incomplete, manufacturing/process choice is underspecified, or the work needs a specific operating story to avoid generic toy solutions.
+description: Turn a fuzzy physical product, mechanism, or CAD artifact request into a concrete manufacture-realistic prototype BNC ARC build brief and a single master prompt for the modeling pass. Use when the engineering brief is incomplete, manufacturing/process choice is underspecified, or the work needs a specific operating story to avoid generic toy solutions.
 forgecad-public: true
 ---
 
-# Prepare ForgeCAD Prompt
+# Prepare BNC ARC Prompt
 
 Use this skill before modeling when the user wants something physically real, manufacturing-aware, and buildable as a manufacture-realistic prototype, but their request sounds like:
 
@@ -51,7 +51,7 @@ Instead:
 3. Choose a defensible manufacturing/process stack unless the user already specified one.
 4. Offer a small set of common-sense option bundles.
 5. Choose a defensible family-scoped starter assumption set if the user stays vague.
-6. Produce one single ForgeCAD master prompt with explicit assumptions.
+6. Produce one single BNC ARC master prompt with explicit assumptions.
 
 When a product naturally has multiple versions of the same object, treat those versions as selectable parameters, not simultaneous geometry.
 The master prompt should ask for one selected variant to be rendered at a time through choice params such as `Variant`, `Preset`, `Style`, or `Configuration`.
@@ -165,7 +165,7 @@ By the end of this skill, there should be:
    - purchased-part boundary
    - validation standard
    - variant-selection policy when multiple versions of the same object are requested
-   - file-organization policy: if the implementation needs multiple files, the runnable ForgeCAD entry point must be `main.forge.js`; renderable parts/sub-assemblies belong in neighboring `.forge.js` files, while plain `.js` files are only for pure helpers/constants
+   - file-organization policy: if the implementation needs multiple files, the runnable BNC ARC entry point must be `main.forge.js`; renderable parts/sub-assemblies belong in neighboring `.forge.js` files, while plain `.js` files are only for pure helpers/constants
    - explicit uncertainty policy
 
 8. Emit one master prompt.
@@ -234,6 +234,6 @@ When using this skill, your answer should usually contain:
 3. the specific operating story
 4. a compact options menu if truly needed
 5. the chosen assumption bundle
-6. the single filled ForgeCAD master prompt
+6. the single filled BNC ARC master prompt
 
 Do not bury the prompt beneath long theory.
