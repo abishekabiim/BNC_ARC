@@ -405,24 +405,55 @@ function emitNode(
  * raw primitive operands (Cylinder, Cylinder002 …) appear stacked on top of the
  * Part::Cut / Part::Fuse results that reference them.
  *
- * Format note: SchemaVersion="1" is correct for GuiDocument.xml across
- * FreeCAD 0.19-0.21 and BNC CAD 1.x. Each <ViewProvider> MUST carry both
- * `file=""` and `expanded="0"` — Gui::Document::Restore() reads both
- * attributes unconditionally and throws "XML Attribute: 'file' not found"
- * for every entry if either is missing.
+ * FORMAT RULES — verified byte-for-byte against a real BNC CAD / FreeCAD 0.21
+ * .FCStd written by the kernel itself (FreeCADCmd.exe):
+ *
+ *  - <ViewProvider> carries name + expanded + treeRank. It NEVER carries a
+ *    `file` attribute. (An earlier theory put `file=""` here — that was wrong.)
+ *
+ *  - The recurring "XML Attribute: 'file' not found" (thrown once per object)
+ *    comes from the per-object color/material properties: ShapeAppearance
+ *    (App::PropertyMaterialList → <MaterialList file="…"/>) and DiffuseColor
+ *    (App::PropertyColorList → <ColorList file="…"/>). FreeCAD's restore reads
+ *    getAttribute("file") on those elements unconditionally, so any such
+ *    element lacking `file` throws N times (once per <ViewProvider>).
+ *
+ *  - THE FIX (part 1): emit ONLY the Visibility property and NO color/material
+ *    props. App::PropertyBool serialises as <Bool value="true"/> with no `file`
+ *    on any code path, so the failing lookup becomes structurally impossible
+ *    regardless of object count. Omitted Gui properties simply fall back to
+ *    constructor defaults (each body renders in its default ShapeColor — fine).
+ *
+ *  - THE FIX (part 2): a trailing <Camera settings="…"/> element after
+ *    </ViewProviderData> is MANDATORY. Gui::Document::RestoreDocFile reads
+ *    ViewProviderData and then expects <Camera>; hitting </Document> instead
+ *    makes the XML reader throw → "Reading failed from embedded file:
+ *    GuiDocument.xml". Verified empirically against FreeCAD 1.1.1 (BNC CAD's
+ *    kernel): identical files differing ONLY by the presence of <Camera> —
+ *    without it the kernel reports "Reading failed", with it the open is clean.
+ *
+ *  - Do NOT declare HasExpansion="1" on <Document> unless an <Expand> tree is
+ *    also written — declaring it without the tree triggers the same read error.
  */
+
+// A valid default orthographic camera. Coordinates are cosmetic (the user can
+// always View ▸ Fit All); its mere PRESENCE is what stops the read from failing.
+const GUIDOC_CAMERA =
+  `  <Camera settings="OrthographicCamera {&#10;` +
+  `  viewportMapping ADJUST_CAMERA&#10;` +
+  `  position 0 0 100&#10;` +
+  `  orientation 0 0 1  0&#10;` +
+  `  nearDistance 1&#10;  farDistance 10000&#10;  aspectRatio 1&#10;` +
+  `  focalDistance 100&#10;  height 200&#10;&#10;}&#10;"/>\n`;
+
 function buildGuiDocumentXml(ctx: ExportCtx): string {
-  // FreeCAD / BNC CAD requires:
-  //   • file=""      on every <ViewProvider> element (empty string = no linked file)
-  //   • expanded="0" on every <ViewProvider> element
-  // Both attributes are read unconditionally by Gui::Document::Restore();
-  // omitting either causes "XML Attribute: 'file' not found" for every entry.
   const entries = ctx.objs.map((o) => {
     const visible = !ctx.hidden.has(o.name);
+    // lowercase true/false is what the real kernel writes — do NOT change to 1/0
     return (
-      `    <ViewProvider name="${o.name}" file="" expanded="0">\n` +
-      `      <Properties Count="1">\n` +
-      `        <Property name="Visibility" type="App::PropertyBool">` +
+      `    <ViewProvider name="${o.name}" expanded="0" treeRank="-1">\n` +
+      `      <Properties Count="1" TransientCount="0">\n` +
+      `        <Property name="Visibility" type="App::PropertyBool" status="1">` +
       `<Bool value="${visible}"/></Property>\n` +
       `      </Properties>\n` +
       `    </ViewProvider>`
@@ -434,6 +465,7 @@ function buildGuiDocumentXml(ctx: ExportCtx): string {
     `  <ViewProviderData Count="${ctx.objs.length}">\n` +
     entries.join("\n") + "\n" +
     `  </ViewProviderData>\n` +
+    GUIDOC_CAMERA +
     `</Document>`
   );
 }
