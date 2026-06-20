@@ -1,0 +1,5179 @@
+{
+  "thrust-bearing": {
+    "kw": [
+      "thrust bearing",
+      "thrust ball bearing",
+      "axial bearing"
+    ],
+    "q": [
+      "thrust ball bearing",
+      "axial thrust bearing component"
+    ]
+  },
+  "tapered-roller-bearing": {
+    "kw": [
+      "tapered roller bearing",
+      "taper bearing",
+      "wheel bearing"
+    ],
+    "q": [
+      "tapered roller bearing",
+      "taper roller bearing assembly"
+    ]
+  },
+  "needle-roller-bearing": {
+    "kw": [
+      "needle bearing",
+      "needle roller bearing"
+    ],
+    "q": [
+      "needle roller bearing",
+      "needle bearing cage"
+    ]
+  },
+  "universal-joint": {
+    "kw": [
+      "universal joint",
+      "u-joint",
+      "cardan joint",
+      "hooke joint"
+    ],
+    "q": [
+      "universal joint cross",
+      "cardan universal joint coupling"
+    ]
+  },
+  "cv-joint": {
+    "kw": [
+      "cv joint",
+      "constant velocity joint",
+      "rzeppa joint"
+    ],
+    "q": [
+      "constant velocity joint",
+      "cv joint automotive"
+    ]
+  },
+  "differential-gear": {
+    "kw": [
+      "differential",
+      "differential gear",
+      "open differential"
+    ],
+    "q": [
+      "automotive differential gear assembly",
+      "open differential unit"
+    ]
+  },
+  "ratchet-mechanism": {
+    "kw": [
+      "ratchet",
+      "ratchet and pawl",
+      "ratchet wheel"
+    ],
+    "q": [
+      "ratchet wheel pawl mechanism",
+      "ratchet gear mechanism"
+    ]
+  },
+  "pawl": {
+    "kw": [
+      "pawl",
+      "detent pawl",
+      "locking pawl"
+    ],
+    "q": [
+      "pawl mechanical part",
+      "spring pawl ratchet"
+    ]
+  },
+  "detent-mechanism": {
+    "kw": [
+      "detent",
+      "spring detent",
+      "ball detent"
+    ],
+    "q": [
+      "ball detent mechanism",
+      "spring loaded detent plunger"
+    ]
+  },
+  "ball-screw": {
+    "kw": [
+      "ball screw",
+      "ballscrew",
+      "recirculating ball screw"
+    ],
+    "q": [
+      "ball screw assembly",
+      "recirculating ball screw nut"
+    ]
+  },
+  "acme-screw": {
+    "kw": [
+      "acme screw",
+      "acme thread",
+      "trapezoidal screw"
+    ],
+    "q": [
+      "acme threaded rod",
+      "acme lead screw trapezoidal"
+    ]
+  },
+  "planetary-gearset": {
+    "kw": [
+      "planetary gear",
+      "epicyclic gear",
+      "sun planet gear"
+    ],
+    "q": [
+      "planetary gear set",
+      "epicyclic gear train"
+    ]
+  },
+  "sun-gear": {
+    "kw": [
+      "sun gear",
+      "central gear planetary"
+    ],
+    "q": [
+      "sun gear planetary",
+      "sun gear component"
+    ]
+  },
+  "ring-gear": {
+    "kw": [
+      "ring gear",
+      "internal ring gear",
+      "annulus gear"
+    ],
+    "q": [
+      "internal ring gear",
+      "annulus ring gear teeth"
+    ]
+  },
+  "planet-carrier": {
+    "kw": [
+      "planet carrier",
+      "planetary carrier"
+    ],
+    "q": [
+      "planet carrier gear",
+      "planetary gear carrier"
+    ]
+  },
+  "herringbone-gear": {
+    "kw": [
+      "herringbone gear",
+      "double helical gear"
+    ],
+    "q": [
+      "herringbone gear",
+      "double helical gear wheel"
+    ]
+  },
+  "internal-gear": {
+    "kw": [
+      "internal gear",
+      "ring internal gear",
+      "annular gear"
+    ],
+    "q": [
+      "internal gear teeth",
+      "internal toothed gear ring"
+    ]
+  },
+  "face-gear": {
+    "kw": [
+      "face gear",
+      "crown gear",
+      "crown wheel"
+    ],
+    "q": [
+      "crown gear face gear",
+      "crown wheel gear"
+    ]
+  },
+  "hypoid-gear": {
+    "kw": [
+      "hypoid gear",
+      "hypoid pinion"
+    ],
+    "q": [
+      "hypoid gear set",
+      "hypoid bevel gear"
+    ]
+  },
+  "worm-wheel": {
+    "kw": [
+      "worm wheel",
+      "worm gear wheel"
+    ],
+    "q": [
+      "worm wheel gear",
+      "bronze worm wheel"
+    ]
+  },
+  "barrel-cam": {
+    "kw": [
+      "barrel cam",
+      "cylindrical cam",
+      "drum cam"
+    ],
+    "q": [
+      "cylindrical barrel cam",
+      "drum cam mechanism"
+    ]
+  },
+  "plate-cam": {
+    "kw": [
+      "plate cam",
+      "disc cam",
+      "radial cam"
+    ],
+    "q": [
+      "disc plate cam",
+      "radial plate cam profile"
+    ]
+  },
+  "cam-follower": {
+    "kw": [
+      "cam follower",
+      "roller follower"
+    ],
+    "q": [
+      "roller cam follower",
+      "cam follower bearing"
+    ]
+  },
+  "geneva-mechanism": {
+    "kw": [
+      "geneva drive",
+      "geneva mechanism",
+      "maltese cross"
+    ],
+    "q": [
+      "geneva drive mechanism",
+      "maltese cross geneva wheel"
+    ]
+  },
+  "four-bar-linkage": {
+    "kw": [
+      "four bar linkage",
+      "four bar mechanism"
+    ],
+    "q": [
+      "four bar linkage mechanism",
+      "four bar linkage model"
+    ]
+  },
+  "scotch-yoke": {
+    "kw": [
+      "scotch yoke",
+      "scotch yoke mechanism"
+    ],
+    "q": [
+      "scotch yoke mechanism",
+      "scotch yoke model"
+    ]
+  },
+  "toggle-clamp": {
+    "kw": [
+      "toggle clamp",
+      "over center clamp"
+    ],
+    "q": [
+      "toggle clamp tool",
+      "over center toggle clamp"
+    ]
+  },
+  "bell-crank": {
+    "kw": [
+      "bell crank",
+      "bell crank lever"
+    ],
+    "q": [
+      "bell crank lever",
+      "bell crank linkage"
+    ]
+  },
+  "rocker-arm": {
+    "kw": [
+      "rocker arm",
+      "valve rocker arm"
+    ],
+    "q": [
+      "engine rocker arm",
+      "valve rocker arm component"
+    ]
+  },
+  "connecting-rod": {
+    "kw": [
+      "connecting rod",
+      "con rod",
+      "conrod"
+    ],
+    "q": [
+      "engine connecting rod",
+      "connecting rod component"
+    ]
+  },
+  "splined-shaft": {
+    "kw": [
+      "splined shaft",
+      "spline shaft"
+    ],
+    "q": [
+      "splined shaft",
+      "external spline shaft"
+    ]
+  },
+  "spline-coupling": {
+    "kw": [
+      "spline coupling",
+      "internal spline hub"
+    ],
+    "q": [
+      "splined coupling hub",
+      "internal spline collar"
+    ]
+  },
+  "woodruff-key": {
+    "kw": [
+      "woodruff key",
+      "half moon key"
+    ],
+    "q": [
+      "woodruff key",
+      "woodruff machine key"
+    ]
+  },
+  "parallel-key": {
+    "kw": [
+      "machine key",
+      "parallel key",
+      "square key"
+    ],
+    "q": [
+      "parallel machine key stock",
+      "square key shaft"
+    ]
+  },
+  "keyed-hub": {
+    "kw": [
+      "keyed hub",
+      "keyway hub"
+    ],
+    "q": [
+      "keyed gear hub",
+      "keyway pulley hub"
+    ]
+  },
+  "dog-clutch": {
+    "kw": [
+      "dog clutch",
+      "jaw clutch"
+    ],
+    "q": [
+      "dog clutch",
+      "jaw clutch coupling"
+    ]
+  },
+  "disc-clutch": {
+    "kw": [
+      "clutch plate",
+      "friction disc",
+      "clutch disc"
+    ],
+    "q": [
+      "automotive clutch friction disc",
+      "single plate clutch disc"
+    ]
+  },
+  "centrifugal-clutch": {
+    "kw": [
+      "centrifugal clutch",
+      "auto clutch shoe"
+    ],
+    "q": [
+      "centrifugal clutch",
+      "centrifugal clutch shoes"
+    ]
+  },
+  "one-way-clutch": {
+    "kw": [
+      "one way clutch",
+      "sprag clutch",
+      "overrunning clutch"
+    ],
+    "q": [
+      "sprag clutch",
+      "one way overrunning clutch bearing"
+    ]
+  },
+  "freewheel": {
+    "kw": [
+      "freewheel",
+      "freewheel hub",
+      "bicycle freewheel"
+    ],
+    "q": [
+      "bicycle freewheel sprocket",
+      "freewheel hub mechanism"
+    ]
+  },
+  "jaw-coupling": {
+    "kw": [
+      "jaw coupling",
+      "spider coupling",
+      "lovejoy coupling"
+    ],
+    "q": [
+      "jaw coupling spider",
+      "elastomer jaw coupling"
+    ]
+  },
+  "oldham-coupling": {
+    "kw": [
+      "oldham coupling",
+      "oldham disc"
+    ],
+    "q": [
+      "oldham coupling",
+      "oldham shaft coupling"
+    ]
+  },
+  "bellows-coupling": {
+    "kw": [
+      "bellows coupling",
+      "metal bellows coupling"
+    ],
+    "q": [
+      "bellows shaft coupling",
+      "metal bellows coupling"
+    ]
+  },
+  "beam-coupling": {
+    "kw": [
+      "beam coupling",
+      "helical beam coupling"
+    ],
+    "q": [
+      "helical beam coupling",
+      "flexible beam coupling"
+    ]
+  },
+  "diaphragm-coupling": {
+    "kw": [
+      "diaphragm coupling",
+      "disc pack coupling"
+    ],
+    "q": [
+      "diaphragm flexible coupling",
+      "disc pack coupling"
+    ]
+  },
+  "fluid-coupling": {
+    "kw": [
+      "fluid coupling",
+      "hydraulic coupling"
+    ],
+    "q": [
+      "fluid coupling",
+      "hydraulic fluid coupling unit"
+    ]
+  },
+  "torque-limiter": {
+    "kw": [
+      "torque limiter",
+      "slip clutch",
+      "overload clutch"
+    ],
+    "q": [
+      "torque limiter coupling",
+      "safety slip clutch"
+    ]
+  },
+  "dashpot": {
+    "kw": [
+      "dashpot",
+      "oil dashpot",
+      "hydraulic damper small"
+    ],
+    "q": [
+      "dashpot damper",
+      "hydraulic dashpot cylinder"
+    ]
+  },
+  "rotary-damper": {
+    "kw": [
+      "rotary damper",
+      "soft close damper"
+    ],
+    "q": [
+      "rotary damper",
+      "rotary motion damper component"
+    ]
+  },
+  "gas-strut": {
+    "kw": [
+      "gas strut",
+      "gas spring",
+      "gas damper"
+    ],
+    "q": [
+      "gas strut",
+      "gas spring lift support"
+    ]
+  },
+  "viscous-damper": {
+    "kw": [
+      "viscous damper",
+      "torsional damper",
+      "harmonic balancer"
+    ],
+    "q": [
+      "torsional vibration damper",
+      "harmonic balancer pulley"
+    ]
+  },
+  "belt-tensioner": {
+    "kw": [
+      "belt tensioner",
+      "tensioner pulley",
+      "idler tensioner"
+    ],
+    "q": [
+      "automatic belt tensioner",
+      "serpentine belt tensioner"
+    ]
+  },
+  "idler-pulley": {
+    "kw": [
+      "idler pulley",
+      "idler wheel",
+      "guide pulley"
+    ],
+    "q": [
+      "idler pulley",
+      "idler wheel pulley"
+    ]
+  },
+  "timing-chain": {
+    "kw": [
+      "timing chain",
+      "cam chain",
+      "engine timing chain"
+    ],
+    "q": [
+      "engine timing chain",
+      "timing chain assembly"
+    ]
+  },
+  "backstop-cam": {
+    "kw": [
+      "cam clutch",
+      "backstop clutch",
+      "indexing cam clutch"
+    ],
+    "q": [
+      "cam clutch backstop",
+      "indexing roller clutch"
+    ]
+  },
+  "eye-bolt": {
+    "kw": [
+      "eye bolt",
+      "lifting eye bolt",
+      "threaded eye"
+    ],
+    "q": [
+      "eye bolt fastener",
+      "forged eye bolt lifting"
+    ]
+  },
+  "u-bolt": {
+    "kw": [
+      "u-bolt",
+      "u bolt clamp",
+      "pipe u-bolt"
+    ],
+    "q": [
+      "u-bolt fastener",
+      "u bolt pipe clamp"
+    ]
+  },
+  "turnbuckle": {
+    "kw": [
+      "turnbuckle",
+      "rigging turnbuckle",
+      "tensioner"
+    ],
+    "q": [
+      "turnbuckle rigging hardware",
+      "steel turnbuckle cable"
+    ]
+  },
+  "toggle-bolt": {
+    "kw": [
+      "toggle bolt",
+      "spring toggle",
+      "drywall anchor toggle"
+    ],
+    "q": [
+      "toggle bolt anchor",
+      "spring wing toggle bolt"
+    ]
+  },
+  "set-screw": {
+    "kw": [
+      "set screw",
+      "grub screw",
+      "socket set screw"
+    ],
+    "q": [
+      "socket set screw",
+      "grub set screw fastener"
+    ]
+  },
+  "grommet": {
+    "kw": [
+      "grommet",
+      "rubber grommet",
+      "cable grommet"
+    ],
+    "q": [
+      "rubber grommet",
+      "cable grommet hardware"
+    ]
+  },
+  "cable-gland": {
+    "kw": [
+      "cable gland",
+      "gland nut",
+      "cord grip"
+    ],
+    "q": [
+      "cable gland connector",
+      "nylon cable gland"
+    ]
+  },
+  "cable-tie": {
+    "kw": [
+      "cable tie",
+      "zip tie",
+      "wire tie"
+    ],
+    "q": [
+      "cable tie nylon",
+      "zip tie fastener"
+    ]
+  },
+  "hose-barb": {
+    "kw": [
+      "hose barb",
+      "barbed fitting",
+      "barb connector"
+    ],
+    "q": [
+      "hose barb fitting",
+      "barbed hose connector brass"
+    ]
+  },
+  "quick-connect": {
+    "kw": [
+      "quick connect",
+      "quick coupler",
+      "push fit fitting"
+    ],
+    "q": [
+      "quick connect coupling",
+      "pneumatic quick connect fitting"
+    ]
+  },
+  "banjo-fitting": {
+    "kw": [
+      "banjo fitting",
+      "banjo bolt",
+      "hydraulic banjo"
+    ],
+    "q": [
+      "banjo bolt fitting",
+      "banjo hydraulic fitting brass"
+    ]
+  },
+  "compression-fitting": {
+    "kw": [
+      "compression fitting",
+      "ferrule fitting",
+      "tube compression"
+    ],
+    "q": [
+      "compression fitting brass",
+      "tube compression ferrule fitting"
+    ]
+  },
+  "snap-fastener": {
+    "kw": [
+      "snap fastener",
+      "press stud",
+      "snap button"
+    ],
+    "q": [
+      "snap fastener metal",
+      "press stud snap button"
+    ]
+  },
+  "clevis-pin": {
+    "kw": [
+      "clevis pin",
+      "yoke pin",
+      "headed pin"
+    ],
+    "q": [
+      "clevis pin fastener",
+      "steel clevis pin"
+    ]
+  },
+  "cotter-pin": {
+    "kw": [
+      "cotter pin",
+      "split pin",
+      "r-clip"
+    ],
+    "q": [
+      "cotter pin split pin",
+      "stainless cotter pin"
+    ]
+  },
+  "threaded-insert": {
+    "kw": [
+      "threaded insert",
+      "helicoil",
+      "heat set insert"
+    ],
+    "q": [
+      "threaded insert brass",
+      "heat set threaded insert"
+    ]
+  },
+  "wall-anchor": {
+    "kw": [
+      "wall anchor",
+      "drywall plug",
+      "expansion plug"
+    ],
+    "q": [
+      "plastic wall anchor",
+      "drywall expansion anchor"
+    ]
+  },
+  "shackle": {
+    "kw": [
+      "shackle",
+      "bow shackle",
+      "d-shackle"
+    ],
+    "q": [
+      "bow shackle rigging",
+      "d shackle galvanized"
+    ]
+  },
+  "eye-nut": {
+    "kw": [
+      "eye nut",
+      "lifting eye nut",
+      "ring nut"
+    ],
+    "q": [
+      "eye nut lifting",
+      "forged eye nut hardware"
+    ]
+  },
+  "wing-nut": {
+    "kw": [
+      "wing nut",
+      "butterfly nut",
+      "thumb nut"
+    ],
+    "q": [
+      "wing nut fastener",
+      "butterfly wing nut"
+    ]
+  },
+  "lifting-eye-bolt": {
+    "kw": [
+      "swivel hoist ring",
+      "lifting eye",
+      "rotating eye bolt"
+    ],
+    "q": [
+      "swivel hoist ring lifting",
+      "rotating lifting eye bolt"
+    ]
+  },
+  "wedge-anchor": {
+    "kw": [
+      "wedge anchor",
+      "concrete wedge anchor",
+      "expansion bolt"
+    ],
+    "q": [
+      "wedge anchor concrete",
+      "expansion wedge anchor bolt"
+    ]
+  },
+  "sleeve-anchor": {
+    "kw": [
+      "sleeve anchor",
+      "concrete sleeve anchor",
+      "expansion sleeve"
+    ],
+    "q": [
+      "sleeve anchor concrete fastener",
+      "expansion sleeve anchor"
+    ]
+  },
+  "drop-in-anchor": {
+    "kw": [
+      "drop-in anchor",
+      "concrete drop in",
+      "internal anchor"
+    ],
+    "q": [
+      "drop in anchor concrete",
+      "internal threaded drop-in anchor"
+    ]
+  },
+  "chemical-anchor": {
+    "kw": [
+      "chemical anchor",
+      "resin anchor",
+      "epoxy stud"
+    ],
+    "q": [
+      "chemical anchor stud",
+      "resin bonded anchor rod"
+    ]
+  },
+  "toggle-wing-anchor": {
+    "kw": [
+      "toggle wing anchor",
+      "snaptoggle",
+      "hollow wall anchor"
+    ],
+    "q": [
+      "hollow wall toggle anchor",
+      "metal hollow wall anchor"
+    ]
+  },
+  "molly-bolt": {
+    "kw": [
+      "molly bolt",
+      "cavity anchor",
+      "expansion molly"
+    ],
+    "q": [
+      "molly bolt cavity anchor",
+      "metal molly expansion anchor"
+    ]
+  },
+  "snap-hook": {
+    "kw": [
+      "snap hook",
+      "spring snap hook",
+      "trigger snap"
+    ],
+    "q": [
+      "snap hook rigging",
+      "spring snap hook hardware"
+    ]
+  },
+  "swivel-snap": {
+    "kw": [
+      "swivel snap",
+      "swivel hook",
+      "rotating snap hook"
+    ],
+    "q": [
+      "swivel snap hook",
+      "swivel eye snap hardware"
+    ]
+  },
+  "wire-rope-clip": {
+    "kw": [
+      "wire rope clip",
+      "cable clamp",
+      "u-bolt clip"
+    ],
+    "q": [
+      "wire rope clip cable",
+      "wire rope grip clamp"
+    ]
+  },
+  "rope-thimble": {
+    "kw": [
+      "rope thimble",
+      "wire thimble",
+      "cable thimble"
+    ],
+    "q": [
+      "wire rope thimble",
+      "heart shaped rope thimble"
+    ]
+  },
+  "cable-ferrule": {
+    "kw": [
+      "cable ferrule",
+      "swage sleeve",
+      "crimp ferrule"
+    ],
+    "q": [
+      "cable swage ferrule",
+      "aluminum crimp ferrule cable"
+    ]
+  },
+  "swage-stud": {
+    "kw": [
+      "swage stud",
+      "rigging stud terminal",
+      "swage terminal"
+    ],
+    "q": [
+      "swage stud terminal cable",
+      "wire rope swage stud"
+    ]
+  },
+  "lag-screw": {
+    "kw": [
+      "lag screw",
+      "lag bolt",
+      "wood lag screw"
+    ],
+    "q": [
+      "lag screw bolt",
+      "hex lag screw wood"
+    ]
+  },
+  "carriage-bolt": {
+    "kw": [
+      "carriage bolt",
+      "coach bolt",
+      "round head square neck bolt"
+    ],
+    "q": [
+      "carriage bolt fastener",
+      "coach bolt galvanized"
+    ]
+  },
+  "j-bolt": {
+    "kw": [
+      "j-bolt",
+      "j hook bolt",
+      "foundation j bolt"
+    ],
+    "q": [
+      "j bolt anchor",
+      "j hook bolt threaded"
+    ]
+  },
+  "hook-bolt": {
+    "kw": [
+      "hook bolt",
+      "c-bolt",
+      "threaded hook bolt"
+    ],
+    "q": [
+      "hook bolt fastener",
+      "threaded hook bolt galvanized"
+    ]
+  },
+  "t-bolt": {
+    "kw": [
+      "t-bolt",
+      "t-slot bolt",
+      "hammerhead bolt"
+    ],
+    "q": [
+      "t-slot t bolt",
+      "t bolt fastener aluminum profile"
+    ]
+  },
+  "t-nut": {
+    "kw": [
+      "t-nut",
+      "tee nut",
+      "prong t nut"
+    ],
+    "q": [
+      "tee nut prong",
+      "t nut fastener wood"
+    ]
+  },
+  "cap-nut": {
+    "kw": [
+      "cap nut",
+      "acorn nut",
+      "dome nut"
+    ],
+    "q": [
+      "acorn cap nut",
+      "dome nut fastener"
+    ]
+  },
+  "lock-nut": {
+    "kw": [
+      "lock nut",
+      "nylon insert nut",
+      "nyloc nut"
+    ],
+    "q": [
+      "nyloc lock nut",
+      "nylon insert lock nut"
+    ]
+  },
+  "castle-nut": {
+    "kw": [
+      "castle nut",
+      "slotted nut",
+      "castellated nut"
+    ],
+    "q": [
+      "castle nut slotted",
+      "castellated nut fastener"
+    ]
+  },
+  "coupling-nut": {
+    "kw": [
+      "coupling nut",
+      "extension nut",
+      "rod coupler nut"
+    ],
+    "q": [
+      "coupling nut threaded rod",
+      "hex coupling nut extension"
+    ]
+  },
+  "barrel-nut": {
+    "kw": [
+      "barrel nut",
+      "cross dowel nut",
+      "furniture barrel nut"
+    ],
+    "q": [
+      "barrel nut cross dowel",
+      "furniture barrel nut fastener"
+    ]
+  },
+  "rivet-nut": {
+    "kw": [
+      "rivet nut",
+      "rivnut",
+      "blind threaded insert"
+    ],
+    "q": [
+      "rivet nut rivnut",
+      "blind rivet nut threaded insert"
+    ]
+  },
+  "clinch-nut": {
+    "kw": [
+      "clinch nut",
+      "self clinching nut",
+      "press nut"
+    ],
+    "q": [
+      "self clinching nut",
+      "press in clinch nut sheet metal"
+    ]
+  },
+  "weld-nut": {
+    "kw": [
+      "weld nut",
+      "weld-on nut",
+      "tab weld nut"
+    ],
+    "q": [
+      "weld nut sheet metal",
+      "projection weld nut fastener"
+    ]
+  },
+  "flare-fitting": {
+    "kw": [
+      "flare fitting",
+      "37 degree flare",
+      "jic fitting"
+    ],
+    "q": [
+      "flare fitting brass",
+      "jic flare fitting hydraulic"
+    ]
+  },
+  "push-to-connect": {
+    "kw": [
+      "push to connect",
+      "pneumatic fitting",
+      "tube push fit"
+    ],
+    "q": [
+      "push to connect fitting pneumatic",
+      "push fit tube connector"
+    ]
+  },
+  "camlock-fitting": {
+    "kw": [
+      "camlock fitting",
+      "cam and groove",
+      "quick camlock coupling"
+    ],
+    "q": [
+      "camlock coupling fitting",
+      "cam groove camlock hose fitting"
+    ]
+  },
+  "grease-fitting": {
+    "kw": [
+      "grease fitting",
+      "zerk fitting",
+      "grease nipple"
+    ],
+    "q": [
+      "grease nipple zerk fitting",
+      "grease fitting metal"
+    ]
+  },
+  "hose-clamp": {
+    "kw": [
+      "hose clamp",
+      "worm gear clamp",
+      "jubilee clip"
+    ],
+    "q": [
+      "worm gear hose clamp",
+      "jubilee hose clip stainless"
+    ]
+  },
+  "rope-clutch": {
+    "kw": [
+      "rope clutch",
+      "jam cleat",
+      "line clutch"
+    ],
+    "q": [
+      "rope clutch sailing hardware",
+      "jam cleat rope clutch"
+    ]
+  },
+  "thumb-screw": {
+    "kw": [
+      "thumb screw",
+      "knurled screw",
+      "hand screw"
+    ],
+    "q": [
+      "thumb screw knurled",
+      "hand tightening thumb screw fastener"
+    ]
+  },
+  "split-bolt": {
+    "kw": [
+      "split bolt",
+      "line tap connector",
+      "split bolt clamp"
+    ],
+    "q": [
+      "split bolt connector copper",
+      "split bolt electrical clamp"
+    ]
+  },
+  "electrolytic-capacitor": {
+    "kw": [
+      "electrolytic capacitor",
+      "aluminum capacitor",
+      "radial capacitor"
+    ],
+    "q": [
+      "aluminum electrolytic capacitor",
+      "radial electrolytic capacitor"
+    ]
+  },
+  "ceramic-capacitor": {
+    "kw": [
+      "ceramic capacitor",
+      "ceramic disc capacitor",
+      "mlcc"
+    ],
+    "q": [
+      "ceramic disc capacitor",
+      "multilayer ceramic capacitor"
+    ]
+  },
+  "tantalum-capacitor": {
+    "kw": [
+      "tantalum capacitor",
+      "smd tantalum"
+    ],
+    "q": [
+      "tantalum capacitor",
+      "smd tantalum capacitor"
+    ]
+  },
+  "film-capacitor": {
+    "kw": [
+      "film capacitor",
+      "polyester capacitor",
+      "box capacitor"
+    ],
+    "q": [
+      "polyester film capacitor",
+      "box film capacitor"
+    ]
+  },
+  "variable-capacitor": {
+    "kw": [
+      "variable capacitor",
+      "tuning capacitor",
+      "trimmer capacitor"
+    ],
+    "q": [
+      "variable tuning capacitor",
+      "trimmer capacitor electronics"
+    ]
+  },
+  "supercapacitor": {
+    "kw": [
+      "supercapacitor",
+      "ultracapacitor",
+      "gold cap"
+    ],
+    "q": [
+      "supercapacitor electronics",
+      "ultracapacitor component"
+    ]
+  },
+  "through-hole-resistor": {
+    "kw": [
+      "resistor",
+      "carbon resistor",
+      "axial resistor"
+    ],
+    "q": [
+      "carbon film resistor",
+      "axial through hole resistor"
+    ]
+  },
+  "smd-resistor": {
+    "kw": [
+      "smd resistor",
+      "chip resistor",
+      "surface mount resistor"
+    ],
+    "q": [
+      "smd chip resistor",
+      "surface mount resistor 0805"
+    ]
+  },
+  "wirewound-resistor": {
+    "kw": [
+      "wirewound resistor",
+      "power resistor",
+      "cement resistor"
+    ],
+    "q": [
+      "wirewound power resistor",
+      "cement ceramic resistor"
+    ]
+  },
+  "resistor-network": {
+    "kw": [
+      "resistor array",
+      "resistor network",
+      "sip resistor"
+    ],
+    "q": [
+      "resistor network array",
+      "sip resistor pack"
+    ]
+  },
+  "toroidal-inductor": {
+    "kw": [
+      "toroidal inductor",
+      "toroid coil",
+      "ring inductor"
+    ],
+    "q": [
+      "toroidal inductor coil",
+      "toroid ferrite inductor"
+    ]
+  },
+  "ferrite-bead": {
+    "kw": [
+      "ferrite bead",
+      "ferrite choke",
+      "emi bead"
+    ],
+    "q": [
+      "ferrite bead component",
+      "ferrite choke ring"
+    ]
+  },
+  "power-inductor": {
+    "kw": [
+      "power inductor",
+      "shielded inductor",
+      "smd inductor"
+    ],
+    "q": [
+      "shielded power inductor",
+      "smd power inductor"
+    ]
+  },
+  "choke-coil": {
+    "kw": [
+      "choke coil",
+      "rf choke",
+      "drum core inductor"
+    ],
+    "q": [
+      "rf choke coil inductor",
+      "drum core choke"
+    ]
+  },
+  "rectifier-diode": {
+    "kw": [
+      "rectifier diode",
+      "power diode",
+      "1n4007"
+    ],
+    "q": [
+      "rectifier diode component",
+      "power rectifier diode"
+    ]
+  },
+  "zener-diode": {
+    "kw": [
+      "zener diode",
+      "glass diode",
+      "voltage reference diode"
+    ],
+    "q": [
+      "zener diode glass package",
+      "zener diode component"
+    ]
+  },
+  "schottky-diode": {
+    "kw": [
+      "schottky diode",
+      "fast diode"
+    ],
+    "q": [
+      "schottky diode component",
+      "schottky rectifier diode"
+    ]
+  },
+  "bridge-rectifier": {
+    "kw": [
+      "bridge rectifier",
+      "full wave rectifier",
+      "rectifier block"
+    ],
+    "q": [
+      "bridge rectifier module",
+      "full wave bridge rectifier"
+    ]
+  },
+  "photodiode": {
+    "kw": [
+      "photodiode",
+      "light sensor diode",
+      "ir photodiode"
+    ],
+    "q": [
+      "photodiode component",
+      "infrared photodiode"
+    ]
+  },
+  "bjt-transistor": {
+    "kw": [
+      "bjt transistor",
+      "npn transistor",
+      "to-92 transistor"
+    ],
+    "q": [
+      "npn transistor to-92",
+      "bjt transistor component"
+    ]
+  },
+  "mosfet": {
+    "kw": [
+      "mosfet",
+      "power mosfet",
+      "to-220 transistor"
+    ],
+    "q": [
+      "power mosfet to-220",
+      "mosfet transistor component"
+    ]
+  },
+  "igbt-module": {
+    "kw": [
+      "igbt module",
+      "power module",
+      "igbt"
+    ],
+    "q": [
+      "igbt power module",
+      "igbt transistor module"
+    ]
+  },
+  "opamp-ic": {
+    "kw": [
+      "op amp",
+      "operational amplifier ic",
+      "dip8 ic"
+    ],
+    "q": [
+      "operational amplifier ic dip",
+      "op amp 741 chip"
+    ]
+  },
+  "microprocessor-chip": {
+    "kw": [
+      "microprocessor",
+      "cpu chip",
+      "bga processor"
+    ],
+    "q": [
+      "microprocessor cpu chip",
+      "bga processor package"
+    ]
+  },
+  "eeprom-chip": {
+    "kw": [
+      "eeprom",
+      "memory chip",
+      "flash memory ic"
+    ],
+    "q": [
+      "eeprom memory chip",
+      "flash memory ic dip"
+    ]
+  },
+  "linear-voltage-regulator": {
+    "kw": [
+      "voltage regulator",
+      "7805 regulator",
+      "ldo regulator"
+    ],
+    "q": [
+      "7805 voltage regulator to-220",
+      "linear voltage regulator chip"
+    ]
+  },
+  "buck-converter-module": {
+    "kw": [
+      "buck converter",
+      "dc dc converter module",
+      "step down module"
+    ],
+    "q": [
+      "buck converter module",
+      "dc dc step down module"
+    ]
+  },
+  "male-header-pins": {
+    "kw": [
+      "header pins",
+      "male pin header",
+      "breakaway header"
+    ],
+    "q": [
+      "male pin header strip",
+      "breakaway header pins"
+    ]
+  },
+  "female-header-socket": {
+    "kw": [
+      "female header",
+      "header socket",
+      "pin socket"
+    ],
+    "q": [
+      "female pin header socket",
+      "header socket strip"
+    ]
+  },
+  "trimmer-potentiometer": {
+    "kw": [
+      "trimmer potentiometer",
+      "trim pot",
+      "preset resistor"
+    ],
+    "q": [
+      "trimmer potentiometer component",
+      "trim pot preset"
+    ]
+  },
+  "rotary-potentiometer": {
+    "kw": [
+      "potentiometer",
+      "rotary pot",
+      "volume knob potentiometer"
+    ],
+    "q": [
+      "rotary potentiometer component",
+      "volume potentiometer knob"
+    ]
+  },
+  "slide-potentiometer": {
+    "kw": [
+      "slide potentiometer",
+      "fader",
+      "linear slider pot"
+    ],
+    "q": [
+      "slide potentiometer fader",
+      "audio slider potentiometer"
+    ]
+  },
+  "glass-tube-fuse": {
+    "kw": [
+      "glass fuse",
+      "cartridge fuse",
+      "tube fuse"
+    ],
+    "q": [
+      "glass tube cartridge fuse",
+      "glass fuse electronics"
+    ]
+  },
+  "blade-fuse": {
+    "kw": [
+      "blade fuse",
+      "automotive fuse",
+      "spade fuse"
+    ],
+    "q": [
+      "automotive blade fuse",
+      "spade blade fuse"
+    ]
+  },
+  "resettable-fuse": {
+    "kw": [
+      "resettable fuse",
+      "polyfuse",
+      "ptc fuse"
+    ],
+    "q": [
+      "ptc resettable fuse",
+      "polyfuse component"
+    ]
+  },
+  "piezo-buzzer": {
+    "kw": [
+      "piezo buzzer",
+      "buzzer",
+      "active buzzer"
+    ],
+    "q": [
+      "piezo buzzer component",
+      "active electronic buzzer"
+    ]
+  },
+  "crystal-oscillator": {
+    "kw": [
+      "crystal oscillator",
+      "quartz crystal",
+      "hc-49 crystal"
+    ],
+    "q": [
+      "quartz crystal oscillator hc-49",
+      "crystal oscillator component"
+    ]
+  },
+  "oscillator-can": {
+    "kw": [
+      "oscillator module",
+      "clock oscillator",
+      "metal can oscillator"
+    ],
+    "q": [
+      "metal can clock oscillator",
+      "crystal oscillator module"
+    ]
+  },
+  "imu-sensor-module": {
+    "kw": [
+      "imu module",
+      "accelerometer module",
+      "mpu6050"
+    ],
+    "q": [
+      "mpu6050 imu module",
+      "accelerometer gyroscope module"
+    ]
+  },
+  "ultrasonic-sensor": {
+    "kw": [
+      "ultrasonic sensor",
+      "hc-sr04",
+      "distance sensor module"
+    ],
+    "q": [
+      "hc-sr04 ultrasonic sensor",
+      "ultrasonic distance sensor module"
+    ]
+  },
+  "temperature-sensor-module": {
+    "kw": [
+      "temperature sensor module",
+      "dht11",
+      "humidity sensor module"
+    ],
+    "q": [
+      "dht11 temperature humidity sensor",
+      "temperature sensor module board"
+    ]
+  },
+  "pir-motion-sensor": {
+    "kw": [
+      "pir sensor",
+      "motion sensor module",
+      "hc-sr501"
+    ],
+    "q": [
+      "pir motion sensor module",
+      "hc-sr501 pir sensor"
+    ]
+  },
+  "solderless-breadboard": {
+    "kw": [
+      "breadboard",
+      "solderless breadboard",
+      "prototyping board"
+    ],
+    "q": [
+      "solderless breadboard",
+      "electronics prototyping breadboard"
+    ]
+  },
+  "perfboard": {
+    "kw": [
+      "perfboard",
+      "prototype board",
+      "stripboard"
+    ],
+    "q": [
+      "perfboard prototype board",
+      "stripboard veroboard"
+    ]
+  },
+  "idc-ribbon-connector": {
+    "kw": [
+      "ribbon cable connector",
+      "idc connector",
+      "flat cable header"
+    ],
+    "q": [
+      "idc ribbon cable connector",
+      "flat ribbon cable header"
+    ]
+  },
+  "screw-terminal-block": {
+    "kw": [
+      "terminal block",
+      "screw terminal",
+      "pcb terminal"
+    ],
+    "q": [
+      "pcb screw terminal block",
+      "green screw terminal block"
+    ]
+  },
+  "din-rail-terminal": {
+    "kw": [
+      "din rail terminal block",
+      "rail terminal",
+      "feed through terminal"
+    ],
+    "q": [
+      "din rail terminal block",
+      "feed through din rail terminal"
+    ]
+  },
+  "tactile-push-button": {
+    "kw": [
+      "tactile button",
+      "push button switch",
+      "tact switch"
+    ],
+    "q": [
+      "tactile push button switch",
+      "tact switch electronics"
+    ]
+  },
+  "push-button-cap": {
+    "kw": [
+      "button cap",
+      "tactile switch cap",
+      "keycap button"
+    ],
+    "q": [
+      "tactile button cap",
+      "push button cap electronics"
+    ]
+  },
+  "rotary-encoder": {
+    "kw": [
+      "rotary encoder",
+      "encoder knob",
+      "quadrature encoder"
+    ],
+    "q": [
+      "rotary encoder module",
+      "encoder knob electronics"
+    ]
+  },
+  "dip-switch": {
+    "kw": [
+      "dip switch",
+      "dipswitch",
+      "slide dip switch"
+    ],
+    "q": [
+      "dip switch component",
+      "dipswitch slide electronics"
+    ]
+  },
+  "led-strip": {
+    "kw": [
+      "led strip",
+      "rgb led strip",
+      "ws2812 strip"
+    ],
+    "q": [
+      "rgb led strip",
+      "ws2812 addressable led strip"
+    ]
+  },
+  "seven-segment-display": {
+    "kw": [
+      "seven segment display",
+      "7 segment led",
+      "digit display"
+    ],
+    "q": [
+      "seven segment led display",
+      "7 segment display module"
+    ]
+  },
+  "opto-isolator": {
+    "kw": [
+      "optocoupler",
+      "opto isolator",
+      "optoisolator ic"
+    ],
+    "q": [
+      "optocoupler component dip",
+      "opto isolator chip"
+    ]
+  },
+  "varistor": {
+    "kw": [
+      "varistor",
+      "mov",
+      "surge protector disc"
+    ],
+    "q": [
+      "metal oxide varistor",
+      "mov varistor disc"
+    ]
+  },
+  "power-bank": {
+    "kw": [
+      "power bank",
+      "portable charger",
+      "battery pack"
+    ],
+    "q": [
+      "power bank portable charger",
+      "portable battery charger device"
+    ]
+  },
+  "e-reader": {
+    "kw": [
+      "e-reader",
+      "kindle",
+      "ebook reader"
+    ],
+    "q": [
+      "e-reader device kindle",
+      "ebook reader e-ink"
+    ]
+  },
+  "smart-speaker": {
+    "kw": [
+      "smart speaker",
+      "amazon echo",
+      "google home"
+    ],
+    "q": [
+      "smart speaker amazon echo",
+      "google home smart speaker"
+    ]
+  },
+  "action-camera": {
+    "kw": [
+      "action camera",
+      "gopro",
+      "sports camera"
+    ],
+    "q": [
+      "gopro action camera",
+      "action camera sports"
+    ]
+  },
+  "vr-headset": {
+    "kw": [
+      "vr headset",
+      "virtual reality headset",
+      "oculus"
+    ],
+    "q": [
+      "vr headset oculus quest",
+      "virtual reality headset"
+    ]
+  },
+  "game-console": {
+    "kw": [
+      "game console",
+      "playstation",
+      "xbox console"
+    ],
+    "q": [
+      "video game console playstation",
+      "xbox game console"
+    ]
+  },
+  "handheld-console": {
+    "kw": [
+      "handheld console",
+      "nintendo switch",
+      "steam deck"
+    ],
+    "q": [
+      "nintendo switch handheld",
+      "handheld game console"
+    ]
+  },
+  "nas-device": {
+    "kw": [
+      "nas",
+      "network attached storage",
+      "synology"
+    ],
+    "q": [
+      "network attached storage synology",
+      "nas server enclosure"
+    ]
+  },
+  "external-hard-drive": {
+    "kw": [
+      "external hard drive",
+      "portable hdd",
+      "usb drive enclosure"
+    ],
+    "q": [
+      "external hard drive portable",
+      "usb external hdd enclosure"
+    ]
+  },
+  "ssd-drive": {
+    "kw": [
+      "ssd",
+      "solid state drive",
+      "sata ssd"
+    ],
+    "q": [
+      "solid state drive ssd",
+      "sata 2.5 inch ssd"
+    ]
+  },
+  "m2-ssd": {
+    "kw": [
+      "m.2 ssd",
+      "nvme ssd",
+      "m2 drive"
+    ],
+    "q": [
+      "m.2 nvme ssd",
+      "m2 solid state drive stick"
+    ]
+  },
+  "graphics-card": {
+    "kw": [
+      "graphics card",
+      "gpu",
+      "video card"
+    ],
+    "q": [
+      "graphics card gpu",
+      "video card pcie"
+    ]
+  },
+  "cpu-chip": {
+    "kw": [
+      "cpu",
+      "processor chip",
+      "microprocessor"
+    ],
+    "q": [
+      "cpu processor chip",
+      "computer processor lga"
+    ]
+  },
+  "ram-module": {
+    "kw": [
+      "ram module",
+      "memory stick",
+      "dimm"
+    ],
+    "q": [
+      "ram memory module dimm",
+      "computer ram stick"
+    ]
+  },
+  "usb-hub": {
+    "kw": [
+      "usb hub",
+      "usb splitter",
+      "multiport hub"
+    ],
+    "q": [
+      "usb hub multiport",
+      "usb splitter hub device"
+    ]
+  },
+  "docking-station": {
+    "kw": [
+      "docking station",
+      "laptop dock",
+      "usb-c dock"
+    ],
+    "q": [
+      "laptop docking station",
+      "usb-c docking station"
+    ]
+  },
+  "dash-cam": {
+    "kw": [
+      "dash cam",
+      "car camera",
+      "dashboard camera"
+    ],
+    "q": [
+      "dash cam car camera",
+      "dashboard camera vehicle"
+    ]
+  },
+  "fitness-band": {
+    "kw": [
+      "fitness band",
+      "activity tracker",
+      "fitbit"
+    ],
+    "q": [
+      "fitness tracker band",
+      "fitbit activity band wrist"
+    ]
+  },
+  "electric-toothbrush": {
+    "kw": [
+      "electric toothbrush",
+      "sonic toothbrush",
+      "rechargeable toothbrush"
+    ],
+    "q": [
+      "electric toothbrush",
+      "sonic electric toothbrush"
+    ]
+  },
+  "hair-clipper": {
+    "kw": [
+      "hair clipper",
+      "hair trimmer",
+      "electric clipper"
+    ],
+    "q": [
+      "hair clipper electric",
+      "cordless hair trimmer"
+    ]
+  },
+  "usb-flash-drive": {
+    "kw": [
+      "usb flash drive",
+      "thumb drive",
+      "memory stick usb"
+    ],
+    "q": [
+      "usb flash drive",
+      "thumb drive usb stick"
+    ]
+  },
+  "sd-card": {
+    "kw": [
+      "sd card",
+      "memory card",
+      "microsd"
+    ],
+    "q": [
+      "sd memory card",
+      "microsd card flash"
+    ]
+  },
+  "wireless-charger": {
+    "kw": [
+      "wireless charger",
+      "qi charging pad",
+      "charging stand"
+    ],
+    "q": [
+      "wireless charging pad",
+      "qi wireless charger phone"
+    ]
+  },
+  "charging-brick": {
+    "kw": [
+      "charging brick",
+      "usb wall charger",
+      "power adapter"
+    ],
+    "q": [
+      "usb wall charger adapter",
+      "phone charging brick plug"
+    ]
+  },
+  "usb-cable": {
+    "kw": [
+      "usb cable",
+      "charging cable",
+      "usb-c cable"
+    ],
+    "q": [
+      "usb-c charging cable",
+      "usb cable connector"
+    ]
+  },
+  "hdmi-cable": {
+    "kw": [
+      "hdmi cable",
+      "video cable",
+      "hdmi connector"
+    ],
+    "q": [
+      "hdmi cable connector",
+      "hdmi video cable"
+    ]
+  },
+  "ethernet-switch": {
+    "kw": [
+      "ethernet switch",
+      "network switch",
+      "lan switch"
+    ],
+    "q": [
+      "ethernet network switch",
+      "gigabit lan switch device"
+    ]
+  },
+  "wifi-extender": {
+    "kw": [
+      "wifi extender",
+      "range extender",
+      "wifi repeater"
+    ],
+    "q": [
+      "wifi range extender",
+      "wireless repeater plug device"
+    ]
+  },
+  "mesh-router-node": {
+    "kw": [
+      "mesh router",
+      "mesh wifi node",
+      "wifi mesh unit"
+    ],
+    "q": [
+      "mesh wifi router node",
+      "mesh network unit device"
+    ]
+  },
+  "streaming-stick": {
+    "kw": [
+      "streaming stick",
+      "fire stick",
+      "chromecast"
+    ],
+    "q": [
+      "streaming media stick",
+      "chromecast hdmi dongle"
+    ]
+  },
+  "tv-set-top-box": {
+    "kw": [
+      "set top box",
+      "apple tv box",
+      "streaming box"
+    ],
+    "q": [
+      "streaming set top box",
+      "apple tv media box"
+    ]
+  },
+  "bluetooth-speaker": {
+    "kw": [
+      "bluetooth speaker",
+      "portable speaker",
+      "wireless speaker"
+    ],
+    "q": [
+      "portable bluetooth speaker",
+      "wireless bluetooth speaker"
+    ]
+  },
+  "soundbar": {
+    "kw": [
+      "soundbar",
+      "tv sound bar",
+      "audio bar"
+    ],
+    "q": [
+      "soundbar tv speaker",
+      "audio soundbar device"
+    ]
+  },
+  "studio-microphone": {
+    "kw": [
+      "studio microphone",
+      "condenser mic",
+      "usb mic"
+    ],
+    "q": [
+      "usb condenser microphone",
+      "studio microphone"
+    ]
+  },
+  "midi-keyboard": {
+    "kw": [
+      "midi keyboard",
+      "midi controller",
+      "music keyboard controller"
+    ],
+    "q": [
+      "midi keyboard controller",
+      "usb midi music keyboard"
+    ]
+  },
+  "barcode-scanner": {
+    "kw": [
+      "barcode scanner",
+      "qr scanner",
+      "handheld scanner"
+    ],
+    "q": [
+      "handheld barcode scanner",
+      "barcode reader gun device"
+    ]
+  },
+  "label-printer": {
+    "kw": [
+      "label printer",
+      "thermal label maker",
+      "label maker"
+    ],
+    "q": [
+      "thermal label printer",
+      "handheld label maker device"
+    ]
+  },
+  "thermal-camera": {
+    "kw": [
+      "thermal camera",
+      "infrared camera",
+      "thermal imager"
+    ],
+    "q": [
+      "thermal imaging camera",
+      "infrared thermal camera handheld"
+    ]
+  },
+  "trail-camera": {
+    "kw": [
+      "trail camera",
+      "game camera",
+      "wildlife camera"
+    ],
+    "q": [
+      "trail camera wildlife",
+      "game camera outdoor"
+    ]
+  },
+  "360-camera": {
+    "kw": [
+      "360 camera",
+      "panoramic camera",
+      "insta360"
+    ],
+    "q": [
+      "360 degree camera",
+      "panoramic 360 camera device"
+    ]
+  },
+  "camera-gimbal": {
+    "kw": [
+      "camera gimbal",
+      "handheld gimbal",
+      "stabilizer gimbal"
+    ],
+    "q": [
+      "handheld camera gimbal stabilizer",
+      "smartphone gimbal device"
+    ]
+  },
+  "ring-light": {
+    "kw": [
+      "ring light",
+      "selfie light",
+      "led ring light"
+    ],
+    "q": [
+      "led ring light",
+      "selfie ring light stand"
+    ]
+  },
+  "capture-card": {
+    "kw": [
+      "capture card",
+      "video capture device",
+      "hdmi capture"
+    ],
+    "q": [
+      "hdmi video capture card",
+      "usb capture card device"
+    ]
+  },
+  "smart-thermostat": {
+    "kw": [
+      "smart thermostat",
+      "nest thermostat",
+      "wall thermostat"
+    ],
+    "q": [
+      "smart thermostat nest",
+      "wall mounted smart thermostat"
+    ]
+  },
+  "smart-doorbell": {
+    "kw": [
+      "smart doorbell",
+      "video doorbell",
+      "ring doorbell"
+    ],
+    "q": [
+      "video doorbell camera",
+      "smart doorbell device"
+    ]
+  },
+  "security-camera": {
+    "kw": [
+      "security camera",
+      "ip camera",
+      "surveillance camera"
+    ],
+    "q": [
+      "ip security camera",
+      "surveillance camera dome"
+    ]
+  },
+  "smart-plug": {
+    "kw": [
+      "smart plug",
+      "wifi plug",
+      "smart outlet"
+    ],
+    "q": [
+      "smart wifi plug socket",
+      "smart outlet device"
+    ]
+  },
+  "robot-vacuum": {
+    "kw": [
+      "robot vacuum",
+      "robotic vacuum cleaner",
+      "roomba"
+    ],
+    "q": [
+      "robot vacuum cleaner roomba",
+      "robotic vacuum disc device"
+    ]
+  },
+  "graphics-tablet": {
+    "kw": [
+      "graphics tablet",
+      "drawing tablet",
+      "wacom"
+    ],
+    "q": [
+      "graphics drawing tablet wacom",
+      "pen graphics tablet device"
+    ]
+  },
+  "stylus-pen": {
+    "kw": [
+      "stylus pen",
+      "digital pen",
+      "apple pencil"
+    ],
+    "q": [
+      "stylus digital pen tablet",
+      "apple pencil stylus"
+    ]
+  },
+  "alternator": {
+    "kw": [
+      "alternator",
+      "car alternator",
+      "automotive alternator"
+    ],
+    "q": [
+      "car alternator",
+      "automotive alternator part"
+    ]
+  },
+  "starter-motor": {
+    "kw": [
+      "starter motor",
+      "car starter",
+      "engine starter"
+    ],
+    "q": [
+      "automotive starter motor",
+      "car starter motor part"
+    ]
+  },
+  "spark-plug": {
+    "kw": [
+      "spark plug",
+      "sparkplug",
+      "ignition plug"
+    ],
+    "q": [
+      "spark plug",
+      "automotive spark plug"
+    ]
+  },
+  "glow-plug": {
+    "kw": [
+      "glow plug",
+      "diesel glow plug",
+      "preheater plug"
+    ],
+    "q": [
+      "diesel glow plug",
+      "glow plug part"
+    ]
+  },
+  "ignition-coil": {
+    "kw": [
+      "ignition coil",
+      "coil pack",
+      "spark coil"
+    ],
+    "q": [
+      "ignition coil",
+      "automotive ignition coil pack"
+    ]
+  },
+  "distributor-cap": {
+    "kw": [
+      "distributor cap",
+      "ignition distributor",
+      "distributor"
+    ],
+    "q": [
+      "distributor cap",
+      "automotive distributor"
+    ]
+  },
+  "clutch-pressure-plate": {
+    "kw": [
+      "pressure plate",
+      "clutch cover",
+      "clutch pressure plate"
+    ],
+    "q": [
+      "clutch pressure plate",
+      "clutch cover assembly"
+    ]
+  },
+  "torque-converter": {
+    "kw": [
+      "torque converter",
+      "automatic transmission converter",
+      "fluid coupling"
+    ],
+    "q": [
+      "torque converter automotive",
+      "torque converter part"
+    ]
+  },
+  "brake-caliper": {
+    "kw": [
+      "brake caliper",
+      "caliper",
+      "disc brake caliper"
+    ],
+    "q": [
+      "brake caliper",
+      "automotive brake caliper"
+    ]
+  },
+  "brake-pad": {
+    "kw": [
+      "brake pad",
+      "disc pad",
+      "brake pads"
+    ],
+    "q": [
+      "brake pad set",
+      "automotive brake pads"
+    ]
+  },
+  "brake-drum": {
+    "kw": [
+      "brake drum",
+      "drum brake",
+      "rear drum"
+    ],
+    "q": [
+      "brake drum",
+      "automotive brake drum"
+    ]
+  },
+  "brake-rotor-vented": {
+    "kw": [
+      "vented rotor",
+      "drilled rotor",
+      "slotted brake rotor"
+    ],
+    "q": [
+      "drilled slotted brake rotor",
+      "vented brake rotor"
+    ]
+  },
+  "master-cylinder": {
+    "kw": [
+      "master cylinder",
+      "brake master cylinder",
+      "clutch master cylinder"
+    ],
+    "q": [
+      "brake master cylinder",
+      "automotive master cylinder"
+    ]
+  },
+  "brake-booster": {
+    "kw": [
+      "brake booster",
+      "vacuum booster",
+      "power brake booster"
+    ],
+    "q": [
+      "brake booster",
+      "vacuum brake booster part"
+    ]
+  },
+  "leaf-spring": {
+    "kw": [
+      "leaf spring",
+      "truck leaf spring",
+      "suspension leaf"
+    ],
+    "q": [
+      "leaf spring suspension",
+      "truck leaf spring"
+    ]
+  },
+  "coil-spring-suspension": {
+    "kw": [
+      "coil spring",
+      "suspension coil spring",
+      "car spring"
+    ],
+    "q": [
+      "car suspension coil spring",
+      "automotive coil spring"
+    ]
+  },
+  "strut-assembly": {
+    "kw": [
+      "strut",
+      "macpherson strut",
+      "strut assembly"
+    ],
+    "q": [
+      "macpherson strut assembly",
+      "automotive strut"
+    ]
+  },
+  "control-arm": {
+    "kw": [
+      "control arm",
+      "wishbone",
+      "suspension arm"
+    ],
+    "q": [
+      "control arm suspension",
+      "automotive wishbone control arm"
+    ]
+  },
+  "ball-joint": {
+    "kw": [
+      "ball joint",
+      "suspension ball joint",
+      "tie rod joint"
+    ],
+    "q": [
+      "ball joint suspension",
+      "automotive ball joint"
+    ]
+  },
+  "tie-rod-end": {
+    "kw": [
+      "tie rod end",
+      "steering tie rod",
+      "track rod end"
+    ],
+    "q": [
+      "tie rod end",
+      "steering tie rod end part"
+    ]
+  },
+  "cv-axle": {
+    "kw": [
+      "cv axle",
+      "cv joint",
+      "drive axle"
+    ],
+    "q": [
+      "cv axle joint",
+      "automotive cv axle"
+    ]
+  },
+  "cv-boot": {
+    "kw": [
+      "cv boot",
+      "axle boot",
+      "constant velocity boot"
+    ],
+    "q": [
+      "cv joint boot",
+      "axle cv boot"
+    ]
+  },
+  "wheel-hub": {
+    "kw": [
+      "wheel hub",
+      "hub assembly",
+      "wheel bearing hub"
+    ],
+    "q": [
+      "wheel hub assembly",
+      "automotive wheel hub"
+    ]
+  },
+  "wheel-hub-bearing": {
+    "kw": [
+      "hub bearing",
+      "wheel bearing",
+      "hub bearing unit"
+    ],
+    "q": [
+      "wheel hub bearing unit",
+      "automotive wheel bearing"
+    ]
+  },
+  "lug-nut": {
+    "kw": [
+      "lug nut",
+      "wheel nut",
+      "lug bolt"
+    ],
+    "q": [
+      "wheel lug nuts",
+      "automotive lug nut"
+    ]
+  },
+  "hubcap": {
+    "kw": [
+      "hubcap",
+      "wheel cover",
+      "hub cap"
+    ],
+    "q": [
+      "car hubcap wheel cover",
+      "automotive hubcap"
+    ]
+  },
+  "fuel-injector": {
+    "kw": [
+      "fuel injector",
+      "injector",
+      "gasoline injector"
+    ],
+    "q": [
+      "fuel injector automotive",
+      "fuel injector part"
+    ]
+  },
+  "diesel-injector": {
+    "kw": [
+      "diesel injector",
+      "common rail injector",
+      "diesel fuel injector"
+    ],
+    "q": [
+      "diesel fuel injector",
+      "common rail injector"
+    ]
+  },
+  "throttle-body": {
+    "kw": [
+      "throttle body",
+      "throttle valve",
+      "intake throttle"
+    ],
+    "q": [
+      "throttle body automotive",
+      "engine throttle body"
+    ]
+  },
+  "carburetor": {
+    "kw": [
+      "carburetor",
+      "carb",
+      "carburettor"
+    ],
+    "q": [
+      "carburetor automotive",
+      "engine carburetor part"
+    ]
+  },
+  "fuel-pump": {
+    "kw": [
+      "fuel pump",
+      "gas pump",
+      "electric fuel pump"
+    ],
+    "q": [
+      "automotive fuel pump",
+      "electric fuel pump part"
+    ]
+  },
+  "oil-filter": {
+    "kw": [
+      "oil filter",
+      "engine oil filter",
+      "spin-on filter"
+    ],
+    "q": [
+      "car oil filter",
+      "automotive oil filter"
+    ]
+  },
+  "air-filter": {
+    "kw": [
+      "air filter",
+      "engine air filter",
+      "panel filter"
+    ],
+    "q": [
+      "car engine air filter",
+      "automotive air filter"
+    ]
+  },
+  "cabin-air-filter": {
+    "kw": [
+      "cabin filter",
+      "cabin air filter",
+      "pollen filter"
+    ],
+    "q": [
+      "cabin air filter",
+      "car pollen filter"
+    ]
+  },
+  "catalytic-converter": {
+    "kw": [
+      "catalytic converter",
+      "cat converter",
+      "exhaust catalyst"
+    ],
+    "q": [
+      "catalytic converter",
+      "automotive catalytic converter"
+    ]
+  },
+  "muffler": {
+    "kw": [
+      "muffler",
+      "silencer",
+      "exhaust muffler"
+    ],
+    "q": [
+      "exhaust muffler",
+      "automotive muffler silencer"
+    ]
+  },
+  "exhaust-tip": {
+    "kw": [
+      "exhaust tip",
+      "muffler tip",
+      "tailpipe tip"
+    ],
+    "q": [
+      "chrome exhaust tip",
+      "automotive exhaust tip"
+    ]
+  },
+  "exhaust-manifold-header": {
+    "kw": [
+      "exhaust header",
+      "headers",
+      "tubular manifold"
+    ],
+    "q": [
+      "exhaust header manifold",
+      "tubular exhaust headers"
+    ]
+  },
+  "oxygen-sensor": {
+    "kw": [
+      "oxygen sensor",
+      "o2 sensor",
+      "lambda sensor"
+    ],
+    "q": [
+      "oxygen o2 sensor automotive",
+      "lambda sensor part"
+    ]
+  },
+  "thermostat-housing": {
+    "kw": [
+      "thermostat housing",
+      "coolant thermostat",
+      "engine thermostat"
+    ],
+    "q": [
+      "engine thermostat",
+      "coolant thermostat housing"
+    ]
+  },
+  "water-pump-auto": {
+    "kw": [
+      "water pump",
+      "coolant pump",
+      "engine water pump"
+    ],
+    "q": [
+      "automotive water pump",
+      "engine coolant pump"
+    ]
+  },
+  "intercooler": {
+    "kw": [
+      "intercooler",
+      "charge air cooler",
+      "turbo intercooler"
+    ],
+    "q": [
+      "automotive intercooler",
+      "charge air cooler"
+    ]
+  },
+  "serpentine-belt": {
+    "kw": [
+      "serpentine belt",
+      "drive belt",
+      "accessory belt"
+    ],
+    "q": [
+      "serpentine drive belt",
+      "automotive serpentine belt"
+    ]
+  },
+  "engine-mount": {
+    "kw": [
+      "engine mount",
+      "motor mount",
+      "engine mounting"
+    ],
+    "q": [
+      "engine motor mount",
+      "automotive engine mount"
+    ]
+  },
+  "gear-knob": {
+    "kw": [
+      "gear knob",
+      "shift knob",
+      "gear shift knob"
+    ],
+    "q": [
+      "gear shift knob",
+      "manual gear knob"
+    ]
+  },
+  "side-mirror": {
+    "kw": [
+      "side mirror",
+      "wing mirror",
+      "door mirror"
+    ],
+    "q": [
+      "car side mirror",
+      "automotive wing mirror"
+    ]
+  },
+  "headlight": {
+    "kw": [
+      "headlight",
+      "headlamp",
+      "car headlight"
+    ],
+    "q": [
+      "car headlight assembly",
+      "automotive headlamp"
+    ]
+  },
+  "taillight": {
+    "kw": [
+      "taillight",
+      "tail lamp",
+      "rear light"
+    ],
+    "q": [
+      "car taillight",
+      "automotive tail lamp"
+    ]
+  },
+  "bumper": {
+    "kw": [
+      "bumper",
+      "car bumper",
+      "front bumper"
+    ],
+    "q": [
+      "car front bumper",
+      "automotive bumper"
+    ]
+  },
+  "windshield-wiper": {
+    "kw": [
+      "wiper",
+      "windshield wiper",
+      "wiper blade"
+    ],
+    "q": [
+      "windshield wiper blade",
+      "car wiper blade"
+    ]
+  },
+  "trailer-hitch": {
+    "kw": [
+      "trailer hitch",
+      "tow hitch",
+      "hitch receiver"
+    ],
+    "q": [
+      "trailer tow hitch",
+      "automotive trailer hitch"
+    ]
+  },
+  "tow-ball": {
+    "kw": [
+      "tow ball",
+      "hitch ball",
+      "trailer ball"
+    ],
+    "q": [
+      "trailer tow ball",
+      "hitch ball mount"
+    ]
+  },
+  "go-kart": {
+    "kw": [
+      "go-kart",
+      "go kart",
+      "racing kart"
+    ],
+    "q": [
+      "racing go-kart",
+      "go kart vehicle"
+    ]
+  },
+  "landing-gear": {
+    "kw": [
+      "landing gear",
+      "aircraft undercarriage",
+      "main gear strut"
+    ],
+    "q": [
+      "aircraft landing gear",
+      "airplane main landing gear strut"
+    ]
+  },
+  "aileron": {
+    "kw": [
+      "aileron",
+      "wing control surface"
+    ],
+    "q": [
+      "aircraft aileron",
+      "airplane wing aileron"
+    ]
+  },
+  "rudder-aircraft": {
+    "kw": [
+      "aircraft rudder",
+      "tail rudder",
+      "vertical stabilizer rudder"
+    ],
+    "q": [
+      "aircraft rudder tail",
+      "airplane vertical stabilizer rudder"
+    ]
+  },
+  "elevator-control-surface": {
+    "kw": [
+      "elevator control surface",
+      "horizontal stabilizer flap"
+    ],
+    "q": [
+      "aircraft elevator control surface",
+      "airplane horizontal stabilizer"
+    ]
+  },
+  "wing-flap": {
+    "kw": [
+      "wing flap",
+      "trailing edge flap",
+      "fowler flap"
+    ],
+    "q": [
+      "aircraft wing flap deployed",
+      "airplane trailing edge flap"
+    ]
+  },
+  "spoiler-airbrake": {
+    "kw": [
+      "spoiler",
+      "airbrake",
+      "speed brake"
+    ],
+    "q": [
+      "aircraft spoiler wing",
+      "airplane speed brake panel"
+    ]
+  },
+  "winglet": {
+    "kw": [
+      "winglet",
+      "wingtip device",
+      "sharklet"
+    ],
+    "q": [
+      "aircraft winglet wingtip",
+      "airplane sharklet"
+    ]
+  },
+  "pitot-tube": {
+    "kw": [
+      "pitot tube",
+      "air data probe"
+    ],
+    "q": [
+      "aircraft pitot tube probe",
+      "pitot static probe"
+    ]
+  },
+  "jet-nozzle-afterburner": {
+    "kw": [
+      "afterburner nozzle",
+      "variable exhaust nozzle",
+      "jet engine nozzle"
+    ],
+    "q": [
+      "jet engine afterburner nozzle",
+      "variable exhaust nozzle fighter"
+    ]
+  },
+  "turbofan-blade": {
+    "kw": [
+      "turbofan blade",
+      "fan blade jet",
+      "compressor blade"
+    ],
+    "q": [
+      "turbofan fan blade",
+      "jet engine compressor blade"
+    ]
+  },
+  "thrust-reverser": {
+    "kw": [
+      "thrust reverser",
+      "reverse thrust cowl"
+    ],
+    "q": [
+      "aircraft thrust reverser deployed",
+      "jet engine thrust reverser"
+    ]
+  },
+  "helicopter-rotor-hub": {
+    "kw": [
+      "rotor hub",
+      "helicopter rotor head",
+      "swashplate"
+    ],
+    "q": [
+      "helicopter rotor hub head",
+      "helicopter swashplate"
+    ]
+  },
+  "tail-rotor": {
+    "kw": [
+      "tail rotor",
+      "helicopter anti-torque rotor"
+    ],
+    "q": [
+      "helicopter tail rotor",
+      "anti-torque tail rotor"
+    ]
+  },
+  "ejection-seat": {
+    "kw": [
+      "ejection seat",
+      "fighter pilot seat"
+    ],
+    "q": [
+      "ejection seat fighter jet",
+      "aircraft ejection seat"
+    ]
+  },
+  "ship-propeller": {
+    "kw": [
+      "ship propeller",
+      "marine propeller",
+      "screw propeller"
+    ],
+    "q": [
+      "ship bronze propeller",
+      "marine screw propeller"
+    ]
+  },
+  "ship-rudder": {
+    "kw": [
+      "ship rudder",
+      "marine rudder",
+      "boat rudder"
+    ],
+    "q": [
+      "ship rudder steel",
+      "marine vessel rudder"
+    ]
+  },
+  "anchor-marine": {
+    "kw": [
+      "ship anchor",
+      "admiralty anchor",
+      "stockless anchor"
+    ],
+    "q": [
+      "ship stockless anchor",
+      "marine admiralty anchor"
+    ]
+  },
+  "cleat-deck": {
+    "kw": [
+      "deck cleat",
+      "boat mooring cleat",
+      "horn cleat"
+    ],
+    "q": [
+      "boat deck cleat",
+      "marine horn cleat mooring"
+    ]
+  },
+  "capstan": {
+    "kw": [
+      "capstan",
+      "mooring capstan",
+      "vertical winch"
+    ],
+    "q": [
+      "ship mooring capstan",
+      "marine capstan deck"
+    ]
+  },
+  "windlass": {
+    "kw": [
+      "windlass",
+      "anchor windlass",
+      "chain windlass"
+    ],
+    "q": [
+      "ship anchor windlass",
+      "marine chain windlass"
+    ]
+  },
+  "bollard": {
+    "kw": [
+      "bollard",
+      "mooring bollard",
+      "dock bollard"
+    ],
+    "q": [
+      "dock mooring bollard",
+      "harbour bollard"
+    ]
+  },
+  "fairlead": {
+    "kw": [
+      "fairlead",
+      "panama fairlead",
+      "roller fairlead"
+    ],
+    "q": [
+      "ship fairlead mooring",
+      "marine roller fairlead"
+    ]
+  },
+  "propeller-shaft-marine": {
+    "kw": [
+      "propeller shaft",
+      "drive shaft marine",
+      "tail shaft"
+    ],
+    "q": [
+      "ship propeller shaft",
+      "marine drive shaft"
+    ]
+  },
+  "rudder-stock": {
+    "kw": [
+      "rudder stock",
+      "rudder post",
+      "steering shaft"
+    ],
+    "q": [
+      "ship rudder stock shaft",
+      "marine rudder post"
+    ]
+  },
+  "keel": {
+    "kw": [
+      "keel",
+      "sailboat keel",
+      "fin keel"
+    ],
+    "q": [
+      "sailboat fin keel",
+      "yacht bulb keel"
+    ]
+  },
+  "outboard-motor": {
+    "kw": [
+      "outboard motor",
+      "boat engine",
+      "outboard"
+    ],
+    "q": [
+      "boat outboard motor",
+      "outboard engine marine"
+    ]
+  },
+  "life-raft-canister": {
+    "kw": [
+      "life raft canister",
+      "liferaft container"
+    ],
+    "q": [
+      "ship life raft canister",
+      "marine liferaft container"
+    ]
+  },
+  "porthole": {
+    "kw": [
+      "porthole",
+      "ship window",
+      "marine portlight"
+    ],
+    "q": [
+      "ship porthole brass",
+      "marine portlight window"
+    ]
+  },
+  "davit": {
+    "kw": [
+      "davit",
+      "lifeboat davit",
+      "boat crane arm"
+    ],
+    "q": [
+      "ship lifeboat davit",
+      "marine davit crane"
+    ]
+  },
+  "excavator-bucket": {
+    "kw": [
+      "excavator bucket",
+      "digging bucket",
+      "backhoe bucket"
+    ],
+    "q": [
+      "excavator bucket teeth",
+      "digging bucket attachment"
+    ]
+  },
+  "bulldozer-blade": {
+    "kw": [
+      "bulldozer blade",
+      "dozer blade",
+      "u-blade"
+    ],
+    "q": [
+      "bulldozer dozer blade",
+      "crawler dozer blade"
+    ]
+  },
+  "backhoe-arm": {
+    "kw": [
+      "backhoe arm",
+      "excavator boom",
+      "digger arm"
+    ],
+    "q": [
+      "excavator boom arm",
+      "backhoe digging arm"
+    ]
+  },
+  "hydraulic-cylinder": {
+    "kw": [
+      "hydraulic cylinder",
+      "hydraulic ram",
+      "actuator cylinder"
+    ],
+    "q": [
+      "hydraulic cylinder ram",
+      "industrial hydraulic cylinder"
+    ]
+  },
+  "crane-hook-block": {
+    "kw": [
+      "crane hook block",
+      "lifting hook block",
+      "sheave block"
+    ],
+    "q": [
+      "crane hook block",
+      "heavy lifting hook block"
+    ]
+  },
+  "excavator-track-shoe": {
+    "kw": [
+      "track shoe",
+      "excavator track pad",
+      "crawler track"
+    ],
+    "q": [
+      "excavator steel track shoe",
+      "crawler track pad"
+    ]
+  },
+  "dragline-bucket": {
+    "kw": [
+      "dragline bucket",
+      "mining bucket",
+      "clamshell bucket"
+    ],
+    "q": [
+      "dragline bucket mining",
+      "clamshell grab bucket"
+    ]
+  },
+  "ripper-tooth": {
+    "kw": [
+      "ripper tooth",
+      "dozer ripper",
+      "ripper shank"
+    ],
+    "q": [
+      "bulldozer ripper tooth",
+      "excavator ripper shank"
+    ]
+  },
+  "grapple-attachment": {
+    "kw": [
+      "grapple",
+      "log grapple",
+      "excavator grapple"
+    ],
+    "q": [
+      "excavator grapple attachment",
+      "log grapple hydraulic"
+    ]
+  },
+  "auger-drill-bit": {
+    "kw": [
+      "earth auger",
+      "drilling auger",
+      "auger bit"
+    ],
+    "q": [
+      "earth auger drilling bit",
+      "skid steer auger"
+    ]
+  },
+  "compactor-drum": {
+    "kw": [
+      "compactor drum",
+      "roller drum",
+      "padfoot drum"
+    ],
+    "q": [
+      "road roller compactor drum",
+      "padfoot vibratory drum"
+    ]
+  },
+  "gantry-crane": {
+    "kw": [
+      "gantry crane",
+      "portal crane",
+      "container gantry"
+    ],
+    "q": [
+      "container gantry crane port",
+      "rail mounted gantry crane"
+    ]
+  },
+  "jib-crane": {
+    "kw": [
+      "jib crane",
+      "wall jib",
+      "slewing jib"
+    ],
+    "q": [
+      "jib crane workshop",
+      "wall mounted jib crane"
+    ]
+  },
+  "crane-counterweight": {
+    "kw": [
+      "crane counterweight",
+      "ballast block"
+    ],
+    "q": [
+      "crane counterweight block",
+      "mobile crane counterweight"
+    ]
+  },
+  "outrigger-pad": {
+    "kw": [
+      "outrigger pad",
+      "crane outrigger",
+      "stabilizer foot"
+    ],
+    "q": [
+      "crane outrigger pad",
+      "mobile crane stabilizer leg"
+    ]
+  },
+  "sheave-pulley-block": {
+    "kw": [
+      "sheave",
+      "wire rope sheave",
+      "crane pulley wheel"
+    ],
+    "q": [
+      "wire rope sheave wheel",
+      "crane sheave pulley"
+    ]
+  },
+  "conveyor-roller-idler": {
+    "kw": [
+      "conveyor roller",
+      "idler roller",
+      "belt idler"
+    ],
+    "q": [
+      "conveyor idler roller",
+      "belt conveyor roller"
+    ]
+  },
+  "forklift-fork": {
+    "kw": [
+      "forklift fork",
+      "pallet fork",
+      "fork tine"
+    ],
+    "q": [
+      "forklift fork blade",
+      "pallet fork tines"
+    ]
+  },
+  "industrial-robot-base": {
+    "kw": [
+      "robot base",
+      "robot pedestal",
+      "manipulator base"
+    ],
+    "q": [
+      "industrial robot base mount",
+      "robot arm base pedestal"
+    ]
+  },
+  "coffee-table": {
+    "kw": [
+      "coffee table",
+      "living room table",
+      "center table"
+    ],
+    "q": [
+      "wooden coffee table furniture",
+      "modern coffee table living room"
+    ]
+  },
+  "nightstand": {
+    "kw": [
+      "nightstand",
+      "bedside table",
+      "night table"
+    ],
+    "q": [
+      "bedside nightstand drawer",
+      "wooden nightstand bedroom furniture"
+    ]
+  },
+  "dresser": {
+    "kw": [
+      "dresser",
+      "chest of drawers",
+      "bedroom dresser"
+    ],
+    "q": [
+      "wooden dresser chest of drawers",
+      "bedroom dresser furniture"
+    ]
+  },
+  "ottoman": {
+    "kw": [
+      "ottoman",
+      "footstool",
+      "pouf"
+    ],
+    "q": [
+      "upholstered ottoman footstool",
+      "leather ottoman furniture"
+    ]
+  },
+  "headboard": {
+    "kw": [
+      "headboard",
+      "bed headboard",
+      "upholstered headboard"
+    ],
+    "q": [
+      "upholstered bed headboard",
+      "wooden headboard furniture"
+    ]
+  },
+  "picture-frame": {
+    "kw": [
+      "picture frame",
+      "photo frame",
+      "wall frame"
+    ],
+    "q": [
+      "wooden picture frame",
+      "photo frame decor"
+    ]
+  },
+  "coat-rack": {
+    "kw": [
+      "coat rack",
+      "coat stand",
+      "hall tree"
+    ],
+    "q": [
+      "standing coat rack",
+      "wooden coat stand hooks"
+    ]
+  },
+  "shoe-rack": {
+    "kw": [
+      "shoe rack",
+      "shoe shelf",
+      "shoe organizer"
+    ],
+    "q": [
+      "wooden shoe rack",
+      "shoe storage rack furniture"
+    ]
+  },
+  "planter-pot": {
+    "kw": [
+      "planter pot",
+      "plant pot",
+      "flower pot"
+    ],
+    "q": [
+      "ceramic planter pot",
+      "terracotta flower pot plant"
+    ]
+  },
+  "curtain-rod": {
+    "kw": [
+      "curtain rod",
+      "drapery rod",
+      "curtain pole"
+    ],
+    "q": [
+      "metal curtain rod finial",
+      "curtain pole drapery hardware"
+    ]
+  },
+  "doorknob": {
+    "kw": [
+      "doorknob",
+      "door knob",
+      "round door handle"
+    ],
+    "q": [
+      "brass doorknob",
+      "round door knob hardware"
+    ]
+  },
+  "drawer-handle": {
+    "kw": [
+      "drawer handle",
+      "drawer pull",
+      "cabinet pull"
+    ],
+    "q": [
+      "metal drawer pull handle",
+      "cabinet drawer handle hardware"
+    ]
+  },
+  "cabinet-hinge": {
+    "kw": [
+      "cabinet hinge",
+      "concealed hinge",
+      "euro hinge"
+    ],
+    "q": [
+      "concealed cabinet hinge",
+      "kitchen cabinet hinge hardware"
+    ]
+  },
+  "wall-clock": {
+    "kw": [
+      "wall clock",
+      "round wall clock",
+      "analog wall clock"
+    ],
+    "q": [
+      "round analog wall clock",
+      "modern wall clock decor"
+    ]
+  },
+  "floor-lamp": {
+    "kw": [
+      "floor lamp",
+      "standing lamp",
+      "torchiere"
+    ],
+    "q": [
+      "modern floor lamp",
+      "standing floor lamp living room"
+    ]
+  },
+  "pendant-light": {
+    "kw": [
+      "pendant light",
+      "hanging lamp",
+      "ceiling pendant"
+    ],
+    "q": [
+      "pendant light fixture",
+      "hanging pendant lamp ceiling"
+    ]
+  },
+  "wall-sconce": {
+    "kw": [
+      "sconce",
+      "wall sconce",
+      "wall light"
+    ],
+    "q": [
+      "wall sconce light fixture",
+      "brass wall sconce lamp"
+    ]
+  },
+  "magazine-rack": {
+    "kw": [
+      "magazine rack",
+      "magazine holder",
+      "periodical stand"
+    ],
+    "q": [
+      "wooden magazine rack",
+      "magazine holder furniture"
+    ]
+  },
+  "filing-cabinet": {
+    "kw": [
+      "filing cabinet",
+      "file cabinet",
+      "office cabinet"
+    ],
+    "q": [
+      "metal filing cabinet office",
+      "file cabinet drawers"
+    ]
+  },
+  "whiteboard": {
+    "kw": [
+      "whiteboard",
+      "dry erase board",
+      "markerboard"
+    ],
+    "q": [
+      "whiteboard dry erase board",
+      "office whiteboard wall"
+    ]
+  },
+  "easel": {
+    "kw": [
+      "easel",
+      "artist easel",
+      "painting stand"
+    ],
+    "q": [
+      "wooden artist easel",
+      "painting easel stand"
+    ]
+  },
+  "desk-office": {
+    "kw": [
+      "office desk",
+      "computer desk",
+      "writing desk"
+    ],
+    "q": [
+      "wooden office desk",
+      "computer desk furniture"
+    ]
+  },
+  "wardrobe": {
+    "kw": [
+      "wardrobe",
+      "armoire",
+      "clothes closet"
+    ],
+    "q": [
+      "wooden wardrobe armoire",
+      "bedroom wardrobe furniture"
+    ]
+  },
+  "bookcase": {
+    "kw": [
+      "bookcase",
+      "bookshelf unit",
+      "book shelf"
+    ],
+    "q": [
+      "wooden bookcase shelves",
+      "tall bookshelf furniture"
+    ]
+  },
+  "tv-stand": {
+    "kw": [
+      "tv stand",
+      "media console",
+      "television cabinet"
+    ],
+    "q": [
+      "wooden tv stand media console",
+      "television cabinet furniture"
+    ]
+  },
+  "sideboard": {
+    "kw": [
+      "sideboard",
+      "buffet cabinet",
+      "credenza"
+    ],
+    "q": [
+      "wooden sideboard buffet",
+      "credenza dining room furniture"
+    ]
+  },
+  "recliner-chair": {
+    "kw": [
+      "recliner",
+      "reclining chair",
+      "lounge recliner"
+    ],
+    "q": [
+      "leather recliner chair",
+      "reclining armchair furniture"
+    ]
+  },
+  "rocking-chair": {
+    "kw": [
+      "rocking chair",
+      "rocker",
+      "porch rocker"
+    ],
+    "q": [
+      "wooden rocking chair",
+      "rocker chair furniture"
+    ]
+  },
+  "folding-chair": {
+    "kw": [
+      "folding chair",
+      "collapsible chair",
+      "event chair"
+    ],
+    "q": [
+      "metal folding chair",
+      "folding event chair"
+    ]
+  },
+  "office-chair": {
+    "kw": [
+      "office chair",
+      "desk chair",
+      "swivel chair"
+    ],
+    "q": [
+      "ergonomic office chair",
+      "swivel desk chair"
+    ]
+  },
+  "table-lamp": {
+    "kw": [
+      "table lamp",
+      "desk lamp",
+      "bedside lamp"
+    ],
+    "q": [
+      "table lamp with shade",
+      "bedside table lamp decor"
+    ]
+  },
+  "chandelier": {
+    "kw": [
+      "chandelier",
+      "crystal chandelier",
+      "hanging chandelier"
+    ],
+    "q": [
+      "crystal chandelier light",
+      "hanging chandelier fixture"
+    ]
+  },
+  "ceiling-fan": {
+    "kw": [
+      "ceiling fan",
+      "ceiling fan light",
+      "overhead fan"
+    ],
+    "q": [
+      "ceiling fan with blades",
+      "ceiling fan light fixture"
+    ]
+  },
+  "door-handle-lever": {
+    "kw": [
+      "door lever",
+      "lever handle",
+      "door lever handle"
+    ],
+    "q": [
+      "lever door handle hardware",
+      "door lever handle brass"
+    ]
+  },
+  "cabinet-knob": {
+    "kw": [
+      "cabinet knob",
+      "door knob furniture",
+      "furniture knob"
+    ],
+    "q": [
+      "cabinet knob hardware",
+      "drawer knob furniture"
+    ]
+  },
+  "drawer-slide": {
+    "kw": [
+      "drawer slide",
+      "ball bearing slide",
+      "drawer runner"
+    ],
+    "q": [
+      "ball bearing drawer slide",
+      "drawer runner hardware"
+    ]
+  },
+  "towel-bar": {
+    "kw": [
+      "towel bar",
+      "towel rail",
+      "bathroom towel holder"
+    ],
+    "q": [
+      "bathroom towel bar",
+      "towel rail hardware"
+    ]
+  },
+  "coat-hook": {
+    "kw": [
+      "coat hook",
+      "wall hook",
+      "robe hook"
+    ],
+    "q": [
+      "wall coat hook hardware",
+      "robe hook decor"
+    ]
+  },
+  "floating-shelf": {
+    "kw": [
+      "floating shelf",
+      "wall shelf",
+      "wall mounted shelf"
+    ],
+    "q": [
+      "floating wall shelf",
+      "wood floating shelf decor"
+    ]
+  },
+  "wine-rack": {
+    "kw": [
+      "wine rack",
+      "bottle rack",
+      "wine holder"
+    ],
+    "q": [
+      "wooden wine rack bottles",
+      "metal wine rack holder"
+    ]
+  },
+  "umbrella-stand": {
+    "kw": [
+      "umbrella stand",
+      "umbrella holder",
+      "entryway umbrella stand"
+    ],
+    "q": [
+      "metal umbrella stand",
+      "umbrella holder entryway"
+    ]
+  },
+  "clothes-hanger": {
+    "kw": [
+      "clothes hanger",
+      "coat hanger",
+      "garment hanger"
+    ],
+    "q": [
+      "wooden clothes hanger",
+      "coat hanger garment"
+    ]
+  },
+  "clothes-drying-rack": {
+    "kw": [
+      "drying rack",
+      "clothes airer",
+      "laundry rack"
+    ],
+    "q": [
+      "folding clothes drying rack",
+      "laundry airer rack"
+    ]
+  },
+  "ironing-board": {
+    "kw": [
+      "ironing board",
+      "iron board",
+      "laundry board"
+    ],
+    "q": [
+      "folding ironing board",
+      "ironing board laundry"
+    ]
+  },
+  "storage-trunk": {
+    "kw": [
+      "storage trunk",
+      "chest trunk",
+      "storage chest"
+    ],
+    "q": [
+      "wooden storage trunk chest",
+      "vintage storage trunk furniture"
+    ]
+  },
+  "bar-cart": {
+    "kw": [
+      "bar cart",
+      "drinks trolley",
+      "serving cart"
+    ],
+    "q": [
+      "metal bar cart",
+      "drinks serving cart furniture"
+    ]
+  },
+  "console-table": {
+    "kw": [
+      "console table",
+      "entryway table",
+      "hallway table"
+    ],
+    "q": [
+      "narrow console table",
+      "entryway console table furniture"
+    ]
+  },
+  "vanity-table": {
+    "kw": [
+      "vanity table",
+      "dressing table",
+      "makeup table"
+    ],
+    "q": [
+      "dressing vanity table mirror",
+      "makeup vanity table furniture"
+    ]
+  },
+  "step-stool": {
+    "kw": [
+      "step stool",
+      "folding step stool",
+      "kitchen stool"
+    ],
+    "q": [
+      "folding step stool",
+      "kitchen step stool"
+    ]
+  },
+  "throw-pillow": {
+    "kw": [
+      "throw pillow",
+      "cushion",
+      "decorative pillow"
+    ],
+    "q": [
+      "decorative throw pillow cushion",
+      "sofa throw pillow"
+    ]
+  },
+  "door-stopper": {
+    "kw": [
+      "door stopper",
+      "door stop",
+      "doorstop"
+    ],
+    "q": [
+      "floor door stopper hardware",
+      "door stop wedge"
+    ]
+  },
+  "key-holder": {
+    "kw": [
+      "key holder",
+      "key rack",
+      "wall key organizer"
+    ],
+    "q": [
+      "wall key holder rack",
+      "key organizer hooks decor"
+    ]
+  },
+  "desk-organizer": {
+    "kw": [
+      "desk organizer",
+      "pen holder caddy",
+      "office organizer"
+    ],
+    "q": [
+      "desk organizer caddy",
+      "office desk organizer pen holder"
+    ]
+  },
+  "hourglass": {
+    "kw": [
+      "hourglass",
+      "sand timer",
+      "sand clock"
+    ],
+    "q": [
+      "hourglass sand timer",
+      "decorative hourglass"
+    ]
+  },
+  "jewelry-box": {
+    "kw": [
+      "jewelry box",
+      "trinket box",
+      "jewelry case"
+    ],
+    "q": [
+      "wooden jewelry box",
+      "jewelry box decor"
+    ]
+  },
+  "spatula-turner": {
+    "kw": [
+      "spatula",
+      "turner",
+      "fish spatula",
+      "slotted spatula"
+    ],
+    "q": [
+      "kitchen spatula turner",
+      "slotted fish spatula"
+    ]
+  },
+  "ladle": {
+    "kw": [
+      "ladle",
+      "soup ladle",
+      "serving ladle"
+    ],
+    "q": [
+      "soup ladle kitchen",
+      "stainless steel ladle"
+    ]
+  },
+  "whisk": {
+    "kw": [
+      "whisk",
+      "balloon whisk",
+      "wire whisk"
+    ],
+    "q": [
+      "balloon whisk kitchen",
+      "wire whisk stainless"
+    ]
+  },
+  "box-grater": {
+    "kw": [
+      "grater",
+      "box grater",
+      "cheese grater"
+    ],
+    "q": [
+      "box grater kitchen",
+      "stainless steel cheese grater"
+    ]
+  },
+  "colander": {
+    "kw": [
+      "colander",
+      "strainer bowl",
+      "pasta colander"
+    ],
+    "q": [
+      "metal colander kitchen",
+      "pasta colander stainless"
+    ]
+  },
+  "cutting-board": {
+    "kw": [
+      "cutting board",
+      "chopping board",
+      "wooden board"
+    ],
+    "q": [
+      "wooden cutting board",
+      "plastic chopping board"
+    ]
+  },
+  "can-opener": {
+    "kw": [
+      "can opener",
+      "tin opener",
+      "manual can opener"
+    ],
+    "q": [
+      "manual can opener kitchen",
+      "handheld tin opener"
+    ]
+  },
+  "corkscrew": {
+    "kw": [
+      "corkscrew",
+      "wine opener",
+      "waiters corkscrew"
+    ],
+    "q": [
+      "waiters corkscrew wine",
+      "winged corkscrew bottle opener"
+    ]
+  },
+  "thermos-flask": {
+    "kw": [
+      "thermos",
+      "vacuum flask",
+      "insulated flask"
+    ],
+    "q": [
+      "vacuum flask thermos",
+      "stainless steel insulated flask"
+    ]
+  },
+  "lunchbox": {
+    "kw": [
+      "lunchbox",
+      "bento box",
+      "food container box"
+    ],
+    "q": [
+      "bento lunchbox",
+      "plastic lunch box food"
+    ]
+  },
+  "soap-dispenser": {
+    "kw": [
+      "soap dispenser",
+      "pump dispenser",
+      "liquid soap pump"
+    ],
+    "q": [
+      "liquid soap dispenser pump",
+      "kitchen soap dispenser bottle"
+    ]
+  },
+  "razor": {
+    "kw": [
+      "razor",
+      "safety razor",
+      "manual razor"
+    ],
+    "q": [
+      "safety razor shaving",
+      "disposable razor"
+    ]
+  },
+  "hair-dryer": {
+    "kw": [
+      "hair dryer",
+      "blow dryer",
+      "hairdryer"
+    ],
+    "q": [
+      "hair dryer blow dryer",
+      "handheld hairdryer"
+    ]
+  },
+  "comb": {
+    "kw": [
+      "comb",
+      "hair comb",
+      "grooming comb"
+    ],
+    "q": [
+      "plastic hair comb",
+      "grooming comb"
+    ]
+  },
+  "electric-shaver": {
+    "kw": [
+      "electric shaver",
+      "electric razor",
+      "rotary shaver"
+    ],
+    "q": [
+      "electric shaver razor",
+      "rotary electric shaver"
+    ]
+  },
+  "dustpan": {
+    "kw": [
+      "dustpan",
+      "dust pan",
+      "sweeping pan"
+    ],
+    "q": [
+      "plastic dustpan",
+      "dustpan and brush"
+    ]
+  },
+  "mop": {
+    "kw": [
+      "mop",
+      "floor mop",
+      "string mop"
+    ],
+    "q": [
+      "floor mop cleaning",
+      "microfiber mop"
+    ]
+  },
+  "broom": {
+    "kw": [
+      "broom",
+      "sweeping broom",
+      "floor broom"
+    ],
+    "q": [
+      "household broom",
+      "push broom cleaning"
+    ]
+  },
+  "dish-rack": {
+    "kw": [
+      "dish rack",
+      "drying rack",
+      "plate rack"
+    ],
+    "q": [
+      "dish drying rack kitchen",
+      "stainless dish rack"
+    ]
+  },
+  "salt-shaker": {
+    "kw": [
+      "salt shaker",
+      "pepper shaker",
+      "seasoning shaker"
+    ],
+    "q": [
+      "salt and pepper shakers",
+      "glass salt shaker"
+    ]
+  },
+  "vegetable-peeler": {
+    "kw": [
+      "peeler",
+      "vegetable peeler",
+      "potato peeler"
+    ],
+    "q": [
+      "vegetable peeler kitchen",
+      "y peeler stainless"
+    ]
+  },
+  "kitchen-tongs": {
+    "kw": [
+      "tongs",
+      "kitchen tongs",
+      "cooking tongs"
+    ],
+    "q": [
+      "kitchen tongs stainless",
+      "locking cooking tongs"
+    ]
+  },
+  "rolling-pin": {
+    "kw": [
+      "rolling pin",
+      "dough roller",
+      "baking pin"
+    ],
+    "q": [
+      "wooden rolling pin",
+      "dough rolling pin baking"
+    ]
+  },
+  "measuring-cup": {
+    "kw": [
+      "measuring cup",
+      "liquid measuring cup",
+      "graduated cup"
+    ],
+    "q": [
+      "glass measuring cup",
+      "plastic measuring cup kitchen"
+    ]
+  },
+  "measuring-spoons": {
+    "kw": [
+      "measuring spoons",
+      "spoon set",
+      "teaspoon set"
+    ],
+    "q": [
+      "measuring spoons set",
+      "stainless measuring spoon set"
+    ]
+  },
+  "garlic-press": {
+    "kw": [
+      "garlic press",
+      "garlic crusher",
+      "garlic mincer"
+    ],
+    "q": [
+      "garlic press kitchen",
+      "stainless garlic crusher"
+    ]
+  },
+  "potato-masher": {
+    "kw": [
+      "potato masher",
+      "masher",
+      "food masher"
+    ],
+    "q": [
+      "potato masher kitchen",
+      "stainless potato masher"
+    ]
+  },
+  "pizza-cutter": {
+    "kw": [
+      "pizza cutter",
+      "pizza wheel",
+      "rolling cutter"
+    ],
+    "q": [
+      "pizza cutter wheel",
+      "stainless pizza cutter"
+    ]
+  },
+  "ice-cream-scoop": {
+    "kw": [
+      "ice cream scoop",
+      "scoop",
+      "melon scoop"
+    ],
+    "q": [
+      "ice cream scoop kitchen",
+      "metal ice cream scoop"
+    ]
+  },
+  "egg-beater": {
+    "kw": [
+      "egg beater",
+      "hand mixer crank",
+      "rotary beater"
+    ],
+    "q": [
+      "rotary egg beater hand",
+      "manual egg beater kitchen"
+    ]
+  },
+  "mortar-pestle": {
+    "kw": [
+      "mortar and pestle",
+      "pestle",
+      "grinding bowl"
+    ],
+    "q": [
+      "mortar and pestle stone",
+      "granite mortar pestle"
+    ]
+  },
+  "funnel": {
+    "kw": [
+      "funnel",
+      "kitchen funnel",
+      "filling funnel"
+    ],
+    "q": [
+      "kitchen funnel plastic",
+      "stainless steel funnel"
+    ]
+  },
+  "sieve-mesh": {
+    "kw": [
+      "sieve",
+      "fine mesh strainer",
+      "flour sieve"
+    ],
+    "q": [
+      "fine mesh strainer kitchen",
+      "flour sieve stainless"
+    ]
+  },
+  "baking-tray": {
+    "kw": [
+      "baking tray",
+      "sheet pan",
+      "cookie sheet"
+    ],
+    "q": [
+      "baking sheet pan",
+      "metal baking tray"
+    ]
+  },
+  "muffin-pan": {
+    "kw": [
+      "muffin pan",
+      "cupcake tray",
+      "muffin tin"
+    ],
+    "q": [
+      "muffin baking pan",
+      "cupcake tin tray"
+    ]
+  },
+  "cake-mold": {
+    "kw": [
+      "cake mold",
+      "springform pan",
+      "bundt pan"
+    ],
+    "q": [
+      "springform cake pan",
+      "bundt cake mold"
+    ]
+  },
+  "toilet-brush": {
+    "kw": [
+      "toilet brush",
+      "bowl brush",
+      "cleaning brush"
+    ],
+    "q": [
+      "toilet brush holder",
+      "bathroom toilet brush"
+    ]
+  },
+  "plunger": {
+    "kw": [
+      "plunger",
+      "toilet plunger",
+      "sink plunger"
+    ],
+    "q": [
+      "toilet plunger rubber",
+      "sink plunger"
+    ]
+  },
+  "laundry-basket": {
+    "kw": [
+      "laundry basket",
+      "laundry hamper",
+      "clothes basket"
+    ],
+    "q": [
+      "laundry basket plastic",
+      "clothes hamper"
+    ]
+  },
+  "hair-straightener": {
+    "kw": [
+      "hair straightener",
+      "flat iron",
+      "straightening iron"
+    ],
+    "q": [
+      "hair straightener flat iron",
+      "ceramic hair straightener"
+    ]
+  },
+  "curling-iron": {
+    "kw": [
+      "curling iron",
+      "hair curler",
+      "curling wand"
+    ],
+    "q": [
+      "curling iron hair",
+      "curling wand styling"
+    ]
+  },
+  "nail-clipper": {
+    "kw": [
+      "nail clipper",
+      "nail cutter",
+      "clippers"
+    ],
+    "q": [
+      "nail clipper personal care",
+      "fingernail clipper"
+    ]
+  },
+  "tweezers": {
+    "kw": [
+      "tweezers",
+      "eyebrow tweezers",
+      "precision tweezers"
+    ],
+    "q": [
+      "eyebrow tweezers stainless",
+      "precision tweezers grooming"
+    ]
+  },
+  "shower-caddy": {
+    "kw": [
+      "shower caddy",
+      "shower organizer",
+      "bathroom caddy"
+    ],
+    "q": [
+      "shower caddy organizer",
+      "hanging shower caddy"
+    ]
+  },
+  "trash-can": {
+    "kw": [
+      "trash can",
+      "waste bin",
+      "garbage can"
+    ],
+    "q": [
+      "kitchen trash can bin",
+      "stainless steel waste bin"
+    ]
+  },
+  "napkin-holder": {
+    "kw": [
+      "napkin holder",
+      "napkin dispenser",
+      "tissue holder"
+    ],
+    "q": [
+      "napkin holder table",
+      "metal napkin dispenser"
+    ]
+  },
+  "cheese-slicer": {
+    "kw": [
+      "cheese slicer",
+      "cheese plane",
+      "wire slicer"
+    ],
+    "q": [
+      "cheese slicer wire",
+      "cheese plane kitchen"
+    ]
+  },
+  "apple-corer": {
+    "kw": [
+      "apple corer",
+      "corer",
+      "fruit corer"
+    ],
+    "q": [
+      "apple corer kitchen",
+      "apple core remover"
+    ]
+  },
+  "egg-slicer": {
+    "kw": [
+      "egg slicer",
+      "wire egg cutter",
+      "boiled egg slicer"
+    ],
+    "q": [
+      "egg slicer wire kitchen",
+      "boiled egg cutter"
+    ]
+  },
+  "trivet-mat": {
+    "kw": [
+      "trivet",
+      "pot stand",
+      "hot pad"
+    ],
+    "q": [
+      "kitchen trivet pot stand",
+      "metal trivet hot pad"
+    ]
+  },
+  "oven-mitt": {
+    "kw": [
+      "oven mitt",
+      "oven glove",
+      "pot holder mitt"
+    ],
+    "q": [
+      "oven mitt glove",
+      "quilted oven mitt kitchen"
+    ]
+  },
+  "pressure-gauge": {
+    "kw": [
+      "pressure gauge",
+      "bourdon gauge",
+      "manometer dial"
+    ],
+    "q": [
+      "bourdon tube pressure gauge",
+      "analog pressure gauge dial"
+    ]
+  },
+  "vacuum-gauge": {
+    "kw": [
+      "vacuum gauge",
+      "vacuum meter"
+    ],
+    "q": [
+      "vacuum gauge instrument",
+      "pirani vacuum gauge"
+    ]
+  },
+  "u-tube-manometer": {
+    "kw": [
+      "manometer",
+      "u-tube manometer",
+      "liquid manometer"
+    ],
+    "q": [
+      "u-tube manometer instrument",
+      "liquid column manometer"
+    ]
+  },
+  "flow-meter": {
+    "kw": [
+      "flow meter",
+      "flowmeter",
+      "rotameter"
+    ],
+    "q": [
+      "variable area rotameter flow meter",
+      "turbine flow meter instrument"
+    ]
+  },
+  "thermocouple": {
+    "kw": [
+      "thermocouple",
+      "temperature probe"
+    ],
+    "q": [
+      "thermocouple probe industrial",
+      "k-type thermocouple sensor"
+    ]
+  },
+  "thermometer-dial": {
+    "kw": [
+      "dial thermometer",
+      "bimetal thermometer"
+    ],
+    "q": [
+      "bimetal dial thermometer",
+      "industrial dial thermometer probe"
+    ]
+  },
+  "pressure-transducer": {
+    "kw": [
+      "pressure transducer",
+      "pressure sensor"
+    ],
+    "q": [
+      "industrial pressure transducer sensor",
+      "pressure transmitter instrument"
+    ]
+  },
+  "load-cell": {
+    "kw": [
+      "load cell",
+      "force sensor"
+    ],
+    "q": [
+      "s-type load cell sensor",
+      "industrial load cell weighing"
+    ]
+  },
+  "multimeter": {
+    "kw": [
+      "multimeter",
+      "digital multimeter",
+      "dmm"
+    ],
+    "q": [
+      "digital multimeter handheld",
+      "multimeter test instrument"
+    ]
+  },
+  "oscilloscope": {
+    "kw": [
+      "oscilloscope",
+      "scope meter"
+    ],
+    "q": [
+      "digital oscilloscope instrument",
+      "benchtop oscilloscope display"
+    ]
+  },
+  "tachometer": {
+    "kw": [
+      "tachometer",
+      "rpm meter"
+    ],
+    "q": [
+      "digital handheld tachometer",
+      "rpm tachometer instrument"
+    ]
+  },
+  "anemometer": {
+    "kw": [
+      "anemometer",
+      "wind speed meter"
+    ],
+    "q": [
+      "cup anemometer instrument",
+      "handheld vane anemometer"
+    ]
+  },
+  "micrometer-screw": {
+    "kw": [
+      "micrometer",
+      "screw micrometer",
+      "outside micrometer"
+    ],
+    "q": [
+      "outside micrometer caliper tool",
+      "screw gauge micrometer"
+    ]
+  },
+  "dial-indicator": {
+    "kw": [
+      "dial indicator",
+      "dial gauge",
+      "dti"
+    ],
+    "q": [
+      "dial test indicator gauge",
+      "dial indicator measuring tool"
+    ]
+  },
+  "feeler-gauge": {
+    "kw": [
+      "feeler gauge",
+      "thickness gauge"
+    ],
+    "q": [
+      "feeler gauge blades set",
+      "thickness feeler gauge tool"
+    ]
+  },
+  "test-tube": {
+    "kw": [
+      "test tube",
+      "culture tube"
+    ],
+    "q": [
+      "glass test tube laboratory",
+      "test tube rack laboratory"
+    ]
+  },
+  "pipette": {
+    "kw": [
+      "pipette",
+      "micropipette",
+      "lab pipette"
+    ],
+    "q": [
+      "adjustable micropipette laboratory",
+      "volumetric pipette glass"
+    ]
+  },
+  "burette": {
+    "kw": [
+      "burette",
+      "buret",
+      "titration tube"
+    ],
+    "q": [
+      "glass burette titration laboratory",
+      "burette stopcock instrument"
+    ]
+  },
+  "centrifuge": {
+    "kw": [
+      "centrifuge",
+      "lab centrifuge"
+    ],
+    "q": [
+      "benchtop laboratory centrifuge",
+      "microcentrifuge instrument"
+    ]
+  },
+  "erlenmeyer-flask": {
+    "kw": [
+      "erlenmeyer flask",
+      "conical flask"
+    ],
+    "q": [
+      "erlenmeyer conical flask laboratory",
+      "glass conical flask"
+    ]
+  },
+  "volumetric-flask": {
+    "kw": [
+      "volumetric flask",
+      "measuring flask"
+    ],
+    "q": [
+      "volumetric flask laboratory glass",
+      "graduated volumetric flask"
+    ]
+  },
+  "graduated-cylinder": {
+    "kw": [
+      "graduated cylinder",
+      "measuring cylinder"
+    ],
+    "q": [
+      "graduated measuring cylinder laboratory",
+      "glass graduated cylinder"
+    ]
+  },
+  "petri-dish": {
+    "kw": [
+      "petri dish",
+      "culture dish"
+    ],
+    "q": [
+      "petri dish laboratory glass",
+      "petri dish culture plate"
+    ]
+  },
+  "bunsen-burner": {
+    "kw": [
+      "bunsen burner",
+      "gas burner"
+    ],
+    "q": [
+      "bunsen burner laboratory gas",
+      "bunsen burner instrument"
+    ]
+  },
+  "lab-funnel": {
+    "kw": [
+      "funnel",
+      "lab funnel",
+      "separating funnel"
+    ],
+    "q": [
+      "separating funnel laboratory glass",
+      "glass laboratory funnel"
+    ]
+  },
+  "lab-clamp-stand": {
+    "kw": [
+      "retort stand",
+      "clamp stand",
+      "lab stand"
+    ],
+    "q": [
+      "retort stand laboratory clamp",
+      "laboratory clamp stand boss"
+    ]
+  },
+  "blood-pressure-cuff": {
+    "kw": [
+      "blood pressure cuff",
+      "sphygmomanometer"
+    ],
+    "q": [
+      "aneroid sphygmomanometer blood pressure",
+      "blood pressure cuff monitor"
+    ]
+  },
+  "otoscope": {
+    "kw": [
+      "otoscope",
+      "ear scope"
+    ],
+    "q": [
+      "medical otoscope instrument",
+      "handheld otoscope ear"
+    ]
+  },
+  "surgical-forceps": {
+    "kw": [
+      "forceps",
+      "surgical forceps",
+      "tweezers medical"
+    ],
+    "q": [
+      "surgical forceps stainless instrument",
+      "medical hemostat forceps"
+    ]
+  },
+  "scalpel": {
+    "kw": [
+      "scalpel",
+      "surgical knife",
+      "scalpel blade"
+    ],
+    "q": [
+      "surgical scalpel handle blade",
+      "scalpel instrument stainless"
+    ]
+  },
+  "crutch": {
+    "kw": [
+      "crutch",
+      "underarm crutch",
+      "forearm crutch"
+    ],
+    "q": [
+      "underarm crutch mobility aid",
+      "forearm crutch product"
+    ]
+  },
+  "walking-cane": {
+    "kw": [
+      "walking cane",
+      "walking stick",
+      "mobility cane"
+    ],
+    "q": [
+      "walking cane mobility aid",
+      "quad cane walking stick"
+    ]
+  },
+  "kettlebell": {
+    "kw": [
+      "kettlebell",
+      "gym kettlebell"
+    ],
+    "q": [
+      "cast iron kettlebell gym weight",
+      "kettlebell competition gym"
+    ]
+  },
+  "barbell-plate": {
+    "kw": [
+      "barbell plate",
+      "weight plate",
+      "bumper plate"
+    ],
+    "q": [
+      "olympic barbell weight plate",
+      "rubber bumper plate gym"
+    ]
+  },
+  "barbell-bar": {
+    "kw": [
+      "barbell",
+      "olympic bar",
+      "weightlifting bar"
+    ],
+    "q": [
+      "olympic barbell bar gym",
+      "weightlifting barbell loaded"
+    ]
+  },
+  "dumbbell-rack": {
+    "kw": [
+      "dumbbell rack",
+      "weight rack"
+    ],
+    "q": [
+      "dumbbell rack gym stand",
+      "weight rack gym equipment"
+    ]
+  },
+  "treadmill": {
+    "kw": [
+      "treadmill",
+      "running machine"
+    ],
+    "q": [
+      "treadmill gym running machine",
+      "motorized treadmill product"
+    ]
+  },
+  "exercise-bike": {
+    "kw": [
+      "exercise bike",
+      "stationary bike",
+      "spin bike"
+    ],
+    "q": [
+      "stationary exercise bike gym",
+      "indoor spin bike product"
+    ]
+  },
+  "skateboard-truck": {
+    "kw": [
+      "skateboard truck",
+      "skate truck"
+    ],
+    "q": [
+      "skateboard truck axle",
+      "skateboard truck product close"
+    ]
+  },
+  "ski-binding": {
+    "kw": [
+      "ski binding",
+      "snowboard binding"
+    ],
+    "q": [
+      "alpine ski binding product",
+      "ski binding mounted"
+    ]
+  },
+  "ice-skate": {
+    "kw": [
+      "ice skate",
+      "skating boot"
+    ],
+    "q": [
+      "ice skate boot blade",
+      "figure ice skate product"
+    ]
+  },
+  "boxing-glove": {
+    "kw": [
+      "boxing glove",
+      "fighting glove"
+    ],
+    "q": [
+      "boxing glove pair product",
+      "leather boxing glove"
+    ]
+  },
+  "bicycle-pedal": {
+    "kw": [
+      "bicycle pedal",
+      "bike pedal",
+      "clipless pedal"
+    ],
+    "q": [
+      "bicycle pedal product close",
+      "clipless bike pedal"
+    ]
+  },
+  "bicycle-derailleur": {
+    "kw": [
+      "derailleur",
+      "bike derailleur",
+      "gear shifter"
+    ],
+    "q": [
+      "rear bicycle derailleur product",
+      "bicycle derailleur close"
+    ]
+  },
+  "gimbal-stabilizer": {
+    "kw": [
+      "gimbal",
+      "camera gimbal",
+      "stabilizer"
+    ],
+    "q": [
+      "handheld camera gimbal stabilizer",
+      "3 axis gimbal product"
+    ]
+  },
+  "action-camera-mount": {
+    "kw": [
+      "gopro mount",
+      "action camera mount"
+    ],
+    "q": [
+      "gopro action camera mount",
+      "camera mount clamp accessory"
+    ]
+  },
+  "chess-piece": {
+    "kw": [
+      "chess piece",
+      "chess knight",
+      "chessmen"
+    ],
+    "q": [
+      "staunton chess piece set",
+      "chess knight piece"
+    ]
+  },
+  "dice": {
+    "kw": [
+      "dice",
+      "die",
+      "gaming dice"
+    ],
+    "q": [
+      "six sided dice product",
+      "polyhedral dice set"
+    ]
+  },
+  "rubiks-cube": {
+    "kw": [
+      "rubiks cube",
+      "speed cube",
+      "magic cube"
+    ],
+    "q": [
+      "rubiks cube puzzle product",
+      "3x3 speed cube"
+    ]
+  },
+  "flute": {
+    "kw": [
+      "flute",
+      "concert flute",
+      "transverse flute"
+    ],
+    "q": [
+      "concert flute instrument product",
+      "transverse flute silver"
+    ]
+  },
+  "saxophone": {
+    "kw": [
+      "saxophone",
+      "alto sax",
+      "sax"
+    ],
+    "q": [
+      "alto saxophone instrument product",
+      "saxophone brass instrument"
+    ]
+  },
+  "cymbal": {
+    "kw": [
+      "cymbal",
+      "crash cymbal",
+      "drum cymbal"
+    ],
+    "q": [
+      "crash cymbal drum product",
+      "ride cymbal brass"
+    ]
+  },
+  "harmonica": {
+    "kw": [
+      "harmonica",
+      "mouth organ",
+      "blues harp"
+    ],
+    "q": [
+      "diatonic harmonica instrument product",
+      "harmonica mouth organ"
+    ]
+  },
+  "metronome": {
+    "kw": [
+      "metronome",
+      "tempo keeper"
+    ],
+    "q": [
+      "mechanical pendulum metronome",
+      "metronome musical instrument product"
+    ]
+  }
+}
