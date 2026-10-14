@@ -260,5 +260,3 @@ Full documentation is available at [forgecad.io/docs](https://forgecad.io/docs).
 ## License
 
 This public kit is available under the [MIT License](LICENSE). The BNC ARC npm package, CLI, hosted app, and commercial/backend usage are covered separately by BNC ARC's product terms and pricing at [forgecad.io/pricing](https://forgecad.io/pricing).
-#   B N C _ A R C  
- 
