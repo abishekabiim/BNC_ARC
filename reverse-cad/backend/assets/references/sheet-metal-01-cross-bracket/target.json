@@ -1,0 +1,10 @@
+{
+  "w": 83.5,
+  "d": 53.7,
+  "h": 31,
+  "massG": 66.8,
+  "name": "sheet metal 01 cross bracket",
+  "material": "Plain Carbon Steel",
+  "source": "drawing title block",
+  "note": "t=1.5 mm inferred from flat pattern (110.9/119.7 reproduce with R1.4, K=0.5); 80.5 and 50.7 taken as inside spans; massG = built volume 8.508 cm3 x 7.85 g/cm3"
+}

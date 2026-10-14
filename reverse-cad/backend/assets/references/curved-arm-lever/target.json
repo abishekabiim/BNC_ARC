@@ -1,0 +1,10 @@
+{
+  "w": 183.4,
+  "d": 10,
+  "h": 202.5,
+  "massG": 874,
+  "name": "Curved arm lever",
+  "material": "Steel",
+  "source": "drawing + assumed 10 mm plate thickness",
+  "note": "thickness not dimensioned on the drawing; assumed 10 mm plate; mass = volume x 7.85 g/cm3"
+}

@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Upload, LoaderCircle, Download, CheckCircle, AlertTriangle, Info, FlaskConical } from "lucide-react";
+import { Upload, LoaderCircle, Download, CheckCircle, AlertTriangle, Info, FlaskConical, Eye } from "lucide-react";
 
 interface Props {
   kernel: { name: string } | null;
   kernelReady: boolean;
   onSendToDFM?: (bytes: Uint8Array, name: string) => void;
+  /** Show the converted model in the 3D workspace (renders the source mesh). */
+  onViewMesh?: (file: File) => void;
 }
 
 type Status = "idle" | "converting" | "done" | "error";
@@ -22,8 +24,18 @@ const LARGE_FILE_BYTES = 50 * 1024 * 1024; // 50 MB — show "running off main t
 
 type WorkerReply =
   | { type: "ready" }
+  | { type: "progress"; id: number; phase: string; frac: number }
   | { type: "done";  id: number; step: ArrayBuffer; faceted: boolean }
   | { type: "error"; id: number; message: string };
+
+/** Compact "2m 05s" / "45s" formatting for elapsed / remaining times. */
+function fmtDuration(sec: number): string {
+  if (!Number.isFinite(sec) || sec < 0) sec = 0;
+  const s = Math.round(sec);
+  if (s < 60) return `${s}s`;
+  const m = Math.floor(s / 60);
+  return `${m}m ${String(s % 60).padStart(2, "0")}s`;
+}
 
 function readTriCount(bytes: Uint8Array): number {
   if (bytes.byteLength < 84) return 0;
@@ -39,12 +51,14 @@ function readTriCount(bytes: Uint8Array): number {
 
 type Pending = { resolve: (v: Uint8Array) => void; reject: (e: Error) => void };
 
-export function Converter({ kernel: _kernel, kernelReady: _kernelReady, onSendToDFM }: Props) {
+export function Converter({ kernel: _kernel, kernelReady: _kernelReady, onSendToDFM, onViewMesh }: Props) {
   const fileRef      = useRef<HTMLInputElement>(null);
+  const sourceFileRef = useRef<File | null>(null); // source STL, for "View in workspace"
   const workerRef    = useRef<Worker | null>(null);
   const pendingRef   = useRef<Map<number, Pending>>(new Map());
   const idRef        = useRef(0);
   const sewStartRef  = useRef(0);
+  const fracRef      = useRef(-1); // latest worker fraction (read inside the timer)
 
   const [status,      setStatus]      = useState<Status>("idle");
   const [fileName,    setFileName]    = useState<string | null>(null);
@@ -52,18 +66,30 @@ export function Converter({ kernel: _kernel, kernelReady: _kernelReady, onSendTo
   const [triCount,    setTriCount]    = useState<number | null>(null);
   const [stepIdx,     setStepIdx]     = useState(0);
   const [elapsed,     setElapsed]     = useState(0);
+  const [convFrac,    setConvFrac]    = useState(-1);   // 0..1 worker progress, -1 = unknown
+  const [convPhase,   setConvPhase]   = useState("");
+  const [etaSec,      setEtaSec]      = useState<number | null>(null);
   const [resultBytes, setResultBytes] = useState<Uint8Array | null>(null);
   const [errorMsg,    setErrorMsg]    = useState<string | null>(null);
   const [dragging,    setDragging]    = useState(false);
   const [isLargeFile, setIsLargeFile] = useState(false);
   const [isFaceted,   setIsFaceted]   = useState(false);
 
-  // Elapsed-seconds timer — active only while the sewing step (≥3) is running
+  // Elapsed timer + ETA estimate — active while the worker phase (≥3) runs.
+  // ETA = elapsed × (1 − frac) / frac, refreshed twice a second.
   useEffect(() => {
-    if (status !== "converting" || stepIdx < 3) { setElapsed(0); return; }
+    if (status !== "converting" || stepIdx < 3) { setElapsed(0); setEtaSec(null); return; }
     sewStartRef.current = Date.now();
     const id = setInterval(() => {
-      setElapsed(Math.floor((Date.now() - sewStartRef.current) / 1000));
+      const el = (Date.now() - sewStartRef.current) / 1000;
+      setElapsed(Math.floor(el));
+      const frac = fracRef.current;
+      // Only estimate once meaningfully underway, to avoid wild early guesses.
+      if (frac > 0.03 && frac < 1 && el > 1) {
+        setEtaSec(el * (1 - frac) / frac);
+      } else if (frac >= 1) {
+        setEtaSec(0);
+      }
     }, 500);
     return () => clearInterval(id);
   }, [status, stepIdx]);
@@ -78,7 +104,13 @@ export function Converter({ kernel: _kernel, kernelReady: _kernelReady, onSendTo
 
     w.onmessage = (e: MessageEvent<WorkerReply>) => {
       const msg = e.data;
-      if (msg.type === "done") {
+      if (msg.type === "progress") {
+        if (pendingRef.current.has(msg.id)) {
+          fracRef.current = msg.frac;
+          setConvFrac(msg.frac);
+          setConvPhase(msg.phase);
+        }
+      } else if (msg.type === "done") {
         const p = pendingRef.current.get(msg.id);
         if (p) {
           if (msg.faceted) setIsFaceted(true);
@@ -122,6 +154,7 @@ export function Converter({ kernel: _kernel, kernelReady: _kernelReady, onSendTo
       return;
     }
 
+    sourceFileRef.current = file; // keep the source mesh for "View in workspace"
     setStatus("converting");
     setFileName(file.name);
     setFileSize(file.size);
@@ -129,6 +162,10 @@ export function Converter({ kernel: _kernel, kernelReady: _kernelReady, onSendTo
     setErrorMsg(null);
     setTriCount(null);
     setIsFaceted(false);
+    setConvFrac(-1);
+    setConvPhase("");
+    setEtaSec(null);
+    fracRef.current = -1;
     setIsLargeFile(file.size > LARGE_FILE_BYTES);
 
     try {
@@ -197,6 +234,10 @@ export function Converter({ kernel: _kernel, kernelReady: _kernelReady, onSendTo
     setErrorMsg(null);
     setStepIdx(0);
     setElapsed(0);
+    setConvFrac(-1);
+    setConvPhase("");
+    setEtaSec(null);
+    fracRef.current = -1;
     setIsLargeFile(false);
     setIsFaceted(false);
   }, []);
@@ -256,12 +297,12 @@ export function Converter({ kernel: _kernel, kernelReady: _kernelReady, onSendTo
             </div>
           )}
 
-          {/* High-poly curved mesh warning — shown once triangle count is known */}
-          {triCount !== null && triCount > 30_000 && stepIdx >= 2 && (
+          {/* High-poly curved mesh note — shown once triangle count is known */}
+          {triCount !== null && triCount > 50_000 && stepIdx >= 2 && (
             <div className="conv-curved-warn">
               <AlertTriangle size={11} />
-              High triangle count ({triCount.toLocaleString()}). Curved/organic meshes may fail —
-              the converter is optimised for flat-faced prismatic parts.
+              High triangle count ({triCount.toLocaleString()}). The downloaded STEP is simplified to
+              open and shade in any CAD viewer. Use “View in workspace” to see the full-detail model.
             </div>
           )}
 
@@ -283,13 +324,32 @@ export function Converter({ kernel: _kernel, kernelReady: _kernelReady, onSendTo
                       <span className="conv-step-info"> {triCount.toLocaleString()} tris</span>
                     )}
                     {active && i === 3 && elapsed > 0 && (
-                      <span className="conv-step-info"> {elapsed}s</span>
+                      <span className="conv-step-info"> {fmtDuration(elapsed)}</span>
                     )}
                   </span>
                 </div>
               );
             })}
           </div>
+
+          {/* Live progress bar + ETA — driven by worker fraction during the heavy phase */}
+          {stepIdx >= 3 && convFrac >= 0 && (
+            <div className="conv-progress-bar-wrap">
+              <div className="conv-progress-bar-track">
+                <div
+                  className="conv-progress-bar-fill"
+                  style={{ width: `${Math.round(Math.min(1, Math.max(0, convFrac)) * 100)}%` }}
+                />
+              </div>
+              <div className="conv-progress-bar-meta">
+                <span>{convPhase || "Working"} · {Math.round(convFrac * 100)}%</span>
+                <span>
+                  {fmtDuration(elapsed)} elapsed
+                  {etaSec !== null && convFrac < 1 && <> · ~{fmtDuration(etaSec)} left</>}
+                </span>
+              </div>
+            </div>
+          )}
 
           {triCount !== null && (
             <div className="conv-tri-badge">{triCount.toLocaleString()} triangles</div>
@@ -307,17 +367,22 @@ export function Converter({ kernel: _kernel, kernelReady: _kernelReady, onSendTo
               {triCount !== null && (
                 <span className="conv-size"> · {triCount.toLocaleString()} tris</span>
               )}
-              <span className="conv-size"> → {(resultBytes.byteLength / 1024).toFixed(1)} KB STEP</span>
+              <span className="conv-size"> → {
+                resultBytes.byteLength >= 1024 * 1024
+                  ? `${(resultBytes.byteLength / 1024 / 1024).toFixed(1)} MB`
+                  : `${(resultBytes.byteLength / 1024).toFixed(1)} KB`
+              } STEP</span>
               {isFaceted && (
-                <span className="conv-faceted-tag"> · faceted shell</span>
+                <span className="conv-faceted-tag"> · CAD-ready</span>
               )}
             </span>
           </div>
           {isFaceted && (
             <div className="conv-faceted-note">
-              Converted as a faceted surface shell (triangulated faces, no B-Rep sewing).
-              Curved/organic meshes cannot be stitched into a solid — the output
-              imports correctly in all CAD tools as a surface mesh.
+              Curved/organic mesh — the downloaded STEP is a simplified faceted B-Rep that opens and
+              shades in any CAD viewer (imagetostl, BNC CAD, …). For the <strong>full-detail</strong>
+              model, click <strong>View in workspace</strong> below — it renders every triangle here
+              in the browser.
             </div>
           )}
           <div className="conv-actions">
@@ -328,6 +393,15 @@ export function Converter({ kernel: _kernel, kernelReady: _kernelReady, onSendTo
               Convert another
             </button>
           </div>
+          {onViewMesh && sourceFileRef.current && (
+            <button
+              className="conv-btn-view"
+              onClick={() => { if (sourceFileRef.current) onViewMesh(sourceFileRef.current); }}
+              title="Show the converted model in the 3D workspace (full quality)"
+            >
+              <Eye size={13} /> View in workspace
+            </button>
+          )}
           {onSendToDFM && (
             <button
               className="conv-btn-dfm"

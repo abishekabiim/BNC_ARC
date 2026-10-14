@@ -33,16 +33,16 @@ export function EdgeHighlight({ topologyMap, hovered, selected }: Props) {
   const hoveredOrdinal  = hovered?.kind  === "edge" ? hovered.ordinal  : null;
   const selectedOrdinal = selected?.kind === "edge" ? selected.ordinal : null;
 
-  // Selected always renders in blue. Amber only when hovering a different edge.
+  // Selected always renders in emerald. Sage only when hovering a different edge.
   const hoveredLines = useMemo(() => {
     if (!topologyMap || hoveredOrdinal == null) return null;
     if (hoveredOrdinal === selectedOrdinal) return null; // selected (blue) takes precedence
-    return buildEdgeLines(hoveredOrdinal, topologyMap, "#fbbf24"); // amber
+    return buildEdgeLines(hoveredOrdinal, topologyMap, "#7FC0AC"); // sage
   }, [topologyMap, hoveredOrdinal, selectedOrdinal]);
 
   const selectedLines = useMemo(() => {
     if (!topologyMap || selectedOrdinal == null) return null;
-    return buildEdgeLines(selectedOrdinal, topologyMap, "#3b82f6"); // blue
+    return buildEdgeLines(selectedOrdinal, topologyMap, "#10A37E"); // emerald
   }, [topologyMap, selectedOrdinal]);
 
   useEffect(() => {

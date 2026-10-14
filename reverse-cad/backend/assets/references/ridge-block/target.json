@@ -1,0 +1,9 @@
+{
+  "w": 56.0,
+  "d": 18.0,
+  "h": 25.68,
+  "massG": null,
+  "name": "ridge block",
+  "material": "Mild steel (assumed) \u2014 mass not recomputed after the shape correction",
+  "source": "drawing dimensions; no title block, mass = 16.67 cm3 x 7.85 g/cm3 \u00b7 corrected and re-validated against the drawing"
+}

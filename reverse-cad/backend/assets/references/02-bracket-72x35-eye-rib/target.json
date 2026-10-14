@@ -1,0 +1,10 @@
+{
+  "w": 72,
+  "d": 35,
+  "h": 75,
+  "massG": 350,
+  "name": "02 bracket 72x35 eye rib",
+  "material": "Fe 410 WA IS 2062",
+  "source": "drawing title block",
+  "note": "massG = finished weight 0.35 kg from title block; built volume 43934 mm3 x 7.85 g/cm3 = 345 g"
+}

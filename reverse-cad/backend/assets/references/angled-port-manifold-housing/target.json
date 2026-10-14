@@ -1,0 +1,10 @@
+{
+  "w": 61.94,
+  "d": 45,
+  "h": 62,
+  "massG": 217.7,
+  "name": "Angled port manifold housing",
+  "material": "Aluminium",
+  "source": "drawing; mass = built volume 80648 mm3 x 2.7 g/cm3",
+  "note": "Bottom: the two dia24 arms touch on the centreline at z=14.6 where their lower flanks cross, and the dia4 lug tab hangs BELOW that crossing, joining the arms there. The tab previously ran on up past the arms and showed as a bar through the V."
+}

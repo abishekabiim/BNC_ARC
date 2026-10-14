@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import type { DecompositionResult } from "./types";
 import { validateManifest } from "./validate";
 import { DECOMP_SPEC } from "./spec";
+import { inferDesignIntent } from "./design-intent";
 
 export interface DecomposeOptions {
   timeoutMs?: number;
@@ -41,7 +42,15 @@ export async function decompose(
     if (!rawText) return null;
 
     const parsed: unknown = JSON.parse(rawText);
-    return validateManifest(parsed);
+    const result = validateManifest(parsed);
+    if (result !== null) {
+      result.engineeringIntent = inferDesignIntent(
+        prompt,
+        result.objectType,
+        result.components,
+      );
+    }
+    return result;
   } catch {
     return null;
   }

@@ -1,0 +1,72 @@
+BNC ARC Reverse-CAD — System Architecture
+=========================================
+
+Contents
+--------
+  BNC-ARC-Architecture.html   Formatted document. Open in any browser.
+  BNC-ARC-Architecture.md     Same content as Markdown (portable, diffable,
+                              drop straight into the repo's docs/ folder).
+  READ-ME-FIRST.txt           This file.
+
+
+How to get a PDF
+----------------
+  1. Double-click BNC-ARC-Architecture.html to open it in your browser.
+  2. Press Ctrl+P.
+  3. Set Destination to "Save as PDF".
+  4. Save.
+
+  Print styles are built in: page breaks avoid splitting tables and
+  sections, colours flatten for print, and screen margins are dropped.
+
+  Tip: in Chrome/Edge, leave "Headers and footers" unticked for a
+  cleaner result. "Background graphics" is not needed.
+
+
+What this document covers
+-------------------------
+  How the platform works end to end, and what is actually implemented:
+
+    - The two operating loops (interactive browser, and the MCP agent
+      queue that lets an AI worker claim jobs and push models back live)
+    - The six-stage generation pipeline, prompt to rendered solid
+    - The DSL and its eight-module compiler
+    - The OpenCascade kernel, running both in-browser and headless
+    - Topological naming and regeneration
+    - Nine LLM providers, including the keyless local path
+    - The 1.8 GB reference asset system and how a category is matched
+    - Analysis subsystems: CFL, EOG, geometry planner, decomposition,
+      DFM, injection-moulding DFM, mesh-to-BRep, STEP reconstruction
+    - Export paths: STEP, STL, editable FCStd, technical drawings
+    - The 30-endpoint API surface
+    - Engineering practices observed in the codebase
+
+
+Two caveats, stated in the document as well
+-------------------------------------------
+  1. This is a STATIC reading of the source. It describes what the code
+     is structured to do, not a runtime verification of every path.
+
+  2. The LLM prompt-construction logic was not audited in depth.
+     backend/src/llm/anthropic.ts alone is 57 KB and holds substantial
+     domain guidance that needs its own review.
+
+  Also worth acting on: the repository README is materially out of date.
+  It scopes out STEP import, feature recognition and reconstruction —
+  all three now exist.
+
+
+Figures are measured, not estimated
+-----------------------------------
+  File and line counts come from a full recursive scan excluding
+  node_modules. Asset sizes are directory totals.
+
+    261 source files          ~50,000 lines TypeScript
+    162 backend files         ~27,900 lines
+     93 frontend files        ~21,600 lines
+      6 MCP server files         ~500 lines
+     30 HTTP endpoints
+      9 LLM providers
+     26 keyless procedural generators
+     64 test files
+    1.8 GB reference CAD across 11 categories

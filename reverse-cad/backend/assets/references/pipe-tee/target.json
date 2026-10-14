@@ -1,0 +1,10 @@
+{
+  "w": 50,
+  "d": 25,
+  "h": 36.5,
+  "massG": 79,
+  "name": "Pipe Tee",
+  "material": "Stainless steel",
+  "source": "drawing (volume 9946 mm3 x 7.9 g/cm3; material not stated on drawing)",
+  "note": "Both Oe25 callouts are FLANGE diameters; the tube is Oe20 with a Oe15 bore, which is what makes the two 2.5 walls work. The R1/R1.0 fillets must be applied to the run and branch sub-assemblies BEFORE they are unioned - a global fillet after the union degenerates on the 45 deg saddle edge and leaves a razor blade sticking out of the junction."
+}

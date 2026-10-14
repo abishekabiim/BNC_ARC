@@ -1,0 +1,9 @@
+{
+  "w": 82.6,
+  "d": 82.6,
+  "h": 300,
+  "name": "PET bottle 1000 ml 300 tall",
+  "material": "PET",
+  "source": "drawing callouts + the drawing's own outline (JD CAD tutorial sheet)",
+  "note": "Outer form, mouth bored dia 21.7 x 38 deep; envelope 1079 cm3, 1046 cm3 up to the fill line (drawing: 1000 ml +-2%). The sheet prints dia 63 and dia 62 for the base and the bands, which cannot be right (the dia 78.4 label panel sits inside them); they are drawn at 82.6 and 81, and those sizes are used."
+}

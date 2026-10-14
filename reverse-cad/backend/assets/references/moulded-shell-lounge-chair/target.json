@@ -1,0 +1,10 @@
+{
+  "w": 90,
+  "d": 108.11,
+  "h": 113.15,
+  "massG": 276,
+  "name": "moulded shell lounge chair",
+  "material": "ABS plastic",
+  "source": "drawing callouts 90 / 70 / 87 / 20 / 16 / 24 / 3 / R183 / R173 / R27 / R5; depth and height derived from the 87 back length at 10 deg lean; mass = 263.3 cm3 x 1.05 g/cm3",
+  "note": "sheet has no title block | single fused part"
+}

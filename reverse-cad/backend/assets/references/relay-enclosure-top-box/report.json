@@ -1,0 +1,386 @@
+{
+  "changed": true,
+  "summary": "Rebuilt 2026-10-12 with the sheet's 1.5 deg draft on all four outside walls and the cavity (wall 3 at every height), nine grip grooves a side, boss webs ending 8 above the lip end, bosses at 2.1, the lip break on the +X half and the raised BOOM logo. Not on the sheet and read off the views: top edge R3.5, plan corners R3, rib and logo positions along the length, the notch centred on the lip end, logo raised 0.3. The sheet's 0.026 kg does not follow from its own dimensions in ABS (30.8 g); revision 'a' says the material was changed. Since 2026-10-12 every edge the sheet leaves undimensioned car",
+  "callouts": [
+    {
+      "callout": "52 (OD)",
+      "what": "overall width — the largest section, at the shoulder (parting) plane z = 2",
+      "parameter": "Width OD 52",
+      "model": 52,
+      "drawing": 52,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "100 (OD)",
+      "what": "overall length, at the shoulder plane",
+      "parameter": "Length OD 100",
+      "model": 100,
+      "drawing": 100,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "20",
+      "what": "height from the lip end to the top face (section A-A); the raised logo stands 0.3 above the top face",
+      "parameter": "Height 20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 20
+      }
+    },
+    {
+      "callout": "17",
+      "what": "cavity depth from the lip end to the ceiling (section A-A)",
+      "parameter": "Inner depth 17",
+      "model": 17,
+      "drawing": 17,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 17
+      }
+    },
+    {
+      "callout": "THK: 3mm",
+      "what": "wall thickness — measured here on the top wall; the side and end walls are 3.01 at every height: the outside and the cavity are drafted alike about the same plane, and the outside stands 0.013 further out so that the part still measures OD ",
+      "parameter": "Wall THK 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 17,
+        "to": 20
+      }
+    },
+    {
+      "callout": "(1.5°)",
+      "what": "mould draft (section C-C, on the end wall): all four outside walls and all four cavity walls lean 1.5 deg about the shoulder plane, the plan corners are cones of that half-angle, the grip-groove floors lean with the wall",
+      "parameter": "Draft angle 1.5 deg",
+      "model": 1.5,
+      "drawing": 1.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "2 (3 places)",
+      "what": "lip height below the shoulder (section A-A both sides, side view)",
+      "parameter": "Lip height 2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 2
+      }
+    },
+    {
+      "callout": "49",
+      "what": "lip outer width",
+      "parameter": "Lip width 49",
+      "model": 49,
+      "drawing": 49,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -24.5,
+        "to": 24.5
+      }
+    },
+    {
+      "callout": "96.8",
+      "what": "lip outer length",
+      "parameter": "Lip length 96.8",
+      "model": 96.8,
+      "drawing": 96.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -48.4,
+        "to": 48.4
+      }
+    },
+    {
+      "callout": "25",
+      "what": "break in the lip on the end wall opposite the cable notch, from the lip's corner on boss A's side (section A-A, left). Section C-C shows the lip present at boss B's plane, so the break is on this half",
+      "parameter": "Lip break on end wall 25",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -0.5,
+        "to": 24.5
+      }
+    },
+    {
+      "callout": "23.8",
+      "what": "lip remaining on that end wall. The sheet's chain 25 + 23.8 = 48.8 does not add up to its own 49 lip width: the model keeps 49 and 25, which leaves 24.0",
+      "parameter": null,
+      "model": 24,
+      "drawing": 23.8,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "2.1",
+      "what": "boss faces above the lip end (section C-C): 0.1 short of the shoulder",
+      "parameter": "Boss face above lip end 2.1",
+      "model": 2.1,
+      "drawing": 2.1,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 2.1
+      }
+    },
+    {
+      "callout": "Ø8.5",
+      "what": "boss outside diameter, two bosses",
+      "parameter": "Boss dia 8.5",
+      "model": 8.5,
+      "drawing": 8.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "11",
+      "what": "boss A centre from the side face (at the shoulder plane)",
+      "parameter": "Boss from side 11",
+      "model": 11,
+      "drawing": 11,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "10",
+      "what": "boss A centre from the notch-end face",
+      "parameter": "Boss from end 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "30",
+      "what": "boss centre to boss centre across the width",
+      "parameter": "Boss spacing 30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "80",
+      "what": "boss centre to boss centre along the length",
+      "parameter": "Boss spacing 80",
+      "model": 80,
+      "drawing": 80,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "2X Ø5 — M5x0.5 thread insert",
+      "what": "insert holes, 2 places: plain Ø5 bores (the thread itself is not cut)",
+      "parameter": "Insert thread M5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "↧ 8mm",
+      "what": "insert hole depth from the boss face. Section C-C draws the bore running on to the ceiling; the callout's 8 is what is built",
+      "parameter": "Insert depth 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 2.1,
+        "to": 10.1
+      }
+    },
+    {
+      "callout": "(8)",
+      "what": "section A-A, beside boss B: the web from each boss to its side wall stops 8 above the lip end",
+      "parameter": "Boss web end above lip end 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 8
+      }
+    },
+    {
+      "callout": "Ø11",
+      "what": "cable notch through the notch-end wall, centred on the width; centred on the lip end (its height is not dimensioned — the pictorial shows a low arch)",
+      "parameter": "Cable notch dia 11",
+      "model": 11,
+      "drawing": 11,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "42.7",
+      "what": "between the faces of the side-wall ribs, four ribs a side",
+      "parameter": "Rib face spacing 42.7",
+      "model": 42.7,
+      "drawing": 42.7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -21.35,
+        "to": 21.35
+      }
+    },
+    {
+      "callout": "(7)",
+      "what": "rib tips above the lip end (section C-C); the tips are full-round, R0.75",
+      "parameter": "Rib end to open face 7",
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "(3) TYP",
+      "what": "grip groove width — NINE grooves on each long side (side view and top view: 9 x 3 + 8 x 3 = 51 of pattern, centred)",
+      "parameter": "Grip groove width 3 TYP",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -1.5,
+        "to": 1.5
+      }
+    },
+    {
+      "callout": "(3) TYP",
+      "what": "land between grip grooves",
+      "parameter": "Grip groove gap 3 TYP",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 1.5,
+        "to": 4.5
+      }
+    },
+    {
+      "callout": "(11)",
+      "what": "grip groove height above the shoulder, round end R1.5",
+      "parameter": "Grip groove height 11",
+      "model": 11,
+      "drawing": 11,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "(0.2)",
+      "what": "grip groove depth into the drafted side wall (the groove floor leans with the wall)",
+      "parameter": "Grip groove depth 0.2",
+      "model": 0.2,
+      "drawing": 0.2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "(8)",
+      "what": "BOOM logo, letter height (top view) — raised lettering on the top face",
+      "parameter": "Logo height 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -11,
+        "to": -3
+      }
+    },
+    {
+      "callout": "(30)",
+      "what": "BOOM logo length; it starts 62 from the notch end (not dimensioned, read off the top view)",
+      "parameter": "Logo length 30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -42,
+        "to": -12
+      }
+    },
+    {
+      "callout": "(29)",
+      "what": "logo's top edge from the side face on boss B's side (at the shoulder plane)",
+      "parameter": "Logo from side 29",
+      "model": 29,
+      "drawing": 29,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "MIN R0.5 — no sharp edges (standing rule, not on the sheet)",
+      "what": "every edge the sheet does not dimension is rounded at the minimum radius 0.5 — 0.25 where the faces beside the edge are narrow (rib tips, the ends of the lip, the rim at the cable notch). Left sharp because they are smaller than any round: ",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "top-face lines",
+      "what": "two lines along the top face about 10.3 from each side (top view and pictorial). Section A-A shows no step there and nothing dimensions them: read as the edge of a surface finish, not built",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "unclear"
+    }
+  ],
+  "part": {
+    "w": 52,
+    "d": 100,
+    "h": 20,
+    "massG": 26,
+    "name": "Relay enclosure top box",
+    "material": "ABS",
+    "source": "drawing 2A040114B004 title block",
+    "note": "OD 52 x 100 holds at the shoulder (parting) plane; 20 is to the top face, the raised logo stands 0.3 above it. Fin. mass 0.026 kg is the sheet's figure: the sheet's own dimensions (3 mm wall) give 29."
+  }
+}

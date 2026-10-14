@@ -1,0 +1,10 @@
+{
+  "w": 125.7,
+  "d": 290.86,
+  "h": 180.16,
+  "massG": null,
+  "name": "Pivot bracket",
+  "material": "Aluminium 6061 \u2014 mass not recomputed after the shape correction",
+  "source": "drawing dimensions; overall envelope derived \u00b7 corrected and re-validated against the drawing",
+  "note": "Drawing calls out 80, 90, 25, R25, 2x Dia20, 95, 45deg. Mass = model volume x 2.70 g/cc."
+}

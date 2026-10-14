@@ -1,0 +1,10 @@
+{
+  "w": 22,
+  "d": 21.5,
+  "h": 17,
+  "massG": 6.1,
+  "name": "mini crank case",
+  "material": "Aluminium 6061 (assumed)",
+  "source": "drawing title block",
+  "note": "Title Mini Crank Case. 22 x 15 x 17 block + 6.5 rear boss (Y 21.5). Rev #120: flanks cut perpendicular to the 30 deg roof faces, from the eaves tangent into the R2 side grooves. Mass = built volume 22"
+}

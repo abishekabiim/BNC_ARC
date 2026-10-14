@@ -1,0 +1,10 @@
+{
+  "w": 195.42,
+  "d": 60,
+  "h": 69.78,
+  "massG": 1650,
+  "name": "Bent clevis bracket",
+  "material": "Mild steel (assumed)",
+  "source": "drawing",
+  "note": "No title block on the drawing; mass = modelled volume (~210 cm3) x 7.85 g/cm3. D=60 is called out; W and H derive from the 150 plate length plus the 135 deg bend and 60.5 tab. \u00b7 plate shortened 153.728 -> 150 to match the 60+60+30 chain; tab root moved with it"
+}

@@ -1,8 +1,10 @@
-import { DSL_SPEC } from "../dsl-spec";
+import { CQ_SPEC } from "../cadquery-spec";
 import { validateDsl } from "../dsl-validator";
-import { extractCode, type GenerateResult, type LlmProvider } from "./provider";
+import { extractPythonCode, type GenerateResult, type LlmProvider, type ReferenceImage } from "./provider";
 import { sanitizeAiError } from "./ai-error";
-import { clarifyAnthropic, type ClarifyResult } from "./clarify";
+import { isSpecificRequest } from "../cad/generators/dispatch";
+import { matchReferenceImages, findReferenceStepMatch } from "../reference-library";
+import { analyzeReferenceGeometry, formatGeometrySummary } from "../step-geometry-analyzer";
 
 /**
  * Anthropic Claude provider — primary production path.
@@ -44,55 +46,9 @@ function supportsThinking(model: string): boolean {
   return /claude-(3-7|[4-9][\d-]|opus-4|sonnet-4|haiku-4)/.test(model);
 }
 
-// Words that carry no product-identity (articles, verbs, sizes) plus the generic
-// category nouns the fast-path generators trigger on. If a prompt contains tokens
-// OUTSIDE these sets, the user named something SPECIFIC (a brand, model number, or
-// distinctive descriptor) — e.g. "DJI Avata 2 drone", "racing drone", "gaming
-// laptop" — and we should research that exact product instead of returning a canned
-// generic model. A bare "a drone" leaves nothing extra and keeps the safety-net generator.
-const FILLER_WORDS = new Set([
-  "a", "an", "the", "create", "make", "build", "model", "design", "generate", "draw",
-  "render", "give", "me", "please", "want", "need", "some", "simple", "basic", "plain",
-  "standard", "generic", "typical", "normal", "small", "big", "large", "tiny", "of",
-  "for", "with", "and", "to", "my", "this", "that", "just", "like", "kind", "type",
-  "nice", "cool", "new", "cad", "3d", "show", "it", "is", "please", "can", "you",
-  "in", "on", "as", "or", "single", "one",
-]);
-const GENERIC_CATEGORY_WORDS = new Set([
-  "drone", "drones", "quadcopter", "quad", "copter", "quadrotor", "multirotor", "cinewhoop", "fpv", "uav",
-  "laptop", "notebook", "computer",
-  "phone", "smartphone", "mobile", "cellphone",
-  "chair", "seat", "stool",
-  "table", "desk",
-  "bottle", "flask",
-  "car", "automobile", "vehicle",
-  "wrench", "spanner",
-  "mug", "cup", "coffee", "tea", "teacup",
-  "scooter",
-  "mouse",
-]);
-
-/**
- * True when the prompt names a SPECIFIC product (brand/model/distinctive descriptor)
- * rather than a bare category. Used to bypass the canned fast-path generators so the
- * web-research + reference-image pipeline runs for things like "DJI Avata 2 drone".
- */
-function isSpecificRequest(prompt: string): boolean {
-  const tokens = (prompt.toLowerCase().match(/[a-z0-9]+/g) ?? []);
-  const meaningful = tokens.filter(
-    (t) => !FILLER_WORDS.has(t) && !GENERIC_CATEGORY_WORDS.has(t),
-  );
-  return meaningful.length > 0;
-}
-
-// Self-critique is worth its latency only for multi-part / structured objects
-// where "valid but incomplete" is common. Skip it for trivial single primitives.
-function shouldCritique(prompt: string): boolean {
-  const p = prompt.toLowerCase();
-  const complex = /(drone|car|truck|vehicle|scooter|motorcycle|bike|robot|phone|laptop|camera|engine|machine|assembly|chair|table|desk|bottle|appliance|router|speaker|controller|tool|bracket|mount|gear|pump|valve|housing|enclosure|device|printer|fan|turbine|gearbox|chassis|frame)/.test(p);
-  // Also treat any longish descriptive prompt as worth reviewing.
-  return complex || p.split(/\s+/).length >= 6;
-}
+// isSpecificRequest() moved to cad/generators/dispatch.ts so index.ts can gate
+// the deterministic fast-path generators the same way for every LLM provider,
+// not just Anthropic — see that module for the filler/category word lists.
 
 type Role = "user" | "assistant";
 type ContentPart =
@@ -113,17 +69,15 @@ export class AnthropicProvider implements LlmProvider {
     this.model = model;
   }
 
-  clarify(prompt: string): Promise<ClarifyResult> {
-    return clarifyAnthropic(this.apiKey, this.model, prompt);
-  }
-
   /**
    * Pre-generation visual research: asks Claude (with web search) to describe
    * the real-world appearance, dimensions, and structure of the requested object.
    * The description is injected into the generation prompt for accuracy.
-   * Non-fatal — returns "" on any error.
+   * Also returns which web sources the search actually cited, so the caller can
+   * surface "which platform this came from" back to the user instead of the
+   * research being an invisible black box. Non-fatal — returns empty on error.
    */
-  private async visualResearch(prompt: string): Promise<string> {
+  private async visualResearch(prompt: string): Promise<{ description: string; sources: string[] }> {
     try {
       const res = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
@@ -137,10 +91,13 @@ export class AnthropicProvider implements LlmProvider {
           model: this.model,
           max_tokens: 500,
           temperature: 0,
-          tools: [{ type: "web_search_20250305", name: "web_search", max_uses: 1 }],
+          tools: [{ type: "web_search_20250305", name: "web_search", max_uses: 3 }],
           system:
             "You are a research assistant for 3D CAD modeling. " +
-            "Search the web once for accurate real-world information about the requested object. " +
+            "Search the web for accurate real-world information about the requested object — check more than " +
+            "one source when the first result looks thin, generic, or is a marketplace listing rather than an " +
+            "authoritative one (manufacturer site, Wikipedia, a spec sheet) — and prefer the source that best " +
+            "matches the specific object named, not just the general category. " +
             "Describe its shape, proportions, key structural parts, typical dimensions (mm), and colors/materials. " +
             "Be concise. Plain text only — no markdown, no bullet symbols, no headers.",
           messages: [
@@ -156,28 +113,103 @@ export class AnthropicProvider implements LlmProvider {
         }),
       });
 
-      if (!res.ok) return "";
+      if (!res.ok) return { description: "", sources: [] };
 
       const data = (await res.json()) as {
-        content?: Array<{ type: string; text?: string }>;
+        content?: Array<{
+          type: string;
+          text?: string;
+          content?: Array<{ type?: string; url?: string }>;
+        }>;
       };
 
-      return (data.content ?? [])
+      const description = (data.content ?? [])
         .filter((b) => b.type === "text")
         .map((b) => b.text ?? "")
         .join("\n")
         .trim();
+
+      // web_search_tool_result blocks carry the actual pages the search visited
+      // (see https://docs.anthropic.com/en/docs/build-with-claude/tool-use/web-search-tool)
+      // — pull hostnames out so we can tell the user which site(s) actually
+      // informed the dimensions/appearance, not just that "research happened".
+      const sources = Array.from(new Set(
+        (data.content ?? [])
+          .filter((b) => b.type === "web_search_tool_result")
+          .flatMap((b) => b.content ?? [])
+          .map((r) => { try { return r.url ? new URL(r.url).hostname.replace(/^www\./, "") : ""; } catch { return ""; } })
+          .filter(Boolean),
+      )).slice(0, 3);
+
+      return { description, sources };
     } catch {
-      return "";
+      return { description: "", sources: [] };
     }
   }
 
   /**
-   * Analyse an image with Claude vision: identify the object, describe its
-   * 3D structure, parts, and estimated dimensions. Non-fatal — returns "" on error.
+   * Analyse ALL uploaded images (direct uploads and/or rasterized PDF pages) in a
+   * SINGLE Claude vision call: identify the object, cross-reference every image/page,
+   * and produce one consolidated part-by-part breakdown. Non-fatal — returns "" on error.
    */
-  private async visionAnalysis(imageBase64: string, imageMimeType: string, hint: string): Promise<{ description: string; objectName: string }> {
+  private async visionAnalysis(images: import("./provider").UploadedImage[], hint: string): Promise<{ description: string; objectName: string }> {
     try {
+      const labelList = images.map((img, i) => img.label || `image ${i + 1}`).join(", ");
+      const multi = images.length > 1;
+      // Text (the task/rules) FIRST, images LAST — Claude reads what it needs
+      // to look for before seeing the reference, rather than forming an
+      // impression of the image with no task context yet.
+      const analysisPrompt =
+          (hint ? `Context: "${hint}"\n\n` : "") +
+          (multi
+            ? `You are given ${images.length} images, in this order: ${labelList}. They may be multiple photos of ` +
+              "the same object from different angles, and/or pages from a scanned technical drawing/document — use " +
+              "the labels only as hints about source order/grouping, not as ground truth measurements.\n\n" +
+              "You are a CAD geometry expert. Cross-reference ALL images together and produce ONE CONSOLIDATED " +
+              "PART-BY-PART breakdown for 3D modeling, resolving any conflicts between images by preferring the " +
+              "clearest/most-dimensioned view. Do not repeat the same part twice just because it appears in multiple " +
+              "images — merge duplicate observations into a single PART line with the best available data.\n\n"
+            : "You are a CAD geometry expert. Analyze this image and produce a PART-BY-PART breakdown for 3D modeling.\n\n") +
+          "IF this single image is an engineering drawing SHEET laid out with multiple panels — e.g. a front " +
+          "view, a side/section view, a circular view with dimension leaders, AND a 3D isometric render, arranged " +
+          "together on one sheet with a title block — those panels are DIFFERENT VIEWS OF THE SAME SINGLE PART, " +
+          "not separate objects. Cross-reference all panels exactly as you would multiple separate uploaded " +
+          "images (resolve conflicts by preferring the most-dimensioned view) and produce ONE consolidated part " +
+          "list describing that ONE part. NEVER position, duplicate, or union multiple panels' shapes side by " +
+          "side as if they were distinct physical objects — e.g. do not turn a front-view circle and an " +
+          "isometric-render circle of the same wheel into two separate wheel discs.\n\n" +
+          "IF the image is a technical/engineering drawing (dimension lines, section views, hatching, a title " +
+          "block, or callouts like a datasheet) rather than a photo of an assembled object: treat every labeled " +
+          "dimension and callout as a REQUIRED feature. List each distinct feature separately with its exact " +
+          "value from the drawing — through-holes, bores, counterbores/recesses, protruding bosses, bolt-hole " +
+          "patterns (with count and radius from center), fillets, chamfers. Do NOT collapse a dimensioned part " +
+          "into one generic shape — e.g. a wheel with a hub recess, a center mounting boss, an axle bore, and " +
+          "4 bolt holes must produce 5+ PART/FEATURE lines, not just one 'wheel: cylinder' line.\n\n" +
+          "For each visible part or feature, write one line:\n" +
+          "PART <name> | SHAPE <box|cylinder|sphere|revolve> | SIZE <w×d×h mm or h×r mm> | COLOR <#hex> | POSITION <description relative to ground or to the part's own center>\n\n" +
+          "Rules:\n" +
+          "- Start with the largest/most dominant shapes, then list nested/child features (recesses, bosses, holes) that cut or add to them\n" +
+          "- Use box for rectangular/plate-like parts (frame tubes, battery, seat, body panels)\n" +
+          "- Use cylinder for wheels, bosses, bores, headlights, circular elements\n" +
+          "- Estimate real-world mm dimensions carefully — wheelbase, wheel diameter, seat length, etc. — but " +
+          "prefer an exact labeled dimension from the drawing over an estimate whenever one is given\n" +
+          "- Include the dominant accent color as #hex (e.g. frame color, body color)\n" +
+          "- A wheel that is itself the subject of a dimensioned drawing (not a vehicle's peripheral wheel): " +
+          "specify diameter and width for the main disc, PLUS a separate line for every recess, boss, bore, and " +
+          "bolt hole shown in the drawing\n" +
+          "- Frame: if tubular, describe as individual box members forming the outline\n\n" +
+          "After the PART list, add one line:\n" +
+          "OVERALL: wheelbase Xmm, total height Ymm, total width Zmm\n\n" +
+          "Plain text only. No markdown.";
+
+      const content: ContentPart[] = [
+        { type: "text", text: analysisPrompt },
+        ...images.map((img) => ({
+          type: "image" as const,
+          source: { type: "base64" as const, media_type: img.mimeType, data: img.base64 },
+        })),
+      ];
+
       const res = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
         headers: {
@@ -188,34 +220,8 @@ export class AnthropicProvider implements LlmProvider {
         body: JSON.stringify({
           model: this.model,
           max_tokens: 1200,
-          messages: [{
-            role: "user",
-            content: [
-              {
-                type: "image",
-                source: { type: "base64", media_type: imageMimeType, data: imageBase64 },
-              },
-              {
-                type: "text",
-                text:
-                  (hint ? `Context: "${hint}"\n\n` : "") +
-                  "You are a CAD geometry expert. Analyze this image and produce a PART-BY-PART breakdown for 3D modeling.\n\n" +
-                  "For each visible part, write one line:\n" +
-                  "PART <name> | SHAPE <box|cylinder|sphere|revolve> | SIZE <w×d×h mm or h×r mm> | COLOR <#hex> | POSITION <description relative to ground>\n\n" +
-                  "Rules:\n" +
-                  "- Start with the largest/most dominant shapes\n" +
-                  "- Use box for rectangular/plate-like parts (frame tubes, battery, seat, body panels)\n" +
-                  "- Use cylinder for wheels, headlights, circular elements\n" +
-                  "- Estimate real-world mm dimensions carefully — wheelbase, wheel diameter, seat length, etc.\n" +
-                  "- Include the dominant accent color as #hex (e.g. frame color, body color)\n" +
-                  "- Wheels: specify diameter and width\n" +
-                  "- Frame: if tubular, describe as individual box members forming the outline\n\n" +
-                  "After the PART list, add one line:\n" +
-                  "OVERALL: wheelbase Xmm, total height Ymm, total width Zmm\n\n" +
-                  "Plain text only. No markdown.",
-              },
-            ],
-          }],
+          temperature: 0,
+          messages: [{ role: "user", content }],
         }),
       });
       if (!res.ok) return { description: "", objectName: hint };
@@ -234,24 +240,124 @@ export class AnthropicProvider implements LlmProvider {
     }
   }
 
+  /**
+   * Classify the reference photo as a toothed timing/synchronous belt pulley
+   * (vs. a smooth flat pulley, V-belt sheave, or meshing gear) and pull out
+   * its numeric dimensions. Vision-grounded — re-sends the actual image(s)
+   * rather than reasoning from visionAnalysis()'s prose summary, because a
+   * flange is easy for that summary to compress into "a pulley with a rim"
+   * with no diameter of its own, silently losing the one feature this fast
+   * path exists to get right (see buildTimingPulleyParams doc comment: a
+   * missing flangeDiameter renders as no flange at all). The part list is
+   * still passed as supporting context, not as the sole source of truth.
+   * Returns null when this isn't a timing pulley or dimensions can't be
+   * determined, so the caller falls through to normal freehand generation.
+   */
+  private async detectTimingPulley(
+    partList: string,
+    images: import("./provider").UploadedImage[],
+  ): Promise<{
+    outerDiameter: number; width: number; teethCount: number; boreDiameter: number;
+    flangeDiameter?: number; flangeThickness?: number;
+  } | null> {
+    try {
+      const content: ContentPart[] = [
+        {
+          type: "text",
+          text:
+            "You are a CAD metrologist. Look directly at the image(s) — do not rely only on the summary below — " +
+            "and determine whether this object is a TOOTHED TIMING/SYNCHRONOUS BELT PULLEY (a cylinder with " +
+            "evenly-spaced teeth around its circumference for meeting a toothed belt) — NOT a smooth flat pulley, " +
+            "NOT a V-belt/grooved sheave, NOT a gear meshing with another gear.\n\n" +
+            `Supporting part-list summary (may be incomplete, verify against the image):\n${partList}\n\n` +
+            "If it IS a timing pulley, measure it by comparing proportions visible in the image (e.g. \"the flange " +
+            "looks about 1.4x the tooth-tip diameter\", \"the flange thickness looks about half the toothed " +
+            "width\") rather than guessing absolute millimeters out of context, then scale those ratios onto a " +
+            "reasonable real-world size for the object shown.\n\n" +
+            "CRITICAL — flange check: look at BOTH ends of the pulley along its axis. Many timing pulleys have a " +
+            "wider circular flange (a disc that sticks out past the tooth tips, to keep the belt from sliding " +
+            "off) on one or both ends. If ANY flange is visible, you MUST set flangeDiameter/flangeThickness — " +
+            "do not omit or null them just because the summary above didn't call it out separately.\n\n" +
+            "Respond with ONLY a JSON object:\n" +
+            '{"isTimingPulley": boolean, "outerDiameter": number, "width": number, "teethCount": number, ' +
+            '"boreDiameter": number, "flangeDiameter": number|null, "flangeThickness": number|null}\n' +
+            "width = the AXIAL width of the toothed section only (exclude any flange). If a dimension isn't " +
+            "explicitly given, make a reasonable estimate from the image rather than omitting it. " +
+            "flangeDiameter/flangeThickness are null ONLY if you're confident no flange is visible on either end.",
+        },
+        ...images.map((img) => ({
+          type: "image" as const,
+          source: { type: "base64" as const, media_type: img.mimeType, data: img.base64 },
+        })),
+      ];
+
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-api-key": this.apiKey,
+          "anthropic-version": "2023-06-01",
+        },
+        body: JSON.stringify({
+          model: this.model,
+          max_tokens: 400,
+          temperature: 0,
+          messages: [{ role: "user", content }],
+        }),
+      });
+      if (!res.ok) return null;
+      const data = (await res.json()) as { content?: Array<{ type: string; text?: string }> };
+      const text = (data.content ?? []).filter((b) => b.type === "text").map((b) => b.text ?? "").join("").trim();
+      const jsonMatch = text.match(/\{[\s\S]*\}/);
+      if (!jsonMatch) return null;
+      const parsed = JSON.parse(jsonMatch[0]) as {
+        isTimingPulley?: boolean; outerDiameter?: number; width?: number; teethCount?: number;
+        boreDiameter?: number; flangeDiameter?: number | null; flangeThickness?: number | null;
+      };
+      if (!parsed.isTimingPulley || !parsed.outerDiameter || !parsed.width || !parsed.teethCount || !parsed.boreDiameter) {
+        return null;
+      }
+      return {
+        outerDiameter: parsed.outerDiameter,
+        width: parsed.width,
+        teethCount: parsed.teethCount,
+        boreDiameter: parsed.boreDiameter,
+        flangeDiameter: parsed.flangeDiameter ?? undefined,
+        flangeThickness: parsed.flangeThickness ?? undefined,
+      };
+    } catch {
+      return null;
+    }
+  }
+
   async generate(
     prompt: string,
     onProgress?: (msg: string) => void,
-    imageBase64?: string,
-    imageMimeType?: string,
+    images?: import("./provider").UploadedImage[],
     referenceImages?: import("./provider").ReferenceImage[],
     skipGenerators?: boolean,
+    cadContext?: string,
+    isRepairCall?: boolean,
   ): Promise<GenerateResult> {
-    const hasImage = !!(imageBase64 && imageMimeType);
-    const hasRefs = (referenceImages?.length ?? 0) > 0;
+    const hasImages = (images?.length ?? 0) > 0;
+    // Mutable — the image branch below appends local assets/references/ matches
+    // once the object is identified from the photo (see "local reference-folder
+    // check" below). Text-only prompts already get folder matches from index.ts
+    // via the `referenceImages` param itself, keyed on the typed prompt text.
+    let allRefImages: ReferenceImage[] = referenceImages ? [...referenceImages] : [];
     let textContent = `Create a 3D model: ${prompt}`;
     let searchSubject = prompt;
+    // Populated by the local assets/references/ match (image branch) and by
+    // visualResearch()'s cited web sources — surfaced in the final result so
+    // the caller can tell the user what actually informed this generation.
+    let localMatchNote = "";
+    const webSources: string[] = [];
 
-    // Step 0: Vision analysis — extract structured part list from image
+    // Step 0: Vision analysis — extract one consolidated part list from all images/pages
     let visionPartList = "";
-    if (hasImage) {
-      onProgress?.("Analyzing image…");
-      const { description, objectName } = await this.visionAnalysis(imageBase64!, imageMimeType!, prompt);
+    if (hasImages) {
+      onProgress?.(images!.length > 1 ? `Analyzing ${images!.length} images…` : "Analyzing image…");
+      const { description, objectName } = await this.visionAnalysis(images!, prompt);
       if (description) {
         visionPartList = description;
         searchSubject = objectName || prompt;
@@ -262,41 +368,41 @@ export class AnthropicProvider implements LlmProvider {
     // These fire ONLY for a bare, generic, text-only request ("a drone", "a chair").
     // Skipped when:
     //   • skipGenerators — modify requests embed the old DSL (keywords would re-trigger)
-    //   • hasImage — the user uploaded a specific reference to model, not a canned one
+    //   • hasImages — the user uploaded specific reference(s) to model, not a canned one
     //   • isSpecificRequest — a brand/model/descriptor ("DJI Avata 2 drone", "racing
     //     drone", "gaming laptop") must be web-researched, not replaced by a generic model
     const combinedText = `${prompt} ${searchSubject}`;
-    const useGenerators = !skipGenerators && !hasImage && !isSpecificRequest(prompt);
+    const useGenerators = !skipGenerators && !hasImages && !isSpecificRequest(prompt);
     if (useGenerators) {
-    const { isBNCChallenger, generateBNCChallengerDsl } = await import("../cad/generators/bnc-challenger-generator");
+    const { isBNCChallenger, generateBNCChallengerDsl } = await import("../cad/generators/bnc-challenger-generator.js");
     if (isBNCChallenger(combinedText)) {
       onProgress?.("Generating BNC Challenger…");
       const dsl = generateBNCChallengerDsl();
       if (validateDsl(dsl).ok) {
-        return { code: dsl, model: this.model, provider: "anthropic", attempts: 0 };
+        return { code: dsl, model: this.model, provider: "anthropic", attempts: 0, codeLanguage: "dsl" };
       }
     }
 
     // Fast path: deterministic quadcopter — the LLM mismodels drones (giant
     // disc props, hollow empty shell), so a correctly-proportioned procedural
     // model with real internals is a strict improvement.
-    const { isDrone, generateDroneDsl } = await import("../cad/generators/drone-generator");
+    const { isDrone, generateDroneDsl } = await import("../cad/generators/drone-generator.js");
     if (isDrone(combinedText)) {
       onProgress?.("Generating drone…");
       const dsl = generateDroneDsl();
       if (validateDsl(dsl).ok) {
-        return { code: dsl, provider: "generator", model: "procedural-drone", attempts: 0 };
+        return { code: dsl, provider: "generator", model: "procedural-drone", attempts: 0, codeLanguage: "dsl" };
       }
     }
 
     // Fast path: deterministic laptop — the LLM models the keyboard as a flat
     // black rectangle with no keys. The procedural model has a real key grid.
-    const { isLaptop, generateLaptopDsl } = await import("../cad/generators/laptop-generator");
+    const { isLaptop, generateLaptopDsl } = await import("../cad/generators/laptop-generator.js");
     if (isLaptop(combinedText)) {
       onProgress?.("Generating laptop…");
       const dsl = generateLaptopDsl();
       if (validateDsl(dsl).ok) {
-        return { code: dsl, provider: "generator", model: "procedural-laptop", attempts: 0 };
+        return { code: dsl, provider: "generator", model: "procedural-laptop", attempts: 0, codeLanguage: "dsl" };
       }
     }
 
@@ -309,38 +415,38 @@ export class AnthropicProvider implements LlmProvider {
       model: string;
     }> = [
       {
-        detect: (await import("../cad/generators/phone-generator")).isPhone,
-        gen: (await import("../cad/generators/phone-generator")).generatePhoneDsl,
+        detect: (await import("../cad/generators/phone-generator.js")).isPhone,
+        gen: (await import("../cad/generators/phone-generator.js")).generatePhoneDsl,
         label: "phone", model: "procedural-phone",
       },
       {
-        detect: (await import("../cad/generators/chair-generator")).isChair,
-        gen: (await import("../cad/generators/chair-generator")).generateChairDsl,
+        detect: (await import("../cad/generators/chair-generator.js")).isChair,
+        gen: (await import("../cad/generators/chair-generator.js")).generateChairDsl,
         label: "chair", model: "procedural-chair",
       },
       {
-        detect: (await import("../cad/generators/table-generator")).isTable,
-        gen: (await import("../cad/generators/table-generator")).generateTableDsl,
+        detect: (await import("../cad/generators/table-generator.js")).isTable,
+        gen: (await import("../cad/generators/table-generator.js")).generateTableDsl,
         label: "table", model: "procedural-table",
       },
       {
-        detect: (await import("../cad/generators/bottle-generator")).isBottle,
-        gen: (await import("../cad/generators/bottle-generator")).generateBottleDsl,
+        detect: (await import("../cad/generators/bottle-generator.js")).isBottle,
+        gen: (await import("../cad/generators/bottle-generator.js")).generateBottleDsl,
         label: "bottle", model: "procedural-bottle",
       },
       {
-        detect: (await import("../cad/generators/car-generator")).isCar,
-        gen: (await import("../cad/generators/car-generator")).generateCarDsl,
+        detect: (await import("../cad/generators/car-generator.js")).isCar,
+        gen: (await import("../cad/generators/car-generator.js")).generateCarDsl,
         label: "car", model: "procedural-car",
       },
       {
-        detect: (await import("../cad/generators/wrench-generator")).isWrench,
-        gen: (await import("../cad/generators/wrench-generator")).generateWrenchDsl,
+        detect: (await import("../cad/generators/wrench-generator.js")).isWrench,
+        gen: (await import("../cad/generators/wrench-generator.js")).generateWrenchDsl,
         label: "wrench", model: "procedural-wrench",
       },
       {
-        detect: (await import("../cad/generators/mug-generator")).isMug,
-        gen: (await import("../cad/generators/mug-generator")).generateMugDsl,
+        detect: (await import("../cad/generators/mug-generator.js")).isMug,
+        gen: (await import("../cad/generators/mug-generator.js")).generateMugDsl,
         label: "mug", model: "procedural-mug",
       },
     ];
@@ -349,7 +455,7 @@ export class AnthropicProvider implements LlmProvider {
         onProgress?.(`Generating ${label}…`);
         const dsl = gen();
         if (validateDsl(dsl).ok) {
-          return { code: dsl, provider: "generator", model, attempts: 0 };
+          return { code: dsl, provider: "generator", model, attempts: 0, codeLanguage: "dsl" };
         }
       }
     }
@@ -360,34 +466,35 @@ export class AnthropicProvider implements LlmProvider {
     // Image mode: only visual research is needed (no decompose).
     onProgress?.("Researching reference…");
 
-    if (!hasImage) {
+    if (!hasImages) {
       let visualRef = "";
       try {
-        const { decompose: decomposeFn, buildGenerationPrompt } = await import("../cad/decomposition");
+        const { decompose: decomposeFn, buildGenerationPrompt } = await import("../cad/decomposition/index.js");
 
         // Kick off both concurrently
-        const [ref, manifest] = await Promise.all([
+        const [research, manifest] = await Promise.all([
           this.visualResearch(searchSubject),
           decomposeFn(prompt).catch(() => null),
         ]);
-        visualRef = ref;
+        visualRef = research.description;
+        webSources.push(...research.sources);
 
         onProgress?.("Thinking…");
 
         if (manifest?.generatorRequired && manifest.objectType === "gear") {
-          const { extractGearParams, generateGearDsl } = await import("../cad/generators/gear-generator");
+          const { extractGearParams, generateGearDsl } = await import("../cad/generators/gear-generator.js");
           const dsl = generateGearDsl(extractGearParams(manifest, prompt));
-          if (validateDsl(dsl).ok) return { code: dsl, provider: "generator", model: "procedural-gear", attempts: 0 };
+          if (validateDsl(dsl).ok) return { code: dsl, provider: "generator", model: "procedural-gear", attempts: 0, codeLanguage: "dsl" };
         }
         if (manifest?.generatorRequired && manifest.objectType === "bearing") {
-          const { extractBearingParams, generateBearingDsl } = await import("../cad/generators/bearing-generator");
+          const { extractBearingParams, generateBearingDsl } = await import("../cad/generators/bearing-generator.js");
           const dsl = generateBearingDsl(extractBearingParams(manifest, prompt));
-          if (validateDsl(dsl).ok) return { code: dsl, provider: "generator", model: "procedural-bearing", attempts: 0 };
+          if (validateDsl(dsl).ok) return { code: dsl, provider: "generator", model: "procedural-bearing", attempts: 0, codeLanguage: "dsl" };
         }
         if (manifest?.generatorRequired && manifest.objectType === "pulley") {
-          const { extractPulleyParams, generatePulleyDsl } = await import("../cad/generators/pulley-generator");
+          const { extractPulleyParams, generatePulleyDsl } = await import("../cad/generators/pulley-generator.js");
           const dsl = generatePulleyDsl(extractPulleyParams(manifest, prompt));
-          if (validateDsl(dsl).ok) return { code: dsl, provider: "generator", model: "procedural-pulley", attempts: 0 };
+          if (validateDsl(dsl).ok) return { code: dsl, provider: "generator", model: "procedural-pulley", attempts: 0, codeLanguage: "dsl" };
         }
 
         textContent = buildGenerationPrompt(prompt, manifest);
@@ -401,8 +508,58 @@ export class AnthropicProvider implements LlmProvider {
           "\n--- End Reference ---\n\nUse the above reference to ensure accurate proportions, part colors, and structural details.";
       }
     } else {
+      // Local reference-folder check — same assets/references/ folder-first
+      // grounding already used for text prompts (see reference-library.ts),
+      // now keyed on the vision-identified object name (searchSubject) rather
+      // than the raw instruction text, which never names the object for image
+      // uploads. Runs first; visualResearch() below (Claude's own web search)
+      // is the "online" fallback and still runs regardless as a supplement —
+      // it's cheap and having both a real curated reference AND fresh web
+      // context never hurts.
+      const localRefImages = await matchReferenceImages(searchSubject);
+      if (localRefImages.length > 0) {
+        onProgress?.(`Found local reference: ${localRefImages[0]!.category}`);
+        localMatchNote = `local reference: ${localRefImages[0]!.category}`;
+        allRefImages = [...allRefImages, ...localRefImages];
+      }
+      const localStepMatch = await findReferenceStepMatch(searchSubject);
+      if (localStepMatch) {
+        const geom = await analyzeReferenceGeometry(localStepMatch.filePath);
+        if (geom) {
+          const geomText = formatGeometrySummary(localStepMatch.category, geom);
+          cadContext = cadContext ? `${cadContext}\n\n${geomText}` : geomText;
+        }
+      }
+
+      // Deterministic fast-path: a toothed timing-belt pulley is common enough,
+      // and freehand LLM CadQuery unreliable enough for it (teeth collapsing to
+      // rods, duplicated flanges across repeat attempts on the identical photo
+      // — see pulley-generator.ts's generateTimingPulleyDsl doc comment), that
+      // it's worth checking for before falling through to freehand generation.
+      // Restricted to a SINGLE reference image: the Image Generate tab's
+      // "verify and correct" flow sends 7 images (1 real photo + 6 rendered
+      // views of the model already built from it) — re-running this fast path
+      // there just re-extracts fresh (still approximate) dimensions from a
+      // more confusing mixed-image set and regenerates from scratch, silently
+      // discarding whatever the previous attempt got right instead of
+      // actually comparing and correcting it. Multi-image requests fall
+      // through to real LLM reasoning below, which can actually look at the
+      // reference vs. the renders and fix specific mismatches.
+      if (visionPartList && images?.length === 1) {
+        const timingParams = await this.detectTimingPulley(visionPartList, images!);
+        if (timingParams) {
+          onProgress?.("Generating timing pulley…");
+          const { buildTimingPulleyParams, generatePulleyDsl } = await import("../cad/generators/pulley-generator.js");
+          const dsl = generatePulleyDsl(buildTimingPulleyParams(timingParams));
+          if (validateDsl(dsl).ok) {
+            return { code: dsl, provider: "generator", model: "procedural-timing-pulley", attempts: 0, codeLanguage: "dsl" };
+          }
+        }
+      }
       // Image-based generation: visual research only (decompose not used for image prompts)
-      const visualRef = await this.visualResearch(searchSubject);
+      const research = await this.visualResearch(searchSubject);
+      const visualRef = research.description;
+      webSources.push(...research.sources);
       onProgress?.("Thinking…");
       textContent =
         `Create a 3D CAD model: ${prompt || searchSubject}\n\n` +
@@ -413,37 +570,166 @@ export class AnthropicProvider implements LlmProvider {
           ? `--- Real-World Dimensions (web research) ---\n${visualRef}\n--- End Dimensions ---\n\n`
           : "") +
         `STRICT GENERATION RULES (image-based):\n` +
-        `1. You can SEE the reference image — match it exactly.\n` +
-        `2. Generate every visible part: both wheels, frame, body/battery, seat, headlight, handlebar, forks, mirrors.\n` +
-        `3. Use the SIZE and COLOR values from the part list above.\n` +
-        `4. WHEELS: cylinder(width, radius) then rotateX(wheel, 90) — wheel center Z = radius.\n` +
-        `5. FRAME RULE — THIS IS CRITICAL:\n` +
-        `   The frame is a SINGLE rectangular loop in the side plane (XZ plane).\n` +
-        `   ALL frame box members are centered at Y=0.\n` +
-        `   DO NOT create frameBotL/frameBotR or any left/right frame pairs.\n` +
-        `   Correct: frameBot = box(1000,38,38); frameBot = translate(frameBot,0,0,110)\n` +
-        `   Wrong:   frameBotL = box(900,40,40); frameBotL = translate(frameBotL,0,155,150)\n` +
-        `   Horizontal rails: box(LENGTH, 38, 38) — length along X, depth only 38mm\n` +
-        `   Vertical posts:   box(38, 38, HEIGHT) — height along Z, depth only 38mm\n` +
-        `6. BATTERY/BODY: ONE box(750, 140, 460) at Y=0 filling the frame interior — this is the dominant dark mass.\n` +
-        `7. Frame members must REACH the wheels: if wheel is at X=550, the frame bottom rail must span to at least X=±480.\n` +
-        `8. Side view silhouette check: rectangular blue frame outline + dark body inside + round headlight at front + seat on top.\n` +
-        `9. color() every major part with the exact #hex from the part list.`;
+        `1. You can see the reference image(s) — match them exactly using CadQuery Python, using the most ` +
+        `detailed/clearest view for parts that appear in more than one image. If a single image is a drawing ` +
+        `SHEET with multiple panels (front view, section view, isometric render, etc.), those panels are ` +
+        `different views of ONE part — model exactly ONE object reconciling all panels, never one object per panel.\n` +
+        (allRefImages.length > 0
+          ? `1b. The FIRST image(s) above (labelled "uploaded photo") are what the user actually wants modeled — ` +
+            `they are the target. Any images AFTER a "supplementary library reference" marker are just example ` +
+            `photos of the same general category, included only to help you judge realistic proportions/details. ` +
+            `Do NOT model the supplementary reference images instead of, or blended with, the uploaded photo — ` +
+            `build the object the user actually uploaded, using the supplementary images only as a sanity check ` +
+            `on scale and typical construction.\n`
+          : "") +
+        `2. Reproduce EVERY line from the part list above as its own feature — every recess as a .cut(), every ` +
+        `boss/protrusion as a .union() or extrude from an offset workplane, every bolt-hole pattern as a loop of ` +
+        `.cut() operations at the given count/radius/angle. Never collapse several listed features into one ` +
+        `primitive shape — if the part list has 5 lines, your code must have 5 corresponding operations.\n` +
+        `3. Use the SIZE and dimension values from the part list above exactly — they were read directly off the ` +
+        `drawing/image. Use CadQuery for realistic curved shapes.\n` +
+        `4. IF this is a WHEELED VEHICLE, first decide which construction below actually matches what's visible ` +
+        `— an open tube frame you can see through, or a solid sheet-metal shell — and follow ONLY that one. ` +
+        `Using the wrong one is the single most common failure mode (a car rendered as a plain box).\n` +
+        `   4a. OPEN-FRAME (bicycle, motorcycle, drone, scooter — a visible tube/strut frame with a separate ` +
+        `seat/battery/body sitting on/in it):\n` +
+        `       - Generate every visible part: both wheels, frame, body/battery, seat, headlight, handlebar, forks, mirrors.\n` +
+        `       - WHEELS: NEVER a plain flat cylinder disc — a real wheel has a hub, spokes, a rim, and a tire, all ` +
+        `visible as distinct radial structure, not a solid disc. Build it as tire (torus: circle revolve 360° at ` +
+        `radius-from-axis = rim radius) + rim (thin ring: two concentric circles extruded, larger cut smaller) + ` +
+        `hub (small cylinder at the axle) + spokes (a circular pattern of thin cylinders/bars from hub to rim, ` +
+        `6-32 of them depending on how many are visible) — union them all into one wheel, then rotate/translate ` +
+        `into place. A drone's wheel-less rotors are the only exception to "every wheel needs spokes".\n` +
+        `       - FRAME: for a BICYCLE specifically, first check whether the reference shows a rigid diamond ` +
+        `frame (chainstay/seatstay welded straight to the frame, no visible pivot) or a FULL-SUSPENSION frame ` +
+        `(a visible pivot bolt/linkage where the rear triangle meets the front triangle, plus a rear shock ` +
+        `absorber tube running diagonally between them). For full-suspension: build the FRONT triangle (head ` +
+        `tube, top tube, down tube, seat tube) as one union, the REAR triangle (chainstay + seatstay) as a ` +
+        `SEPARATE union, and connect them with a short pivot cylinder AND a visible shock tube — do not weld ` +
+        `the rear triangle directly onto the seat tube as if it were a rigid hardtail when the photo shows a ` +
+        `shock and linkage. For other open-frame vehicles: individual tubes (thin boxes or cylinders) forming ` +
+        `a structural loop in XZ plane, centered at Y=0, no left/right pairs — frame is a 2D loop extruded along Y.\n` +
+        `       - BODY: one solid box/lofted body at Y=0 filling the frame interior (motorcycle/scooter/drone only — a bicycle has no body panel).\n` +
+        `       - Frame members must REACH the wheels: if wheel is at X=550, the frame bottom rail must span to at least X=±480.\n` +
+        `       - Side view silhouette check for a bicycle: two full wheels each showing visible spokes, a ` +
+        `triangulated frame (not a flat rectangle), a fork connecting the front wheel to the head tube, a ` +
+        `saddle, and handlebars — every one of those five must be independently identifiable in the render, ` +
+        `not merged into an abstract stick figure.\n` +
+        `   4b. UNIBODY (car, SUV, van, truck, bus — a continuous painted shell, NO external tube frame visible):\n` +
+        `       - NEVER build the body as a plain box, or a box with only edge fillets/chamfers — a real car body ` +
+        `has continuously curved surfaces (sloped hood, raked windshield, tapering roofline, flared rear haunches) ` +
+        `that one extruded rectangle cannot represent no matter how it's filleted. If your code's tallest, ` +
+        `widest shape is a single box/extrude for the whole body, you have built the wrong thing — restart the body.\n` +
+        `       - Build the body as a LOFT through 4-6 cross-section profiles along the vehicle's length (front ` +
+        `bumper, front wheel/A-pillar, windshield base, roof peak, rear wheel/C-pillar, rear bumper), each a ` +
+        `closed rounded-rectangle wire sized from the reference image's silhouette at that station:\n` +
+        "```python\n" +
+        "stations = [(x0, w0, h0), (x1, w1, h1), (x2, w2, h2), (x3, w3, h3), (x4, w4, h4)]  # front to rear\n" +
+        "body = cq.Workplane(\"YZ\")\n" +
+        "loft_wires = []\n" +
+        "for x, w, h in stations:\n" +
+        "    loft_wires.append(cq.Workplane(\"YZ\", origin=(x, 0, h / 2)).rect(w, h).val())\n" +
+        "body = cq.Workplane(\"XY\").add(loft_wires).toPending().loft(ruled=False)\n" +
+        "```\n" +
+        "       (adjust to however your CadQuery version's loft API takes multiple wires — the point is a SINGLE " +
+        "smooth shell through several stations, not a box).\n" +
+        `       - GREENHOUSE (windshield + side windows + roof): cut a second, smaller loft (the cabin volume, ` +
+        `tapered inward above the beltline) out of the TOP of the body. Windows are a boolean .cut() that removes ` +
+        `material down to the glass plane — never leave them as flat uncut 2D sketch lines/rectangles drawn on ` +
+        `the surface; that reads as scratches, not glazing.\n` +
+        `       - WHEEL ARCHES: BEFORE placing each wheel, .cut() a partial cylinder (radius = wheel radius + ` +
+        `30-50mm clearance) into the lower body at that wheel's position, so the body has a visible curved recess ` +
+        `— a flat-sided body with wheels merely touching its bottom face is wrong.\n` +
+        `       - WHEELS: a tire cylinder plus a smaller inset rim cylinder (different color), one at each of the ` +
+        `4 corners, positioned to sit inside the wheel-arch cuts above.\n` +
+        `       - FRONT/REAR DETAIL: grille, headlights, taillights and bumper are distinct smaller shapes ` +
+        `cut/unioned onto the front and rear faces — do not fold them into the main body silhouette or skip them.\n` +
+        `       - Side view silhouette check: a continuously curved outline (not a rectangle), a greenhouse that ` +
+        `narrows above the beltline, and visible wheel-arch cutouts at all 4 corners.\n` +
+        `5. IF this is a single mechanical part or engineering drawing (not a vehicle assembly): build the main ` +
+        `body first, then apply every recess/bore/boss/hole feature from the part list on top of it in the order ` +
+        `they'd be machined — do not stop after the outer silhouette.\n` +
+        `   - PREFER placing a recess and a protruding boss/hub on OPPOSITE faces of the part (recess cut from ` +
+        `one face, boss extruded from the other) when the drawing shows them on a shaft/hub-style part — this ` +
+        `makes them geometrically independent so neither can accidentally hide inside the other.\n` +
+        `   - If a boss/protrusion MUST sit inside a recess on the same face (drawing clearly shows this), it is ` +
+        `only visible when its extrude height, measured from the recess floor, is GREATER than the recess depth ` +
+        `— i.e. (boss extrude height) > (recess depth), so the boss top clears the recess opening. Before ` +
+        `finalizing, check this arithmetic explicitly; if the drawing's numbers don't clear it, the boss is ` +
+        `meant to protrude further than the recess is deep — re-read the section view rather than guessing.\n` +
+        `6. IF this is a gear, pulley, sprocket, or timing-belt wheel with teeth around its circumference: ` +
+        `build the teeth as an explicit circular pattern of individual tooth shapes — NEVER approximate teeth ` +
+        `as a ring of thin rods, dots, or holes with visible gaps of bare cylinder between them (that reads as ` +
+        `a bobbin/birdcage, not a toothed wheel — a real timing/gear tooth ring has almost no flat cylinder ` +
+        `showing between teeth). Use this pattern:\n` +
+        "```python\n" +
+        "base = cq.Workplane(\"XY\").circle(pitch_radius).extrude(width)\n" +
+        "# CRITICAL: tooth_width must be wide enough that adjacent teeth's bases touch/overlap — a tooth\n" +
+        "# narrower than this leaves a visible gap of bare `base` cylinder between every tooth. Compute the\n" +
+        "# minimum here rather than guessing a width; only go WIDER than this if the part list explicitly\n" +
+        "# gives a larger tooth width.\n" +
+        "min_tooth_width = 2 * pitch_radius * math.tan(math.pi / num_teeth) * 1.15  # 15% overlap margin\n" +
+        "tooth_width = max(tooth_width, min_tooth_width)\n" +
+        "tooth = (cq.Workplane(\"XY\").rect(tooth_width, tooth_height).extrude(width)\n" +
+        "         .translate((pitch_radius + tooth_height / 2, 0, 0)))\n" +
+        "for i in range(num_teeth):\n" +
+        "    base = base.union(tooth.rotate((0, 0, 0), (0, 0, 1), i * 360 / num_teeth))\n" +
+        "```\n" +
+        `   Take num_teeth from an explicit count in the part list if given; otherwise pick a count (commonly ` +
+        `16-30 for small timing pulleys) that matches the described tooth spacing. The min_tooth_width line ` +
+        `above is not optional — skipping it is exactly what produces the wrong "rods on a drum" look. The ` +
+        `smooth (non-toothed) flange section, if any, is a separate plain cylinder unioned on — do not put ` +
+        `teeth across the whole width if the part list says only part of it is toothed.\n` +
+        `7. color() every major part with the exact #hex from the part list.\n` +
+        `8. IF this is a glass-front cabinet/appliance (vending machine, refrigerator, ATM, arcade cabinet, ` +
+        `display kiosk, showcase) with a large transparent window: the transparent/glazing part is a THIN PANEL ` +
+        `(2-5mm thick) inset INSIDE the window opening on the front face only — its width and height must be ` +
+        `STRICTLY SMALLER than the main cabinet's outer width and height (a real margin of cabinet frame must ` +
+        `remain visible on all 4 sides of the glazing, not flush with the cabinet edges). NEVER make the glazing ` +
+        `the same width/height/depth as the outer cabinet shell, and never let it span the cabinet's full depth — ` +
+        `that produces a see-through box with no solid body, which is wrong. Model the solid cabinet body FIRST ` +
+        `(with real wall thickness), THEN cut the window opening into its front face, THEN add the glazing panel ` +
+        `sized to just that opening. Behind the glazing, add the visible interior: shelves/rows as thin horizontal ` +
+        `plates and product mockups as small boxes/cylinders in a grid — an empty cabinet behind glass is wrong ` +
+        `for any product-display machine. Coin/card slots, keypad, and dispenser tray are small shapes protruding ` +
+        `from or recessed into the lower cabinet face, not floating separately from the body.`;
     }
 
-    // Build first user message — embed user image + reference images for visual context
+    // Append STEP/STL reference geometry context when available — gives the AI
+    // verified component names and proportions from real downloaded CAD files.
+    if (cadContext) {
+      textContent +=
+        "\n\n--- CAD Reference Geometry (STEP/STL) ---\n" + cadContext +
+        "\n--- End CAD Reference ---\n" +
+        "Match these component names, part counts, and approximate proportions in your CadQuery output.";
+    }
+
+    // Build first user message — embed user images + reference images for visual context
     let firstContent: string | ContentPart[];
-    if (hasImage || hasRefs) {
-      const parts: ContentPart[] = [];
-      if (hasImage) {
-        parts.push({ type: "image", source: { type: "base64", media_type: imageMimeType!, data: imageBase64! } });
+    if (hasImages || allRefImages.length > 0) {
+      // Text (the instructions/part-list/rules) FIRST, images LAST — Claude
+      // reads what it needs to do before looking at the reference, rather
+      // than forming an impression of the image with no task context yet.
+      const parts: ContentPart[] = [{ type: "text", text: textContent }];
+      if (hasImages) {
+        parts.push({ type: "text", text: "uploaded photo(s) — the object to model:" });
+        for (const img of images!) {
+          parts.push({ type: "image", source: { type: "base64", media_type: img.mimeType, data: img.base64 } });
+        }
       }
-      if (hasRefs && referenceImages) {
-        for (const ref of referenceImages) {
+      if (allRefImages.length > 0) {
+        parts.push({
+          type: "text",
+          text: hasImages
+            // See rule 1b above — these must read as "for scale/detail sanity-check
+            // only", never as additional target objects to model or blend in.
+            ? "supplementary library reference — same general category, for proportion/detail guidance ONLY, not the object to model:"
+            : "reference image(s) for this category:",
+        });
+        for (const ref of allRefImages) {
           parts.push({ type: "image", source: { type: "base64", media_type: ref.mimeType, data: ref.base64 } });
         }
       }
-      parts.push({ type: "text", text: textContent });
       firstContent = parts;
     } else {
       firstContent = textContent;
@@ -455,8 +741,29 @@ export class AnthropicProvider implements LlmProvider {
 
     let lastError = "";
     let lastCode = "";
-    let critiqued = false;
-    const wantsCritique = shouldCritique(prompt) && !skipGenerators;
+    let critiqueCount = 0;
+    // Every real generation gets reviewed now, text or image — text prompts no
+    // longer have a reliable canned-generator fallback to lean on (see
+    // ALWAYS_RESEARCH_TEXT_PROMPTS in index.ts: even a plain "coffee mug" now
+    // goes through freehand LLM generation), so the same fidelity check images
+    // always got is just as needed for a 2-word text prompt. shouldCritique()'s
+    // keyword list is deliberately NOT consulted anymore — it missed "mug"/
+    // "cup"/"wrench"/"bearing"/"pulley" entirely, which is exactly how a mug
+    // with a handle floating off in a disconnected spiral shipped uncaught.
+    // Repair calls opt out via the dedicated isRepairCall flag (reviewing
+    // "does this look like a mug" makes no sense for "does this fix compile").
+    const wantsCritique = !isRepairCall;
+    // Images get more critique rounds than text: geometric-fidelity defects (an
+    // oversized glazing panel, a mispositioned boss) only surface once the model
+    // is checked against the reference, so a single pass under-corrects them.
+    const maxCritiques = hasImages ? 3 : 1;
+
+    // What actually informed this generation — shown back to the user so
+    // "research happened" isn't an invisible black box.
+    const sourceNote = [
+      localMatchNote,
+      webSources.length > 0 ? `web research: ${webSources.join(", ")}` : "",
+    ].filter(Boolean).join(" · ") || undefined;
 
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
       if (attempt === 1) {
@@ -466,17 +773,15 @@ export class AnthropicProvider implements LlmProvider {
       }
 
       const raw = await this.callApi(messages);
-      lastCode = extractCode(raw);
+      lastCode = extractPythonCode(raw);
 
-      const validation = validateDsl(lastCode);
-
-      if (validation.ok) {
-        // Self-critique pass (once): catch valid-but-incomplete output —
-        // hollow shells with no internals, missing wheels/parts, bad proportions.
-        if (wantsCritique && !critiqued && attempt < MAX_ATTEMPTS) {
-          critiqued = true;
+      if (lastCode) {
+        // Self-critique pass: catch incomplete output. For image uploads, checked
+        // against the extracted part list so missing features are caught by name.
+        if (wantsCritique && critiqueCount < maxCritiques && attempt < MAX_ATTEMPTS) {
+          critiqueCount++;
           onProgress?.("Reviewing quality…");
-          const verdict = await this.critiqueDsl(lastCode, prompt);
+          const verdict = await this.critiqueCq(lastCode, prompt, hasImages ? visionPartList : undefined);
           if (verdict.needsWork && verdict.issues) {
             console.log(`[generate] "${prompt.slice(0, 60)}" — critique requested rework: ${verdict.issues}`);
             messages.push({ role: "assistant", content: raw });
@@ -484,12 +789,12 @@ export class AnthropicProvider implements LlmProvider {
               role: "user",
               content:
                 `A quality review of your model found these issues:\n${verdict.issues}\n\n` +
-                `Regenerate the COMPLETE improved DSL that fixes every issue above. ` +
+                `Regenerate the COMPLETE improved CadQuery code that fixes every issue. ` +
                 `Keep all the parts that were already correct. Add any missing parts. ` +
-                `Ensure realistic proportions and that every distinct part is wrapped in color(). ` +
-                `Return ONLY the corrected DSL code, nothing else.`,
+                `Make shapes realistic with fillets and proper geometry. ` +
+                `Return ONLY the corrected Python code, nothing else.`,
             });
-            continue; // re-run with the critique feedback
+            continue;
           }
         }
         if (attempt > 1) {
@@ -500,88 +805,97 @@ export class AnthropicProvider implements LlmProvider {
           model: this.model,
           provider: "anthropic",
           attempts: attempt,
+          codeLanguage: "python",
+          sourceNote,
         };
       }
 
-      lastError = validation.error!;
-
-      // Per-attempt diagnostics: the exact rule that failed + a code preview.
-      // Without this, a part that fails all attempts leaves no trace of WHAT
-      // the model generated or WHY it was rejected.
-      console.warn(
-        `[generate] "${prompt.slice(0, 60)}" — attempt ${attempt}/${MAX_ATTEMPTS} rejected: ${lastError}\n` +
-        `--- rejected code ---\n${lastCode.slice(0, 600)}\n---------------------`,
-      );
+      lastError = "No valid CadQuery Python code found in response";
 
       if (attempt < MAX_ATTEMPTS) {
-        const repairHint =
-          lastError.includes("Union failed")
-            ? "Fix: replace any rotateX/Y/Z(cylinder(...)) used in union with an equivalent box(); " +
-              "ensure both shapes overlap by at least 10mm.\n\n"
-            : lastError.includes("Subtract failed")
-              ? "Fix: make the cutting tool at least 4mm taller than the feature it cuts; " +
-                "tool height must not equal target height.\n\n"
-              : lastError.includes("Fillet failed")
-                ? "Fix: reduce the fillet radius — it must not exceed half the thinnest wall thickness.\n\n"
-                : "";
         messages.push({ role: "assistant", content: raw });
         messages.push({
           role: "user",
           content:
-            `Your code has this error: ${lastError}\n\n` +
-            repairHint +
-            `Fix it. You may use any of the supported DSL operations: ` +
-            `box, cylinder, sphere, color, union, subtract, translate, rotateX, rotateY, rotateZ, ` +
-            `fillet, chamfer, extrude, revolve, loft, sweep, sketch, circularPattern, linearPattern, mirror, Param.number. ` +
-            `No loops, no functions, no arrow functions, no other identifiers. ` +
-            `Return ONLY the corrected DSL code, nothing else.`,
+            "Your response did not contain valid CadQuery Python code. " +
+            "Return ONLY Python code that assigns a CadQuery solid to `result`. No prose, no markdown.",
         });
       }
     }
 
-    // All attempts exhausted. If the model produced *something* shaped like DSL,
-    // return it as a best-effort draft (with a warning) so the user can fix the
-    // one bad line in the editor instead of getting a blank screen. Only throw
-    // when there is no usable code at all.
-    const hasUsableDraft = /\b(box|cylinder|sphere|extrude|revolve)\s*\(/.test(lastCode);
-    if (hasUsableDraft) {
-      console.warn(
-        `[generate] "${prompt.slice(0, 60)}" — all ${MAX_ATTEMPTS} attempts failed; ` +
-        `returning best-effort draft for manual fixing. Last error: ${lastError}`,
-      );
-      return {
-        code: lastCode,
-        model: this.model,
-        provider: "anthropic",
-        attempts: MAX_ATTEMPTS,
-        warning:
-          `The model couldn't fully validate this part after ${MAX_ATTEMPTS} attempts. ` +
-          `Showing its best attempt — review and fix in the Code tab. Issue: ${lastError}`,
-      };
-    }
-
     throw new Error(
-      `DSL generation failed after ${MAX_ATTEMPTS} attempts for prompt "${prompt}". ` +
-        `Last validation error: ${lastError}`,
+      `CadQuery generation failed after ${MAX_ATTEMPTS} attempts for prompt "${prompt}". ` +
+        `Last error: ${lastError}`,
     );
   }
 
   /**
-   * Quality self-critique: ask the model to review its own DSL for completeness
-   * and realism. Returns { needsWork, issues }. Fail-open (needsWork=false) on any
-   * error so a critique failure never blocks a valid generation.
+   * Quality self-critique: ask the model to review CadQuery code for completeness.
+   * When partList is provided (image-based generation), the review is a strict
+   * checklist match against every extracted PART/FEATURE line rather than a
+   * generic "does this look reasonable" judgment — reference-image fidelity
+   * depends on catching a silently-dropped recess/boss/hole, not just gross errors.
    */
-  private async critiqueDsl(code: string, prompt: string): Promise<{ needsWork: boolean; issues: string }> {
-    const system =
-      `You are a strict CAD model reviewer. You are given a user request and the DSL code a generator produced. ` +
-      `Judge ONLY real quality problems that would make the 3D result look wrong or incomplete:\n` +
-      `- Missing major parts the object obviously needs (e.g. a car with no wheels, a chair with <4 legs)\n` +
-      `- An electronic/powered device modelled as a solid or empty block with no internal components\n` +
-      `- Badly wrong proportions (a part 10x too big/small relative to the body)\n` +
-      `- Floating disconnected parts that don't touch the body\n` +
-      `- A smooth/organic object built as a crude stack of plain boxes\n` +
-      `Do NOT nitpick colors, exact dimensions, or stylistic choices. If the model is reasonable and complete, approve it.\n` +
-      `Respond with ONLY a JSON object: {"needsWork": boolean, "issues": "short bullet list of concrete fixes, or empty string"}`;
+  private async critiqueCq(code: string, prompt: string, partList?: string): Promise<{ needsWork: boolean; issues: string }> {
+    // The executor prepends a fixed PYTHON_HEADER (see cadquery-executor.ts)
+    // defining _sf, _sc, _tube_xz, and _make_wheel BEFORE this code runs — the
+    // reviewer only ever sees the LLM's own snippet, not that header, so it
+    // has no way to know these calls resolve. Without this note it reliably
+    // (mis)flags them as "undefined helper functions" every single review,
+    // which then makes the model discard the good built-in wheel/tube helpers
+    // in favor of reinventing worse ad-hoc versions across rework rounds —
+    // a large, avoidable source of the exact defects this review exists to catch.
+    const helperNote =
+      `NOTE: _sf(shape, r), _sc(shape, d), _tube_xz(x1, z1, x2, z2, r, t, y), and _make_wheel(cx, wr, tw, ...) ` +
+      `are pre-defined by the execution environment before this code runs — they are NOT undefined just because ` +
+      `they have no def in the snippet shown. Never flag a call to one of these four as a missing/undefined ` +
+      `function. Flag any OTHER helper name that isn't one of these four and also has no def in the code.\n`;
+    const system = partList
+      ? `You are a strict CAD model reviewer verifying fidelity to a reference image. You are given the ` +
+        `part/feature list extracted from that image and the CadQuery Python code generated from it. ` +
+        helperNote +
+        `Go through the part list LINE BY LINE and check the code contains a corresponding geometry operation ` +
+        `(extrude, cut, union, etc.) for it:\n` +
+        `- Every PART line must be represented (its own shape/operation, not merged away into another part)\n` +
+        `- Every FEATURE line (recess, bore, boss, bolt-hole pattern, fillet, chamfer) must appear as its own ` +
+        `operation with a dimension matching the SIZE given\n` +
+        `- A protruding boss/hub nested inside a recess must actually clear the recess opening (its extrude ` +
+        `height, from the recess floor, must exceed the recess depth) — flag it if the arithmetic doesn't work out\n` +
+        `- If the reference showed multiple drawing panels/views of ONE object, the code must build exactly ONE ` +
+        `object — flag it if the code appears to duplicate the object (e.g. two unioned copies of the same shape)\n` +
+        `- If the part list describes a unibody vehicle (car, SUV, van, truck, bus — a painted shell, not a ` +
+        `visible tube frame), its body MUST be built from a loft/spline through several cross-sections, not a ` +
+        `single box or extruded rectangle (even if filleted/chamfered) — flag this as a critical issue if found, ` +
+        `since it means the whole shape is wrong, not just one missing feature. Also flag windows represented as ` +
+        `flat uncut 2D sketch lines instead of an actual .cut() into the body, and missing wheel-arch cutouts.\n` +
+        `- If the part list describes a BICYCLE/MOTORCYCLE, any wheel built as a plain flat cylinder/disc with ` +
+        `no visible hub/spoke/rim structure is a critical issue (real wheels are open, not solid discs), as is a ` +
+        `frame reduced to a sparse set of disconnected floating tubes instead of a closed triangulated structure ` +
+        `— both mean the model reads as an abstract stick-figure rather than a recognizable bicycle. For a ` +
+        `full-suspension bike, also flag a rear triangle welded rigidly to the seat tube with no pivot/shock ` +
+        `tube when the reference photo clearly shows a linkage and shock absorber.\n` +
+        `- If any part is described as transparent/glass/glazing/window (a display case, vending machine, ` +
+        `refrigerator, ATM, cabinet, or vehicle window): read the actual box()/rect()/circle() dimensions used ` +
+        `for that part in the code and compare them to the main body/cabinet part's dimensions. Flag it as a ` +
+        `CRITICAL issue if the glazing's width, height, or depth is equal to or larger than the body's — a real ` +
+        `glazing panel must be strictly smaller than the body it's set into (visible frame margin on all sides), ` +
+        `never flush with or larger than the outer shell. A glazing part sized to the whole body/cabinet produces ` +
+        `a fully see-through model with no visible solid cabinet, which is one of the most common and most visible ` +
+        `defects — treat it as equivalent in severity to a missing major part.\n` +
+        `List every part-list line that has NO matching operation in the code as a concrete issue.\n` +
+        `Do NOT nitpick colors, exact dimensions (small estimation drift is fine), or stylistic choices.\n` +
+        `Respond with ONLY a JSON object: {"needsWork": boolean, "issues": "short bullet list of the missing/wrong features, or empty string"}\n\n` +
+        `--- Extracted Part List ---\n${partList}\n--- End Part List ---`
+      : `You are a strict CAD model reviewer. You are given a user request and CadQuery Python code a generator produced. ` +
+        helperNote +
+        `Judge ONLY real quality problems that would make the 3D result look wrong or incomplete:\n` +
+        `- Missing major parts the object obviously needs (e.g. a car with no wheels)\n` +
+        `- An object modelled as a plain box with no detail\n` +
+        `- Badly wrong proportions (a part 10x too big/small relative to the body)\n` +
+        `- Floating disconnected parts\n` +
+        `- A smooth/organic object built as a crude stack of plain boxes\n` +
+        `Do NOT nitpick colors, exact dimensions, or stylistic choices. If the model is reasonable, approve it.\n` +
+        `Respond with ONLY a JSON object: {"needsWork": boolean, "issues": "short bullet list of concrete fixes, or empty string"}`;
     try {
       const res = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
@@ -596,7 +910,7 @@ export class AnthropicProvider implements LlmProvider {
           temperature: 0,
           system,
           messages: [
-            { role: "user", content: `User request: "${prompt}"\n\nGenerated DSL:\n${code}` },
+            { role: "user", content: `User request: "${prompt}"\n\nGenerated CadQuery code:\n${code}` },
           ],
         }),
       });
@@ -616,7 +930,7 @@ export class AnthropicProvider implements LlmProvider {
     const body: Record<string, unknown> = {
       model: this.model,
       max_tokens: MAX_TOKENS,
-      system: DSL_SPEC,
+      system: CQ_SPEC,
       messages,
     };
     if (useThinking) {

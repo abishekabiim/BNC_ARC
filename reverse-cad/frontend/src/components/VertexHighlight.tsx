@@ -28,16 +28,16 @@ export function VertexHighlight({ topologyMap, hovered, selected }: Props) {
   const hoveredOrdinal  = hovered?.kind  === "vertex" ? hovered.ordinal  : null;
   const selectedOrdinal = selected?.kind === "vertex" ? selected.ordinal : null;
 
-  // Selected always renders in blue. Amber only when hovering a different vertex.
+  // Selected always renders in emerald. Sage only when hovering a different vertex.
   const hoveredSphere = useMemo(() => {
     if (!topologyMap || hoveredOrdinal == null) return null;
     if (hoveredOrdinal === selectedOrdinal) return null;
-    return buildSphere(hoveredOrdinal, topologyMap, "#fbbf24");
+    return buildSphere(hoveredOrdinal, topologyMap, "#7FC0AC");
   }, [topologyMap, hoveredOrdinal, selectedOrdinal]);
 
   const selectedSphere = useMemo(() => {
     if (!topologyMap || selectedOrdinal == null) return null;
-    return buildSphere(selectedOrdinal, topologyMap, "#3b82f6");
+    return buildSphere(selectedOrdinal, topologyMap, "#10A37E");
   }, [topologyMap, selectedOrdinal]);
 
   return (

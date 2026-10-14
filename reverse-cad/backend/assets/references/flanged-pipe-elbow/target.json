@@ -1,0 +1,10 @@
+{
+  "w": 132,
+  "d": 78,
+  "h": 97,
+  "massG": 414,
+  "name": "flanged pipe elbow",
+  "material": "Cast aluminium (assumed)",
+  "source": "drawing",
+  "note": "No title block or material on the sheet; mass = computed volume 153.2 cm3 x 2.70 g/cm3 \u00b7 pipe-to-oval-flange junction is a concave R2.5 fillet, not a cone \u00b7 the drawing's \u00d852.0 callout is unexplained and is NOT modelled \u00b7 R35 bend is a true revolve (was 12 faceted chords)"
+}

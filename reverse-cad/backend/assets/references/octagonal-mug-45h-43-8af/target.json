@@ -1,0 +1,10 @@
+{
+  "w": 64,
+  "d": 43.8,
+  "h": 45,
+  "massG": 37,
+  "name": "octagonal mug 45h 43.8af",
+  "material": "Porcelain (assumed)",
+  "source": "drawing",
+  "note": "w = body 43.8 across flats + handle 20.2 (front view); massG = 15408 mm3 x 2.4 g/cm3 assumed porcelain, drawing gives no material"
+}

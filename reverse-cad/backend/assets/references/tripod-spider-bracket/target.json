@@ -1,0 +1,10 @@
+{
+  "w": 228.75,
+  "d": 249.12,
+  "h": 369.25,
+  "massG": 2130,
+  "name": "Tripod spider bracket",
+  "material": "Aluminium 6061",
+  "source": "drawing (material not stated; mass = modelled volume x 2.70 g/cm3)",
+  "note": "Single part (one casting). Material not stated; mass = modelled volume 764872 mm3 x 2.70 g/cm3. Arm and leg are each ONE closed profile (lines + R15 arc end), not a bar unioned to a separate eye circle: the bar's flanks are tangent to that circle, so the union left a sliver you could see through at every eye."
+}

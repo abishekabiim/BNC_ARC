@@ -10,6 +10,7 @@ function detectUnit(label: string): string {
   const l = label.toLowerCase();
   if (l.includes("angle") || l.includes("deg") || l.endsWith("°")) return "°";
   if (l.includes("count") || l.includes("qty") || l.includes("num")) return "";
+  if (l.includes("percent") || l.endsWith("%")) return "%";
   return "mm";
 }
 
@@ -22,6 +23,9 @@ export function ParamPanel({ defs, values, onChange }: Props) {
         <span className="param-panel-title">Parameters</span>
         <span className="param-panel-count">{defs.length}</span>
       </div>
+      {/* The cards scroll; the header stays put, so the count is still visible
+          when a model exposes more parameters than fit the panel. */}
+      <div className="param-list">
       {defs.map((def) => {
         const current    = def.label in values ? values[def.label]! : def.defaultVal;
         const isModified = current !== def.defaultVal;
@@ -85,6 +89,7 @@ export function ParamPanel({ defs, values, onChange }: Props) {
           </div>
         );
       })}
+      </div>
     </div>
   );
 }

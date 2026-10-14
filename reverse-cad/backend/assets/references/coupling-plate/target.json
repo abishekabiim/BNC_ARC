@@ -1,0 +1,10 @@
+{
+  "w": 111,
+  "d": 10,
+  "h": 126,
+  "massG": 596,
+  "name": "Coupling plate",
+  "material": "Steel",
+  "source": "drawing",
+  "note": "W/H from drawing; thickness 10 mm assumed - drawing states none; mass = volume x 7.85 g/cc"
+}

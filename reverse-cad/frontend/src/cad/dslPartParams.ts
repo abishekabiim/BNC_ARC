@@ -34,7 +34,7 @@ const FUNC_ARGS: Record<string, Array<string | null>> = {
   rotateX:   [null, "Angle"],
   rotateY:   [null, "Angle"],
   rotateZ:   [null, "Angle"],
-  scale:     [null, "Scale X", "Scale Y", "Scale Z"],
+  scale:     [null, "Scale"],
   extrude:   [null, "Depth"],
   revolve:   [null, "Angle"],
   offset:    [null, "Distance"],
@@ -70,7 +70,8 @@ export function extractPartParams(code: string, partName: string): PartParam[] {
   for (const line of lines) {
     // Match: identifier = funcName(...)
     const m = line.match(/^(\w+)\s*=\s*(\w+)\s*\((.+)\)\s*$/);
-    if (m && m[1] === partName) {
+    // (box(w, d, h, "imported:...") is a piece kept from an imported file: its numbers are its size, not a setting)
+    if (m && m[1] === partName && !line.includes('"imported:')) {
       const funcName = m[2];
       const argLabels = FUNC_ARGS[funcName];
 

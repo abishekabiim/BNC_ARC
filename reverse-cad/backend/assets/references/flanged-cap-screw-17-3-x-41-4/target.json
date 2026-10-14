@@ -1,0 +1,10 @@
+{
+  "w": 17.3,
+  "d": 17.3,
+  "h": 41.4,
+  "massG": 30.9,
+  "name": "flanged cap screw 17.3 x 41.4",
+  "material": "Steel",
+  "source": "drawing (06. Cap Screw, The Designer Parvez)",
+  "note": "massG = built volume 3930 mm3 x 7.85 g/cm3 (steel assumed; drawing gives no material/mass)"
+}

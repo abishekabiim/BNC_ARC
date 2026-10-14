@@ -1,0 +1,10 @@
+{
+  "w": 90,
+  "d": 60,
+  "h": 45,
+  "massG": 1382,
+  "name": "Bearing base plate",
+  "material": "Mild steel (assumed)",
+  "source": "drawing",
+  "note": "80 from the R20 nose face to the right face, +R30 = 90 overall long; 60 deep; 45 high. No title block; mass = 176.0 cm3 x 7.85 g/cm3 assuming mild steel."
+}

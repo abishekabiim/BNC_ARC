@@ -1,0 +1,10 @@
+{
+  "w": 64.5,
+  "d": 62,
+  "h": 48,
+  "massG": 312,
+  "name": "ribbed R80 flange cover with hex spigot",
+  "material": "Steel",
+  "source": "drawing",
+  "note": "No part name in title block (MASS: N/A). Mass = built volume 39724 mm3 x 7.85 g/cm3. Rev #117: M16x2 spigot and M10x1.5 side-port thread form added."
+}

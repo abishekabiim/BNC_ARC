@@ -1,0 +1,10 @@
+{
+  "w": 220,
+  "d": 475,
+  "h": 35,
+  "massG": 3473,
+  "name": "gearbox housing half 220x475",
+  "material": "Cast aluminium (assumed)",
+  "source": "drawing (no title block)",
+  "note": "massG = built volume 1286206 mm3 x 2.70 g/cm3; material not stated on the drawing"
+}

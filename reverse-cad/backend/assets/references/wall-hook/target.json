@@ -1,0 +1,10 @@
+{
+  "w": 20,
+  "d": 22,
+  "h": 29.97,
+  "massG": 8,
+  "name": "Wall Hook",
+  "material": "Stainless Steel",
+  "source": "drawing dimensions; no title block, mass = volume x 7.9 g/cm3",
+  "note": "H derived from R15/R9 tangency; drawing states no overall height"
+}

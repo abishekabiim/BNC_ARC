@@ -1,0 +1,10 @@
+{
+  "w": 50.8,
+  "d": 33.6,
+  "h": 137.7,
+  "massG": 527,
+  "name": "Ball valve sub",
+  "material": "Brass (assumed)",
+  "source": "drawing title block",
+  "note": "Name from title block 04. Ball Valve Sub. Mass = built volume 62046 mm3 x 8.5 g/cm3 brass (material not stated on drawing)."
+}

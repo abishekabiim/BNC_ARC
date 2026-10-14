@@ -1,0 +1,10 @@
+{
+  "w": 24.64,
+  "d": 24.64,
+  "h": 40.89,
+  "massG": 63.4,
+  "name": "hexagonal flange bolt 40.89",
+  "material": "Steel",
+  "source": "drawing title block (07. Hexagonal Bolt)",
+  "note": "massG = built volume 8074.9 mm3 x steel 7.85 g/cm3; drawing gives no mass or material"
+}

@@ -15,20 +15,19 @@ export interface ValidationResult {
 const DSL_SCOPE: ReadonlyArray<string> = [
   "box", "cylinder", "sphere",
   "color",
-  "union", "subtract",
+  "union", "subtract", "group",
   "translate", "rotateX", "rotateY", "rotateZ",
   "fillet", "chamfer", "filletEdges", "chamferEdges",
   "extrude", "revolve", "sketch", "loft", "sweep",
   "circularPattern", "linearPattern", "mirror",
-  "body", "assembly",
   "Param",
 ];
 
 const BLOCKED_IDENTIFIERS: ReadonlyArray<string> = [
-  "window", "document", "navigator", "location", "history", "screen",
-  "alert", "confirm", "prompt", "self", "frames", "top", "parent", "opener",
+  "window", "document", "navigator",
+  "alert", "confirm", "prompt",
   "process", "global", "globalThis", "__dirname", "__filename",
-  "require", "module", "exports", "Buffer",
+  "require", "exports", "Buffer",
   "eval", "Function", "AsyncFunction", "GeneratorFunction",
   "fetch", "XMLHttpRequest", "WebSocket", "EventSource",
   "Request", "Response", "Headers",
@@ -48,6 +47,22 @@ const BLOCKED_PATTERNS: ReadonlyArray<{ re: RegExp; message: string }> = [
   { re: /\bnew\s+\w/,                message: "new expressions are not allowed in DSL" },
   { re: /\bimport\s*\(/,             message: "dynamic import() is not allowed" },
   { re: /\[['"`]constructor['"`]\]/, message: "constructor access is not allowed" },
+  // The identifier scan blanks string literals, so bracket access by string
+  // (obj["ev" + "al"]) must be refused outright rather than scanned.
+  { re: /\[\s*['"`]/,                message: "string property access is not allowed" },
+];
+
+/**
+ * Host globals that are ordinary CAD part names ("top", "parent", "screen",
+ * gear "module", ...). They are only dangerous as *free* references — once the
+ * DSL defines one as a variable it becomes a local binding for the whole
+ * script (the frontend executor rewrites bare assignments to hoisted `var`s,
+ * and the regen engine passes step variables as function parameters), so the
+ * real global is unreachable. Blanket-blocking them rejected valid models.
+ */
+const SHADOWABLE_GLOBALS: ReadonlyArray<string> = [
+  "top", "parent", "self", "frames", "screen",
+  "location", "history", "opener", "module",
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -63,12 +78,11 @@ const ALWAYS_DEFINED: ReadonlySet<string> = new Set<string>([
   // DSL scope — mirrors DSL_SCOPE exactly
   "box", "cylinder", "sphere",
   "color",
-  "union", "subtract",
+  "union", "subtract", "group",
   "translate", "rotateX", "rotateY", "rotateZ",
   "fillet", "chamfer", "filletEdges", "chamferEdges",
   "extrude", "revolve", "sketch", "loft", "sweep",
   "circularPattern", "linearPattern", "mirror",
-  "body", "assembly",
   "Param",
   // JS value keywords
   "true", "false", "null", "undefined",
@@ -92,6 +106,25 @@ const JS_KEYWORDS: ReadonlySet<string> = new Set<string>([
 /** Replace string literals with empty strings to prevent false positives on quoted content. */
 function stripStringLiterals(line: string): string {
   return line.replace(/(['"`])(?:(?!\1)[^\\]|\\.)*\1/g, '""');
+}
+
+/**
+ * Drop `//` comments, ignoring markers inside a string literal (color("#3f5e57"),
+ * "http://…") so quoted text survives for the pattern checks.
+ */
+function stripComments(line: string): string {
+  let quote: string | null = null;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i]!;
+    if (quote) {
+      if (ch === "\\") { i++; continue; }
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === "'" || ch === '"' || ch === "`") { quote = ch; continue; }
+    if (ch === "/" && line[i + 1] === "/") return line.slice(0, i);
+  }
+  return line;
 }
 
 /**
@@ -229,8 +262,23 @@ export function validateDsl(code: string): ValidationResult {
     };
   }
 
+  // Security scan runs on code only — string literals (part labels, colors) and
+  // comments are blanked first, so color(lid, "#ccc", "top plate") is fine.
+  const codeNoComments = trimmed.split("\n").map(stripComments).join("\n");
+  const scannableCode = codeNoComments
+    .split("\n")
+    .map(stripStringLiterals)
+    .join("\n");
+
+  const declared = new Set<string>();
+  for (const line of scannableCode.split("\n")) {
+    const { definedVar } = splitAssignment(line.trim().replace(/;+$/, ""));
+    if (definedVar !== null) declared.add(definedVar);
+  }
+  const referenced = new Set(standaloneIdents(scannableCode));
+
   for (const ident of BLOCKED_IDENTIFIERS) {
-    if (new RegExp(`\\b${ident}\\b`).test(trimmed)) {
+    if (referenced.has(ident)) {
       return {
         ok: false,
         error: `Forbidden identifier "${ident}". Use only: ${DSL_SCOPE.join(", ")}.`,
@@ -238,8 +286,18 @@ export function validateDsl(code: string): ValidationResult {
     }
   }
 
+  // Shadowable globals are valid part names, but not as free references.
+  for (const ident of SHADOWABLE_GLOBALS) {
+    if (referenced.has(ident) && !declared.has(ident)) {
+      return {
+        ok: false,
+        error: `"${ident}" is a browser global — define it as a DSL variable (e.g. ${ident} = box(...)) or rename it.`,
+      };
+    }
+  }
+
   for (const { re, message } of BLOCKED_PATTERNS) {
-    if (re.test(trimmed)) {
+    if (re.test(codeNoComments)) {
       return { ok: false, error: `Invalid construct: ${message}.` };
     }
   }

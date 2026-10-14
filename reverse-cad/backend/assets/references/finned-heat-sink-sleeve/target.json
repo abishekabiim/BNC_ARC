@@ -1,0 +1,8 @@
+{
+  "w": 150,
+  "d": 161.83,
+  "h": 161.83,
+  "name": "Finned heat sink sleeve",
+  "source": "drawing",
+  "note": "270 deg of revolution - a cylinder with a quarter wedge removed, as the drawing's isometric shows. Length 150 from drawing. Outer diameter is NOT dimensioned: fin-tip arc recovered by a free circle fit through the measured fin tips, giving R42.967 against the called-out R42.8 and a peak radius of 81.04 (rms 0.069 mm). No title block: material and mass not given."
+}

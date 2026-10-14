@@ -1,0 +1,10 @@
+{
+  "w": 55.0,
+  "d": 16.0,
+  "h": 32.0,
+  "massG": 105,
+  "name": "Twin post bracket",
+  "material": "Mild steel (assumed)",
+  "source": "drawing dimensions; mass from volume 13.4 cm3 x 7.85 g/cm3 (no title block on the sheet) \u00b7 corrected and re-validated against the drawing",
+  "note": "55 wide (13+10+9+10+13), 16 deep, 32 tall; base 7 thick with 2x dia-7 holes 40 apart"
+}

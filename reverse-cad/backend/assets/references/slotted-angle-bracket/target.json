@@ -1,0 +1,10 @@
+{
+  "w": 72,
+  "d": 146,
+  "h": 90,
+  "massG": 2512,
+  "name": "Slotted angle bracket",
+  "material": "Steel (assumed)",
+  "source": "drawing",
+  "note": "Drawing has no title block; name is descriptive. Mass = computed volume ~320 cm3 x 7.85 g/cm3 assumed steel."
+}

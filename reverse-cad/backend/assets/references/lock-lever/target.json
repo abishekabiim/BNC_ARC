@@ -1,0 +1,10 @@
+{
+  "w": 62.4,
+  "d": 62.4,
+  "h": 4.4,
+  "massG": 57.3,
+  "name": "Lock lever",
+  "material": "Steel (assumed)",
+  "source": "drawing title block",
+  "note": "Name from title block 05. Lock Lever. Material not stated; mass = built volume 7305 mm3 x 7.85 g/cm3 steel."
+}

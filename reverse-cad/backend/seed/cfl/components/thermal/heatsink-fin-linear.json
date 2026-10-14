@@ -1,0 +1,258 @@
+{
+  "name": "heatsink_fin_linear",
+  "slug": "heatsink-fin-linear",
+  "category": "thermal",
+  "subcategory": "heat_dissipation",
+  "description": "Linear array of parallel cooling fins extruded from a flat base plate for passive convective heat dissipation.",
+  "assembly_role": "Dissipates waste heat from a power device (MOSFET, motor driver, DC-DC converter) via natural or forced convection through parallel fins",
+  "geometry_class": "prismatic",
+  "version": "1.0.0",
+  "is_active": true,
+  "industries": [
+    { "industry": "power_tools",  "priority": 1 },
+    { "industry": "ev",           "priority": 1 },
+    { "industry": "industrial",   "priority": 1 },
+    { "industry": "consumer_electronics", "priority": 2 },
+    { "industry": "robotics",     "priority": 2 }
+  ],
+  "params": [
+    {
+      "param_name":        "base_width_mm",
+      "param_type":        "number",
+      "unit":              "mm",
+      "default_value":     60,
+      "min_value":         20,
+      "max_value":         300,
+      "description":       "Width of base plate — direction perpendicular to fins",
+      "is_required":       true,
+      "affects_mfg":       false,
+      "affects_strength":  false,
+      "display_order":     0
+    },
+    {
+      "param_name":        "base_length_mm",
+      "param_type":        "number",
+      "unit":              "mm",
+      "default_value":     80,
+      "min_value":         20,
+      "max_value":         400,
+      "description":       "Length of base plate — direction parallel to fins",
+      "is_required":       true,
+      "affects_mfg":       false,
+      "affects_strength":  false,
+      "display_order":     1
+    },
+    {
+      "param_name":        "base_thickness_mm",
+      "param_type":        "number",
+      "unit":              "mm",
+      "default_value":     4,
+      "min_value":         2,
+      "max_value":         15,
+      "description":       "Thickness of base plate below fin roots — thermal spreading layer",
+      "is_required":       true,
+      "affects_mfg":       false,
+      "affects_strength":  true,
+      "display_order":     2
+    },
+    {
+      "param_name":        "fin_height_mm",
+      "param_type":        "number",
+      "unit":              "mm",
+      "default_value":     25,
+      "min_value":         5,
+      "max_value":         80,
+      "description":       "Height of fins above base plate",
+      "is_required":       true,
+      "affects_mfg":       true,
+      "affects_strength":  false,
+      "display_order":     3
+    },
+    {
+      "param_name":        "fin_thickness_mm",
+      "param_type":        "number",
+      "unit":              "mm",
+      "default_value":     1.5,
+      "min_value":         0.8,
+      "max_value":         4.0,
+      "description":       "Thickness of each fin",
+      "is_required":       true,
+      "affects_mfg":       true,
+      "affects_strength":  true,
+      "display_order":     4
+    },
+    {
+      "param_name":        "fin_pitch_mm",
+      "param_type":        "number",
+      "unit":              "mm",
+      "default_value":     6,
+      "min_value":         3,
+      "max_value":         20,
+      "description":       "Center-to-center spacing between fins",
+      "is_required":       true,
+      "affects_mfg":       true,
+      "affects_strength":  false,
+      "display_order":     5
+    },
+    {
+      "param_name":        "fin_count",
+      "param_type":        "count",
+      "unit":              "count",
+      "default_value":     8,
+      "min_value":         3,
+      "max_value":         50,
+      "description":       "Number of fins — must satisfy fin_count <= floor((base_width_mm - fin_thickness_mm) / fin_pitch_mm) + 1",
+      "is_required":       false,
+      "affects_mfg":       false,
+      "affects_strength":  false,
+      "display_order":     6
+    },
+    {
+      "param_name":        "draft_deg",
+      "param_type":        "number",
+      "unit":              "deg",
+      "default_value":     1.0,
+      "min_value":         0.0,
+      "max_value":         3.0,
+      "description":       "Draft angle on fin sides — required >= 1.0° for die-cast or injection mold",
+      "is_required":       false,
+      "affects_mfg":       true,
+      "affects_strength":  false,
+      "display_order":     7
+    }
+  ],
+  "constraints": [
+    {
+      "params_involved":   ["fin_height_mm", "fin_thickness_mm"],
+      "constraint_type":   "ratio",
+      "expression":        "fin_height_mm / fin_thickness_mm <= 25",
+      "severity":          "critical",
+      "failure_condition": "Fin aspect ratio too high — fins will deflect in airflow and are fragile in handling",
+      "repair_suggestion": "Increase fin_thickness_mm or decrease fin_height_mm so ratio <= 20",
+      "standard_ref":      null
+    },
+    {
+      "params_involved":   ["fin_pitch_mm", "fin_thickness_mm"],
+      "constraint_type":   "relationship",
+      "expression":        "fin_pitch_mm >= fin_thickness_mm * 2.5",
+      "severity":          "critical",
+      "failure_condition": "Air channel too narrow — flow is choked and thermal resistance increases",
+      "repair_suggestion": "Increase fin_pitch_mm to fin_thickness_mm * 3 for adequate convection gap",
+      "standard_ref":      null
+    },
+    {
+      "params_involved":   ["fin_count", "base_width_mm", "fin_pitch_mm", "fin_thickness_mm"],
+      "constraint_type":   "relationship",
+      "expression":        "fin_count <= floor((base_width_mm - fin_thickness_mm) / fin_pitch_mm) + 1",
+      "severity":          "critical",
+      "failure_condition": "Too many fins to fit within base width at the given pitch",
+      "repair_suggestion": "Reduce fin_count to floor((base_width_mm - fin_thickness_mm) / fin_pitch_mm) + 1",
+      "standard_ref":      null
+    },
+    {
+      "params_involved":   ["base_thickness_mm"],
+      "constraint_type":   "min",
+      "expression":        "base_thickness_mm >= 2.0",
+      "severity":          "warning",
+      "failure_condition": "Thin base plate — thermal spreading resistance increases; hot spot forms under device",
+      "repair_suggestion": "Increase base_thickness_mm to >= 3 mm for adequate thermal spreading",
+      "standard_ref":      null
+    }
+  ],
+  "dependencies": {
+    "parent_type":            "flat_face",
+    "parent_min_area_mm2":    null,
+    "parent_min_diameter_mm": null,
+    "parent_material_family": null,
+    "requires_feature":       null,
+    "conflicts_with":         ["vent-pattern-circular"],
+    "count_default":          1,
+    "count_max":              2,
+    "placement_rule":         "any_flat_face"
+  },
+  "processes": [
+    { "process": "machined_cnc",  "tolerance_class": "IT8",  "notes": null },
+    { "process": "die_cast",      "tolerance_class": "IT8",  "notes": "Draft angle >= 1.0° mandatory on fin sides for reliable ejection" },
+    { "process": "extrusion_al",  "tolerance_class": "IT9",  "notes": "Extrusion produces uniform cross-section along base_length; no tapered fins possible" }
+  ],
+  "materials": [
+    { "material_family": "aluminium_6061",           "wall_thickness_min_mm": 0.8, "wall_thickness_max_mm": null, "notes": "k=167 W/m·K — preferred for high thermal performance" },
+    { "material_family": "aluminium_die_cast_a380",  "wall_thickness_min_mm": 1.0, "wall_thickness_max_mm": null, "notes": "k=96 W/m·K — lower conductivity than 6061 but better castability" },
+    { "material_family": "copper",                   "wall_thickness_min_mm": 0.8, "wall_thickness_max_mm": null, "notes": "k=385 W/m·K — 4× better than aluminium; 3× heavier; use only where size is critical" }
+  ],
+  "feature_nodes": [
+    {
+      "node_id":              "base_plate",
+      "operation":            "extrude",
+      "purpose":              "Flat base plate — thermal interface to heat source device",
+      "param_bindings":       {
+        "width":  "{{base_width_mm}}",
+        "length": "{{base_length_mm}}",
+        "height": "{{base_thickness_mm}}"
+      },
+      "dependency_node_ids":  [],
+      "build_index":          0,
+      "manufacturing_notes":  ["Bottom face Ra 0.8 μm for good thermal interface pad contact"],
+      "is_critical":          true
+    },
+    {
+      "node_id":              "fin_array",
+      "operation":            "pattern",
+      "purpose":              "Linear array of cooling fins along base_width direction",
+      "param_bindings":       {
+        "count":     "{{fin_count}}",
+        "pitch":     "{{fin_pitch_mm}}",
+        "direction": "x"
+      },
+      "dependency_node_ids":  ["base_plate"],
+      "build_index":          1,
+      "manufacturing_notes":  [],
+      "is_critical":          true
+    },
+    {
+      "node_id":              "fin_body",
+      "operation":            "extrude",
+      "purpose":              "Individual fin — extruded perpendicular to base plate surface",
+      "param_bindings":       {
+        "height":    "{{fin_height_mm}}",
+        "thickness": "{{fin_thickness_mm}}",
+        "length":    "{{base_length_mm}}",
+        "draft_deg": "{{draft_deg}}"
+      },
+      "dependency_node_ids":  ["fin_array"],
+      "build_index":          2,
+      "manufacturing_notes":  ["Tip fillet 0.3 mm reduces thermal resistance at tip and stress concentration"],
+      "is_critical":          true
+    }
+  ],
+  "template": {
+    "version":       "1.0.0",
+    "slug":          "heatsink-fin-linear@1.0.0",
+    "content_file":  "heatsink-fin-linear@1.0.0.dsl",
+    "param_refs":    ["base_width_mm", "base_length_mm", "base_thickness_mm", "fin_height_mm", "fin_thickness_mm", "fin_pitch_mm", "fin_count", "draft_deg"]
+  },
+  "examples": [
+    {
+      "name": "TO-247 MOSFET heatsink",
+      "params": {
+        "base_width_mm":     45,
+        "base_length_mm":    45,
+        "base_thickness_mm":  4,
+        "fin_height_mm":     22,
+        "fin_thickness_mm":   1.5,
+        "fin_pitch_mm":       5,
+        "fin_count":          8,
+        "draft_deg":          1.0
+      },
+      "description": "Compact 45×45 mm heatsink for dual TO-247 MOSFET package, die-cast aluminium A380"
+    }
+  ],
+  "engineering_notes": [
+    "Fin aspect ratio (height/thickness) must remain <= 20 for handling without breakage",
+    "Natural convection optimal fin pitch: 5–8 mm; forced convection: 3–5 mm",
+    "Copper has 4× better thermal conductivity than aluminium but 3× the density — use only where volume is the constraint",
+    "Die-cast: draft_deg >= 1.0 on all fin sides is mandatory for reliable ejection from tool",
+    "For extrusion: fin cross-section is constant along base_length — no taper, no variable pitch"
+  ],
+  "reviewed_by": "seed_author_v1"
+}

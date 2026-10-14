@@ -1,0 +1,10 @@
+{
+  "w": 147.1,
+  "d": 60,
+  "h": 140,
+  "massG": 1176,
+  "name": "wing tube bracket",
+  "material": "Steel",
+  "source": "drawing",
+  "note": "drawing has no title block; mass = built volume 149824 mm3 x 7.85 g/cm3, material assumed"
+}

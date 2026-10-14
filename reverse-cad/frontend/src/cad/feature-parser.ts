@@ -59,7 +59,7 @@ export function parseDslFeatures(code: string): FeatureItem[] {
     const raw = lines[i]!;
     const t = raw.trim();
 
-    if (!t || t.startsWith("//")) continue;
+    if (!t || t.startsWith("//") || t.startsWith("#")) continue;
 
     // Bare assignment: name = op(args...)
     const assignMatch = t.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\((.*?)\)\s*;?$/);

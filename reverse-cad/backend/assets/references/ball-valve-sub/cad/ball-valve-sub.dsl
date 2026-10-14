@@ -1,0 +1,28 @@
+ballD = Param.number("Ball Diameter", 50.8)
+boreD = Param.number("Ball Bore Diameter", 38.1)
+ballW = Param.number("Ball Width", 33.6)
+shaftD = Param.number("Stem Diameter", 25.4)
+shaftL = Param.number("Stem Length", 59.3)
+sqA = Param.number("Square Across Flats", 20.9)
+sqL = Param.number("Square Length", 31.0)
+totalH = Param.number("Overall Height", 137.7)
+ballR = ballD / 2
+ball = sphere(ballR)
+ball = translate(ball, 0, 0, ballR)
+shaftZ0 = ballR + boreD / 2 + 1.5
+// stem stops exactly at the square's shoulder so the square drive is the full 31.0
+shaft = cylinder(totalH - sqL - shaftZ0, shaftD / 2)
+shaft = translate(shaft, 0, 0, shaftZ0)
+sq = box(sqA, sqA, sqL + 1)
+sq = translate(sq, 0, 0, totalH - sqL - 1)
+sqClip = cylinder(sqL + 1, shaftD / 2)
+sqClip = translate(sqClip, 0, 0, totalH - sqL - 1)
+sq = intersect(sq, sqClip)
+stem = union(shaft, sq)
+part = union(ball, stem)
+bore = cylinder(ballD + 20, boreD / 2)
+bore = rotateX(bore, 90)
+bore = translate(bore, 0, (ballD + 20) / 2, ballR)
+part = subtract(part, bore)
+ballValveSub = color(part, "#c8a84b", "ballValveSubAlloy")
+ballValveSub

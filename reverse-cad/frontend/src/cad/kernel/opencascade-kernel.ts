@@ -8,6 +8,7 @@ import type { CadNode } from "../dsl";
 import { build, buildMultiBody, extractColoredParts } from "../evaluate";
 import type { MultiBodyResult } from "../executor";
 import { reconstruct, type ReconstructResult } from "../../reconstruct";
+import { readStepBytes } from "../../reconstruct/step-reader";
 
 /**
  * OpenCascade (OCCT) kernel. Handle type = TopoDS_Shape.
@@ -45,6 +46,10 @@ export class OpenCascadeKernel implements CadKernel<TopoDS_Shape> {
   sphere(radius: number): TopoDS_Shape {
     return this.k.sphere(radius);
   }
+
+  helix(coilDia: number, pitch: number, turns: number, wireDia: number): TopoDS_Shape {
+    return this.k.helix(coilDia, pitch, turns, wireDia);
+  }
   union(a: TopoDS_Shape, b: TopoDS_Shape): TopoDS_Shape {
     return this.k.union(a, b);
   }
@@ -56,6 +61,12 @@ export class OpenCascadeKernel implements CadKernel<TopoDS_Shape> {
   }
   rotate(solid: TopoDS_Shape, axis: RotationAxis, deg: number): TopoDS_Shape {
     return this.k.rotate(solid, axis, deg);
+  }
+  scale(solid: TopoDS_Shape, factor: number): TopoDS_Shape {
+    return this.k.scale(solid, factor);
+  }
+  importedSolid(key: string): TopoDS_Shape {
+    return this.k.importedSolid(key);
   }
 
   toMesh(solid: TopoDS_Shape): MeshResult {
@@ -87,16 +98,64 @@ export class OpenCascadeKernel implements CadKernel<TopoDS_Shape> {
     return this.k.chamferEdges(solid, refs, distance);
   }
 
+  filletWithin(solid: TopoDS_Shape, within: TopoDS_Shape, radius: number, also?: Array<{ radius: number; within: TopoDS_Shape }>): TopoDS_Shape {
+    return this.k.filletWithin(solid, within, radius, also);
+  }
+
+  chamferWithin(solid: TopoDS_Shape, within: TopoDS_Shape, distance: number): TopoDS_Shape {
+    return this.k.chamferWithin(solid, within, distance);
+  }
+
+  breakEdges(solid: TopoDS_Shape, radius: number): TopoDS_Shape {
+    return this.k.breakEdges(solid, radius);
+  }
+
   extrude(sketch: SketchDef, depth: number): TopoDS_Shape {
     return this.k.extrude(sketch, depth);
   }
 
-  revolve(sketch: SketchDef, angle: number): TopoDS_Shape {
-    return this.k.revolve(sketch, angle);
+  revolve(sketch: SketchDef, angle: number, axis: "x" | "y" | "z"): TopoDS_Shape {
+    return this.k.revolve(sketch, angle, axis);
   }
 
-  loft(sketches: SketchDef[]): TopoDS_Shape {
-    return this.k.loft(sketches);
+  loft(sketches: SketchDef[], guides?: SketchDef[]): TopoDS_Shape {
+    return this.k.loft(sketches, guides);
+  }
+
+  shell(solid: TopoDS_Shape, thickness: number): TopoDS_Shape {
+    return this.k.shell(solid, thickness);
+  }
+
+  intersect(a: TopoDS_Shape, b: TopoDS_Shape): TopoDS_Shape {
+    return this.k.intersect(a, b);
+  }
+
+  draft(solid: TopoDS_Shape, angle: number, direction: "x" | "y" | "z", neutral?: number): TopoDS_Shape {
+    return this.k.draft(solid, angle, direction, neutral);
+  }
+
+  offset(solid: TopoDS_Shape, distance: number): TopoDS_Shape {
+    return this.k.offset(solid, distance);
+  }
+
+  offsetAt(solid: TopoDS_Shape, distance: number, where: "x" | "y" | "z" | "r", at: number, carry?: "above" | "below"): TopoDS_Shape {
+    return this.k.offsetAt(solid, distance, where, at, carry);
+  }
+
+  rib(sketch: SketchDef, thickness: number, height: number, draftAngle?: number): TopoDS_Shape {
+    return this.k.rib(sketch, thickness, height, draftAngle);
+  }
+
+  thread(majorDiameter: number, pitch: number, length: number, threadType: "external" | "internal", leadChamfer?: boolean, runout?: boolean): TopoDS_Shape {
+    return this.k.thread(majorDiameter, pitch, length, threadType, leadChamfer, runout);
+  }
+
+  surfaceLoft(sketches: SketchDef[]): TopoDS_Shape {
+    return this.k.surfaceLoft(sketches);
+  }
+
+  boundarySurface(boundaries: SketchDef[], continuity?: "G0" | "G1"): TopoDS_Shape {
+    return this.k.boundarySurface(boundaries, continuity);
   }
 
   sweep(profile: SketchDef, path: SketchDef): TopoDS_Shape {
@@ -180,19 +239,34 @@ export class OpenCascadeKernel implements CadKernel<TopoDS_Shape> {
       box:            (w, d, h)    => exportOps.box(w, d, h),
       cylinder:       (h, rb, rt)  => exportOps.cylinder(h, rb, rt),
       sphere:         (r)          => exportOps.sphere(r),
+      helix:          (c, p, t, w) => exportOps.helix(c, p, t, w),
       union:          (a, b)       => exportOps.union(a, b),
       subtract:       (a, b)       => exportOps.subtract(a, b),
       translate:      (s, x, y, z) => exportOps.translate(s, x, y, z),
+      scale:          (s, factor)  => exportOps.scale(s, factor),
+      importedSolid:  (key)        => exportOps.importedSolid(key),
       rotate:         (s, ax, deg) => exportOps.rotate(s, ax, deg),
       toMesh:         (s)          => exportOps.toMesh(s),
       fillet:         (s, r)       => exportOps.fillet(s, r),
       chamfer:        (s, d)       => exportOps.chamfer(s, d),
       filletEdges:    (s, refs, r) => exportOps.filletEdges(s, refs, r),
       chamferEdges:   (s, refs, d) => exportOps.chamferEdges(s, refs, d),
-      extrude:        (sk, dep)    => exportOps.extrude(sk, dep),
-      revolve:        (sk, ang)    => exportOps.revolve(sk, ang),
-      loft:           (sks)        => exportOps.loft(sks),
-      sweep:          (p, pa)      => exportOps.sweep(p, pa),
+      filletWithin:   (s, w, r, a) => exportOps.filletWithin(s, w, r, a),
+      chamferWithin:  (s, w, d)    => exportOps.chamferWithin(s, w, d),
+      breakEdges:     (s, r)       => exportOps.breakEdges(s, r),
+      extrude:        (sk, dep)       => exportOps.extrude(sk, dep),
+      revolve:        (sk, ang, ax)  => exportOps.revolve(sk, ang, ax),
+      loft:           (sks, gs)      => exportOps.loft(sks, gs),
+      sweep:          (p, pa)        => exportOps.sweep(p, pa),
+      shell:          (s, t)         => exportOps.shell(s, t),
+      intersect:      (a, b)         => exportOps.intersect(a, b),
+      draft:          (s, a, d, n)   => exportOps.draft(s, a, d, n),
+      offset:         (s, dist)      => exportOps.offset(s, dist),
+      offsetAt:       (s, dist, w, at, c) => exportOps.offsetAt(s, dist, w, at, c),
+      rib:            (sk, t, h, da) => exportOps.rib(sk, t, h, da),
+      thread:         (md, p, l, tt, lc, ro) => exportOps.thread(md, p, l, tt, lc, ro),
+      surfaceLoft:    (sks)                  => exportOps.surfaceLoft(sks),
+      boundarySurface:(bs, cont)             => exportOps.boundarySurface(bs, cont),
       linearPattern:  (s, n, dx, dy, dz) => exportOps.linearPattern(s, n, dx, dy, dz),
       circularPattern:(s, n, a)    => exportOps.circularPattern(s, n, a),
       mirror:         (s, pl)      => exportOps.mirror(s, pl),
@@ -253,5 +327,103 @@ export class OpenCascadeKernel implements CadKernel<TopoDS_Shape> {
   reconstructStep(bytes: Uint8Array): ReconstructResult {
     if (!this.ops) throw new Error("OpenCascadeKernel.init() must be awaited before use.");
     return reconstruct(bytes, this.ops.oc);
+  }
+
+  /**
+   * Import a STEP file and tessellate the ACTUAL B-Rep solid into a Three.js
+   * mesh — faithful display (shells, pockets, fillets and all), unlike
+   * reconstructStep() which reverse-engineers an approximate box/cylinder DSL.
+   * Returns a full MeshResult so face/edge/vertex picking works on the import.
+   */
+  importStepMesh(bytes: Uint8Array): MeshResult {
+    if (!this.ops) throw new Error("OpenCascadeKernel.init() must be awaited before use.");
+    const shape = readStepBytes(this.ops.oc, bytes);
+    try {
+      return this.ops.toMesh(shape);
+    } finally {
+      shape.delete();
+    }
+  }
+
+  /**
+   * Cut a cylindrical hole into an imported STEP shape and return both the
+   * re-serialized STEP bytes and a re-tessellated mesh — the Edit tab's Add
+   * Hole tool for CadQuery/STEP-imported models, which have no parametric
+   * CadNode tree to regenerate through (see modelEdits.ts's holeNode() for
+   * the DSL-tree equivalent). The cylinder is centered on the clicked point
+   * and extends symmetrically along the snapped axis, matching holeNode()'s
+   * approach of not needing to resolve which way the face normal pointed.
+   *
+   * Uses a scoped temp OcctOps instance (the same pattern exportStep() uses)
+   * so the cylinder/boolean working shapes are cleaned up via dispose()
+   * without touching the main kernel instance's shape lifetime.
+   */
+  addHoleToStep(
+    bytes: Uint8Array,
+    point: [number, number, number],
+    axis: "x" | "y" | "z",
+    diameter: number,
+    depth: number,
+  ): { stepBytes: Uint8Array; meshResult: MeshResult } {
+    if (!this.ops) throw new Error("OpenCascadeKernel.init() must be awaited before use.");
+    const tempOps = new OcctOps(this.ops.oc);
+    const shape = readStepBytes(tempOps.oc, bytes);
+    try {
+      const r = diameter / 2;
+      const len = depth * 2;
+      let tool = tempOps.cylinder(len, r, r);
+      tool = tempOps.translate(tool, 0, 0, -len / 2);
+      if (axis === "x") tool = tempOps.rotate(tool, "y", 90);
+      else if (axis === "y") tool = tempOps.rotate(tool, "x", -90);
+      tool = tempOps.translate(tool, point[0], point[1], point[2]);
+      const result = tempOps.subtract(shape, tool);
+      const stepBytes = tempOps.toStep(result);
+      // Tessellate on the main ops instance — the returned MeshResult must
+      // outlive tempOps.dispose() below.
+      const meshResult = this.ops.toMesh(result);
+      return { stepBytes, meshResult };
+    } finally {
+      shape.delete();
+      tempOps.dispose();
+    }
+  }
+
+  /**
+   * Import a STEP file and split it into one mesh per top-level solid, for
+   * "Separate into parts" in the Edit tab — turns a plain (non-PARTS-dict)
+   * CadQuery/STEP result that happens to contain several physically disjoint
+   * solids into independently selectable/movable/rotatable parts, the same
+   * as a PARTS-dict multi-part result already gets. Returns null when the
+   * shape has fewer than 2 solids (nothing to separate).
+   */
+  importStepMeshParts(bytes: Uint8Array): MeshResult[] | null {
+    if (!this.ops) throw new Error("OpenCascadeKernel.init() must be awaited before use.");
+    const oc = this.ops.oc;
+    const shape = readStepBytes(oc, bytes);
+    try {
+      const solids: TopoDS_Shape[] = [];
+      const explorer = new oc.TopExp_Explorer_2(
+        shape,
+        oc.TopAbs_ShapeEnum.TopAbs_SOLID as never,
+        oc.TopAbs_ShapeEnum.TopAbs_SHAPE as never,
+      );
+      try {
+        for (; explorer.More(); explorer.Next()) {
+          solids.push(oc.TopoDS.Solid_1(explorer.Current()));
+        }
+      } finally {
+        explorer.delete();
+      }
+      if (solids.length < 2) return null;
+      return solids.map((solid) => {
+        try {
+          return this.ops!.toMesh(solid);
+        } finally {
+          solid.delete();
+        }
+      });
+    } finally {
+      shape.delete();
+    }
   }
 }

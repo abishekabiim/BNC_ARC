@@ -14,7 +14,7 @@ function ScoreRing({ score, status }: { score: number; status: DFMReport["overal
   return (
     <div className="idfm-score-ring-wrap">
       <svg width="76" height="76" viewBox="0 0 76 76">
-        <circle cx="38" cy="38" r={r} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="7" />
+        <circle cx="38" cy="38" r={r} fill="none" stroke="rgba(236,231,208,0.10)" strokeWidth="7" />
         <circle
           cx="38" cy="38" r={r} fill="none"
           stroke={colour} strokeWidth="7"
@@ -211,9 +211,9 @@ function ConfigureTab({
 
       {/* API key */}
       <div className="idfm-section">
-        <div className="idfm-section-title">Claude API Key <span className="idfm-optional">(for AI report)</span></div>
+        <div className="idfm-section-title">AI API Key <span className="idfm-optional">(for AI report)</span></div>
         <input
-          type="password" className="idfm-input" placeholder="sk-ant-api03-…"
+          type="password" className="idfm-input" placeholder="Paste your API key…"
           value={apiKey} onChange={e => onApiKey(e.target.value)}
           autoComplete="off"
         />
@@ -229,7 +229,7 @@ function ConfigureTab({
         >
           {running
             ? <><LoaderCircle size={13} className="spin" /> Analysing…</>
-            : <><Zap size={13} /> Analyse with Claude</>}
+            : <><Zap size={13} /> Analyse with AI</>}
         </button>
         <button
           className="idfm-btn-secondary"
@@ -332,7 +332,7 @@ function GeometryTab({ g, config }: { g: StepGeometry; config: DFMConfig }) {
           { label: "Vertical (0°)", pct: g.draftDistrib.vertical,  colour: "var(--red)" },
           { label: "Low draft",     pct: g.draftDistrib.lowDraft,  colour: "var(--orange)" },
           { label: "Adequate",      pct: g.draftDistrib.adequate,  colour: "var(--green)" },
-          { label: "Parting",       pct: g.draftDistrib.parting,   colour: "rgba(255,255,255,0.2)" },
+          { label: "Parting",       pct: g.draftDistrib.parting,   colour: "rgba(236,231,208,0.22)" },
         ]} />
       </div>
 
@@ -473,7 +473,13 @@ export interface PendingStep {
   name: string;
 }
 
-export function InjectionDFMPanel({ pendingStep }: { pendingStep?: PendingStep | null }) {
+export function InjectionDFMPanel({
+  pendingStep, onImportStep,
+}: {
+  pendingStep?: PendingStep | null;
+  /** Also render the uploaded STEP in the 3D viewport (reconstruct). */
+  onImportStep?: (file: File) => void;
+}) {
   const [tab, setTab]         = useState<InnerTab>("configure");
   const [config, setConfig]   = useState<DFMConfig>({
     material: "ABS", draftTarget: 1.5,
@@ -519,10 +525,12 @@ export function InjectionDFMPanel({ pendingStep }: { pendingStep?: PendingStep |
       setGeometry(g);
       setLoadMsg(`Loaded: ${g.faceCount} faces, ${g.vertexCount.toLocaleString()} vertices`);
       setTab("geometry");
+      // Also render the model on the workbench so it's not just numbers.
+      onImportStep?.(file);
     } catch {
       setLoadMsg("Failed to parse STEP file.");
     }
-  }, [config]);
+  }, [config, onImportStep]);
 
   const handleAnalyse = useCallback(async () => {
     if (!geometry) return;

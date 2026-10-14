@@ -1,0 +1,10 @@
+{
+  "w": 52,
+  "d": 100,
+  "h": 20,
+  "massG": 26,
+  "name": "Relay enclosure top box",
+  "material": "ABS",
+  "source": "drawing 2A040114B004 title block",
+  "note": "OD 52 x 100 holds at the shoulder (parting) plane; 20 is to the top face, the raised logo stands 0.3 above it. Fin. mass 0.026 kg is the sheet's figure: the sheet's own dimensions (3 mm wall) give 29."
+}

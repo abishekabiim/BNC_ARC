@@ -1,0 +1,218 @@
+{
+  "name": "bearing_seat_single_row",
+  "slug": "bearing-seat-single-row",
+  "category": "mechanical",
+  "subcategory": "shaft_support",
+  "description": "Cylindrical bore that locates and retains a single-row radial ball bearing in a housing.",
+  "assembly_role": "Locates and retains a single-row radial ball bearing in a housing bore under press-fit or transition fit",
+  "geometry_class": "rotational",
+  "version": "1.0.0",
+  "is_active": true,
+  "industries": [
+    { "industry": "automotive",  "priority": 1 },
+    { "industry": "ev",          "priority": 1 },
+    { "industry": "robotics",    "priority": 1 },
+    { "industry": "industrial",  "priority": 2 },
+    { "industry": "power_tools", "priority": 2 }
+  ],
+  "params": [
+    {
+      "param_name":        "bore_diameter_mm",
+      "param_type":        "number",
+      "unit":              "mm",
+      "default_value":     22,
+      "min_value":         8,
+      "max_value":         150,
+      "description":       "Bore diameter — must match bearing outer ring OD to within selected fit tolerance",
+      "is_required":       true,
+      "affects_mfg":       true,
+      "affects_strength":  false,
+      "display_order":     0
+    },
+    {
+      "param_name":        "depth_mm",
+      "param_type":        "number",
+      "unit":              "mm",
+      "default_value":     14,
+      "min_value":         8,
+      "max_value":         80,
+      "description":       "Axial depth of the bore — must fully contain the bearing width",
+      "is_required":       true,
+      "affects_mfg":       false,
+      "affects_strength":  true,
+      "display_order":     1
+    },
+    {
+      "param_name":        "wall_thickness_mm",
+      "param_type":        "number",
+      "unit":              "mm",
+      "default_value":     4,
+      "min_value":         2,
+      "max_value":         20,
+      "description":       "Housing wall thickness surrounding the bore",
+      "is_required":       true,
+      "affects_mfg":       false,
+      "affects_strength":  true,
+      "display_order":     2
+    },
+    {
+      "param_name":        "retention_groove_depth_mm",
+      "param_type":        "number",
+      "unit":              "mm",
+      "default_value":     1.2,
+      "min_value":         0.8,
+      "max_value":         2.5,
+      "description":       "Depth of the snap ring / retention groove at the open face",
+      "is_required":       false,
+      "affects_mfg":       false,
+      "affects_strength":  false,
+      "display_order":     3
+    },
+    {
+      "param_name":        "chamfer_lead_in_mm",
+      "param_type":        "number",
+      "unit":              "mm",
+      "default_value":     0.8,
+      "min_value":         0.3,
+      "max_value":         2.0,
+      "description":       "Lead-in chamfer depth at bore entry — prevents galling during bearing installation",
+      "is_required":       false,
+      "affects_mfg":       false,
+      "affects_strength":  false,
+      "display_order":     4
+    },
+    {
+      "param_name":        "fit_type",
+      "param_type":        "enum",
+      "enum_options":      ["interference", "clearance", "transition"],
+      "default_value":     "interference",
+      "description":       "Bearing fit: interference for press-fit, transition for light press, clearance for slip fit",
+      "is_required":       false,
+      "affects_mfg":       true,
+      "affects_strength":  true,
+      "display_order":     5
+    }
+  ],
+  "constraints": [
+    {
+      "params_involved":   ["wall_thickness_mm", "bore_diameter_mm"],
+      "constraint_type":   "relationship",
+      "expression":        "wall_thickness_mm >= bore_diameter_mm * 0.15",
+      "severity":          "critical",
+      "failure_condition": "Housing wall too thin — will crack under press-fit assembly load",
+      "repair_suggestion": "Increase wall_thickness_mm to at least bore_diameter_mm * 0.15",
+      "standard_ref":      null
+    },
+    {
+      "params_involved":   ["depth_mm", "bore_diameter_mm"],
+      "constraint_type":   "relationship",
+      "expression":        "depth_mm >= bore_diameter_mm * 0.5",
+      "severity":          "critical",
+      "failure_condition": "Bearing not fully retained — will walk out under axial load",
+      "repair_suggestion": "Increase depth_mm to at least bore_diameter_mm * 0.5",
+      "standard_ref":      null
+    },
+    {
+      "params_involved":   ["depth_mm", "bore_diameter_mm"],
+      "constraint_type":   "relationship",
+      "expression":        "depth_mm <= bore_diameter_mm * 1.5",
+      "severity":          "warning",
+      "failure_condition": "Unusually deep bearing seat adds unnecessary weight and cycle time",
+      "repair_suggestion": "Reduce depth_mm to bore_diameter_mm * 1.0 for standard retention",
+      "standard_ref":      null
+    },
+    {
+      "params_involved":   ["chamfer_lead_in_mm"],
+      "constraint_type":   "min",
+      "expression":        "chamfer_lead_in_mm >= 0.3",
+      "severity":          "warning",
+      "failure_condition": "Insufficient lead-in chamfer — bearing outer ring may gall or score bore on installation",
+      "repair_suggestion": "Set chamfer_lead_in_mm to 0.5 minimum",
+      "standard_ref":      null
+    }
+  ],
+  "dependencies": {
+    "parent_type":            "cylindrical_bore",
+    "parent_min_diameter_mm": 8,
+    "parent_min_area_mm2":    null,
+    "parent_material_family": null,
+    "requires_feature":       null,
+    "conflicts_with":         [],
+    "count_default":          1,
+    "count_max":              4,
+    "placement_rule":         "any_flat_face"
+  },
+  "processes": [
+    { "process": "machined_cnc",      "tolerance_class": "IT7",  "notes": null },
+    { "process": "die_cast",          "tolerance_class": "IT8",  "notes": null },
+    { "process": "injection_mold",    "tolerance_class": "IT8",  "notes": "Use transition fit only; interference fit H7/p6 cannot hold in thermoplastic" }
+  ],
+  "materials": [
+    { "material_family": "metal_wrought",              "wall_thickness_min_mm": 2.5, "wall_thickness_max_mm": null, "notes": null },
+    { "material_family": "metal_cast",                 "wall_thickness_min_mm": 3.0, "wall_thickness_max_mm": null, "notes": null },
+    { "material_family": "engineering_thermoplastic",  "wall_thickness_min_mm": 3.5, "wall_thickness_max_mm": 8.0, "notes": "Requires metal insert for interference fit; use PA66-GF30 minimum" }
+  ],
+  "feature_nodes": [
+    {
+      "node_id":              "bore_cylinder",
+      "operation":            "subtract",
+      "purpose":              "Primary bearing bore — creates interference-fit cavity in housing",
+      "param_bindings":       { "depth": "{{depth_mm}}", "radius": "{{bore_diameter_mm / 2}}" },
+      "dependency_node_ids":  [],
+      "build_index":          0,
+      "manufacturing_notes":  ["Tolerance ISO H7 for interference fit", "Surface finish Ra 0.8 μm on bore wall"],
+      "is_critical":          true
+    },
+    {
+      "node_id":              "chamfer_lead",
+      "operation":            "chamfer",
+      "purpose":              "Lead-in chamfer at bore opening — prevents galling during bearing installation",
+      "param_bindings":       { "size": "{{chamfer_lead_in_mm}}", "angle": "45" },
+      "dependency_node_ids":  ["bore_cylinder"],
+      "build_index":          1,
+      "manufacturing_notes":  [],
+      "is_critical":          false
+    },
+    {
+      "node_id":              "retention_groove",
+      "operation":            "groove",
+      "purpose":              "Snap ring groove at bore opening — prevents axial walkout under thrust load",
+      "param_bindings":       {
+        "depth":    "{{retention_groove_depth_mm}}",
+        "z_offset": "{{depth_mm - retention_groove_depth_mm - 1.0}}"
+      },
+      "dependency_node_ids":  ["bore_cylinder"],
+      "build_index":          2,
+      "manufacturing_notes":  ["DIN 471 snap ring groove geometry"],
+      "is_critical":          true
+    }
+  ],
+  "template": {
+    "version":       "1.0.0",
+    "slug":          "bearing-seat-single-row@1.0.0",
+    "content_file":  "bearing-seat-single-row@1.0.0.dsl",
+    "param_refs":    ["bore_diameter_mm", "depth_mm", "chamfer_lead_in_mm", "retention_groove_depth_mm"]
+  },
+  "examples": [
+    {
+      "name": "6004 bearing seat (20×42×12)",
+      "params": {
+        "bore_diameter_mm":          42,
+        "depth_mm":                  12,
+        "wall_thickness_mm":          7,
+        "retention_groove_depth_mm":  1.2,
+        "chamfer_lead_in_mm":         0.8,
+        "fit_type":                   "interference"
+      },
+      "description": "Standard 6004 ball bearing seat for 20 mm shaft, CNC machined aluminium housing"
+    }
+  ],
+  "engineering_notes": [
+    "Interference fit: bore tolerance ISO H7, shaft tolerance p6 for light press-fit",
+    "Retention groove positioned at depth_mm - 1 mm from open face prevents bearing walkout",
+    "Chamfer lead-in is mandatory — bearing outer ring cannot enter unbeveled bore cleanly",
+    "For injection mold: use transition fit not interference; tolerance ISO IT8 not IT7",
+    "Minimum wall = 15% of bore diameter to survive press-fit hoop stress (empirical rule for steel/aluminium)"
+  ],
+  "reviewed_by": "seed_author_v1"
+}

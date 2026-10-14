@@ -1,0 +1,10 @@
+{
+  "w": 102.9,
+  "d": 152.4,
+  "h": 152.4,
+  "massG": 2009,
+  "name": "Inlet Housing",
+  "material": "Cast aluminium (assumed)",
+  "source": "drawing title block; model rebuilt 2026-10-01 by altering the Outlet Housing model",
+  "note": "02. Inlet Housing (The Designer Parvez). Same round flange (dia 152.4, 4 x dia 19.1 on 85.3 sq), same 4-lobe square flange (127, lobes dia 39.9, 4 x dia 13.3) and dia 50.8 bore as the outlet; body 69.9 = 14.9 neck dia 76.2 + cone + 2.8 step dia 101.6; top port: oval flange dia 48.3 / lobes dia 25.4 at 67.1, 2 x dia 9.7, 9.7 thick, top 70.7 above the axis, dia 27 bore, dia 38.1 boss, 25.4 from the lobed flange face. Material not given; mass = 744,174 mm3 x 2.70 g/cm3."
+}

@@ -28,6 +28,10 @@ const TAXONOMY = JSON.parse(fs.readFileSync(path.join(__dirname, "taxonomy-full.
 const API_KEY = process.env.ANTHROPIC_API_KEY;
 if (!API_KEY) { console.error("ANTHROPIC_API_KEY missing in backend/.env"); process.exit(1); }
 
+// Best-effort batch job: a stray network/async error must NOT kill the whole run.
+process.on("unhandledRejection", (e) => console.warn("unhandledRejection (ignored):", e?.message ?? e));
+process.on("uncaughtException", (e) => console.warn("uncaughtException (ignored):", e?.message ?? e));
+
 const USER_AGENT = "BNC-ARC-ReferenceLibrary/1.0 (CAD reference verify; contact: nithishkumar.s@bncmotors.in)";
 const THUMB_WIDTH = 900;
 const SEARCH_LIMIT = 50;
@@ -193,7 +197,8 @@ function renumber(folder, category, keptPaths) {
 }
 
 async function processCategory(category, def) {
-  const folder = path.join(ASSETS_DIR, category);
+  // Images live in {category}/image/ (CAD models live in {category}/cad/).
+  const folder = path.join(ASSETS_DIR, category, "image");
   fs.mkdirSync(folder, { recursive: true });
 
   // 1. Verify existing images, delete the irrelevant ones.
@@ -262,7 +267,7 @@ async function runPool(items, worker, concurrency) {
 
 function countImages(category) {
   try {
-    return fs.readdirSync(path.join(ASSETS_DIR, category))
+    return fs.readdirSync(path.join(ASSETS_DIR, category, "image"))
       .filter((f) => ALLOWED_EXT.has(path.extname(f).toLowerCase())).length;
   } catch { return 0; }
 }

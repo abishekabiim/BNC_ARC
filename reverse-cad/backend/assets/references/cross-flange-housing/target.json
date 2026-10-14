@@ -1,0 +1,10 @@
+{
+  "w": 170,
+  "d": 170,
+  "h": 114,
+  "massG": 4075,
+  "name": "cross flange housing",
+  "material": "Grey cast iron",
+  "source": "drawing dimensions",
+  "note": "mass = model volume 565.97 cm3 x 7.2 g/cm3 (title block illegible). Body and flange hub corrected O114 -> O100: section shows 15 mm wall around the O70 bore, front-view body edges at +/-50.0 mm, and f"
+}

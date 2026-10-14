@@ -14,6 +14,10 @@ All dimensions must be positive numbers.
 
 ━━━ PRIMITIVES ━━━
 box(width, depth, height)       — axis-aligned box, centred X/Y, base on z=0
+box(w, d, h, "imported:<key>")  — NOT a block: a piece kept exactly from an imported STEP file (no feature could be read
+                                  for it); w, d, h are only its size, its geometry is kept under the key. Found in the
+                                  script of an imported part. NEVER write one yourself and never alter one that is there —
+                                  build on it with subtract() / union().
 cylinder(height, radius)        — solid cylinder, axis +Z, base on z=0
 cylinder(height, rBottom, rTop) — cone frustum (rTop=0 for pointed cone)
 sphere(radius)                  — sphere centred at origin
@@ -24,17 +28,84 @@ sketch("xy"|"xz"|"yz")            — create a 2D sketch on the given plane
   .arc(cx, cy, r, a1Deg, a2Deg)   — arc (angles in degrees)
   .circle(cx, cy, r)              — full circle
   .rectangle(x, y, w, h)         — rectangle at lower-left corner (x, y)
-extrude(sk, depth)               — extrude sketch profile along its normal axis
-revolve(sk, angle=360)           — revolve profile around Z axis; use "xz" plane, keep x ≥ 0
-loft(sk1, sk2, ...)              — blend solid through 2+ parallel closed-wire sketches (requires ≥2 args)
-sweep(profileSk, pathSk)         — sweep profileSk profile along the pathSk wire path
-  sk.spline([[x,y], ...])        — B-spline through control points (≥2 points)
+extrude(sk, depth)                              — OPEN SHELL, not a solid. See the warning below.
+loft(skA, skB)                                  — the way to make a prism: TWO copies of the
+                                                  profile on parallel planes. This IS a solid.
+revolve(sk, angle=360)                          — revolve profile around Z axis; use "xz" plane, keep x ≥ 0
+revolve(sk, { angle, axis:"x"|"y"|"z" })        — revolve with explicit rotation axis (default axis:"z"). \`angle\` may be part of a turn
+                                                  (it starts on the sketch's own plane, right-handed about the axis; negative turns the
+                                                  other way): a sector is revolve(sk, { angle: 33.4, axis: "y" }), NOT a full turn cut
+                                                  down with intersect() — same solid, but it exports as one Revolution instead of a
+                                                  body, a helper body and a Boolean
+loft(sk1, sk2, ...)                             — blend solid through 2+ parallel closed-wire sketches (requires ≥2 args)
+loft(sk1, sk2, ..., { guides: [gSk, ...] })     — loft with guide-curve sketches controlling the blending path
+sweep(profileSk, pathSk)                        — sweep profileSk profile along the pathSk wire path
+  sk.spline([[x,y], ...])                       — B-spline through control points (≥2 points)
+  sk.ellipse(cx, cy, rx, ry)                    — closed ellipse; rx = x-radius, ry = y-radius
+  sk.polygon([[x1,y1],[x2,y2],...])             — closed polygon through ≥3 points (auto-closed)
+  sk.roundedPoly([[x,y,r],[x,y,r],...])         — closed outline of corner points WITH CORNER RADII.
+                                                  THE way to build a profile off a drawing: give the
+                                                  corners and each R, and the tangent arcs are solved
+                                                  exactly. r omitted or 0 = sharp corner. Do NOT hand-
+                                                  derive arc centres — that is what produces bulges,
+                                                  wrong-way sweeps and wires that will not close.
+
+━━━ SHEET METAL (use for ANY enclosure, chassis, bracket, panel or tray) ━━━
+sheet(thickness, bendRadius?, kFactor?)   — start a sheet-metal part
+                                            bendRadius defaults to 1.5 × thickness, kFactor to 0.38
+  sm.base(length, width)                  — the base panel
+  sm.flange("x+"|"x-"|"y+"|"y-", height)  — bent edge flange, 90°, height measured to the outside face
+  sm.hole(x, y, dia)                      — punched hole through the base
+  sm.holeGrid(cx, cy, cols, rows, pitch, dia) — punched vent array
+  sm.solid()                              — the FOLDED part (Shape)
+  sm.flat()                               — the FLAT BLANK with scored bend lines (Shape)
+Both come from one bend table, so the blank is exact:
+  BA = rad(angle) × (R + K×T)      OSSB = (R + T) × tan(rad(angle)/2)
+A part made this way is manufacturable: it can be laser-cut flat and folded.
+Prefer sheet() over stacked boxes for any folded-metal object. Do NOT use it for
+stamped or sculpted bodies (car panels, helmets) — those are doubly curved and
+have no flat pattern.
 
 ━━━ OPERATIONS ━━━
 union(a, b)                               — merge two solids
 subtract(a, b)                            — remove b from a
-fillet(shape, radius)                     — round all edges
-chamfer(shape, distance)                  — chamfer all edges
+intersect(a, b)                           — keep only the shared volume of a and b
+shell(shape, thickness)                   — hollow the solid: removes top face, offsets walls inward by thickness (mm)
+hole(shape, {diameter, depth, x=0, y=0, z=0, type:"blind"|"through"})
+                                          — subtract a cylindrical bore of given diameter/depth at position (x,y,z) along Z
+                                            type:"through" overshoots both faces automatically; type:"blind" is exact depth
+draft(shape, { angle, direction:"x"|"y"|"z", neutral })
+                                          — mould DRAFT ANGLE: tilts every face that runs along \`direction\` (the pull / demould
+                                            direction) by \`angle\` degrees about the plane at \`neutral\` along it (default 0); the
+                                            cross-section AT that plane stays exactly as built, so put it where the drawing's size
+                                            holds (the parting plane / the open face). POSITIVE angle = the shape gets SMALLER
+                                            towards +direction. Order: plain block → round its corners in plan → draft → round the
+                                            top edge → cut. Draft the solid you subtract as the hollow with the SAME angle and
+                                            neutral: the wall then keeps one thickness. A drawing's "(1.5°)" on a moulded or cast
+                                            wall is this — it is geometry, never a note to skip:
+                                              outer = translate(box(W, L, H - 2), 0, 0, 2)
+                                              outer = draft(outer, { angle: 1.5, direction: "z", neutral: 2 })
+offset(shape, distance)                   — expand (positive) or shrink (negative) all faces uniformly; maintains watertight solid
+offset(shape, d, "z", 12)                 — DIRECT EDIT: the flat faces at Z = 12 move to Z = 12 + d (axis "x" | "y" | "z"; the position is one
+                                            the build's --measure lists as "flat faces at Z"). The rounds that blend into them move too.
+offset(shape, d, "z", 12, "above")        — DIRECT EDIT: the part is cut at Z = 12 and everything above ("below": below) moves by d - longer with
+                                            the cross-section at the cut, or shorter (only where the walls run straight along the axis)
+offset(shape, d, "r", 3.5)                — DIRECT EDIT: every full round face of radius 3.5 (a hole, a pin) gets radius 3.5 + d
+                                            Direct edits are how a solid with no history is corrected - a piece kept from an imported STEP
+                                            (box(w, d, h, "imported:<key>")) above all. A part with parameters is corrected through those first.
+rib(sketch, { thickness, height })        — create a thin reinforcing rib wall from a Sketch2D centerline/profile
+                                            — for line segments: thickness sets wall width; for closed profiles: extrude directly
+                                            — result is a standalone Shape; union with body to attach
+fillet(shape, radius)                     — round every SHARP edge (edges that are already smooth blends are left alone)
+fillet(shape, radius, region)             — round only the sharp edges whose middle lies inside \`region\` (any shape that
+                                            covers those edges and no others): this is how "2X R4" on two particular edges,
+                                            or "all inside edges R1", is said
+fillet(shape, r, regionA, r2, regionB)    — several radii in ONE operation; an edge inside a later region takes its radius
+fillet(shape, radius, "break")            — NO SHARP EDGES: round EVERY sharp edge that has room for it — at \`radius\`, at half of it
+                                            where the faces beside the edge are narrow, not at all on a step smaller than that (a 0.2
+                                            deep groove, raised lettering). Never fails a build, never touches a radius the script
+                                            made. The MINIMUM EDGE RADIUS of a part: 0.5 mm unless the drawing or prompt gives one
+chamfer(shape, distance[, region])        — bevel every sharp edge, or only those inside \`region\`
 circularPattern(shape, count, totalAngle=360) — copy shape count times rotating around Z; shape MUST be pre-translated radially away from origin
 linearPattern(shape, count, dx, dy=0, dz=0)  — copy shape count times with step vector (dx, dy, dz)
 mirror(shape, "xy"|"xz"|"yz")             — mirror shape across the given plane
@@ -46,9 +117,10 @@ rotateY(shape, degrees)    — rotate around Y axis
 rotateZ(shape, degrees)    — rotate around Z axis
 
 ━━━ COLOR ━━━
-color(shape, "cssColor")  — assign a CSS named color or #RRGGBB hex to a shape
+color(shape, "cssColor", "partName")  — CSS name or #RRGGBB hex, plus the part's name
 MANDATORY ASSEMBLY RULE: Every distinct structural part MUST be wrapped in color()
-BEFORE being unioned. This makes parts individually selectable in the viewer.
+BEFORE being unioned, WITH a name as the third argument. That is what makes parts
+individually selectable — and animatable. See PART NAMES below.
 TWO-STEP PATTERN — build the shape first, THEN re-assign it wrapped in color():
   partA = box(100, 50, 20)           ← 1. build the shape (any geometry)
   partA = color(partA, "#7a8a9a")    ← 2. re-assign the SAME name wrapped in color()
@@ -63,6 +135,77 @@ Pick colors that match real materials:
   dark metal:  "#3a4a5a" "#2a3a4a"
   rubber/grip: "#1a1a1a" "#2a2a2a"
   accent:      "SteelBlue" "Crimson" "Gold" "#c8a84b"
+
+━━━ revolve() OUTPUT IS AN ORDINARY BOOLEAN OPERAND ━━━
+A revolved body can be drilled, grooved, unioned and intersected like any other
+(a pulley with its bore, a turned outline with a keyway). An older kernel returned
+such a result inside-out — the cut ADDED the tool — and this section used to forbid
+it; that was fixed, and a curve the drawing shows as an arc should be a revolved arc,
+not a stack of cylinders. Still check the bounding box with build-cli after cutting
+a revolved shape: a result bigger than the part means the cut went wrong.
+To cut a V groove with primitives, remove the region OUTSIDE each flank
+cone — subtract(cone, ...) removes the inside, which is the wrong half:
+  gap = cylinder(4.13, 400)          ← a slab far wider than the part
+  gap = translate(gap, 0, 0, 6.5)
+  cone = cylinder(4.13, 150, 138)    ← the flank itself
+  cone = translate(cone, 0, 0, 6.5)
+  gap = subtract(gap, cone)          ← now the slab OUTSIDE the flank
+  wheel = subtract(wheel, gap)       ← cuts the groove, leaves the core alone
+
+━━━ PART NAMES — color()'s THIRD argument (do not omit it) ━━━
+color(shape, "#RRGGBB")             — the VARIABLE NAME becomes the part name
+color(shape, "#RRGGBB", "partName")  — or name it explicitly
+For a bare assignment (partA = color(partA, "#hex")) the executor injects "partA"
+as the label, so the variable name IS the part name. That name is what the Parts
+panel lists, what "Modify the X part" matches, what the material shader reads and
+what the Animate button drives — so NAME YOUR VARIABLES FOR WHAT THE PART IS.
+"rollerFront" animates as a roller; "p17" does nothing.
+Pass a third argument only when the part needs a name the variable cannot carry —
+an animation token, or a MATERIAL suffix, which the renderer strips from the
+display name and uses to shade it:
+  PolishedStainless TexturedPlastic AnodisedAlu GlossBlack Stainless Anodised
+  Polished Castalu Acrylic Plastic Leather Chrome Alloy Enamel Fabric Rubber
+  Display Vinyl Steel Glass Lens Body Alu
+Leave the suffix off for plain chrome — colour-only inference already reads a light
+grey as polished metal, and a suffix like Plastic or Rubber would DOWNGRADE it.
+Never rename a part in a later revision: names drive materials, animation and door
+grouping, and a rename silently changes all three.
+
+━━━ ANIMATION — make the model DO ITS JOB ━━━
+The Animate button plays the object's real function, and it is driven entirely by
+part names. Name the parts as below and the machine runs by itself.
+
+Free, from geometry alone — just name the parts:
+  wheel/tire/tyre/hub  roll at true speed; the model rides forward
+  crank/chainring/pedal turn at cadence, pedals staying level
+  gear/sprocket/cog    MESH: parts a radius-sum apart counter-rotate, ω∝1/r
+  roller/drum          turn with the gear on their shaft, so each nip pulls in
+  pulley/flywheel      belted: same direction, ω∝1/r off the driven pulley
+  belt/chain           stream along their run
+  fan/rotor/magneto    spin in place
+Parts on the same (x, z) centre are taken as ONE SHAFT and turn together, so put a
+gear, its roller and its pulley at the same centre. Guards, housings, mounts, brackets,
+one-piece multi-shaft rods, and the screws/knobs/clamps that SET a roller are all
+excluded by name and stay still — so "gearGuard" must contain "guard", a rod must
+contain "shaft", and a pressure screw must contain "adjust"/"screw"/"knob". Without
+that a "rollerAdjuster" sitting near the top roller is taken for a second roller
+meshing with it, and the knobs turn with the mill.
+
+Process tokens — the material the machine acts ON, so the function is visible:
+  cdoor1..N   a cabinet door; model it CLOSED, the viewer derives the hinge
+  flow*       product riding a conveyor
+  robotarm*   arm links;  packpizza* the item in the gripper
+  vendcoin / vendcan / flap   a vending dispense cycle
+  millcane*   feedstock on a feed tray: slides to the nip, then is drawn in and
+              consumed. Model ONE billet lying on the tray, pointing at the nip.
+  millbagasse*  crushed output on the discharge chute. Model TWO, spaced along the
+              chute — the line between them IS the discharge direction.
+  milljuice*  the stream at an outlet; shown only while running
+  milllevel*  what has collected in a vessel; it scales up from its own base,
+              so model it FULL
+Every distance is measured off the model, so these keep working after a Param
+slider resizes the machine. A machine that only spins its own parts is half a
+model: show the cane going in and the juice coming out.
 
 ━━━ PARAMETERS ━━━
 Param.number("Label", default)           — live slider; declare at top, use as any number
@@ -95,10 +238,17 @@ Which dimensions MUST become sliders:
 - Sketch method calls (sk.line, sk.arc, etc.) are standalone expression statements — do not assign them
 - subtract: cutting tool must extend ≥2mm beyond every target face it passes through — never set tool height equal to target height
 - boolean safety: prefer box() for angled structural members; avoid rotateX/Y/Z on a cylinder immediately before union or subtract
-- NO STACKED BOXES (anti-LEGO): NEVER model a smooth or organic object (car body, bottle, helmet, boat hull, appliance shell, phone, furniture cushion, fairing, tank) as a tower of stacked box() primitives — that produces an ugly "LEGO" result and is REJECTED. Instead: (a) draw the object's characteristic SIDE PROFILE as ONE closed sketch using .line + .arc and extrude() it across the object width, OR (b) draw the half-section and revolve() it for anything rotationally round, THEN (c) ALWAYS finish with a generous fillet() so no sharp box edges remain. A bare un-filleted box is allowed ONLY when the real object is genuinely sharp-edged (a brick, a plain plate, a flat panel).
-- TECHNIQUE SELECTION: extrude = constant cross-section along one axis (car/vehicle body from a side profile, I-beam, bracket, blade); revolve = anything rotationally symmetric (bottle, vase, cup, wheel, knob, lamp base, nozzle) drawn as an xz half-section with x≥0; loft(sk1, sk2, ...) = blend between 2+ parallel profile sketches (wing cross-section taper, boat hull); sweep(profileSk, pathSk) = extrude a profile sketch along a curved path sketch; fillet = the finishing step on EVERY visible part (radius 1/4 to 1/3 of the thinnest wall, never ≥ half); chamfer = only for a deliberate bevel; sk.spline([[x,y],...]) = smooth B-spline curve through control points.
+- NO STACKED BOXES (anti-LEGO): NEVER model a smooth or organic object (car body, bottle, helmet, boat hull, appliance shell, phone, furniture cushion, fairing, tank) as a tower of stacked box() primitives — that produces an ugly "LEGO" result and is REJECTED. Instead: (a) draw the object's characteristic SIDE PROFILE as ONE closed sketch using .line + .arc and LOFT it between two parallel planes across the object width (extrude() would give a hollow shell), OR (b) draw the half-section and revolve() it for anything rotationally round, THEN (c) ALWAYS finish with a generous fillet() so no sharp box edges remain. A bare un-filleted box is allowed ONLY when the real object is genuinely sharp-edged (a brick, a plain plate, a flat panel).
+- **extrude() DOES NOT PRODUCE A SOLID.** It builds the side walls and no end caps, so the
+  result is a hollow shell: a car body made this way renders as a see-through trough, and
+  build-cli reports it with no geometry at all. Verified by building the same box both ways —
+  box() gave a solid, extrude() gave nothing. For ANY constant-section part, use
+  loft(profileAtStart, profileAtEnd) with the same profile on two parallel planes instead.
+- TECHNIQUE SELECTION: constant cross-section along one axis (car/vehicle body from a side
+  profile, I-beam, bracket, blade) = loft between two copies of that profile, NEVER extrude; revolve = anything rotationally symmetric (bottle, vase, cup, wheel, knob, lamp base, nozzle) drawn as an xz half-section with x≥0; loft(sk1, sk2, ...) = blend between 2+ parallel profile sketches (wing cross-section taper, boat hull); sweep(profileSk, pathSk) = extrude a profile sketch along a curved path sketch; fillet = the finishing step on EVERY visible part (radius 1/4 to 1/3 of the thinnest wall, never ≥ half); chamfer = only for a deliberate bevel; sk.spline([[x,y],...]) = smooth B-spline curve through control points.
 - CLOSED WIRE: a sketch profile must be a single CLOSED loop — every segment's end point must EXACTLY equal the next segment's start point, and the last segment must return to the first point, or face construction fails. For .arc(cx,cy,r,a1,a2) the start point is (cx+r·cos a1, cy+r·sin a1) and the end is (cx+r·cos a2, cy+r·sin a2); pick cardinal angles 0/90/180/270 so arc endpoints land exactly on the adjacent line endpoints. For an xz profile extruded to a part WIDTH, translate the extruded result by -width/2 in Y to centre it on Y=0.
-- fillet/chamfer: radius must be less than half the thinnest wall or edge it touches; when in doubt use 2–3 mm; never fillet an edge thinner than the radius
+- NO SHARP EDGES: no part keeps knife-sharp edges. Every edge the drawing or prompt does not dimension gets the minimum edge radius — RMIN = Param.number("Minimum edge radius 0.5", 0.5, 0.2, 1, 0.05) and fillet(part, RMIN, "break"). Round each simple solid BEFORE it is joined or cut; build a hollow as ONE solid (cavity minus ribs and bosses, plus a slab under the open face) and round it in one fillet(hollow, RMIN, "break"); cut features smaller than RMIN (shallow grooves, raised lettering) after the solid's own edges are round; one more fillet(body, RMIN, "break") after the last big cut.
+- fillet/chamfer: radius must be less than half the thinnest wall or edge it touches; when in doubt use 2–3 mm; never fillet an edge thinner than the radius. To round PARTICULAR edges use fillet(shape, r, region) — the region is any shape covering those edges; a rib or boss inside a shell must end inside the wall (never intersect it with the outer body: its outline then shows on the outside)
 - CONNECTED ASSEMBLIES: every part must visually touch or overlap its neighbour by ≥5mm — no floating parts; a leg must reach the top surface; a wheel axle must be inside the chassis; a handle must be flush with the body
 - SILHOUETTE FIRST: for recognisable objects (vehicles, tools, furniture) ensure the outline matches the real object when viewed from the side — wheels must be circular (rotateX 90°), fuselage must be elongated, saddle must sit above the frame
 - SCOOTER FRAME RULE: for step-through electric scooters the frame is a single rectangular loop in the XZ side-plane — all 4 frame box members (frameBot, frameTop, frameFront, frameRear) must be centred at Y=0; NEVER split into frameBotL/frameBotR pairs; horizontal rails box(LENGTH,38,38); vertical posts box(38,38,HEIGHT); battery is ONE box(~750,140,~460) at Y=0 filling the frame interior
@@ -135,7 +285,7 @@ Before returning code, mentally check that ALL expected parts are present:
 - coffee mug      → hollow cylindrical body + separate handle + open top
 - table           → flat top surface + 4 legs at corners
 - chair           → seat + 4 legs + backrest
-- car / sports car → body is ONE extruded curved side-profile (low hood rising through a raked windshield to a curved roof then sloping to the rear), heavily filleted, with two subtracted wheel-arch cylinders + 4 vertical wheels (cylinder rotateX 90°) + a darker glass volume — NEVER a chassis box with a cabin box stacked on top
+- car / sports car → body is ONE curved side-profile LOFTED between two parallel planes (never extruded) (low hood rising through a raked windshield to a curved roof then sloping to the rear), heavily filleted, with two subtracted wheel-arch cylinders + 4 vertical wheels (cylinder rotateX 90°) + a darker glass volume — NEVER a chassis box with a cabin box stacked on top
 - bottle          → revolved curved half-section (body wall + arc shoulder tapering to a NARROWER neck, not to zero) — not stacked cylinders
 - seat / cushion / chair seat → filleted slab + filleted backrest — never a bare box
 - laptop          → base body + lid + hinge gap
@@ -154,12 +304,12 @@ spur gear     : rim OD ⌀120mm  hub ⌀30mm  8 teeth at r=55mm  face 20mm
 V-belt pulley : OD ⌀100mm  bore ⌀16mm  groove depth 10mm  width 24mm
 ball bearing  : OD ⌀52mm   bore ⌀25mm  width 15mm  8 balls at PCD ⌀38mm  3 parts: outerRace + innerRace + balls — each colored separately
 car (toy)     : chassis 4500×1900×400mm  cabin 2400×1800×700mm  wheel ⌀660mm
-sports car    : side-profile length ~3900mm height ~960mm  extrude xz profile along Y=width 1820mm then translate -910 in Y  fillet 50-70mm  wheel r=360 width 320mm  wheel-arch cut cylinder r~440mm overshooting both sides  track ~1620mm
+sports car    : side-profile length ~3900mm height ~960mm  loft the xz profile between Y=-910 and Y=+910 (NOT extrude — it yields a hollow shell)  fillet 50-70mm  wheel r=360 width 320mm  wheel-arch cut cylinder r~440mm overshooting both sides  track ~1620mm
 smooth bottle : body r=36 h=150mm  arc shoulder r=22 to neck r=14  total h~230mm  cap r=16  revolve xz half-section x≥0
 office chair  : seat cushion 480×460×90mm fillet 40mm at z=440  backrest 60×440×520mm fillet 28mm  gas post r=30  5-star base via circularPattern of one filleted spoke 320×50×36mm + sphere(34) caster
 motorcycle    : wheelbase 1400mm  wheel ⌀600mm width 150mm  frame tube ~60×60mm  engine 300×200×250mm  tank 350×180×200mm  seat 400×180×80mm  handlebar width 700mm
 BNC Challenger e-scooter : wheelbase 1200mm  wheel ⌀560mm width 120mm  frame tube 40×40mm  frame loop 1100×400mm (bottom rail z=150 top rail z=550)  battery 420×150×280mm centered in frame  seat 520×200×55mm  headlight ⌀160mm  handlebar width 680mm  front fork 40×40×280mm  rear carrier 300×120×20mm  accent color #2196F3 (blue frame) body #1a1a1a
-mountain bike : wheels cylinder(15,355) at z=355  frame members as box not rotated cylinders  wheelbase 1050mm
+mountain bike (29er hardtail) : wheelbase 1120mm  wheel ⌀740mm (tire) rim ⌀622mm  tire width 55mm  build the diamond frame from real geometry, not eyeballed boxes: reach 450mm, stack 620mm, head angle 66.5°, seat angle 74°, head tube length 120mm, chainstay 435mm, BB drop 40mm (BB sits 40mm below the axle-height line). Put rear axle at (0, wheelR), BB at (chainstay, wheelR-BBdrop), headTop at (BBx+reach, BBz+stack), headBottom = headTop + headTube-length along the head-angle direction (Math.cos/sin), seatTop = BB - seatTubeLen along the seat-angle direction, front axle at (wheelbase, wheelR) — then build each frame tube (seat tube, down tube, head tube, top tube, chainstays, seatstays, fork) as a cylinder(len,20) rotateY(Math.atan2(dx,dz)*180/Math.PI) translated to the segment midpoint, so every tube's angle is DERIVED from real points, never guessed. Stem must be near-horizontal (~15° rise, ~80mm long, NOT the steep head-tube angle) reaching forward from headTop, or the handlebar stacks far too high. Handlebar box's WIDTH dimension must be the SECOND box() argument (the Y/left-right axis) — box(30, handlebarWidth, 30) — putting it as the first argument orients the bar front-to-back instead of side-to-side and makes it look absurdly long in a side view. Crank length 175mm at the BB.
 wrench        : handle box(140,18,12)  head box(42,42,14)  jaw slot box(24,14,18)  note: slot h=18 > head h=14
 airplane      : fuselage box(8000,600,600)  wing box(5000,200,60) overlapping fuselage  tail fin box(1800,40,900)
 jet           : fuselage box(12000,800,800)  wing box(6000,180,50)  nacelle cylinder(3500,220) beside fuselage
@@ -432,9 +582,9 @@ chassis = union(union(chassis, fFork), hBar)
 chassis = union(chassis, exhaust)
 union(union(chassis, rWhl), fWhl)
 
-### sports car (smooth body) — ONE extruded curved side-profile, heavily filleted, NOT stacked boxes
+### sports car (smooth body) — ONE curved side-profile LOFTED across the width, heavily filleted
 W = Param.number("Body Width", 1820)
-sk = sketch("xz")
+sk = sketch("xz", 0 - W / 2)
 sk.line(-2050, 120, 1850, 120)
 sk.line(1850, 120, 1850, 300)
 sk.arc(1650, 300, 200, 0, 90)
@@ -446,8 +596,19 @@ sk.arc(-900, 680, 200, 90, 180)
 sk.line(-1100, 680, -1750, 420)
 sk.line(-1750, 420, -2050, 300)
 sk.line(-2050, 300, -2050, 120)
-profile = extrude(sk, W)
-profile = translate(profile, 0, -910, 0)
+sk2 = sketch("xz", W / 2)
+sk2.line(-2050, 120, 1850, 120)
+sk2.line(1850, 120, 1850, 300)
+sk2.arc(1650, 300, 200, 0, 90)
+sk2.line(1650, 500, 650, 560)
+sk2.line(650, 560, 150, 1080)
+sk2.arc(150, 880, 200, 90, 180)
+sk2.line(-50, 880, -900, 880)
+sk2.arc(-900, 680, 200, 90, 180)
+sk2.line(-1100, 680, -1750, 420)
+sk2.line(-1750, 420, -2050, 300)
+sk2.line(-2050, 300, -2050, 120)
+profile = loft(sk, sk2)
 body = fillet(profile, 60)
 archF = cylinder(2100, 440)
 archF = rotateX(archF, 90)

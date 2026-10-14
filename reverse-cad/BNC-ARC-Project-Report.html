@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BNC ARC Reverse-CAD — Project Report</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+
+  :root{
+    --ink:#15181d; --ink2:#3b424c; --mute:#6b7280; --line:#d9dee6;
+    --accent:#0d5f8a; --accent2:#0a7d5a; --warn:#a0522d; --bad:#a01f2e;
+    --bg-soft:#f5f7fa; --bg-code:#f2f4f7;
+  }
+  *{ box-sizing:border-box; }
+  body{
+    font-family:"Segoe UI", "Calibri", system-ui, sans-serif;
+    color:var(--ink); font-size:10pt; line-height:1.5; margin:0;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  h1,h2,h3,h4{ line-height:1.25; margin:0 0 .35em; font-weight:650; }
+  h1{ font-size:26pt; letter-spacing:-.4pt; }
+  h2{ font-size:15pt; color:var(--accent); margin-top:0; padding-bottom:5px;
+      border-bottom:2px solid var(--accent); }
+  h3{ font-size:11.5pt; margin-top:1.3em; color:var(--ink); }
+  h4{ font-size:10pt; margin-top:1em; color:var(--ink2); text-transform:uppercase;
+      letter-spacing:.5pt; font-size:8.5pt; }
+  p{ margin:0 0 .7em; }
+  ul,ol{ margin:0 0 .8em; padding-left:1.15em; }
+  li{ margin-bottom:.28em; }
+  code{ font-family:"Cascadia Mono","Consolas",monospace; font-size:8.6pt;
+        background:var(--bg-code); padding:1px 4px; border-radius:3px; }
+  pre{ font-family:"Cascadia Mono","Consolas",monospace; font-size:8.2pt;
+       background:var(--bg-code); border:1px solid var(--line); border-left:3px solid var(--accent);
+       padding:9px 11px; border-radius:4px; overflow:hidden; white-space:pre-wrap;
+       line-height:1.42; margin:.5em 0 .9em; }
+  table{ border-collapse:collapse; width:100%; font-size:8.6pt; margin:.4em 0 1em; }
+  th{ background:var(--accent); color:#fff; text-align:left; padding:5px 7px; font-weight:600; }
+  td{ padding:4.5px 7px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr:nth-child(even) td{ background:var(--bg-soft); }
+  .sec{ page-break-before:always; }
+  .nobreak{ page-break-inside:avoid; }
+  .lead{ font-size:10.5pt; color:var(--ink2); }
+  .muted{ color:var(--mute); }
+  .kpis{ display:flex; flex-wrap:wrap; gap:6px; margin:.6em 0 1.2em; }
+  .kpi{ flex:1 1 88px; border:1px solid var(--line); border-top:3px solid var(--accent);
+        border-radius:4px; padding:7px 8px; background:#fff; }
+  .kpi b{ display:block; font-size:14pt; line-height:1.1; color:var(--accent); }
+  .kpi span{ font-size:7.4pt; color:var(--mute); text-transform:uppercase; letter-spacing:.4pt; }
+  .callout{ border:1px solid var(--line); border-left:4px solid var(--accent2);
+            background:var(--bg-soft); padding:8px 11px; border-radius:0 4px 4px 0; margin:.6em 0 1em; }
+  .callout.warn{ border-left-color:var(--warn); }
+  .callout.bad{ border-left-color:var(--bad); }
+  .callout p:last-child{ margin-bottom:0; }
+  .cover{ height:246mm; display:flex; flex-direction:column; justify-content:center; }
+  .cover .rule{ height:5px; background:var(--accent); width:96px; margin:14px 0 22px; }
+  .cover .sub{ font-size:13pt; color:var(--ink2); font-weight:400; }
+  .cover .meta{ margin-top:auto; font-size:9pt; color:var(--mute); border-top:1px solid var(--line); padding-top:10px; }
+  .toc{ font-size:9.6pt; }
+  .toc td{ border:none; padding:3px 0; }
+  .toc td:first-child{ width:26px; color:var(--accent); font-weight:600; }
+  svg{ display:block; margin:.4em auto 1em; max-width:100%; }
+  .fig{ font-size:8pt; color:var(--mute); text-align:center; margin:-.6em 0 1.2em; }
+  .two{ display:flex; gap:14px; }
+  .two > div{ flex:1; }
+  .tag{ display:inline-block; font-size:7.4pt; padding:1px 6px; border-radius:9px;
+        background:var(--accent); color:#fff; vertical-align:1px; }
+  .tag.g{ background:var(--accent2); } .tag.r{ background:var(--bad); } .tag.o{ background:var(--warn); }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ COVER ══════════════════ -->
+<section class="cover">
+  <div style="font-size:8.5pt; letter-spacing:2pt; color:var(--accent); font-weight:700;">BNC MOTORS · ENGINEERING</div>
+  <h1>BNC ARC Reverse-CAD</h1>
+  <div class="sub">Prompt-to-Parametric-CAD Platform — Complete Project Analysis</div>
+  <div class="rule"></div>
+  <p class="lead" style="max-width:150mm;">
+    What the system does today, every subsystem that is implemented, how a prompt becomes a
+    manufacturable solid model, the end-to-end flow, the roadmap, and the operating playbook
+    for getting realistic, engineering-grade output rather than plausible-looking geometry.
+  </p>
+  <div class="kpis" style="margin-top:26px;">
+    <div class="kpi"><b>289</b><span>source files</span></div>
+    <div class="kpi"><b>54.3k</b><span>lines of TS</span></div>
+    <div class="kpi"><b>30</b><span>HTTP endpoints</span></div>
+    <div class="kpi"><b>9</b><span>LLM providers</span></div>
+    <div class="kpi"><b>69</b><span>test / bench files</span></div>
+    <div class="kpi"><b>1.8 GB</b><span>reference CAD</span></div>
+  </div>
+  <div class="meta">
+    Repository <code>d:\BNC_ARC\reverse-cad</code> · branch <code>main</code> ·
+    analysis date 12 August 2026 · measured from source, not estimated.
+  </div>
+</section>
+
+<!-- ══════════════════ TOC ══════════════════ -->
+<section class="sec">
+<h2>Contents</h2>
+<table class="toc">
+  <tr><td>1</td><td><b>What is going on</b> — the problem, the two loops, current status</td></tr>
+  <tr><td>2</td><td><b>What is implemented</b> — subsystem inventory across backend, frontend, MCP</td></tr>
+  <tr><td>3</td><td><b>How it works</b> — the generation pipeline stage by stage</td></tr>
+  <tr><td>4</td><td><b>Flow diagrams</b> — system context, generation pipeline, agent loop, kernel stack</td></tr>
+  <tr><td>5</td><td><b>The DSL and the geometry kernel</b></td></tr>
+  <tr><td>6</td><td><b>Reference asset system</b> — the folder-first grounding strategy</td></tr>
+  <tr><td>7</td><td><b>Validation, analysis and export</b></td></tr>
+  <tr><td>8</td><td><b>How to get a proper and realistic output model</b> — the operating playbook</td></tr>
+  <tr><td>9</td><td><b>Known limits and failure modes</b></td></tr>
+  <tr><td>10</td><td><b>Future enhancements</b> — prioritised roadmap</td></tr>
+  <tr><td>11</td><td><b>Appendix</b> — endpoints, file map, commands</td></tr>
+</table>
+
+<h3>How to read this document</h3>
+<p>
+  Sections 1–7 are descriptive: they record what exists in the repository as of the analysis date.
+  Section 8 is prescriptive — it is the part to hand to anyone who will actually operate the
+  system, because the difference between a model that <em>compiles</em> and a model that is
+  <em>correct</em> is almost entirely procedural, not technical. Section 10 is forward-looking
+  and ordered by leverage, not by effort.
+</p>
+<div class="callout">
+  <p><b>One caveat stated up front.</b> This is a static reading of the source tree plus the
+  project's own accumulated engineering notes. It describes what the code is structured to do
+  and what the team has measured; it is not a fresh runtime verification of every path.
+  Where a claim comes from a measurement recorded in the repository, that is stated.</p>
+</div>
+</section>
+
+<!-- ══════════════════ 1 ══════════════════ -->
+<section class="sec">
+<h2>1 · What is going on</h2>
+
+<h3>1.1 The problem being solved</h3>
+<p>
+  Conventional CAD requires a trained operator to convert intent into geometry by hand. BNC ARC
+  inverts that: a person describes an object in words — or hands over a photograph — and the
+  system produces a <b>parametric, editable, exportable solid model</b>. The name
+  <i>reverse-CAD</i> refers to running the design pipeline backwards, from description or from an
+  existing solid, back to the program that generates it.
+</p>
+<p>
+  The central architectural commitment is <b>CAD-as-code</b>. A model is never stored as a mesh
+  blob. It is a short program in the ARC DSL. Because geometry is rebuilt from source on every
+  evaluation, a model can be re-parameterised by sliders, diffed, validated by rule, regenerated
+  after an edit, and exported to real interchange formats — none of which is possible with a
+  baked mesh.
+</p>
+
+<h3>1.2 Three deployables, one geometry language</h3>
+<table>
+  <tr><th style="width:22%">Component</th><th style="width:26%">Stack</th><th>Role</th></tr>
+  <tr><td><b>Backend</b><br><span class="muted">170 files</span></td><td>Node · Express · TypeScript</td>
+      <td>Prompt intake, reference grounding, LLM provider layer, DSL compiler, headless OCCT kernel, CadQuery bridge, MCP request queue, live-preview SSE hub</td></tr>
+  <tr><td><b>Frontend</b><br><span class="muted">112 files</span></td><td>React · Vite · Three.js · R3F</td>
+      <td>3D viewport, DSL executor and evaluator, browser OCCT worker, topology inspection, parameter sliders, DFM panels, converter, training module</td></tr>
+  <tr><td><b>MCP server</b><br><span class="muted">6 files</span></td><td>Node · MCP SDK · stdio</td>
+      <td>Exposes the CAD engine as six tools an external AI agent can call — no API key required, the agent itself is the model</td></tr>
+</table>
+
+<h3>1.3 Two independent loops write to the same viewport</h3>
+<p><b>The interactive loop.</b> A person types a prompt or attaches reference images in the
+browser. The backend grounds the request against the local reference library, routes it to one
+of nine LLM providers, receives DSL or CadQuery Python, compiles it to a real B-Rep solid,
+and streams status and result back over Server-Sent Events. The viewport shows named, selectable,
+individually coloured parts with live parameter sliders.</p>
+
+<p><b>The agent loop.</b> With the engine selector set to <b>MCP</b>, a typed prompt is
+<em>not</em> sent to an LLM. It is queued at <code>POST /api/mcp-request</code>. An external agent
+— Claude Code in VS Code, in practice — polls the queue over MCP, claims the job atomically,
+reads the reference library, authors DSL, validates it, and pushes the finished model straight
+into the already-open browser tab over SSE. The tab never reloads. This is how the highest-quality
+models in the library were built, and it is why the reference folders carry <code>SKILL.md</code>
+files: they are written for the agent, not for a human reader.</p>
+
+<h3>1.4 Current status</h3>
+<div class="kpis">
+  <div class="kpi" style="border-top-color:var(--accent2)"><b>Live</b><span>generation pipeline</span></div>
+  <div class="kpi" style="border-top-color:var(--accent2)"><b>Live</b><span>MCP agent bridge</span></div>
+  <div class="kpi" style="border-top-color:var(--accent2)"><b>Live</b><span>STEP / STL / FCStd export</span></div>
+  <div class="kpi" style="border-top-color:var(--warn)"><b>Partial</b><span>STEP→DSL reconstruction</span></div>
+  <div class="kpi" style="border-top-color:var(--bad)"><b>Design</b><span>online part sourcing</span></div>
+</div>
+<p>
+  The platform is well past prototype. Twenty-four reference categories are curated, of which
+  twenty-two carry build-verified DSL models with documented part counts. The keyless path works
+  with no API key and no network. The FCStd exporter produces genuinely editable FreeCAD feature
+  trees rather than mesh dumps. What remains immature is the reverse direction
+  (STEP → parametric DSL recovers primitives and simple features, not full design intent) and
+  automatic sourcing of third-party parts, which is still a written design plan with no code.
+</p>
+
+<div class="callout warn">
+  <p><b>The repository README is stale.</b> It describes an early prototype — three primitives,
+  two booleans, and an explicit "no STEP import, feature recognition, or reconstruction" scope
+  note. All three now exist, alongside roughly forty DSL operations, nine providers, a component
+  feature library, an engineering operation graph and two DFM engines. Anyone onboarding from the
+  README alone will under-estimate the system by an order of magnitude. Replacing it should be
+  treated as a task, not a nicety.</p>
+</div>
+</section>
+
+<!-- ══════════════════ 2 ══════════════════ -->
+<section class="sec">
+<h2>2 · What is implemented</h2>
+
+<h3>2.1 Backend subsystems</h3>
+<table>
+  <tr><th style="width:23%">Subsystem</th><th style="width:24%">Location</th><th>What it does</th></tr>
+  <tr><td><b>API surface</b></td><td><code>src/index.ts</code></td>
+      <td>30 endpoints in six groups: generation, live preview, reference parts, MCP bridge, training, engine/health. Both SSE-streaming and plain-JSON variants of the generation routes.</td></tr>
+  <tr><td><b>Provider layer</b></td><td><code>src/llm/</code></td>
+      <td>Nine backends behind one interface — Anthropic, OpenAI, Groq, Kimi, Zhipu, Cloudflare, Ollama, Local, Mock — with auto-detection, runtime switching, vision routing and credit-failure fallback.</td></tr>
+  <tr><td><b>DSL compiler</b></td><td><code>src/dsl/</code></td>
+      <td>Tokenizer → parser → AST → lowering → typed IR. Parameters are hoisted for UI binding; unknown calls lower to an <code>unknown</code> op so one unsupported operation does not kill the whole model.</td></tr>
+  <tr><td><b>Geometry kernel</b></td><td><code>src/kernel/</code></td>
+      <td>OpenCascade compiled to WASM, driven headless from Node. IR evaluation, sketch building, and STEP / STL / FCStd exporters. Compile jobs are capped at 32 KB input, 30 s timeout, 2 concurrent.</td></tr>
+  <tr><td><b>CadQuery bridge</b></td><td><code>src/cadquery-executor.ts</code></td>
+      <td>Runs generated Python in a subprocess with an injected safety header — N-ary boolean folding, crash-proof fillet/chamfer, a safe wheel builder, and a <b>disconnected-solid check</b> that turns silently-floating parts into a real error.</td></tr>
+  <tr><td><b>Decomposition</b></td><td><code>src/cad/decomposition/</code></td>
+      <td>Turns a prompt into a structured component manifest with sizes and assembly hints before any geometry is written. The design-intent module alone is ~52 KB.</td></tr>
+  <tr><td><b>CFL</b><br><span class="muted">Component Feature Library</span></td><td><code>src/cfl/</code></td>
+      <td>Loads and validates component definitions through an eight-stage validator pipeline — schema, version, semantic, dependency, constraint syntax, relationships, engineering rules — with structured diagnostics.</td></tr>
+  <tr><td><b>EOG</b><br><span class="muted">Engineering Operation Graph</span></td><td><code>src/cad/eog/</code></td>
+      <td>Typed operation graph with lifecycle states, engineering identities, symmetry and load cases. ~22 KB of validation logic alone.</td></tr>
+  <tr><td><b>GP</b><br><span class="muted">Geometry Planner</span></td><td><code>src/cad/gp/</code></td>
+      <td>Converts component specs into ordered build plans with attachment hints and staged execution.</td></tr>
+  <tr><td><b>Generators</b></td><td><code>src/cad/generators/</code></td>
+      <td>13 deterministic procedural builders — mug, table, chair, bottle, car, wrench, phone, laptop, drone, gear, bearing, pulley, BNC Challenger. Ten are advertised as keyless objects; gear/bearing/pulley fire from the decomposition manifest.</td></tr>
+  <tr><td><b>Reference library</b></td><td><code>src/reference-library.ts</code>, <code>src/rag/</code></td>
+      <td>Prompt → category matching: phrase-aware scored keyword match first, local-embedding semantic ranking as fallback. Feeds reference photos and measured CAD context into the generation prompt.</td></tr>
+  <tr><td><b>STEP analysis</b></td><td><code>src/step-parser.ts</code>, <code>step-geometry-analyzer.ts</code></td>
+      <td>Reads curated STEP assemblies, measures real solid bodies (bounding box, volume, position) and formats them as grounding text.</td></tr>
+</table>
+
+<h3>2.2 Frontend subsystems</h3>
+<table>
+  <tr><th style="width:23%">Subsystem</th><th style="width:24%">Location</th><th>What it does</th></tr>
+  <tr><td><b>DSL runtime</b></td><td><code>cad/dsl.ts</code>, <code>executor.ts</code></td>
+      <td>Shape builders producing an immutable <code>CadNode</code> IR tree, a 2D sketch builder with a constraint solver, multi-body <code>body()</code>/<code>assembly()</code> support, and a sandboxed script runner.</td></tr>
+  <tr><td><b>Evaluator</b></td><td><code>cad/evaluate.ts</code> (~46 KB)</td>
+      <td>IR → renderable geometry, per-part colour and PBR material resolution, mesh assembly, build caching.</td></tr>
+  <tr><td><b>Browser kernel</b></td><td><code>cad/kernel/occt/ops.ts</code> (~117 KB)</td>
+      <td>The largest file in the project. B-Rep modelling, tessellation with per-shape deflection scaling, edge/vertex extraction, topology mapping — run inside a Web Worker so booleans never block the UI.</td></tr>
+  <tr><td><b>Topological naming</b></td><td><code>cad/topology/</code></td>
+      <td>Content-addressed stable IDs for every face, edge and vertex, derived from surface geometry, orientation and local adjacency — so selections survive dimension changes that do not alter topology.</td></tr>
+  <tr><td><b>Regeneration engine</b></td><td><code>cad/regen/engine.ts</code></td>
+      <td>Re-runs only the steps whose <code>paramDeps</code> include a changed parameter; unchanged steps restore their cached node.</td></tr>
+  <tr><td><b>Reconstruction</b></td><td><code>src/reconstruct/</code></td>
+      <td>STEP bytes → bounding box → face classification → feature detection → generated DSL. The reverse direction the project is named for.</td></tr>
+  <tr><td><b>Mesh → B-Rep</b></td><td><code>occt/mesh-to-brep.ts</code></td>
+      <td>Converts tessellated STL into real B-Rep: weld vertices, segment planar regions, extract loops, rebuild faces with holes.</td></tr>
+  <tr><td><b>DFM</b></td><td><code>cad/dfm.ts</code>, <code>injection-dfm.ts</code></td>
+      <td>General manufacturability analysis by severity, plus a dedicated injection-moulding engine with material profiles (wall limits, shrinkage), an AI path and a deterministic fallback.</td></tr>
+  <tr><td><b>Viewport</b></td><td><code>components/Viewer.tsx</code> (~139 KB)</td>
+      <td>Face/edge/vertex selection with a BVH picker, hover and selection highlighting, measurement tool, per-part property editing, per-topology inspectors, animation hooks, undo, engine and MCP status badges.</td></tr>
+  <tr><td><b>Panels</b></td><td><code>components/</code></td>
+      <td>Left: AI Chat · Converter · DFM. Right: Tree · Code · Params · DFM · Edit · Image Generate · Training.</td></tr>
+</table>
+
+<h3>2.3 MCP tool surface</h3>
+<table>
+  <tr><th style="width:30%">Tool</th><th>Purpose</th></tr>
+  <tr><td><code>get_dsl_reference</code></td><td>Returns the full ~31 KB DSL specification — the same text used as the LLM system prompt, so both paths share one source of truth</td></tr>
+  <tr><td><code>validate_cad</code></td><td>Builds DSL without writing a file; reports solid count, named <code>color()</code> parts, assembly bodies and parameters</td></tr>
+  <tr><td><code>preview_in_browser</code></td><td>Pushes a model to every open viewer tab over SSE</td></tr>
+  <tr><td><code>export_fcstd</code></td><td>Writes an editable parametric FreeCAD document to disk</td></tr>
+  <tr><td><code>get_pending_request</code></td><td>Atomically claims the oldest queued browser prompt, including any attached reference image path</td></tr>
+  <tr><td><code>mark_request_done</code></td><td>Clears the browser spinner, or reports failure</td></tr>
+</table>
+</section>
+
+<!-- ══════════════════ 3 ══════════════════ -->
+<section class="sec">
+<h2>3 · How it works</h2>
+
+<p class="lead">A prompt travels through six stages. Each has a fallback, and every fallback has
+been added in response to an observed failure — that is why the path has as many branches as it does.</p>
+
+<h3>Stage 1 · Intake and guard rails</h3>
+<p>
+  <code>POST /api/generate</code> accepts a prompt, optional images (max 7, each capped at
+  ~11.2 M base64 characters), and an optional provider / API key / model override from the
+  Settings modal. When the request carries <code>Accept: text/event-stream</code> the response is
+  an SSE stream of <code>status</code> events ending in one <code>done</code> or <code>error</code>;
+  otherwise a single JSON body is returned for backward compatibility.
+</p>
+
+<h3>Stage 2 · Provider resolution</h3>
+<p>Three rules decide which model actually runs, in this order:</p>
+<ol>
+  <li><b>Keyless guarantee.</b> If the active engine is Local or Mock, a request-supplied API key
+      is never used. In Local mode there is zero chance of an outbound LLM call, even if a key is
+      saved in Settings.</li>
+  <li><b>Research preference.</b> In Cloud mode, generation is routed to Anthropic when a
+      server-side key exists, because only that provider performs live web research
+      (<code>visualResearch</code>). A branded object like "Royal Enfield Thunderbird" produced a
+      generic bicycle on providers that cannot browse.</li>
+  <li><b>Vision routing.</b> Only Anthropic and Groq implement real image analysis; every other
+      provider silently ignores uploaded images and hallucinates geometry. An image upload on any
+      other provider is re-routed to Anthropic.</li>
+</ol>
+<p>If the preferred provider fails specifically for credit or billing reasons, the request falls
+back to the originally-selected provider (text-only, with a warning attached) rather than
+hard-failing, and the preference is disabled for the rest of the session.</p>
+
+<h3>Stage 3 · Grounding</h3>
+<p>For text-only prompts the backend runs two lookups before any model is called:</p>
+<ul>
+  <li><code>matchReferenceImages(prompt)</code> — phrase-aware scored keyword match against 24
+      category folders; longer, more specific keyword hits rank higher. When nothing matches at
+      all, a local-embedding semantic index ranks categories by meaning, so "titanium hardtail
+      frame" still finds the mountain-cycle category.</li>
+  <li><code>matchCadContext(prompt)</code> — pulls authored notes and measured proportions for
+      the matched category.</li>
+</ul>
+<p><b>Grounding is deliberately skipped when an image is attached.</b> Category matching keys on
+prompt text; a generic caption such as "model this image" alongside a vending-machine photo once
+matched an unrelated category on semantic drift alone. The photo is the specification.</p>
+
+<h3>Stage 4 · Synthesis</h3>
+<p>Three routes can produce code, checked most-specific first:</p>
+<table>
+  <tr><th style="width:26%">Route</th><th>When it fires</th><th style="width:22%">Output</th></tr>
+  <tr><td><b>Verified template</b></td><td><code>detectCadTemplate()</code> matches a known model type exactly. Cloud mode, text-only.</td><td>CadQuery Python</td></tr>
+  <tr><td><b>Procedural generator</b></td><td>Keyless mode, bare generic request, no image, no brand or descriptor. Also fires from the decomposition manifest for gear / bearing / pulley.</td><td>DSL</td></tr>
+  <tr><td><b>LLM generation</b></td><td>Everything else — and, because <code>ALWAYS_RESEARCH_TEXT_PROMPTS</code> is enabled, this is the normal path for cloud text prompts too.</td><td>DSL or Python</td></tr>
+</table>
+<p>On the LLM route the provider runs its own internal sequence: optional vision analysis of the
+uploaded images; a web-research pre-call and a temperature-0 decomposition pre-call executed
+concurrently; prompt assembly with the ~31 KB DSL spec as the system prompt and the research plus
+component manifest injected into the user message; generation with extended thinking
+(20 k thinking budget, 48 k max tokens); validation through the DSL validator; and up to five
+attempts, each retry receiving the specific validation error as a follow-up message.</p>
+
+<h3>Stage 5 · Compile and auto-repair</h3>
+<p>What happens next depends on the output language:</p>
+<ul>
+  <li><b>DSL</b> → <code>compileAndRender()</code>: tokenize, parse, lower to IR, evaluate against
+      OCCT in Node, export STEP. Guarded by the 32 KB / 30 s / 2-concurrent limiter.</li>
+  <li><b>Python</b> → <code>runCadQueryWithRetry()</code>: execute in a Python subprocess with the
+      injected safety header. On failure the error and the failing code are sent back to the model
+      with a targeted list of common fixes, up to three repair rounds.</li>
+</ul>
+<div class="callout">
+  <p><b>The connectivity check is the most valuable thing in this stage.</b> CadQuery's
+  <code>.union()</code> does not error when two shapes do not touch — it silently returns a
+  compound of disconnected solids that exports to a perfectly valid STEP file. That is how a mug
+  handle floating 50 mm off the body ships without an exception. An injected check measures the
+  distance between every pair of solids and raises a real error when any solid is more than
+  0.5 mm from all others, so the existing repair loop fixes it the same way it fixes a crash.
+  Genuine multi-part assemblies opt out by exposing a top-level <code>PARTS</code> dict.</p>
+</div>
+
+<h3>Stage 6 · Present</h3>
+<p>The frontend receives code plus base64 STEP plus optional named parts. It executes the DSL in
+its own evaluator, builds the mesh through the browser OCCT worker, maps every <code>color()</code>
+call to a named selectable part with a PBR material, hoists <code>Param.number()</code>
+declarations into live sliders, populates the feature tree, and runs DFM analysis. Moving a slider
+re-runs only the dirty steps through the regeneration engine.</p>
+</section>
+
+<!-- ══════════════════ 4 · DIAGRAMS ══════════════════ -->
+<section class="sec">
+<h2>4 · Flow diagrams</h2>
+
+<h3>4.1 System context</h3>
+<svg viewBox="0 0 760 330" width="760" height="330" role="img" aria-label="System context diagram">
+  <defs>
+    <marker id="a1" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0,0 L7,3.2 L0,6.4 z" fill="#3b424c"/>
+    </marker>
+    <style>
+      .bx{fill:#fff;stroke:#0d5f8a;stroke-width:1.4;rx:5}
+      .bx2{fill:#f5f7fa;stroke:#6b7280;stroke-width:1.2;rx:5}
+      .t{font:600 10px "Segoe UI";fill:#15181d}
+      .s{font:9px "Segoe UI";fill:#6b7280}
+      .ln{stroke:#3b424c;stroke-width:1.2;fill:none;marker-end:url(#a1)}
+      .lbl{font:8px "Segoe UI";fill:#0d5f8a}
+    </style>
+  </defs>
+
+  <rect class="bx2" x="10" y="20" width="150" height="70"/>
+  <text class="t" x="26" y="45">Browser user</text>
+  <text class="s" x="26" y="60">prompt · image · sliders</text>
+  <text class="s" x="26" y="74">direct part edits</text>
+
+  <rect class="bx2" x="10" y="230" width="150" height="70"/>
+  <text class="t" x="26" y="255">External AI agent</text>
+  <text class="s" x="26" y="270">Claude Code in VS Code</text>
+  <text class="s" x="26" y="284">speaks MCP over stdio</text>
+
+  <rect class="bx" x="225" y="20" width="185" height="120"/>
+  <text class="t" x="240" y="44">Frontend</text>
+  <text class="s" x="240" y="60">React · Three.js · R3F</text>
+  <text class="s" x="240" y="76">DSL executor + evaluator</text>
+  <text class="s" x="240" y="92">OCCT Web Worker</text>
+  <text class="s" x="240" y="108">topology · DFM · params</text>
+  <text class="s" x="240" y="126">viewport + 10 panels</text>
+
+  <rect class="bx" x="225" y="200" width="185" height="100"/>
+  <text class="t" x="240" y="224">MCP server</text>
+  <text class="s" x="240" y="240">6 tools over stdio</text>
+  <text class="s" x="240" y="256">reuses the frontend</text>
+  <text class="s" x="240" y="272">executor + FCStd exporter</text>
+  <text class="s" x="240" y="288">verbatim — no fork</text>
+
+  <rect class="bx" x="470" y="80" width="185" height="180"/>
+  <text class="t" x="485" y="104">Backend</text>
+  <text class="s" x="485" y="120">Express · 30 endpoints</text>
+  <text class="s" x="485" y="136">grounding + provider layer</text>
+  <text class="s" x="485" y="152">DSL compiler → IR</text>
+  <text class="s" x="485" y="168">headless OCCT kernel</text>
+  <text class="s" x="485" y="184">CadQuery subprocess</text>
+  <text class="s" x="485" y="200">MCP queue + SSE hub</text>
+  <text class="s" x="485" y="216">CFL · EOG · GP</text>
+  <text class="s" x="485" y="232">reference library 1.8 GB</text>
+
+  <rect class="bx2" x="690" y="80" width="60" height="80"/>
+  <text class="t" x="700" y="104" style="font-size:9px">Cloud</text>
+  <text class="s" x="700" y="119" style="font-size:8px">Anthropic</text>
+  <text class="s" x="700" y="132" style="font-size:8px">OpenAI…</text>
+  <text class="s" x="700" y="145" style="font-size:8px">6 vendors</text>
+
+  <rect class="bx2" x="690" y="180" width="60" height="80"/>
+  <text class="t" x="700" y="204" style="font-size:9px">Keyless</text>
+  <text class="s" x="700" y="219" style="font-size:8px">Ollama</text>
+  <text class="s" x="700" y="232" style="font-size:8px">Local gen</text>
+  <text class="s" x="700" y="245" style="font-size:8px">Mock</text>
+
+  <path class="ln" d="M160,55 L222,55"/>
+  <path class="ln" d="M160,265 L222,265"/>
+  <path class="ln" d="M410,80 L467,120"/><text class="lbl" x="416" y="76">HTTP + SSE</text>
+  <path class="ln" d="M410,240 L467,205"/><text class="lbl" x="412" y="252">tool calls</text>
+  <path class="ln" d="M655,120 L687,120"/>
+  <path class="ln" d="M655,215 L687,215"/>
+  <path class="ln" d="M467,168 L412,168" style="stroke-dasharray:3 3"/>
+  <text class="lbl" x="418" y="182">preview push (SSE)</text>
+</svg>
+<p class="fig">Figure 1 — Three deployables. The MCP server imports the frontend's executor and FCStd exporter directly, so both paths share one geometry implementation.</p>
+
+<h3>4.2 The generation pipeline</h3>
+<svg viewBox="0 0 760 620" width="760" height="620" role="img" aria-label="Generation pipeline flow">
+  <defs>
+    <marker id="a2" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0,0 L7,3.2 L0,6.4 z" fill="#3b424c"/>
+    </marker>
+    <style>
+      .n{fill:#fff;stroke:#0d5f8a;stroke-width:1.3;rx:4}
+      .n2{fill:#eef4f8;stroke:#0d5f8a;stroke-width:1.3;rx:4}
+      .ng{fill:#eaf6f1;stroke:#0a7d5a;stroke-width:1.3;rx:4}
+      .nr{fill:#fbeeee;stroke:#a01f2e;stroke-width:1.3;rx:4}
+      .d{fill:#fff8ee;stroke:#a0522d;stroke-width:1.3}
+      .tt{font:600 9.5px "Segoe UI";fill:#15181d}
+      .ss{font:8.2px "Segoe UI";fill:#6b7280}
+      .e{stroke:#3b424c;stroke-width:1.15;fill:none;marker-end:url(#a2)}
+      .el{font:7.6px "Segoe UI";fill:#a0522d}
+    </style>
+  </defs>
+
+  <rect class="n2" x="270" y="8" width="220" height="34"/>
+  <text class="tt" x="286" y="24">1 · Intake — POST /api/generate</text>
+  <text class="ss" x="286" y="36">prompt · ≤7 images · provider override</text>
+
+  <path class="e" d="M380,42 L380,62"/>
+  <rect class="n" x="270" y="62" width="220" height="46"/>
+  <text class="tt" x="286" y="78">2 · Provider resolution</text>
+  <text class="ss" x="286" y="90">keyless guarantee → research pref →</text>
+  <text class="ss" x="286" y="101">vision routing · credit fallback</text>
+
+  <path class="e" d="M380,108 L380,128"/>
+  <polygon class="d" points="380,128 505,155 380,182 255,155"/>
+  <text class="tt" x="336" y="152">image attached?</text>
+  <text class="ss" x="318" y="166">grounding is skipped if yes</text>
+
+  <path class="e" d="M255,155 L120,155 L120,196"/>
+  <text class="el" x="132" y="150">no</text>
+  <rect class="n" x="20" y="196" width="200" height="58"/>
+  <text class="tt" x="34" y="212">3 · Grounding</text>
+  <text class="ss" x="34" y="225">keyword match over 24 categories</text>
+  <text class="ss" x="34" y="236">→ embedding fallback</text>
+  <text class="ss" x="34" y="247">→ measured CAD context + photos</text>
+
+  <path class="e" d="M505,155 L620,155 L620,196"/>
+  <text class="el" x="556" y="150">yes</text>
+  <rect class="n" x="520" y="196" width="200" height="58"/>
+  <text class="tt" x="534" y="212">Vision analysis</text>
+  <text class="ss" x="534" y="225">consolidated part list from all</text>
+  <text class="ss" x="534" y="236">images / PDF pages; object name</text>
+  <text class="ss" x="534" y="247">drives the web research subject</text>
+
+  <path class="e" d="M120,254 L120,282 L340,282"/>
+  <path class="e" d="M620,254 L620,282 L420,282"/>
+
+  <rect class="n" x="230" y="282" width="300" height="66"/>
+  <text class="tt" x="246" y="299">4 · Synthesis</text>
+  <text class="ss" x="246" y="313">verified template ▸ procedural generator ▸ LLM</text>
+  <text class="ss" x="246" y="325">LLM path: web research ∥ T=0 decomposition,</text>
+  <text class="ss" x="246" y="337">then DSL-spec system prompt + extended thinking</text>
+
+  <path class="e" d="M230,315 L110,315 L110,352"/>
+  <rect class="ng" x="20" y="352" width="180" height="44"/>
+  <text class="tt" x="34" y="368">Deterministic hit</text>
+  <text class="ss" x="34" y="381">13 generators — no model call,</text>
+  <text class="ss" x="34" y="392">guaranteed silhouette</text>
+
+  <path class="e" d="M380,348 L380,372"/>
+  <rect class="n" x="255" y="372" width="250" height="42"/>
+  <text class="tt" x="270" y="388">Validate DSL</text>
+  <text class="ss" x="270" y="401">up to 5 attempts; each retry receives the exact error</text>
+
+  <path class="e" d="M380,414 L380,434"/>
+  <polygon class="d" points="380,434 490,458 380,482 270,458"/>
+  <text class="tt" x="346" y="462">language?</text>
+
+  <path class="e" d="M270,458 L150,458 L150,496"/>
+  <text class="el" x="176" y="453">DSL</text>
+  <rect class="n" x="30" y="496" width="230" height="56"/>
+  <text class="tt" x="44" y="512">5a · compileAndRender()</text>
+  <text class="ss" x="44" y="525">tokenize → parse → lower → IR</text>
+  <text class="ss" x="44" y="536">→ OCCT (Node) → STEP</text>
+  <text class="ss" x="44" y="547">32 KB · 30 s · 2 concurrent</text>
+
+  <path class="e" d="M490,458 L610,458 L610,496"/>
+  <text class="el" x="516" y="453">Python</text>
+  <rect class="nr" x="500" y="496" width="230" height="56"/>
+  <text class="tt" x="514" y="512">5b · CadQuery subprocess</text>
+  <text class="ss" x="514" y="525">safety header · connectivity check</text>
+  <text class="ss" x="514" y="536">→ 3 LLM auto-repair rounds</text>
+  <text class="ss" x="514" y="547">→ STEP + named PARTS</text>
+
+  <path class="e" d="M150,552 L150,578 L300,578"/>
+  <path class="e" d="M610,552 L610,578 L460,578"/>
+  <rect class="ng" x="255" y="562" width="250" height="46"/>
+  <text class="tt" x="270" y="579">6 · Present (SSE done event)</text>
+  <text class="ss" x="270" y="592">named parts · PBR materials · sliders</text>
+  <text class="ss" x="270" y="603">feature tree · DFM · topology map</text>
+</svg>
+<p class="fig">Figure 2 — Generation pipeline. Orange diamonds are decision points; the green nodes are paths that bypass or complete model synthesis.</p>
+
+<h3>4.3 The MCP agent loop</h3>
+<svg viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="MCP agent loop">
+  <defs>
+    <marker id="a3" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0,0 L7,3.2 L0,6.4 z" fill="#0a7d5a"/>
+    </marker>
+    <style>
+      .m{fill:#fff;stroke:#0a7d5a;stroke-width:1.3;rx:4}
+      .mt{font:600 9.5px "Segoe UI";fill:#15181d}
+      .ms{font:8.2px "Segoe UI";fill:#6b7280}
+      .me{stroke:#0a7d5a;stroke-width:1.2;fill:none;marker-end:url(#a3)}
+      .mn{font:700 9px "Segoe UI";fill:#0a7d5a}
+    </style>
+  </defs>
+  <rect class="m" x="12" y="90" width="130" height="56"/>
+  <text class="mn" x="24" y="108">1</text><text class="mt" x="40" y="108">Browser</text>
+  <text class="ms" x="24" y="122">Engine = MCP</text>
+  <text class="ms" x="24" y="134">prompt is queued, not sent</text>
+
+  <rect class="m" x="172" y="90" width="130" height="56"/>
+  <text class="mn" x="184" y="108">2</text><text class="mt" x="200" y="108">Queue</text>
+  <text class="ms" x="184" y="122">POST /api/mcp-request</text>
+  <text class="ms" x="184" y="134">poll + long-poll variants</text>
+
+  <rect class="m" x="332" y="90" width="130" height="56"/>
+  <text class="mn" x="344" y="108">3</text><text class="mt" x="360" y="108">Agent claims</text>
+  <text class="ms" x="344" y="122">get_pending_request</text>
+  <text class="ms" x="344" y="134">atomic — no double claim</text>
+
+  <rect class="m" x="492" y="90" width="130" height="56"/>
+  <text class="mn" x="504" y="108">4</text><text class="mt" x="520" y="108">Author + verify</text>
+  <text class="ms" x="504" y="122">reference folder → DSL</text>
+  <text class="ms" x="504" y="134">validate_cad · occt-check</text>
+
+  <rect class="m" x="632" y="30" width="118" height="52"/>
+  <text class="mn" x="644" y="48">5</text><text class="mt" x="660" y="48">Preview</text>
+  <text class="ms" x="644" y="62">preview_in_browser</text>
+  <text class="ms" x="644" y="74">SSE → open tab</text>
+
+  <rect class="m" x="632" y="154" width="118" height="52"/>
+  <text class="mn" x="644" y="172">6</text><text class="mt" x="660" y="172">Complete</text>
+  <text class="ms" x="644" y="186">mark_request_done</text>
+  <text class="ms" x="644" y="198">spinner cleared</text>
+
+  <path class="me" d="M142,118 L169,118"/>
+  <path class="me" d="M302,118 L329,118"/>
+  <path class="me" d="M462,118 L489,118"/>
+  <path class="me" d="M622,105 L630,70"/>
+  <path class="me" d="M622,131 L630,166"/>
+  <path class="me" d="M690,30 L690,14 L77,14 L77,88" />
+  <text class="ms" x="300" y="10" style="fill:#0a7d5a">model appears in the same tab — no reload, 20-entry undo history</text>
+</svg>
+<p class="fig">Figure 3 — The agent loop. Edits pushed through this channel are session-only view state and are never written back to reference asset files.</p>
+
+<h3>4.4 The dual-kernel stack</h3>
+<svg viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="Kernel stack">
+  <defs>
+    <marker id="a4" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0,0 L7,3.2 L0,6.4 z" fill="#3b424c"/>
+    </marker>
+    <style>
+      .k{fill:#fff;stroke:#0d5f8a;stroke-width:1.3;rx:4}
+      .kb{fill:#eef4f8;stroke:#0d5f8a;stroke-width:1.5;rx:4}
+      .kt{font:600 9.5px "Segoe UI";fill:#15181d}
+      .ks{font:8.2px "Segoe UI";fill:#6b7280}
+      .ke{stroke:#3b424c;stroke-width:1.15;fill:none;marker-end:url(#a4)}
+    </style>
+  </defs>
+  <rect class="k" x="20" y="16" width="150" height="40"/>
+  <text class="kt" x="34" y="34">DSL source</text><text class="ks" x="34" y="47">bare assignments, mm, Z up</text>
+
+  <rect class="k" x="20" y="76" width="150" height="52"/>
+  <text class="kt" x="34" y="94">Compiler</text>
+  <text class="ks" x="34" y="107">tokenizer → parser → AST</text>
+  <text class="ks" x="34" y="119">→ lower → typed IR</text>
+
+  <rect class="kb" x="20" y="148" width="150" height="52"/>
+  <text class="kt" x="34" y="166">Typed IR</text>
+  <text class="ks" x="34" y="179">params hoisted, final</text>
+  <text class="ks" x="34" y="191">shape marked</text>
+
+  <path class="ke" d="M95,56 L95,74"/>
+  <path class="ke" d="M95,128 L95,146"/>
+  <path class="ke" d="M170,174 L240,140"/>
+  <path class="ke" d="M170,174 L240,210"/>
+
+  <rect class="k" x="245" y="106" width="215" height="70"/>
+  <text class="kt" x="260" y="124">Browser OCCT (Web Worker)</text>
+  <text class="ks" x="260" y="138">live evaluation while typing</text>
+  <text class="ks" x="260" y="150">tessellation, deflection scaled per shape</text>
+  <text class="ks" x="260" y="162">topology map, BVH picking, highlights</text>
+  <text class="ks" x="260" y="173">regen engine reruns only dirty steps</text>
+
+  <rect class="k" x="245" y="186" width="215" height="52"/>
+  <text class="kt" x="260" y="204">Node OCCT (headless)</text>
+  <text class="ks" x="260" y="218">validation + export, same ops</text>
+  <text class="ks" x="260" y="230">used by API, MCP and occt-check</text>
+
+  <path class="ke" d="M460,141 L525,110"/>
+  <path class="ke" d="M460,212 L525,212"/>
+  <path class="ke" d="M460,150 L525,160"/>
+
+  <rect class="k" x="530" y="82" width="215" height="46"/>
+  <text class="kt" x="545" y="100">Three.js viewport</text>
+  <text class="ks" x="545" y="113">named parts · PBR by material label</text>
+
+  <rect class="k" x="530" y="138" width="215" height="46"/>
+  <text class="kt" x="545" y="156">Analysis</text>
+  <text class="ks" x="545" y="169">DFM · injection DFM · inspectors</text>
+
+  <rect class="k" x="530" y="192" width="215" height="46"/>
+  <text class="kt" x="545" y="210">Export</text>
+  <text class="ks" x="545" y="223">STEP · STL · FCStd · 2D drawings</text>
+</svg>
+<p class="fig">Figure 4 — One IR, two kernels. The browser instance keeps the UI responsive; the Node instance gives the API and the MCP tools identical geometry without a browser.</p>
+</section>
+
+<!-- ══════════════════ 5 ══════════════════ -->
+<section class="sec">
+<h2>5 · The DSL and the geometry kernel</h2>
+
+<h3>5.1 Language shape</h3>
+<p>
+  The DSL is deliberately tiny: bare assignments, no control flow, no functions, no imports,
+  ending in a final shape expression. Millimetres, Z up, ground plane at z = 0.
+  <code>box</code> and <code>cylinder</code> sit on the ground plane; <code>sphere</code> is
+  centred on the origin. Roughly forty operations are exposed.
+</p>
+<table class="nobreak">
+  <tr><th style="width:20%">Group</th><th>Operations</th></tr>
+  <tr><td>Primitives</td><td><code>box</code> <code>cylinder</code> (also cone frustum) <code>sphere</code></td></tr>
+  <tr><td>Sketch</td><td><code>line</code> <code>arc</code> <code>circle</code> <code>rectangle</code> <code>spline</code> <code>ellipse</code> <code>polygon</code> · point/constraint API with a solver</td></tr>
+  <tr><td>Generative</td><td><code>extrude</code> <code>revolve</code> <code>loft</code> (with guide curves) <code>sweep</code></td></tr>
+  <tr><td>Boolean</td><td><code>union</code> <code>subtract</code> <code>intersect</code></td></tr>
+  <tr><td>Machining</td><td><code>hole</code> <code>counterbore</code> <code>countersink</code> <code>slot</code> <code>pocket</code> <code>boss</code> <code>shell</code> <code>draft</code> <code>offset</code> <code>rib</code></td></tr>
+  <tr><td>Finishing</td><td><code>fillet</code> <code>chamfer</code> <code>filletEdges</code></td></tr>
+  <tr><td>Patterning</td><td><code>circularPattern</code> <code>linearPattern</code> <code>mirror</code></td></tr>
+  <tr><td>Transforms</td><td><code>translate</code> <code>rotateX</code> <code>rotateY</code> <code>rotateZ</code></td></tr>
+  <tr><td>Structure</td><td><code>color(shape, hex, label)</code> · <code>Param.number(...)</code> · <code>body()</code> / <code>assembly()</code></td></tr>
+</table>
+
+<h3>5.2 The two features that carry most of the value</h3>
+<p>
+  <b><code>Param.number()</code> makes a model a family, not an instance.</b> Declarations are
+  hoisted into the IR and surfaced as live sliders. The DSL spec makes 3–8 sliders mandatory at
+  the top of every generated model, covering overall dimensions, key radii, wall thickness and
+  pattern counts.
+</p>
+<p>
+  <b><code>color()</code>'s third argument is a material, not a decoration.</b> The label selects a
+  physically-based rendering recipe by keyword, first match wins: self-lit displays, mirrors, lit
+  lenses, glass with real transmission, gloss trim, ceramic, timber, rubber, brushed stainless,
+  automotive clearcoat paint, cast alloy, upholstery, matte plastic. The hex only supplies the
+  base colour. A label matching nothing falls back to guessing from the hex, which is usually
+  wrong for metal.
+</p>
+
+<h3>5.3 Kernel behaviour worth knowing</h3>
+<p>
+  OpenCascade — the kernel underneath FreeCAD — is compiled to WebAssembly and runs in both the
+  browser (inside a Web Worker) and Node. Two engineering details stand out:
+</p>
+<p>
+  <b>Tessellation deflection is scaled per shape.</b> It used to be a fixed 0.1 mm, which is right
+  for a 200 mm bracket and absurd for a 37 m airliner — one engine nacelle alone tessellated to
+  255,108 triangles and the whole aircraft to 982,291. It is now
+  <code>clamp(smallestBboxDimension × 0.0006, 0.08, 3.0)</code>. The <em>smallest</em> dimension is
+  used deliberately: the diagonal was tried first and made grouped parts visibly faceted, because
+  a part's bounding box is not its feature size once several elements share one <code>color()</code>.
+</p>
+<p>
+  <b>Fillets on circular edges are expensive.</b> Measured on a 60 mm ring, 10 thick, patterned
+  seven times: bare 3,248 triangles; <code>chamfer(s,2)</code> 4,900; <code>fillet(s,3)</code>
+  22,512 — seven times the bare floor and 4.6× the chamfer, for a radius nobody can resolve.
+  A fillet on a circular edge is a torus, doubly curved and meshed both ways round; a chamfer is
+  a cone. On a curved edge reach for chamfer first; pay for a fillet only when the roundness
+  <em>is</em> the shape.
+</p>
+</section>
+
+<!-- ══════════════════ 6 ══════════════════ -->
+<section class="sec">
+<h2>6 · Reference asset system</h2>
+
+<p class="lead">
+  ~1.8 GB of real CAD and reference photography across 24 self-describing category folders. This
+  is the single biggest differentiator between this platform and a bare LLM-to-CAD wrapper, and
+  it is why the operating rule is <b>folder-first</b>: check the library before doing fresh research.
+</p>
+
+<h3>6.1 What a category can carry</h3>
+<ol>
+  <li><b>Extracted STEP/STL parts</b> — real per-part geometry, pushed to the viewer by filename,
+      each separately named and coloured. Filenames only ever travel through the API: a single
+      real wheel exports at roughly 95 MB, far beyond any sane JSON body limit.</li>
+  <li><b>A stored DSL model</b> plus a <code>SKILL.md</code> documenting its envelope, station
+      list, parameter table, revision history, and a "load-bearing details" section recording
+      construction facts that fail <em>silently</em> if ignored.</li>
+  <li><b>Training photographs</b> in <code>image/</code> and <code>validate/</code> folders,
+      uploaded through the app's Training module, which registers a new category at runtime with
+      no server restart.</li>
+</ol>
+
+<h3>6.2 The library today</h3>
+<table>
+  <tr><th style="width:26%">Category</th><th style="width:12%">Size</th><th style="width:16%">Payload</th><th>Status</th></tr>
+  <tr><td><b>BNC Challenger</b></td><td>873 MB</td><td>149 STL + 43-part DSL</td><td>STL set is primary, user-approved</td></tr>
+  <tr><td><b>Royal Enfield</b></td><td>710 MB</td><td>181 STEP + 56-part DSL</td><td>Real parts primary, user-approved</td></tr>
+  <tr><td><b>Mountain cycle real</b></td><td>144 MB</td><td>184 STEP + 102-part DSL</td><td>Prefer the DSL — stored parts have no rear triangle</td></tr>
+  <tr><td><b>Car</b></td><td>78 MB</td><td>60 images</td><td>Images only; <code>final.step</code> is <b>not</b> a vehicle</td></tr>
+  <tr><td colspan="4" style="background:#fff;padding-top:8px"><b>Fully verified DSL models</b> — pizza makeline (242 parts) · BMW X5 (68) · aeroplane (57) · washing machine (45) · cola vending machine (41) · hub motor wheel (40) · motorcycle engine (34) · EV battery pack (28) · cordless drill (27) · split AC (25) · air cooler (25) · animal cell (23) · smartphone (22) · dining table (20) · BLDC motor (19) · lorry (16) · wrench (8) · hex bolt (7) · screwdriver (6)</td></tr>
+  <tr><td><b>Shape library</b></td><td>—</td><td>34 recipes</td><td>Kernel-verified; <b>read before modelling anything</b></td></tr>
+</table>
+
+<h3>6.3 The matching rules that stop bad grounding</h3>
+<div class="callout bad">
+  <p><b>A wrong reference is worse than no reference.</b> It drags the answer toward the wrong
+  object while looking like grounded work. Three rules are enforced in the library's own index:</p>
+</div>
+<ul>
+  <li><b>A photo overrides the folder.</b> If the request carries an image, build from that photo
+      alone — do not open a folder, do not load a stored DSL, do not enhance an existing model.
+      The user has already handed over the exact geometry they want.</li>
+  <li><b>The name must match fully.</b> A single shared word is not a match. "bike engine" does
+      not match <i>royal enfield</i> — a motorcycle is not an engine. "a wheel" does not match
+      <i>bnc hub motor wheel</i>, which is one specific in-wheel motor. Bike motor (electric),
+      bike engine (combustion) and hub motor wheel are three different objects in three folders.</li>
+  <li><b>Partial match means absent.</b> Research it online, build it new, and save it as its own
+      category.</li>
+</ul>
+
+<h3>6.4 The persistence rule</h3>
+<p>
+  When an object is rebuilt from its skill file, the result <b>replaces</b> the stored version, in
+  the same turn as the push: overwrite the <code>.dsl</code>, re-run <code>occt-check</code> and
+  overwrite the build report, update the part count in <code>SKILL.md</code>, refresh moved
+  measurements in <code>details.txt</code>, append to the revision history, and update the row in
+  <code>INDEX.md</code>. The geometry is replaced but the knowledge never is — the revision history
+  is what stops a fixed bug being reintroduced next time. A stale stored copy is worse than no
+  stored copy, because it will be trusted.
+</p>
+</section>
+
+<!-- ══════════════════ 7 ══════════════════ -->
+<section class="sec">
+<h2>7 · Validation, analysis and export</h2>
+
+<h3>7.1 Validation layers</h3>
+<table>
+  <tr><th style="width:26%">Layer</th><th>What it catches</th></tr>
+  <tr><td><b>DSL validator</b></td><td>Blocked identifiers and patterns, undefined names, structural violations. Runs before any geometry is built and drives the LLM retry loop.</td></tr>
+  <tr><td><b>CFL validator pipeline</b></td><td>Eight stages over component definitions — schema, version, semantic, dependency, constraint syntax, relationships, engineering rules — producing structured diagnostics rather than thrown errors.</td></tr>
+  <tr><td><b>EOG validation</b></td><td>Operation-graph integrity: lifecycle states, engineering identities, symmetry, load cases.</td></tr>
+  <tr><td><b>Connectivity check</b></td><td>Injected into every CadQuery script. Fails a model whose solids do not touch, unless a multi-entry <code>PARTS</code> dict declares them intentionally separate.</td></tr>
+  <tr><td><b>Geometry validation</b></td><td>Frontend checks over the built model — floating bodies, wall thickness, orientation.</td></tr>
+  <tr><td><b>DFM / Injection DFM</b></td><td>Manufacturability issues by severity, with material profiles for moulding (wall limits, shrinkage) and a deterministic fallback when no model is available.</td></tr>
+  <tr><td><b><code>occt-check</code></b></td><td>Headless CLI that builds a stored DSL against the real kernel and reports per-part triangle counts, build times and bounding boxes. This is the ground truth for "did it actually build".</td></tr>
+</table>
+
+<h3>7.2 Export paths</h3>
+<table>
+  <tr><th style="width:20%">Format</th><th>Notes</th></tr>
+  <tr><td><b>STEP</b> (ISO 10303)</td><td>The interchange standard, written through OCCT. This is what downstream CAD consumes.</td></tr>
+  <tr><td><b>STL</b></td><td>Tessellated, for printing and downstream meshing.</td></tr>
+  <tr><td><b>FCStd</b></td><td>A genuinely <i>editable</i> FreeCAD document. DSL nodes map onto native Part workbench objects — <code>Part::Box</code>, <code>Part::Cylinder</code>, <code>Part::Fuse</code>, <code>Part::Cut</code> — so the file opens as a live feature tree, not a mesh. Placement transforms are pushed down to leaf primitives because that matches how FreeCAD actually evaluates booleans.</td></tr>
+  <tr><td><b>2D drawings</b></td><td>Technical drawing export module.</td></tr>
+  <tr><td><b>Combined STEP</b></td><td><code>POST /api/reference-parts/combine</code> reads multiple part files and writes them as one compound.</td></tr>
+</table>
+
+<h3>7.3 Engineering practices observed in the codebase</h3>
+<p>
+  Sixty-nine test and benchmark files, including dedicated benchmark suites for the compiler, the
+  kernel and the full DSL-to-API pipeline, and per-step test scripts
+  (<code>test:step1</code> … <code>test:step9</code>) showing the decomposition engine was built
+  and verified incrementally.
+</p>
+<p>
+  The most distinctive practice is how carefully <b>silent failures are documented</b>. Comments
+  record not just what the code does but what went wrong before it: a Vite proxy keep-alive agent
+  added because Windows held TIME_WAIT sockets for ~120 s; <code>127.0.0.1</code> used instead of
+  <code>localhost</code> because IPv6 loopback intermittently stalled; cache-busting on part
+  fetches because a stale copy renders the wrong geometry under the right part name.
+</p>
+<p>
+  <b>Graceful degradation is systematic.</b> No API key still produces models. No matching keyword
+  still finds a category, via embeddings. A failed fillet retries at reduced radii before giving
+  up. A part that legitimately tessellates to nothing is skipped and named in the console rather
+  than blanking the model. An oversized reference assembly is pre-tessellated server-side because
+  a 193 MB STEP would freeze the browser tab.
+</p>
+</section>
+
+<!-- ══════════════════ 8 ══════════════════ -->
+<section class="sec">
+<h2>8 · How to get a proper and realistic output model</h2>
+
+<p class="lead">
+  This section is the operating playbook. Everything in it is derived from failures the project
+  actually hit and recorded. The recurring lesson: <b>a clean build and a plausible render are not
+  proof of a correct model.</b> Almost every serious defect this system has produced compiled
+  without error and rendered without complaint.
+</p>
+
+<h3>8.1 The order of work</h3>
+<ol>
+  <li><b>Plan the parts before building.</b> For any "create an object" request, first list the
+      parts and their dimensions, then build from that plan. Skipping this step is what produces
+      a model that is internally consistent and shaped like the wrong object.</li>
+  <li><b>Check the reference folder first.</b> If the object is listed in
+      <code>assets/references/INDEX.md</code>, load its <code>SKILL.md</code>, then research the
+      real object, and build from <b>both</b> — the stored file gives verified geometry and
+      hard-won traps, the web gives current detail. Only a full name match counts.</li>
+  <li><b>Read the shape library before writing geometry.</b> It exists because models were coming
+      out boxy: the DSL exposes ~40 operations and only about ten were being used.</li>
+  <li><b>Choose the right kind of shape per part</b> before adding any detail (§8.3).</li>
+  <li><b>Solve every joint by arithmetic</b>, not by eye (§8.4).</li>
+  <li><b>Probe and measure</b> before declaring it done (§8.5).</li>
+  <li><b>Persist the result</b> back into the reference library (§6.4).</li>
+</ol>
+
+<h3>8.2 Operations that silently degrade — never use these</h3>
+<div class="callout bad">
+  <p>These do <b>not</b> throw. They log to the console and hand back something wrong, so the model
+  looks built and is not.</p>
+</div>
+<table>
+  <tr><th style="width:32%">Operation</th><th>What actually happens</th></tr>
+  <tr><td><code>shell(s, t)</code></td><td>Returns the <b>original solid</b>. Hollow with <code>subtract</code> instead.</td></tr>
+  <tr><td><code>thread(opts)</code></td><td>Returns a <b>plain cylinder</b>. No usable threads.</td></tr>
+  <tr><td><code>offset(s, d)</code></td><td>Returns the <b>original solid</b>.</td></tr>
+  <tr><td><code>fillet(s, r)</code> on a revolve</td><td>Returns it <b>unfilleted</b> after failing at all fallback radii.</td></tr>
+  <tr><td><code>fillet(s, r)</code> where r ≥ half the thinnest dimension</td><td>Returns <b>EMPTY</b> — not merely unfilleted.</td></tr>
+  <tr><td><code>union</code> / <code>subtract</code> / <code>intersect</code></td><td>On failure, return the <b>first operand</b> unchanged. A measured case returned something else entirely — a union behaving like a subtract, 166 triangles where thousands were expected.</td></tr>
+  <tr><td><code>ellipse()</code> sketch segment</td><td>Wire construction fails and the part fails outright. Use <code>polygon()</code>.</td></tr>
+</table>
+
+<h3>8.3 Choosing the right shape</h3>
+<p><b>Shape correctness matters more than any amount of detail.</b> A revolved circular pad used as
+a scooter seat read as a cake; the fix was a six-station loft along the bike's axis.</p>
+<table>
+  <tr><th style="width:34%">If the part is…</th><th>Use</th></tr>
+  <tr><td>Rotationally symmetric</td><td><code>revolve</code> an xz half-section (x ≥ 0), not stacked cylinders</td></tr>
+  <tr><td>A tube</td><td><code>revolve</code> an annulus — 688 triangles in 25 ms, beats subtracting two cylinders</td></tr>
+  <tr><td>Constant cross-section along one axis</td><td><code>extrude</code> one closed side-profile sketch</td></tr>
+  <tr><td>Elongated with a changing section</td><td><code>loft</code> through several stations — denser stations are both faster and less prone to B-spline overshoot</td></tr>
+  <tr><td>A structural member</td><td><code>extrude</code> a real section — square tube, C-channel, L-angle — never a plain box</td></tr>
+  <tr><td>Hollow</td><td><code>subtract</code>, and <b>vent the cavity through a face</b>. A fully-enclosed void makes the body multi-shell and poisons every later union</td></tr>
+  <tr><td>A softened box</td><td>Chamfer the profile first; reach for <code>fillet</code> only when roundness is the point</td></tr>
+  <tr><td>A bracket, clevis, yoke or fork</td><td>Build compositionally in 3D — its features lie on different axes and one flat extrude cannot represent that</td></tr>
+</table>
+<p class="muted">Anti-pattern to reject on sight: a smooth or organic object modelled as a tower of
+stacked <code>box()</code> primitives. Car bodies, bottles, helmets, hulls, appliance shells,
+fairings and cushions all need a profile-and-extrude or a revolve.</p>
+
+<h3>8.4 Placement rules that fail silently</h3>
+<table>
+  <tr><th style="width:36%">Rule</th><th>What went wrong when it was ignored</th></tr>
+  <tr><td><b>Primitive origins are not uniform.</b> <code>box</code> is centred in X and Y but base-origin in Z; <code>cylinder</code> likewise.</td><td>A pizza carton's floor ended up above the pizza it was meant to hold, and a bench deck floated 20 mm under the pizza resting on it. Both built clean.</td></tr>
+  <tr><td><b><code>cylinder(h, r)</code> takes a radius, not a diameter.</b></td><td>A ring of capsicum reached r152 on a pizza whose cheese ends at r133, hanging off the edge onto the crust. Nothing errors; only the bounding box shows it.</td></tr>
+  <tr><td><b>After <code>rotateX(90)</code> a cylinder spans y −h..0</b>, so the following translate positions its <i>far end</i>.</td><td>A roller bed landed at y −230..230 while its own frame rails sat at y 250..850 — rollers hanging half a metre off the conveyor.</td></tr>
+  <tr><td><b>Rotate before translating.</b> Rotations pivot on the origin.</td><td>A hood grille rotated after positioning ended up at y −1019, z 1645.</td></tr>
+  <tr><td><b>Profile winding depends on the sketch plane</b> — <code>xz</code> and <code>yz</code> wind opposite ways.</td><td>An inverted <code>yz</code> arch used as a cutting tool left an oven solid where the tunnel should be and hollow above it. The part reported OK.</td></tr>
+  <tr><td><b><code>revolve</code> profiles wind up the axis first, then around the outside</b> — the opposite of what looks natural.</td><td>An inverted revolve builds and renders perfectly. It only bites in a boolean: every subtract misbehaves, every intersect returns empty. Two library recipes shipped inverted for exactly this reason.</td></tr>
+  <tr><td><b>Call <code>color()</code> exactly once, last.</b></td><td>Re-colouring an already-coloured shape makes the part <b>silently disappear</b> from the render.</td></tr>
+  <tr><td><b>Never batch cuts.</b></td><td>One complex compound subtrahend measured 5.5× slower than many simple ones — 184 s against 33 s.</td></tr>
+  <tr><td><b>The validator scans comment text.</b></td><td>A header comment containing the word "top", or the phrase "genuinely new geometry", failed an entire bike model. Blocked identifiers and patterns apply to raw source including comments.</td></tr>
+</table>
+
+<h3>8.5 The verification protocol</h3>
+<div class="callout">
+  <p><b>The probe pair is the only reliable test for a boolean.</b> A silent no-op
+  <code>subtract</code> is otherwise invisible.</p>
+</div>
+<pre>p   = box(60, 60, 60)          // place unambiguously INSIDE the solid
+chk = intersect(mySolid, p)    // non-empty = correct, EMPTY = inverted</pre>
+<ol>
+  <li><b>Probe every revolve you intend to boolean against.</b> Confirm the probe method itself
+      with a control box outside the solid (must be empty).</li>
+  <li><b>For a hollow part, probe the bore too</b> — wall solid plus bore hollow proves a real
+      tube rather than a solid billet.</li>
+  <li><b>Prove a cut landed</b> with a probe pair: intersect the cut region (must be EMPTY) and a
+      control region (must BUILD).</li>
+  <li><b>Verify placement numerically</b> by reading bounding boxes from <code>occt-check</code>.
+      Fabrication detail on a misplaced part only makes the error more visible — on one scooter
+      the fork legs ran down the front face of the tyre with a 160 mm gap to the yoke, and the
+      bounding boxes found it when the render did not.</li>
+  <li><b>Sum the triangle counts</b> on anything metre-scale rather than trusting the assembly
+      line. If a single part dominates, it is almost always a large revolve.</li>
+</ol>
+
+<h3>8.6 "It should look like CAD, not 3D"</h3>
+<p>
+  This does not mean more polygons or smoother shading. It means the model must look
+  <b>fabricated</b>. A part made of solid primitives with big soft fillets reads as a stylised
+  render; the same part with its joints, fasteners and section shapes visible reads as
+  engineering. Run this checklist before pushing any machine or vehicle:
+</p>
+<table>
+  <tr><th style="width:50%">Use this</th><th>Instead of</th></tr>
+  <tr><td>Hollow section — square tube, C-channel, L-angle</td><td>A solid bar</td></tr>
+  <tr><td>Bolt heads, nuts and screws at every joint</td><td>Parts merely touching</td></tr>
+  <tr><td>Base plates, gussets, mounting brackets</td><td>Members ending in mid-air</td></tr>
+  <tr><td>Panel seams and shut lines on bodywork</td><td>One unbroken slab</td></tr>
+  <tr><td>Bearings, pillow blocks, bushes at rotating joints</td><td>A shaft passing through a hole</td></tr>
+  <tr><td>Bezels and trim rings around lamps, screens, dials</td><td>A bare coloured disc</td></tr>
+  <tr><td>Machined features — hole, counterbore, pocket, slot</td><td>Subtracted cylinders</td></tr>
+  <tr><td>Chamfered profile corners, radii 5–8 mm</td><td>Fillets of 20–40 mm</td></tr>
+  <tr><td>Vents, louvres, grilles, cooling fins</td><td>A closed box</td></tr>
+  <tr><td>Ribs, treadplate, anti-slip detail on walk surfaces</td><td>A flat plane</td></tr>
+</table>
+
+<h3>8.7 Materials and selectability</h3>
+<ul>
+  <li><b>Every component gets its own <code>color()</code></b> so it is individually selectable in
+      the viewer — and so a union that misbehaves degrades into separate parts rather than lost
+      geometry.</li>
+  <li><b>Label by what the part <em>is</em></b>, so the PBR recipe matches: <code>"tank"</code> and
+      <code>"fender"</code> get automotive paint, <code>"hub"</code> and <code>"bolt"</code> get
+      cast alloy, <code>"cabinet"</code> and <code>"worktop"</code> get brushed stainless with no
+      clearcoat, <code>"tyre"</code> and <code>"seal"</code> get rubber.</li>
+  <li><b>Transparency is label-driven only</b> — there is no opacity argument. A part is
+      see-through only if its label reads as display, lens or glass.</li>
+  <li><b>Watch for accidental keyword matches.</b> <code>"basePlate"</code> renders as
+      <b>ceramic</b> because the plate keyword sits in the ceramic row — use <code>"panel"</code>
+      or <code>"steel"</code>. <code>"springRing"</code> becomes alloy.</li>
+</ul>
+
+<h3>8.8 Choosing the right engine for the job</h3>
+<table>
+  <tr><th style="width:22%">Goal</th><th style="width:20%">Engine</th><th>Why</th></tr>
+  <tr><td>A known catalogue object, fast and guaranteed</td><td>Local (keyless)</td><td>Deterministic generators produce a correct silhouette with no network and no key</td></tr>
+  <tr><td>A branded or real-world object</td><td>Cloud → Anthropic</td><td>Only this path performs live web research; other providers guess</td></tr>
+  <tr><td>Modelling from a photograph</td><td>Cloud, Anthropic or Groq</td><td>Every other provider silently ignores images and hallucinates</td></tr>
+  <tr><td>Highest quality, complex assembly</td><td>MCP agent</td><td>The agent can read the reference library, probe geometry, iterate against <code>occt-check</code>, and persist the result — the browser LLM path cannot</td></tr>
+</table>
+
+<h3>8.9 An honest summary of the realism problem</h3>
+<div class="callout warn">
+  <p>Primitive-composed models are the recurring complaint, and the fix is structural, not
+  prompt-level. Three things move the needle, in order: <b>(1)</b> using the right shape operation
+  per part instead of boxes and cylinders; <b>(2)</b> grounding on real measured parts from the
+  reference library rather than on the model's imagination; <b>(3)</b> adding fabrication detail
+  — joints, fasteners, sections, seams. Prompt tuning alone will not get past (1).</p>
+</div>
+</section>
+
+<!-- ══════════════════ 9 ══════════════════ -->
+<section class="sec">
+<h2>9 · Known limits and failure modes</h2>
+
+<table>
+  <tr><th style="width:26%">Limit</th><th>Detail and impact</th></tr>
+  <tr><td><b>Cold build cost</b></td><td>The first build of a large model is real kernel work and cannot be cached — measured at ~22–23 s for the 216-part pizza line, of which roughly 9 s sits in four parts (two bin lofts, a hinge pattern, flow toppings). Parameter drags currently pay the full rebuild.</td></tr>
+  <tr><td><b>Build cache was reverted</b></td><td>A persistent cross-call build cache was tried and broke the renderer three times. <code>OcctOps.track()</code> pushes every created object onto its garbage list including the solids <code>build()</code> returns, so <code>dispose()</code> frees exactly what the cache holds. Making it safe requires a change to kernel ownership, not a cache tweak. <b>Do not retry it at that layer.</b></td></tr>
+  <tr><td><b>One dead handle blanked the whole model</b></td><td>A freed shape makes <code>toMesh()</code> return geometry with no position attribute; the worker then throws from <code>new Float32Array(pos.array)</code> and the throw escapes the message handler. The symptom looks like total geometry failure, nowhere near the cause. Empty-geometry guards were kept.</td></tr>
+  <tr><td><b>Reconstruction is shallow</b></td><td>STEP → DSL recovers a bounding box, classifies faces as plane / cylinder / other, and detects simple features. It does not recover design intent, feature ordering, or parameter relationships.</td></tr>
+  <tr><td><b>No mesh or SLDPRT import</b></td><td>The importer is STEP-only. <code>Tyre.SLDPRT</code> sits unused in the reference root against a standing instruction to use it for car tyres — it needs a STEP export plus an <code>importStep(path)</code> DSL node.</td></tr>
+  <tr><td><b>Browser executor is not sandboxed</b></td><td>Generated code runs through the Function constructor. Acceptable for a local tool; a Web Worker sandbox is the production path.</td></tr>
+  <tr><td><b>Provider quality varies sharply</b></td><td>Six of nine providers cannot see images and cannot browse. The routing rules compensate, but a request that falls back to a text-only provider produces materially weaker geometry, flagged only by a warning string.</td></tr>
+  <tr><td><b>Python dependency on the CadQuery path</b></td><td>Cloud template and Python generation require Python plus CadQuery installed on the server. Absent that, those routes fail and only the DSL path works.</td></tr>
+  <tr><td><b>Slow operations</b></td><td><code>arcSlot</code> measured at 7.1 s and <code>surfaceLoft</code> at 2.8 s / 63 k triangles — both flagged "avoid" in the shape library.</td></tr>
+  <tr><td><b>Stale documentation</b></td><td>The README describes a prototype that no longer resembles the system (§1.4).</td></tr>
+</table>
+</section>
+
+<!-- ══════════════════ 10 ══════════════════ -->
+<section class="sec">
+<h2>10 · Future enhancements</h2>
+
+<p class="lead">Ordered by leverage — what most improves output quality and platform reach per unit
+of effort — rather than by implementation cost.</p>
+
+<h3>Tier 1 · Direct impact on model realism</h3>
+<table>
+  <tr><th style="width:26%">Enhancement</th><th style="width:12%">Effort</th><th>Rationale and shape of the work</th></tr>
+  <tr><td><b>A real-parts library with <code>importStep()</code></b></td><td>Medium</td>
+      <td>The single highest-value item. Add an <code>importStep(path)</code> DSL node so a model can compose <i>real measured geometry</i> — a fastener, a bearing, a tyre — instead of approximating it with primitives. This also unblocks the standing <code>Tyre.SLDPRT</code> instruction and gives every future model a growing kit of correct parts. It converts the realism problem from a prompting problem into a library problem.</td></tr>
+  <tr><td><b>Automated joint auditing</b></td><td>Medium</td>
+      <td>Generalise the CadQuery connectivity check into a first-class DSL-side pass: for every named part, report its neighbours, the gap or overlap in millimetres, and flag anything that neither touches nor overlaps. Extend it with the probe-pair pattern so inverted solids are detected automatically instead of by hand.</td></tr>
+  <tr><td><b>Standard-part generators from specification</b></td><td>Medium</td>
+      <td>Extend the gear / bearing / pulley pattern to the rest of the fastener and transmission catalogue driven by ISO / DIN tables — bolts, nuts, washers, keys, circlips, seals, sprockets. Deterministic, correct by construction, and instantly reusable as detail on any assembly.</td></tr>
+  <tr><td><b>Render-vs-reference visual scoring</b></td><td>High</td>
+      <td>The Training module already accepts <code>validate/</code> photographs. Close the loop: render the generated model from matching angles, compare against the validation set, and feed the discrepancy back as a repair instruction. This is the only mechanism that can catch "right parts, wrong proportions".</td></tr>
+</table>
+
+<h3>Tier 2 · Performance and interaction</h3>
+<table>
+  <tr><th style="width:26%">Enhancement</th><th style="width:12%">Effort</th><th>Rationale</th></tr>
+  <tr><td><b>Kernel shape ownership</b></td><td>High</td>
+      <td>The prerequisite for a safe persistent build cache. Shapes held by a cache must not be tracked as disposable garbage. Until ownership is explicit, every attempt at caching will reintroduce the freed-handle bug.</td></tr>
+  <tr><td><b>Cut the cold build cost</b></td><td>Medium</td>
+      <td>The correct alternative to caching. On the measured 216-part model, four parts account for ~9 s of ~23 s. Profile-guided optimisation of loft station counts and pattern strategies is the cheapest available win.</td></tr>
+  <tr><td><b>Web Worker sandbox for generated code</b></td><td>Low</td>
+      <td>Removes the Function-constructor execution path. Necessary before any multi-user or hosted deployment.</td></tr>
+  <tr><td><b>Progressive model streaming</b></td><td>Medium</td>
+      <td>Push parts to the viewport as each completes rather than at the end of the build, so a 200-part assembly becomes visible in seconds instead of after the full rebuild.</td></tr>
+  <tr><td><b>Direct manipulation edits</b></td><td>High</td>
+      <td>Dragging a face or edge in the viewport writes back to the DSL source. The topological naming layer that makes this tractable already exists — this is the feature it was built for.</td></tr>
+</table>
+
+<h3>Tier 3 · Reach and interoperability</h3>
+<table>
+  <tr><th style="width:26%">Enhancement</th><th style="width:12%">Effort</th><th>Rationale</th></tr>
+  <tr><td><b>Online part sourcing</b></td><td>High</td>
+      <td>Designed in full in <code>docs/online-part-sourcing-plan.md</code>, no code yet. Query planner → licensed source connectors → fetch and cache → unit/scale normalisation → semantic classification → skeleton assembly, feeding the existing <code>partsRef</code> preview path. <b>Gate M0 first:</b> confirm whether any true-STEP source grants API access, because most platforms prohibit automated download, and most free 3D content is mesh rather than STEP.</td></tr>
+  <tr><td><b>Deeper reconstruction</b></td><td>High</td>
+      <td>Move STEP → DSL from face classification toward genuine feature recognition — recover holes, pockets, fillets and patterns as parametric operations with recovered dimensions.</td></tr>
+  <tr><td><b>Assembly constraints and kinematics</b></td><td>High</td>
+      <td>The Animate hooks and label-driven motion in several stored models are the seed. Formalise mates and joints so an assembly can be articulated and checked for interference through its range of motion.</td></tr>
+  <tr><td><b>Drawing and BOM generation</b></td><td>Medium</td>
+      <td>A 2D drawing exporter exists. Add dimensioned views, section views, and a bill of materials derived from the named-part tree — the natural bridge from model to shop floor.</td></tr>
+  <tr><td><b>Mesh import path</b></td><td>Medium</td>
+      <td><code>mesh-to-brep.ts</code> already welds, segments and rebuilds faces from tessellation. Exposing it as a supported import route would open the large body of STL-only content that the STEP-only importer currently rejects.</td></tr>
+  <tr><td><b>Persistent model store</b></td><td>Medium</td>
+      <td>A Postgres client and migration runner exist but are not on the main path. Versioned model storage with history would let a team share models rather than passing files.</td></tr>
+</table>
+
+<h3>Tier 4 · Hygiene</h3>
+<ul>
+  <li><b>Replace the README</b> with an accurate description of the current system.</li>
+  <li><b>Consolidate the two spec documents</b> — the ~31 KB DSL spec and the ~24 KB CadQuery spec
+      overlap in guidance and drift independently.</li>
+  <li><b>Remove <code>ops.ts.bak</code></b> (~114 KB of dead code shadowing the live module).</li>
+  <li><b>Publish the shape library rules as lint checks</b> so the winding, origin and colour rules
+      are enforced mechanically rather than remembered.</li>
+</ul>
+</section>
+
+<!-- ══════════════════ 11 ══════════════════ -->
+<section class="sec">
+<h2>11 · Appendix</h2>
+
+<h3>11.1 Endpoint reference</h3>
+<table>
+  <tr><th style="width:22%">Group</th><th style="width:8%">Count</th><th>Routes</th></tr>
+  <tr><td>Engine and health</td><td>3</td><td><code>GET /api/health</code> · <code>GET /api/engine/status</code> · <code>POST /api/engine/mode</code></td></tr>
+  <tr><td>Generation</td><td>5</td><td><code>POST /api/generate</code> · <code>/api/modify</code> · <code>/api/generate-image</code> · <code>/api/cq-exec</code> · <code>/api/test-provider</code></td></tr>
+  <tr><td>Live preview</td><td>5</td><td><code>GET /api/preview/stream</code> · <code>/status</code> · <code>/latest</code> · <code>POST /api/preview</code> · <code>/undo</code></td></tr>
+  <tr><td>Reference parts</td><td>6</td><td><code>GET /api/reference-parts</code> · <code>/:file</code> · <code>/:category/:file</code> · <code>POST /combine</code> · <code>GET /api/preview-temp/:file</code></td></tr>
+  <tr><td>MCP bridge</td><td>6</td><td><code>POST /api/mcp-request</code> · <code>GET /next</code> · <code>/wait</code> (long-poll) · <code>POST /:id/done</code> · <code>GET /:id</code> · <code>/api/mcp-requests/status</code></td></tr>
+  <tr><td>Training</td><td>6</td><td><code>POST /api/training/upload</code> · <code>GET /objects</code> · <code>/:slug/thumb</code> · <code>POST /:slug/validate</code> · <code>DELETE /:slug</code> · <code>GET /categories</code></td></tr>
+</table>
+
+<h3>11.2 Where things live</h3>
+<pre>reverse-cad/
+├── backend/
+│   ├── src/index.ts              30 endpoints, provider routing, repair loops
+│   ├── src/dsl-spec.ts           ~31 KB DSL system prompt (shared with MCP)
+│   ├── src/cadquery-spec.ts      ~24 KB CadQuery system prompt
+│   ├── src/dsl/                  tokenizer · parser · ast · lower · ir
+│   ├── src/kernel/               Node OCCT · eval-ir · STEP/STL/FCStd exporters
+│   ├── src/llm/                  9 providers + vision + research + error sanitiser
+│   ├── src/cad/decomposition/    prompt → component manifest
+│   ├── src/cad/generators/       13 deterministic builders
+│   ├── src/cad/eog/  src/cad/gp/ operation graph · geometry planner
+│   ├── src/cfl/                  component library + 8-stage validator pipeline
+│   ├── src/rag/                  local embeddings, category index
+│   ├── assets/references/        24 categories, ~1.8 GB, INDEX.md is the map
+│   └── scripts/                  reference download + verification tooling
+├── frontend/
+│   ├── src/cad/dsl.ts            IR builders, sketch + constraint solver
+│   ├── src/cad/evaluate.ts       IR → mesh, PBR material resolution
+│   ├── src/cad/kernel/occt/      browser OCCT worker (ops.ts ~117 KB)
+│   ├── src/cad/topology/         stable face/edge/vertex naming
+│   ├── src/cad/regen/            incremental parameter regeneration
+│   ├── src/cad/export/           FCStd parametric + 2D drawings
+│   ├── src/reconstruct/          STEP → DSL
+│   ├── src/components/           Viewer + 10 panels
+│   └── scripts/occt-check.ts     headless build verification — the ground truth
+├── mcp-server/src/server.ts      6 MCP tools over stdio
+├── docs/                         online part-sourcing design plan
+└── BNC-ARC-Architecture/         previous architecture analysis</pre>
+
+<h3>11.3 Running it</h3>
+<pre>#  Backend  — http://localhost:4000
+cd backend ; npm install ; npm run dev
+
+#  Frontend — http://localhost:5173  (proxies /api → 4000)
+cd frontend ; npm install ; npm run dev
+
+#  Verify a stored DSL against the real kernel
+cd frontend ; npx tsx scripts/occt-check.ts &lt;path-to.dsl&gt;
+
+#  Tests
+cd backend ; npm test          # 55 backend suites
+cd frontend ; npm test         # 9 frontend suites</pre>
+<p class="muted">
+  Optional environment: <code>ANTHROPIC_API_KEY</code> (enables web research and vision),
+  <code>LLM_PROVIDER</code> to force a provider, <code>LLM_MODEL</code> to override the model,
+  <code>OPENAI_API_KEY</code> for reference-image generation,
+  <code>BNC_ARC_EXPORT_DIR</code> and <code>BNC_ARC_BACKEND_URL</code> for the MCP server.
+  With no key at all the platform still runs fully in Local mode.
+</p>
+
+<h3>11.4 Provenance of this report</h3>
+<p class="muted">
+  Compiled by reading the repository at <code>d:\BNC_ARC\reverse-cad</code>: file trees, route
+  registrations, module headers, the DSL and CadQuery specifications, the provider layer, the
+  kernel and export paths, the reference library index and its shape-library skill file, and the
+  online part-sourcing design plan. File, line and test counts are measured from a recursive scan
+  excluding <code>node_modules</code>, <code>dist</code> and backup files; asset sizes are
+  directory totals. Every measurement quoted in §5, §8 and §9 is one the project recorded itself.
+</p>
+</section>
+
+</body>
+</html>

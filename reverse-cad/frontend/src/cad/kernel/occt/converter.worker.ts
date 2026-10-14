@@ -12,6 +12,7 @@ import type { OpenCascadeInstance } from "opencascade.js";
 import ocFullJS from "opencascade.js/dist/opencascade.full.js";
 import ocWasmUrl from "opencascade.js/dist/opencascade.full.wasm?url";
 import { OcctOps } from "./ops";
+import { ensureSimplifierReady } from "./mesh-decimate";
 
 type OcctFactory = new (cfg: {
   locateFile: (p: string) => string;
@@ -35,6 +36,7 @@ export type WorkerMsg =
 
 export type WorkerReply =
   | { type: "ready" }
+  | { type: "progress"; id: number; phase: string; frac: number }
   | { type: "done";  id: number; step: ArrayBuffer; faceted: boolean }
   | { type: "error"; id: number; message: string };
 
@@ -45,7 +47,7 @@ self.onmessage = async (e: MessageEvent<WorkerMsg>) => {
   const msg = e.data;
 
   if (msg.type === "warmup") {
-    await getOc();
+    await Promise.all([getOc(), ensureSimplifierReady()]);
     send({ type: "ready" });
     return;
   }
@@ -54,9 +56,17 @@ self.onmessage = async (e: MessageEvent<WorkerMsg>) => {
     const { id, buf } = msg;
     try {
       const oc  = await getOc();
+      await ensureSimplifierReady(); // decimateMesh() runs synchronously after this
       const ops = new OcctOps(oc);
       try {
-        const step    = ops.fromStlToStep(new Uint8Array(buf));
+        // Throttle progress posts to ~1% steps so we don't flood postMessage.
+        let lastFrac = -1;
+        const step    = ops.fromStlToStep(new Uint8Array(buf), (p) => {
+          if (p.frac - lastFrac >= 0.01 || p.frac >= 1) {
+            lastFrac = p.frac;
+            send({ type: "progress", id, phase: p.phase, frac: p.frac });
+          }
+        });
         const faceted = ops.lastConversionFaceted;
         // Slice to own buffer in case step is a view into a larger buffer
         const own = step.buffer.slice(step.byteOffset, step.byteOffset + step.byteLength) as ArrayBuffer;

@@ -1,0 +1,10 @@
+{
+  "w": 252.35,
+  "d": 88.9,
+  "h": 157.15,
+  "massG": 6721,
+  "name": "Cradle",
+  "material": "Steel",
+  "source": "drawing CRADLE sheet 2; inch dims x25.4",
+  "note": "mass = built volume 856144 mm3 x 7.85 g/cm3 (drawing gives no weight)"
+}

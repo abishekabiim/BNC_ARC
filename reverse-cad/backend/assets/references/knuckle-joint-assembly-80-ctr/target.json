@@ -1,0 +1,10 @@
+{
+  "w": 215,
+  "d": 40,
+  "h": 74,
+  "massG": 1250,
+  "name": "knuckle joint assembly 80 ctr",
+  "material": "Cast iron (fork/eye ends), stainless steel (pin, collar, taper pin)",
+  "source": "drawing title block",
+  "note": "massG estimated from built volume 171.5 cm3 x ~7.3 g/cm3; fork spigot length 25 assumed (not dimensioned)"
+}

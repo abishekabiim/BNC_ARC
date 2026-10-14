@@ -1,0 +1,10 @@
+{
+  "w": 135,
+  "d": 90,
+  "h": 75,
+  "massG": 2135,
+  "name": "Shaft support bracket",
+  "material": "Steel",
+  "source": "drawing",
+  "note": "No title block; name descriptive. Mass = approx volume 272 cm3 x steel 7.85 g/cm3 (material assumed)."
+}

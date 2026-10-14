@@ -1,0 +1,10 @@
+{
+  "w": 153.33,
+  "d": 146.05,
+  "h": 77.5,
+  "massG": 1468.8,
+  "name": "twin groove spigot triflange",
+  "material": "Steel",
+  "source": "drawing + derived volume 187110 mm3 at 7.85 g/cm3",
+  "note": "dia90 spigot with two dia84 x 10 grooves (3.0 deep); dia75 bore through; flange 7.5 thick, three R16 lobes on dia140.1 BC with R60 arcs and R20 blends; R5 fillet at the spigot root"
+}

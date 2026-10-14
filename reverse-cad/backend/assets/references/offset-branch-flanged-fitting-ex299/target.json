@@ -1,0 +1,10 @@
+{
+  "w": 125,
+  "d": 142,
+  "h": 135,
+  "massG": 2865,
+  "name": "offset branch flanged fitting ex299",
+  "material": "Grey cast iron (assumed)",
+  "source": "drawing",
+  "note": "StudyCADCAM 3D exercise 299; no title block. Drawing overall 118 (boss end to oval flange face) x 133 (base face to top); bbox adds the R50 base flange (X to -50) and the two 2 mm spigots. Mass = buil"
+}

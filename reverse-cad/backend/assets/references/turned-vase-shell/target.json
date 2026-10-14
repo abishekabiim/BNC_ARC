@@ -1,0 +1,8 @@
+{
+  "w": 133.55,
+  "d": 133.55,
+  "h": 160,
+  "name": "Turned vase shell",
+  "source": "drawing dimensions",
+  "note": "No title block. H 160, lip 70, foot neck 55.3, wall 4.4 from callouts. Bulb diameter is NOT dimensioned: measured 133.55 at 0.4328 mm/px (scale cross-checked on the lip 70 and the height 160). Foot dia 90.9 measured, modelled 91. Beware: the y=380 row of the bulb is crossed by the 59.7 extension line and reads ~6 px wide."
+}

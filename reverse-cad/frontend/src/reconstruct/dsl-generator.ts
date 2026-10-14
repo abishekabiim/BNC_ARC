@@ -34,12 +34,12 @@ function needsTranslate(feature: BoxFeature | CylinderFeature | HoleFeature): bo
 
 export function generateDsl(features: Feature[]): string {
   const lines: string[] = [
-    "# Reconstructed from STEP — edit dimensions and regenerate",
+    "// Reconstructed from STEP — edit dimensions and regenerate",
   ];
 
   const box = features.find((f): f is BoxFeature => f.kind === "box");
   if (!box) {
-    return "# ERROR: no base box found in feature list";
+    return "// ERROR: no base box found in feature list";
   }
 
   const holes     = features.filter((f): f is HoleFeature     => f.kind === "hole");
@@ -47,7 +47,7 @@ export function generateDsl(features: Feature[]): string {
 
   // ── Base box ──────────────────────────────────────────────────────────────
   lines.push("");
-  lines.push(`# Base solid  ${fmt(box.width)} × ${fmt(box.depth)} × ${fmt(box.height)} mm`);
+  lines.push(`// Base solid  ${fmt(box.width)} × ${fmt(box.depth)} × ${fmt(box.height)} mm`);
   lines.push(`base = box(${fmt(box.width)}, ${fmt(box.depth)}, ${fmt(box.height)})`);
   if (needsTranslate(box)) {
     // box() centres at X/Y=0; to shift cx/cy: translate by cx, cy
@@ -63,7 +63,7 @@ export function generateDsl(features: Feature[]): string {
 
     lines.push("");
     lines.push(
-      `# Hole ${i + 1}  ⌀${fmt(hole.radius * 2)} mm  depth ${fmt(hole.depth)} mm` +
+      `// Hole ${i + 1}  ⌀${fmt(hole.radius * 2)} mm  depth ${fmt(hole.depth)} mm` +
         (hole.throughHole ? "  (through)" : "  (blind)"),
     );
     lines.push(`${varName} = cylinder(${fmt(hole.depth)}, ${fmt(hole.radius)})`);
@@ -80,7 +80,7 @@ export function generateDsl(features: Feature[]): string {
     const resultVar = `u${i + 1}`;
 
     lines.push("");
-    lines.push(`# Boss ${i + 1}  ⌀${fmt(cyl.radius * 2)} mm  h ${fmt(cyl.height)} mm`);
+    lines.push(`// Boss ${i + 1}  ⌀${fmt(cyl.radius * 2)} mm  h ${fmt(cyl.height)} mm`);
     lines.push(`${varName} = cylinder(${fmt(cyl.height)}, ${fmt(cyl.radius)})`);
     if (needsTranslate(cyl)) {
       lines.push(`${varName} = translate(${varName}, ${fmt(cyl.cx)}, ${fmt(cyl.cy)}, ${fmt(cyl.z0)})`);

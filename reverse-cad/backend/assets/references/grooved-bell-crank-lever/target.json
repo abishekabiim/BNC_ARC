@@ -1,0 +1,10 @@
+{
+  "w": 250,
+  "d": 60,
+  "h": 51.98,
+  "massG": 1146.5,
+  "name": "grooved bell crank lever",
+  "material": "Steel",
+  "source": "drawing + derived volume 146053 mm3 at 7.85 g/cm3",
+  "note": "arm 10 rail + 10 through-slot + 10 rail; slot stops at the eye boss (x=+-95.1)"
+}

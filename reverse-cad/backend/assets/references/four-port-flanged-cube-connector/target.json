@@ -1,0 +1,10 @@
+{
+  "w": 56,
+  "d": 56,
+  "h": 47,
+  "massG": 91,
+  "name": "four port flanged cube connector",
+  "material": "Aluminium (assumed)",
+  "source": "drawing re-analysed (first-angle projection; labels illegible at 198x280 px)",
+  "note": "Rev 2 (request #111): round flanges front/back, square flanges left/right on 4 mm necks, port axis 28 mm. Mass = 33743 mm3 x 2.70 g/cm3 (aluminium assumed)."
+}

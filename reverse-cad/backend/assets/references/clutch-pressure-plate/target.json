@@ -1,0 +1,10 @@
+{
+  "w": 116,
+  "d": 106.93,
+  "h": 10,
+  "massG": 209,
+  "name": "clutch pressure plate",
+  "material": "BS",
+  "source": "drawing; mass = built volume 26620 mm3 x 7.85 g/cm3",
+  "note": "The raised dia74/dia80 rim is CONTINUOUS to the full 10 with 12 narrow NOTCHES cut through it at 30 deg. The first build had it inverted - 12 isolated tabs with wide gaps - i.e. the narrow feature was modelled as material instead of as the gap."
+}

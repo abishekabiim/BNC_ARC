@@ -1,0 +1,10 @@
+{
+  "w": 246,
+  "d": 44,
+  "h": 48,
+  "massG": 463,
+  "name": "square drive cranked handle 246",
+  "material": "Steel (assumed)",
+  "source": "drawing 08. Handle",
+  "note": "mass = built volume 58931 mm3 x 7.85 g/cm3 steel; drawing gives no material or mass"
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "bnc-arc-cad": {
+      "command": "node",
+      "args": [
+        "d:/BNC_ARC/reverse-cad/mcp-server/node_modules/tsx/dist/cli.mjs",
+        "d:/BNC_ARC/reverse-cad/mcp-server/src/server.ts"
+      ]
+    }
+  }
+}

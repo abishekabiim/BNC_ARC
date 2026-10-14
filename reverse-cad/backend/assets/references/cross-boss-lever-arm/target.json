@@ -1,0 +1,10 @@
+{
+  "w": 235,
+  "d": 120,
+  "h": 30,
+  "massG": 1701.5,
+  "name": "cross boss lever arm",
+  "material": "Steel",
+  "source": "drawing; mass = built volume 216754 mm3 x 7.85 g/cm3, material assumed",
+  "note": "web window is a rounded wedge: blunt vertical left end at x=-139.4, flanks tangent to the dia100 bore (10 mm wall), capped by the R70 arc, R5 at all four corners"
+}

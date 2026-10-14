@@ -60,6 +60,11 @@ export class ThreeJsKernel implements CadKernel<Brush> {
     return new Brush(solid.geometry, this.material);
   }
 
+  scale(solid: Brush, factor: number): Brush {
+    solid.geometry.applyMatrix4(new THREE.Matrix4().makeScale(factor, factor, factor));
+    return new Brush(solid.geometry, this.material);
+  }
+
   rotate(solid: Brush, axis: RotationAxis, deg: number): Brush {
     const rad = THREE.MathUtils.degToRad(deg);
     const m = new THREE.Matrix4();

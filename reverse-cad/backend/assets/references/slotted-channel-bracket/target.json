@@ -1,0 +1,10 @@
+{
+  "w": 270,
+  "d": 90,
+  "h": 108,
+  "massG": 6210,
+  "name": "slotted channel bracket",
+  "material": "Steel (assumed)",
+  "source": "drawing",
+  "note": "No title block on the drawing; mass = 791.0 cm3 modelled volume x 7.85 g/cm3 mild steel"
+}

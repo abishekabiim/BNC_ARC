@@ -52,3 +52,27 @@ desktop.ini
 
 # Local misc
 *.local
+
+# Pieces of imported STEP files that model scripts keep as they are (backend/src/imported-solids.ts)
+reverse-cad/backend/assets/imported-solids/
+
+# Recent Projects: the user's recorded downloads, their pictures and the folders they watch (backend/src/recent-projects.ts)
+reverse-cad/backend/assets/recent-projects/
+
+# Bulk CAD data kept on the working machine, not in the repository: source assemblies and their many
+# combined versions (40 MB each), a second copy of the mountain-cycle reference (one STEP is 235 MB, over
+# GitHub's 100 MB limit) and exported FCStd files. The app reads its parts from backend/assets/references.
+reverse-cad/backend/cad/
+reverse-cad/backend/mountain cycle/
+reverse-cad/exports/
+
+# Caches and one-off scratch files of the backend
+reverse-cad/backend/.step-tree-cache/
+reverse-cad/backend/server.pid
+reverse-cad/backend/_devlog.txt
+reverse-cad/backend/crop66*.js
+reverse-cad/backend/scan66.js
+reverse-cad/backend/empty-categories-remaining.txt
+
+# Claude Code: this machine's own permission settings
+.claude/settings.local.json

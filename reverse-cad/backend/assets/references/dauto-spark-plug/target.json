@@ -1,0 +1,10 @@
+{
+  "w": 59,
+  "d": 14.43,
+  "h": 12.5,
+  "massG": 25.4,
+  "name": "DAuto spark plug",
+  "material": "Iron",
+  "source": "drawing title block",
+  "note": "Mass = built volume 3232 mm3 x 7.87 g/cm3 (title block weight field is blank). Hex has flat faces over 3 mm with 1 mm end chamfers; AF 12.5 / AC 14.43."
+}

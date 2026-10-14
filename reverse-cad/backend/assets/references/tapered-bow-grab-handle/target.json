@@ -1,0 +1,10 @@
+{
+  "w": 70,
+  "d": 20,
+  "h": 22,
+  "massG": 21.6,
+  "name": "Tapered bow grab handle",
+  "material": "Aluminium 6061",
+  "source": "drawing dimensions",
+  "note": "No title block; material assumed 6061 aluminium, mass = 7.99 cm3 x 2.70 g/cm3"
+}

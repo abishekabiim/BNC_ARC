@@ -1,0 +1,9 @@
+{
+  "w": 100.0,
+  "d": 100.0,
+  "h": 60.0,
+  "massG": 1771,
+  "name": "Slotted pyramid block",
+  "material": "Mild steel",
+  "source": "drawing dimensions; mass computed from volume, mild steel assumed (drawing has no title block) \u00b7 corrected and re-validated against the drawing"
+}

@@ -44,17 +44,23 @@ export const OBJECT_TYPE_ALIASES: Record<string, string> = {
 
   // ── Bicycle ─────────────────────────────────────────────────────────────────
   cycle:                          "bicycle",
+  mountain_cycle:                 "bicycle",
   mountain_bicycle:               "bicycle",
   mountain_bike:                  "bicycle",
   mtb:                            "bicycle",
   road_bicycle:                   "bicycle",
   road_bike:                      "bicycle",
+  road_cycle:                     "bicycle",
   gravel_bike:                    "bicycle",
   city_bike:                      "bicycle",
   hybrid_bike:                    "bicycle",
   bmx:                            "bicycle",
   bmx_bike:                       "bicycle",
   bike:                           "bicycle",
+  e_bike:                         "bicycle",
+  ebike:                          "bicycle",
+  electric_bike:                  "bicycle",
+  electric_cycle:                 "bicycle",
 
   // ── Robot arm ───────────────────────────────────────────────────────────────
   robotic_arm:                    "robot_arm",

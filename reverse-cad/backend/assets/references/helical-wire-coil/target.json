@@ -1,0 +1,10 @@
+{
+  "w": 52.9,
+  "d": 23,
+  "h": 23,
+  "massG": 10.8,
+  "name": "Helical wire coil",
+  "material": "Steel (assumed)",
+  "source": "drawing",
+  "note": "Path length 50 (3 turns, pitch 16.67) and wire dia 3 from the drawing; coil centreline dia 20 measured off the drawn path (not dimensioned) - use clean peak/trough stations, the 'Path' leader crosses the curve. Built with the helix() primitive: one swept surface, volume 1378.5 mm3 = pi*1.5^2*195 exactly."
+}

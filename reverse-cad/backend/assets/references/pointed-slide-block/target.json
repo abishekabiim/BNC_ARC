@@ -1,0 +1,10 @@
+{
+  "w": 96,
+  "d": 76,
+  "h": 188,
+  "massG": 4017,
+  "name": "Pointed slide block",
+  "material": "Steel",
+  "source": "drawing",
+  "note": "No title block on drawing; name descriptive. Mass computed from volume ~511.8 cm3 x 7.85 g/cm3 (steel assumed)."
+}

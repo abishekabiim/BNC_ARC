@@ -1,8 +1,6 @@
-import { DSL_SPEC } from "../dsl-spec";
-import { validateDsl } from "../dsl-validator";
-import { extractCode, type GenerateResult, type LlmProvider } from "./provider";
+import { CQ_SPEC } from "../cadquery-spec";
+import { extractPythonCode, type GenerateResult, type LlmProvider } from "./provider";
 import { sanitizeAiError } from "./ai-error";
-import { clarifyOpenAICompatible, type ClarifyResult } from "./clarify";
 
 /**
  * Kimi (Moonshot AI) provider — OpenAI-compatible API.
@@ -10,9 +8,6 @@ import { clarifyOpenAICompatible, type ClarifyResult } from "./clarify";
  * Endpoint : https://api.moonshot.cn/v1/chat/completions
  * Auth     : Authorization: Bearer <KIMI_API_KEY>
  * Models   : moonshot-v1-8k | moonshot-v1-32k | moonshot-v1-128k
- *
- * Uses the same DSL_SPEC system prompt and multi-turn retry logic as the
- * Anthropic provider so both produce identical output contracts.
  */
 
 const MAX_ATTEMPTS = 3;
@@ -33,53 +28,32 @@ export class KimiProvider implements LlmProvider {
     this.model = model;
   }
 
-  clarify(prompt: string): Promise<ClarifyResult> {
-    return clarifyOpenAICompatible(KIMI_ENDPOINT, this.apiKey, this.model, prompt);
-  }
-
-  async generate(prompt: string, _onProgress?: (msg: string) => void, _imageBase64?: string, _imageMimeType?: string, _referenceImages?: import("./provider").ReferenceImage[], _skipGenerators?: boolean): Promise<GenerateResult> {
+  async generate(prompt: string, _onProgress?: (msg: string) => void, _images?: import("./provider").UploadedImage[], _referenceImages?: import("./provider").ReferenceImage[], _skipGenerators?: boolean, cadContext?: string): Promise<GenerateResult> {
+    const userContent = cadContext
+      ? `Create a 3D model: ${prompt}\n\n--- CAD Reference Geometry (STEP/STL) ---\n${cadContext}\n\nUse these real-world dimensions to create accurate geometry.`
+      : `Create a 3D model: ${prompt}`;
     const messages: OAIMessage[] = [
-      { role: "user", content: `Create a 3D model: ${prompt}` },
+      { role: "user", content: userContent },
     ];
-
-    let lastError = "";
-    let lastCode = "";
 
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
       const raw = await this.callApi(messages);
-      lastCode = extractCode(raw);
-
-      const validation = validateDsl(lastCode);
-
-      if (validation.ok) {
-        return {
-          code: lastCode,
-          model: this.model,
-          provider: "kimi",
-          attempts: attempt,
-        };
+      const code = extractPythonCode(raw);
+      if (code) {
+        return { code, model: this.model, provider: "kimi", attempts: attempt, codeLanguage: "python" };
       }
-
-      lastError = validation.error!;
-
       if (attempt < MAX_ATTEMPTS) {
         messages.push({ role: "assistant", content: raw });
         messages.push({
           role: "user",
           content:
-            `Your code has this error: ${lastError}\n\n` +
-            `Fix it. Use ONLY: box, cylinder, sphere, union, subtract, ` +
-            `translate, rotateX, rotateY, rotateZ. ` +
-            `No loops, no functions, no arrow functions, no other identifiers. ` +
-            `Return ONLY the corrected DSL code, nothing else.`,
+            "Your response did not contain valid CadQuery Python code. " +
+            "Return ONLY Python code that assigns a CadQuery solid to `result`. No prose.",
         });
       }
     }
 
-    throw new Error(
-      `DSL generation failed after ${MAX_ATTEMPTS} attempts for prompt "${prompt}". ` +
-        `Last validation error: ${lastError}`,
-    );
+    throw new Error(`CadQuery generation failed after ${MAX_ATTEMPTS} attempts for prompt "${prompt}".`);
   }
 
   private async callApi(messages: OAIMessage[]): Promise<string> {
@@ -91,10 +65,9 @@ export class KimiProvider implements LlmProvider {
       },
       body: JSON.stringify({
         model: this.model,
-        max_tokens: 2048,
+        max_tokens: 3000,
         temperature: 0.3,
-        // System prompt injected as the first message (OpenAI convention).
-        messages: [{ role: "system", content: DSL_SPEC }, ...messages],
+        messages: [{ role: "system", content: CQ_SPEC }, ...messages],
       }),
     });
 

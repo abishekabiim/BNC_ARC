@@ -1,0 +1,10 @@
+{
+  "w": 250,
+  "d": 250,
+  "h": 70,
+  "massG": 432,
+  "name": "louvred spider dome cover",
+  "material": "Aluminium",
+  "source": "drawing: O250 envelope, 70 overall, 50 hub top, 40 arm root, R250 arm top, 3 mm wall, 100 c-c O30 cups 30 deep, O55 boss, O15 hole, 50 arms, 30x8 slots",
+  "note": "rev #89: 3 slots on the two plain arms, 1 end slot on the two hub-axis arms; mass = built volume 160.0 cm3 x 2.70 g/cm3"
+}

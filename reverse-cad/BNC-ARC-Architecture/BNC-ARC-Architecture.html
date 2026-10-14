@@ -1,0 +1,505 @@
+<title>BNC ARC Reverse-CAD — System Architecture</title>
+<style>
+  :root {
+    --paper:   #F6F7F5;
+    --card:    #FFFFFF;
+    --ink:     #14181A;
+    --muted:   #5C6763;
+    --rule:    #D9DED9;
+    --accent:  #1F7A4D;
+    --accent-soft: #E4F0E8;
+    --copper:  #A8672F;
+    --copper-soft: #F5E9DD;
+    --warn:    #8A5A11;
+    --shadow:  0 1px 2px rgba(20,24,26,.06), 0 8px 24px rgba(20,24,26,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:  #0E1113;
+      --card:   #151A1C;
+      --ink:    #E4E9E5;
+      --muted:  #8A948F;
+      --rule:   #232A27;
+      --accent: #4FBE84;
+      --accent-soft: #16281F;
+      --copper: #C88A4E;
+      --copper-soft: #2A1E14;
+      --warn:   #D9A441;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:  #0E1113;
+    --card:   #151A1C;
+    --ink:    #E4E9E5;
+    --muted:  #8A948F;
+    --rule:   #232A27;
+    --accent: #4FBE84;
+    --accent-soft: #16281F;
+    --copper: #C88A4E;
+    --copper-soft: #2A1E14;
+    --warn:   #D9A441;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 28px 96px; }
+
+  h1, h2, h3, h4, .sans {
+    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+    text-wrap: balance;
+  }
+  code, .mono, pre {
+    font-family: ui-monospace, "Cascadia Code", "Consolas", "SF Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── masthead ───────────────────────────────────── */
+  .head { padding: 64px 0 34px; border-bottom: 2px solid var(--ink); }
+  .eyebrow {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 18px;
+  }
+  h1 { font-size: clamp(34px, 5.5vw, 52px); line-height: 1.06; letter-spacing: -.022em; font-weight: 700; margin: 0 0 18px; }
+  .standfirst { font-size: 20px; line-height: 1.5; color: var(--muted); margin: 0; max-width: 62ch; }
+
+  /* ── metrics ────────────────────────────────────── */
+  .metrics {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(128px,1fr));
+    gap: 1px; background: var(--rule); border: 1px solid var(--rule);
+    margin: 34px 0 0;
+  }
+  .metric { background: var(--paper); padding: 15px 16px; }
+  .metric .n {
+    font-family: ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums;
+    font-size: 24px; font-weight: 600; letter-spacing: -.02em; display: block; color: var(--ink);
+  }
+  .metric .l {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 11.5px; letter-spacing: .04em; color: var(--muted); margin-top: 3px; display: block;
+  }
+
+  /* ── sections ───────────────────────────────────── */
+  section { margin: 56px 0 0; }
+  h2 {
+    font-size: 27px; letter-spacing: -.018em; font-weight: 700; margin: 0 0 6px;
+    padding-top: 22px; border-top: 1px solid var(--rule);
+  }
+  h2 .num {
+    font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 500;
+    color: var(--accent); letter-spacing: .06em; display: block; margin-bottom: 7px;
+  }
+  h3 { font-size: 18.5px; letter-spacing: -.01em; font-weight: 650; margin: 32px 0 8px; }
+  h4 { font-size: 15px; font-weight: 650; margin: 22px 0 6px; color: var(--muted); letter-spacing: .01em; }
+  p { margin: 0 0 15px; max-width: 68ch; }
+  .lede { font-size: 18.5px; color: var(--muted); max-width: 64ch; }
+
+  ul, ol { margin: 0 0 15px; padding-left: 22px; max-width: 66ch; }
+  li { margin-bottom: 7px; }
+
+  strong { font-weight: 700; }
+  a { color: var(--accent); }
+
+  code {
+    font-size: .855em; background: var(--accent-soft); color: var(--ink);
+    padding: 1.5px 5px; border-radius: 3px;
+  }
+
+  /* ── pipeline stages ────────────────────────────── */
+  .stages { margin: 22px 0 0; border-left: 2px solid var(--rule); }
+  .stage { position: relative; padding: 0 0 26px 26px; }
+  .stage:last-child { padding-bottom: 4px; }
+  .stage::before {
+    content: ""; position: absolute; left: -5px; top: 9px;
+    width: 8px; height: 8px; background: var(--accent); border-radius: 50%;
+  }
+  .stage .sk {
+    font-family: ui-monospace, Consolas, monospace; font-size: 11px;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 3px;
+  }
+  .stage .st {
+    font-family: "Segoe UI", system-ui, sans-serif; font-size: 16.5px; font-weight: 650;
+    margin: 0 0 4px; letter-spacing: -.005em;
+  }
+  .stage p { margin: 0; font-size: 15.5px; color: var(--muted); max-width: 62ch; }
+  .stage .path { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: var(--copper); }
+
+  /* ── tables ─────────────────────────────────────── */
+  .tbl-wrap { overflow-x: auto; margin: 18px 0 20px; border: 1px solid var(--rule); }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 460px; }
+  th {
+    font-family: "Segoe UI", system-ui, sans-serif; font-size: 11.5px; font-weight: 650;
+    letter-spacing: .07em; text-transform: uppercase; text-align: left; color: var(--muted);
+    padding: 10px 14px; border-bottom: 1px solid var(--rule); background: var(--card); white-space: nowrap;
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td.mono, th.mono { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  td .m { color: var(--copper); font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+
+  /* ── callouts ───────────────────────────────────── */
+  .note {
+    border-left: 3px solid var(--copper); background: var(--copper-soft);
+    padding: 14px 18px; margin: 20px 0; font-size: 15.5px;
+  }
+  .note .lbl {
+    font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--copper); display: block; margin-bottom: 5px;
+  }
+  .note p { margin: 0 0 9px; max-width: 64ch; }
+  .note p:last-child { margin-bottom: 0; }
+
+  .diagram {
+    background: var(--card); border: 1px solid var(--rule);
+    padding: 22px 18px; margin: 22px 0; overflow-x: auto;
+  }
+  .cap {
+    font-family: "Segoe UI", system-ui, sans-serif; font-size: 12.5px;
+    color: var(--muted); margin: 8px 0 0; text-align: center;
+  }
+
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap: 20px; margin: 20px 0; }
+  .cols h4 { margin-top: 0; }
+  .cols ul { padding-left: 18px; font-size: 15px; }
+
+  footer {
+    margin-top: 60px; padding-top: 22px; border-top: 2px solid var(--ink);
+    font-family: "Segoe UI", system-ui, sans-serif; font-size: 13.5px; color: var(--muted);
+  }
+
+  @media print {
+    body { font-size: 11pt; background: #fff; color: #000; }
+    .wrap { max-width: none; padding: 0 0 0; }
+    .head { padding-top: 0; }
+    section { margin-top: 26pt; }
+    h2 { page-break-after: avoid; font-size: 16pt; }
+    h3 { page-break-after: avoid; }
+    .stage, tr, .note, .diagram { page-break-inside: avoid; }
+    .metrics { border-color: #bbb; }
+    .metric { background: #fff; }
+    a { color: #000; text-decoration: none; }
+  }
+</style>
+
+<div class="wrap">
+
+<header class="head">
+  <p class="eyebrow">Codebase analysis · reverse-cad</p>
+  <h1>BNC ARC Reverse-CAD</h1>
+  <p class="standfirst">A prompt-driven parametric CAD platform: natural language and reference photographs in, real B-Rep solids out — with a second, agent-facing loop that lets an AI worker claim jobs from the browser and push models back live.</p>
+
+  <div class="metrics">
+    <div class="metric"><span class="n">261</span><span class="l">source files</span></div>
+    <div class="metric"><span class="n">50k</span><span class="l">lines of TypeScript</span></div>
+    <div class="metric"><span class="n">30</span><span class="l">HTTP endpoints</span></div>
+    <div class="metric"><span class="n">9</span><span class="l">LLM providers</span></div>
+    <div class="metric"><span class="n">64</span><span class="l">test files</span></div>
+    <div class="metric"><span class="n">1.8 GB</span><span class="l">reference CAD</span></div>
+  </div>
+</header>
+
+<section>
+  <h2><span class="num">01</span>What the system is</h2>
+  <p class="lede">Three deployable pieces that share one geometry language.</p>
+
+  <p>The repository holds a <strong>backend</strong> (Express + TypeScript, 162 files, ~27,900 lines), a <strong>frontend</strong> (React + Vite + Three.js, 93 files, ~21,600 lines), and a small <strong>MCP server</strong> (6 files) that exposes the platform as tools an AI agent can call. All three speak the same domain-specific language for describing solids.</p>
+
+  <p>The central idea is <em>CAD-as-code</em>. A model is never a mesh blob — it is a short program in the ARC DSL. That program can be regenerated, re-parameterised by sliders, diffed, validated, and exported to real CAD formats, because the geometry is rebuilt from source every time rather than being baked once.</p>
+
+  <div class="diagram">
+<pre class="mermaid">
+flowchart TB
+  subgraph HUMAN["Interactive loop — a person in the browser"]
+    A["Prompt or reference image"] --> B["LLM provider layer"]
+    B --> C["ARC DSL source"]
+    C --> D["Compile + evaluate"]
+    D --> E["Three.js viewport<br/>parts · params · DFM"]
+    E -->|"edit prompt"| B
+  end
+
+  subgraph AGENT["Agent loop — an AI worker outside the browser"]
+    F["Browser chat<br/>Engine: ARC"] --> G["Request queue<br/>/api/mcp-request"]
+    G --> H["Agent claims job<br/>MCP get_pending_request"]
+    H --> I["Agent authors DSL"]
+    I --> J["preview_in_browser<br/>SSE push"]
+    J --> E
+  end
+
+  D --> K["Export<br/>STEP · STL · FCStd · drawings"]
+</pre>
+    <p class="cap">Two independent loops write to the same viewport. The agent loop is what makes the platform scriptable.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>The generation pipeline</h2>
+  <p class="lede">From typed prompt to rendered solid, stage by stage. These stages are sequential and each is a distinct module on disk.</p>
+
+  <div class="stages">
+    <div class="stage">
+      <span class="sk">Stage 1 · Intake</span>
+      <p class="st">Prompt reaches the backend</p>
+      <p><code>POST /api/generate</code> carries the prompt, an effort level, and optionally an attached reference image. <span class="path">backend/src/index.ts</span></p>
+    </div>
+    <div class="stage">
+      <span class="sk">Stage 2 · Grounding</span>
+      <p class="st">Reference assets are matched</p>
+      <p>The prompt is matched against 11 categories of stored CAD and photography. Literal keyword matching runs first; when it finds nothing, a local-embedding semantic index compares meaning instead. <span class="path">reference-library.ts · rag/category-index.ts</span></p>
+    </div>
+    <div class="stage">
+      <span class="sk">Stage 3 · Synthesis</span>
+      <p class="st">A provider emits DSL</p>
+      <p>One of nine providers writes the model source, primed with a 30 KB DSL specification as its system prompt. <span class="path">llm/ · dsl-spec.ts</span></p>
+    </div>
+    <div class="stage">
+      <span class="sk">Stage 4 · Compile</span>
+      <p class="st">Source becomes an operation tree</p>
+      <p>Tokenizer → parser → AST → lowering pass → typed IR. Parameters are hoisted out for the UI to bind sliders to. <span class="path">backend/src/dsl/</span></p>
+    </div>
+    <div class="stage">
+      <span class="sk">Stage 5 · Evaluate</span>
+      <p class="st">IR is executed by OpenCascade</p>
+      <p>The IR tree drives real B-Rep modelling operations — booleans, fillets, lofts, sweeps, revolves — and tessellates to a mesh. <span class="path">kernel/eval-ir.ts · occt/ops.ts</span></p>
+    </div>
+    <div class="stage">
+      <span class="sk">Stage 6 · Present</span>
+      <p class="st">Parts, parameters and analysis</p>
+      <p>Each <code>color()</code> call becomes a separately named, selectable, individually shaded part. Sliders re-run the pipeline; DFM and topology inspection run on the result.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>The DSL and its compiler</h2>
+
+  <p>The language is deliberately small and declarative: bare assignments, no control flow, ending in a final shape expression. Units are millimetres, Z is up, and <code>box</code>/<code>cylinder</code> sit on the ground plane while <code>sphere</code> centres on the origin.</p>
+
+  <p>Its operation set spans primitives (<code>box</code>, <code>cylinder</code>, <code>sphere</code>), sketching (<code>line</code>, <code>arc</code>, <code>circle</code>, <code>polygon</code>, <code>spline</code>, <code>ellipse</code>), generative operations (<code>extrude</code>, <code>revolve</code>, <code>loft</code>, <code>sweep</code>), booleans, machining features (<code>hole</code>, <code>shell</code>, <code>draft</code>, <code>offset</code>, <code>rib</code>), finishing (<code>fillet</code>, <code>chamfer</code>), and patterning (<code>circularPattern</code>, <code>linearPattern</code>, <code>mirror</code>).</p>
+
+  <p>Two features carry most of the platform's value. <code>Param.number()</code> declarations are hoisted into the IR and become live sliders, so a generated model is a <em>family</em> of models rather than one instance. And <code>color(shape, hex, label)</code> takes a third material label that selects a physically-based rendering recipe — cast alloy, brushed steel, glass with real transmission, rubber, ceramic, automotive paint — so materials are semantic rather than decorative.</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Compiler module</th><th>Responsibility</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">tokenizer.ts</td><td>Source string → flat token stream</td></tr>
+      <tr><td class="mono">parser.ts</td><td>Tokens → AST (assignments, calls, member chains, arrays, objects)</td></tr>
+      <tr><td class="mono">ast.ts</td><td>AST node type definitions</td></tr>
+      <tr><td class="mono">lower.ts</td><td>AST → typed IR; hoists parameters; marks the final shape</td></tr>
+      <tr><td class="mono">ir.ts</td><td>IR node types — the contract between compiler and kernel</td></tr>
+      <tr><td class="mono">expressions.ts</td><td>Identifier extraction and expression evaluation</td></tr>
+      <tr><td class="mono">template-engine.ts</td><td>Placeholder rendering and validation</td></tr>
+      <tr><td class="mono">validators/constraint.ts</td><td>Constraint expression checking</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>Unknown calls lower to an <code>unknown</code> IR op rather than crashing the compiler, so a model containing one unsupported operation still builds everything else.</p>
+</section>
+
+<section>
+  <h2><span class="num">04</span>Geometry kernel</h2>
+
+  <p>OpenCascade — the same kernel underneath FreeCAD — is compiled to WebAssembly and runs in <strong>two places</strong>. In the browser it evaluates DSL live inside a Web Worker, so the UI stays responsive during a boolean-heavy rebuild. On the server the same operations run under Node for headless validation and file export.</p>
+
+  <p>The browser-side operations module (<span class="path">cad/kernel/occt/ops.ts</span>) is the single largest file in the project at roughly 117 KB, and the viewport component is comparable. That weight is where B-Rep modelling, tessellation, edge and vertex extraction, and topology mapping actually live.</p>
+
+  <h3>Topological naming</h3>
+  <p>A deterministic naming layer assigns content-addressed stable identifiers to every face, edge and vertex. The IDs are pure functions of surface geometry, orientation and local adjacency, so they survive dimension changes that don't alter topology — a width going 50 → 60, or a fillet 2 → 4. This is what lets a selection or a downstream feature stay attached to the right face after a parameter changes, and it is the hard problem in every parametric CAD system.</p>
+
+  <h3>Regeneration</h3>
+  <p>A regeneration engine re-runs the model when parameters move, reusing unchanged CAD nodes rather than rebuilding the whole tree.</p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>The provider layer</h2>
+
+  <p>Nine backends sit behind one interface, with automatic detection and explicit override via <code>LLM_PROVIDER</code>.</p>
+
+  <div class="cols">
+    <div>
+      <h4>Cloud</h4>
+      <ul>
+        <li>Anthropic Claude</li>
+        <li>OpenAI</li>
+        <li>Groq</li>
+        <li>Moonshot Kimi</li>
+        <li>Zhipu</li>
+        <li>Cloudflare Workers AI</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Keyless</h4>
+      <ul>
+        <li><strong>Local</strong> — 26 procedural generators</li>
+        <li><strong>Ollama</strong> — any local model</li>
+        <li><strong>Mock</strong> — offline templates</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>The keyless path matters more than it first appears. <span class="path">cad/generators/</span> holds 26 hand-written procedural builders — mug, table, chair, bottle, gear, bearing, pulley, wrench, drone, laptop, phone, car, and the in-house BNC Challenger scooter among them — so the platform produces real parametric models with <strong>no API key and no network</strong>. <code>/api/engine/mode</code> switches between local and cloud at runtime without a restart.</p>
+</section>
+
+<section>
+  <h2><span class="num">06</span>Reference asset system</h2>
+
+  <p>Roughly <strong>1.8 GB</strong> of real CAD and reference photography is organised into categories, each a self-describing folder.</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Category</th><th class="mono">Size</th><th>Holds</th></tr></thead>
+    <tbody>
+      <tr><td>BNC Challenger</td><td class="mono">873 MB</td><td>In-house e-scooter — 149-part STL set</td></tr>
+      <tr><td>Royal Enfield</td><td class="mono">710 MB</td><td>Motorcycle — extracted per-part STEP files</td></tr>
+      <tr><td>Mountain cycle</td><td class="mono">144 MB</td><td>Seed real-parts category</td></tr>
+      <tr><td>Car</td><td class="mono">78 MB</td><td>Photo-trained (train + validate sets)</td></tr>
+      <tr><td>Cycle</td><td class="mono">32 MB</td><td>Photo-trained</td></tr>
+      <tr><td>Pizza makeline</td><td class="mono">0.3 MB</td><td>1,737-line DSL, 226 named parts</td></tr>
+      <tr><td>Shape library</td><td class="mono">—</td><td>32 kernel-verified geometry recipes + material reference</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>A category can carry any of three payloads, and the difference determines how a prompt is answered:</p>
+
+  <ul>
+    <li><strong>Extracted STEP parts</strong> — real per-part geometry, pushed straight to the viewer by filename, each part separately named and coloured.</li>
+    <li><strong>A stored DSL model</strong> plus a <code>SKILL.md</code> that documents its envelope, station list, parameter table, and — most valuable — a "load-bearing details" section recording construction facts that fail <em>silently</em> if ignored.</li>
+    <li><strong>Training photographs</strong> in <code>image/</code> and <code>validate/</code> folders, uploaded through the app's own training module.</li>
+  </ul>
+
+  <p>The shape library deserves its own mention. It is a set of 32 recipes verified against the real kernel, paired with a written record of which operations <em>silently degrade</em> — returning a plausible-looking but wrong result instead of an error. Documented cases include <code>shell()</code> handing back the original solid, <code>thread()</code> returning a plain cylinder, and <code>fillet()</code> returning empty geometry when the radius exceeds half the thinnest wall. That document is effectively institutional memory about the kernel's failure modes.</p>
+</section>
+
+<section>
+  <h2><span class="num">07</span>The MCP agent bridge</h2>
+
+  <p>This is the part that turns the app from a tool into an automatable service, and it is the least obvious from the file tree.</p>
+
+  <p>When the browser's engine selector is set to ARC, a typed prompt does not go to an LLM. It is queued at <code>POST /api/mcp-request</code>. An external AI agent — running in an editor or terminal, connected over the Model Context Protocol — polls for work, claims a job atomically, authors the DSL, and pushes the result back into the open browser tab over Server-Sent Events. The tab never reloads.</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th class="mono">MCP tool</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">get_dsl_reference</td><td>Returns the full DSL specification</td></tr>
+      <tr><td class="mono">validate_cad</td><td>Builds DSL without writing a file; reports parts and errors</td></tr>
+      <tr><td class="mono">preview_in_browser</td><td>Pushes a model to the live viewer</td></tr>
+      <tr><td class="mono">export_fcstd</td><td>Writes an editable FreeCAD document</td></tr>
+      <tr><td class="mono">get_pending_request</td><td>Claims the oldest queued browser prompt</td></tr>
+      <tr><td class="mono">mark_request_done</td><td>Clears the browser's spinner</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>The queue has both a polling endpoint and a long-poll variant that holds the connection open and responds the instant work arrives, so pickup is sub-second rather than tied to a poll interval. Claims are atomic, so two workers never take the same job. A 20-entry preview history backs an undo endpoint.</p>
+
+  <div class="note">
+    <span class="lbl">Design decision worth noting</span>
+    <p>Model edits pushed through this channel are treated as temporary view state and are <strong>never</strong> written back to the reference asset files. A session-only temp store handles edited parts, keyed by a <code>temp:</code> prefix. The curated reference library cannot be corrupted by an agent experiment.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">08</span>Analysis and validation subsystems</h2>
+
+  <p>Several substantial modules sit alongside the main pipeline. These are the parts that push the project past "prompt to mesh" and toward engineering software.</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Subsystem</th><th class="mono">Location</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><strong>CFL</strong> — Component Feature Library</td><td class="mono">backend/src/cfl/</td><td>Loads and validates component definitions through an eight-stage validator pipeline: schema, semantic, version, constraint syntax, relationships, dependency, engineering rules — with structured diagnostics</td></tr>
+      <tr><td><strong>EOG</strong> — Engineering Operation Graph</td><td class="mono">backend/src/cad/eog/</td><td>Typed graph of operations with lifecycle states, engineering identities, symmetry and load cases; ~21 KB of validation alone</td></tr>
+      <tr><td><strong>GP</strong> — Geometry Planner</td><td class="mono">backend/src/cad/gp/</td><td>Turns component specs into ordered build plans with attachment hints and staged execution</td></tr>
+      <tr><td><strong>Decomposition</strong></td><td class="mono">cad/decomposition/</td><td>Breaks a prompt into canonical components with size and assembly hints; the design-intent module alone is ~51 KB</td></tr>
+      <tr><td><strong>Reconstruction</strong></td><td class="mono">frontend/src/reconstruct/</td><td>The reverse direction — imports a STEP file, analyses faces, detects features, and emits parametric DSL</td></tr>
+      <tr><td><strong>DFM</strong></td><td class="mono">frontend/src/cad/dfm.ts</td><td>Manufacturability analysis on raw geometry: issues by severity plus quantitative statistics</td></tr>
+      <tr><td><strong>Injection DFM</strong></td><td class="mono">cad/injection-dfm.ts</td><td>Moulding-specific analysis with material profiles — wall limits, shrinkage — with an AI path and a deterministic fallback</td></tr>
+      <tr><td><strong>Mesh → B-Rep</strong></td><td class="mono">occt/mesh-to-brep.ts</td><td>Converts tessellated STL into real B-Rep: weld, segment planar regions, extract loops, rebuild faces with holes</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>The reconstruction module is worth calling out because it closes the loop implied by the project's name. The main pipeline goes prompt → DSL → solid; reconstruction goes solid → DSL, taking an imported STEP file and recovering an editable parametric program from it.</p>
+</section>
+
+<section>
+  <h2><span class="num">09</span>Export</h2>
+
+  <p>Four output paths, all built from the same IR:</p>
+
+  <ul>
+    <li><strong>STEP</strong> (ISO 10303) — the interchange standard, written through OCCT.</li>
+    <li><strong>STL</strong> — tessellated, for printing and downstream meshing.</li>
+    <li><strong>FCStd</strong> — a genuinely <em>editable</em> FreeCAD document. The exporter maps DSL nodes onto native Part workbench objects (<code>Part::Box</code>, <code>Part::Cylinder</code>, <code>Part::Fuse</code>, <code>Part::Cut</code>) rather than dumping a mesh, so the result opens in FreeCAD as a live feature tree. Placement transforms are deliberately pushed down to leaf primitives because that matches how FreeCAD actually evaluates booleans.</li>
+    <li><strong>Technical drawings</strong> — a drawing export module for 2D output.</li>
+  </ul>
+
+  <p>A separate CadQuery path exists as well — a Python execution bridge with its own 24 KB specification and template set — giving a second scripted-CAD route alongside the native DSL.</p>
+</section>
+
+<section>
+  <h2><span class="num">10</span>Interface</h2>
+
+  <p>The React application is organised around a persistent 3D viewport with tabbed panels either side. The left panel carries the feature tree, DSL source, parameter sliders, DFM results, direct-edit controls, image generation, and the training module. The right side holds AI chat, a format converter, and DFM reporting.</p>
+
+  <p>Beyond viewing, the viewport supports face, edge and vertex selection with a BVH picker; hover and selection highlighting; a measurement tool; per-part property editing; an inspector for each topology type; and undo. Status badges report engine mode and MCP bridge health.</p>
+
+  <h4>Endpoint groups</h4>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Group</th><th class="mono">Count</th><th>Representative routes</th></tr></thead>
+    <tbody>
+      <tr><td>Generation</td><td class="mono">5</td><td><code>/api/generate</code>, <code>/api/modify</code>, <code>/api/generate-image</code>, <code>/api/cq-exec</code></td></tr>
+      <tr><td>Live preview</td><td class="mono">5</td><td><code>/api/preview</code>, <code>/stream</code>, <code>/latest</code>, <code>/undo</code>, <code>/status</code></td></tr>
+      <tr><td>Reference parts</td><td class="mono">5</td><td>Category-scoped part serving, combine, temp store</td></tr>
+      <tr><td>MCP bridge</td><td class="mono">6</td><td>Queue, claim, long-poll wait, complete, status</td></tr>
+      <tr><td>Training</td><td class="mono">5</td><td>Upload, list, thumbnail, validate, delete</td></tr>
+      <tr><td>Engine + health</td><td class="mono">4</td><td><code>/api/health</code>, <code>/api/engine/status</code>, <code>/mode</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">11</span>Engineering practices observed</h2>
+
+  <p><strong>Testing.</strong> 55 backend and 9 frontend test files, plus dedicated benchmark suites for the compiler, the kernel, and the full DSL-to-API pipeline. The backend exposes per-step test scripts (<code>test:step1</code> through <code>test:step9</code>), which suggests the decomposition engine was built and verified incrementally.</p>
+
+  <p><strong>Failure documentation.</strong> The most distinctive practice in this codebase is how carefully silent failures are recorded. Comments throughout explain not just what the code does but what went wrong before: a Vite proxy keep-alive agent added because Windows held TIME_WAIT sockets for 120 seconds; <code>127.0.0.1</code> used instead of <code>localhost</code> because IPv6 loopback intermittently stalled; cache-busting on part fetches because a stale copy renders the wrong geometry under the right part name.</p>
+
+  <p><strong>Graceful degradation.</strong> No API key still produces models. No matching keyword still finds a category, via embeddings. A failed fillet retries at reduced radii before giving up. An oversized reference assembly is pre-tessellated server-side because a 193 MB STEP file would freeze the browser tab.</p>
+</section>
+
+<section>
+  <h2><span class="num">12</span>Notes on this analysis</h2>
+
+  <div class="note">
+    <span class="lbl">The README is stale</span>
+    <p>The repository README describes an early prototype — three primitives, two booleans, and an explicit "no STEP import, feature recognition, or reconstruction" scope note. All three of those now exist. Anyone onboarding from the README alone would substantially under-estimate the system.</p>
+  </div>
+
+  <p>Everything above was read from source: file trees, module headers, route registrations, validator pipelines, and asset directories. Counts are measured, not estimated — file counts and line counts come from a full recursive scan excluding <code>node_modules</code>, and asset sizes from directory totals.</p>
+
+  <p>Two limits are worth stating plainly. First, this is a <strong>static reading</strong> — the analysis describes what the code is structured to do, not a runtime verification that every path works. Second, I have not audited the LLM prompt-construction logic in depth; <code>anthropic.ts</code> alone is 57 KB and contains substantial domain guidance that would need its own review to summarise fairly.</p>
+</section>
+
+<footer>
+  Architecture analysis of <span class="mono">d:\BNC_ARC\reverse-cad</span> · measured from source · 261 files, ~50,000 lines
+</footer>
+
+</div>

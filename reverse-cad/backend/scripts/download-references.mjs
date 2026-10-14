@@ -440,7 +440,8 @@ function writeCategoriesJson() {
 }
 
 async function processCategory(category, def) {
-  const folder = path.join(ASSETS_DIR, category);
+  // Images live in {category}/image/ (CAD models live in {category}/cad/).
+  const folder = path.join(ASSETS_DIR, category, "image");
   fs.mkdirSync(folder, { recursive: true });
 
   const have = existingCount(folder);

@@ -1,0 +1,10 @@
+{
+  "w": 260,
+  "d": 60,
+  "h": 49.5,
+  "massG": 1338,
+  "name": "bent slotted rocker link",
+  "material": "Steel",
+  "source": "drawing callouts; mass from 170414 mm3 volume x 7.85 g/cm3 (sheet has no title block)",
+  "note": "220 = eye centre distance; 165 deg included angle; hub OD60/ID50 axis Z; eye OD30/ID20 axis Y; 40 wide arm split 5/10/10/10/5"
+}

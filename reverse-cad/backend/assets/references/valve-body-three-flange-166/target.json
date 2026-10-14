@@ -1,0 +1,10 @@
+{
+  "w": 166,
+  "d": 194,
+  "h": 161,
+  "massG": 9606,
+  "name": "Valve body three-flange 166",
+  "material": "AISI 316L",
+  "source": "drawing title block",
+  "note": "Title block weight 9.606 kg; built volume 1,204,995 mm3 x 7.98 g/cm3 = 9.62 kg (0.1% off). d = branch face (-116) to top-flange end (+78); h = run-flange bottom (-73) to top face (+88)."
+}

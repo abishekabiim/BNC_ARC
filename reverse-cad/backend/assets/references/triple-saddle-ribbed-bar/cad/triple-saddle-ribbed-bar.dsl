@@ -1,0 +1,65 @@
+L2 = Param.number("Arch Pitch", 220, 120, 340)
+WMAX = Param.number("Max Width", 60, 30, 100)
+WEND = Param.number("End Width", 20, 10, 40)
+TB = Param.number("Base Thickness", 2.5, 1, 8)
+RE = Param.number("End Arch Outer R", 20, 10, 40)
+RI = Param.number("End Arch Inner R", 15, 5, 35)
+RC = Param.number("Mid Arch Outer R", 30, 15, 55)
+RCI = Param.number("Mid Arch Inner R", 20, 10, 45)
+HP = L2 / 2
+XE = HP + RE
+XT1 = HP - RE
+XT2 = RC
+HW1 = WEND / 2
+HW2 = WMAX / 2
+DD = Math.sqrt(HP * HP + RE * RE)
+LT = Math.sqrt(DD * DD - RC * RC)
+UX = HP / DD
+UZ = 0 - RE / DD
+ST = RC / DD
+CT = LT / DD
+DXR = UX * CT - UZ * ST
+DZR = UX * ST + UZ * CT
+TPX = 0 - HP + LT * DXR
+TPZ = TB + RE + LT * DZR
+RW = 2.5
+skA = sketch("xy", 0)
+skA.polygon([[0 - XE, 0 - HW1], [0 - XT1, 0 - HW1], [0 - XT2, 0 - HW2], [XT2, 0 - HW2], [XT1, 0 - HW1], [XE, 0 - HW1], [XE, HW1], [XT1, HW1], [XT2, HW2], [0 - XT2, HW2], [0 - XT1, HW1], [0 - XE, HW1]])
+skB = sketch("xy", TB)
+skB.polygon([[0 - XE, 0 - HW1], [0 - XT1, 0 - HW1], [0 - XT2, 0 - HW2], [XT2, 0 - HW2], [XT1, 0 - HW1], [XE, 0 - HW1], [XE, HW1], [XT1, HW1], [XT2, HW2], [0 - XT2, HW2], [0 - XT1, HW1], [0 - XE, HW1]])
+basePlate = loft(skA, skB)
+skR1 = sketch("xz", 0 - RW)
+skR1.polygon([[0 - HP - 2, TB], [0 - HP - 2, TB + RE * 0.75], [0 - HP, TB + RE], [TPX, TPZ], [0 - TPX, TPZ], [HP, TB + RE], [HP + 2, TB + RE * 0.75], [HP + 2, TB]])
+skR2 = sketch("xz", RW)
+skR2.polygon([[0 - HP - 2, TB], [0 - HP - 2, TB + RE * 0.75], [0 - HP, TB + RE], [TPX, TPZ], [0 - TPX, TPZ], [HP, TB + RE], [HP + 2, TB + RE * 0.75], [HP + 2, TB]])
+spineWeb = loft(skR1, skR2)
+archLeft = cylinder(WEND, RE)
+archLeft = rotateX(archLeft, 90)
+archLeft = translate(archLeft, 0 - HP, WEND / 2, TB)
+archMid = cylinder(WMAX, RC)
+archMid = rotateX(archMid, 90)
+archMid = translate(archMid, 0, WMAX / 2, TB)
+archRight = cylinder(WEND, RE)
+archRight = rotateX(archRight, 90)
+archRight = translate(archRight, HP, WEND / 2, TB)
+boreLeft = cylinder(WMAX + 40, RI)
+boreLeft = rotateX(boreLeft, 90)
+boreLeft = translate(boreLeft, 0 - HP, (WMAX + 40) / 2, TB)
+boreMid = cylinder(WMAX + 40, RCI)
+boreMid = rotateX(boreMid, 90)
+boreMid = translate(boreMid, 0, (WMAX + 40) / 2, TB)
+boreRight = cylinder(WMAX + 40, RI)
+boreRight = rotateX(boreRight, 90)
+boreRight = translate(boreRight, HP, (WMAX + 40) / 2, TB)
+underCut = box(2 * XE + 60, WMAX + 60, 100)
+underCut = translate(underCut, 0, 0, 0 - 100)
+saddleBar = union(basePlate, archLeft)
+saddleBar = union(saddleBar, archMid)
+saddleBar = union(saddleBar, archRight)
+saddleBar = union(saddleBar, spineWeb)
+saddleBar = subtract(saddleBar, boreLeft)
+saddleBar = subtract(saddleBar, boreMid)
+saddleBar = subtract(saddleBar, boreRight)
+saddleBar = subtract(saddleBar, underCut)
+saddleBar = color(saddleBar, "#9aa0aa")
+saddleBar

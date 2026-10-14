@@ -162,4 +162,120 @@ export interface DecompositionResult {
    * Always recomputed by validate.ts — never trusted from the decomposition LLM.
    */
   generatorRequired: boolean;
+  /**
+   * Engineering design intent inferred by the planner after decomposition.
+   * INTERNAL — not exported from index.ts barrel, not set by validateManifest.
+   * Attached by decompose() and consumed by buildGenerationPrompt() to inject
+   * an engineering brief into the CadQuery generation prompt.
+   */
+  engineeringIntent?: DesignIntent;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Engineering design intent
+// Internal to the decomposition module — NOT re-exported from index.ts.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Product manufacturing category that drives all downstream engineering rules.
+ * INTERNAL — not exported from index.ts barrel.
+ */
+export type ProductCategory =
+  | "plastic_consumer_housing"
+  | "power_tool"
+  | "consumer_electronics"
+  | "industrial_machine"
+  | "vehicle_component"
+  | "bicycle"
+  | "robot_arm"
+  | "mechanical_transmission"
+  | "structural_bracket"
+  | "sheet_metal_enclosure"
+  | "additive_custom"
+  | "generic";
+
+/**
+ * Engineering design intent inferred from product category and prompt keywords.
+ *
+ * INTERNAL — not exported from index.ts barrel.
+ * Built by design-intent.ts, attached to DecompositionResult.engineeringIntent,
+ * consumed by prompt-builder.ts to inject an engineering brief into the
+ * CadQuery generation prompt before the model writes any code.
+ *
+ * Every field is required so the prompt builder can render without null checks.
+ */
+export interface DesignIntent {
+  /** Coarse product category that drives manufacturing and material rules. */
+  productCategory: ProductCategory;
+  /** Primary manufacturing process for the dominant part. */
+  manufacturingProcess:
+    | "injection_molded"
+    | "cnc_machined"
+    | "cast"
+    | "sheet_metal"
+    | "additive"
+    | "welded"
+    | "unknown";
+  /** Primary material family. */
+  materialFamily:
+    | "thermoplastic"
+    | "aluminum"
+    | "steel"
+    | "composites"
+    | "elastomer"
+    | "unknown";
+  /**
+   * Shell wall thickness in mm. 0 = solid (machined, structural).
+   * When > 0 the prompt instructs the model to shell(-wallThicknessMm)
+   * before adding internal features.
+   */
+  wallThicknessMm: number;
+  /** Draft angle in degrees on faces parallel to the mold pull direction. 0 = not applicable. */
+  draftAngleDeg: number;
+  /** Minimum internal fillet radius for slots, ports, and functional edges. */
+  minFilletRadiusMm: number;
+  /** Primary external fillet radius for ergonomic and aesthetic surfaces. */
+  primaryFilletRadiusMm: number;
+  /**
+   * Ordered engineering features the generation LLM MUST include.
+   * Each entry is a one-line instruction injected as a numbered checklist.
+   */
+  requiredFeatures: ReadonlyArray<string>;
+  /**
+   * Internal mechanical / electronic modules the geometry must accommodate.
+   * Drives cavity, bore, and pocket geometry in the generation prompt.
+   */
+  internalModules: ReadonlyArray<string>;
+  /** Assembly strategy — how the parts of this product physically join. */
+  assemblyMethod:
+    | "single_piece"
+    | "clamshell"
+    | "multi_body_bolted"
+    | "welded_assembly"
+    | "press_fit"
+    | "unknown";
+  /** Fastening method — drives boss, hole, and clearance geometry. */
+  fasteningStrategy:
+    | "self_tapping_screws"
+    | "heat_set_inserts"
+    | "snap_fits"
+    | "bolted"
+    | "welded"
+    | "press_fit"
+    | "adhesive"
+    | "none";
+  /** Primary plane of symmetry for this product type. */
+  symmetryPlane: "XZ" | "YZ" | "XY" | "none";
+  /**
+   * Ordered CadQuery feature build sequence.
+   * Tells the generation LLM which operations to perform first for
+   * geometrically correct results (e.g. outer form before shell before pockets).
+   */
+  featureBuildOrder: ReadonlyArray<string>;
+  /** Minimum number of PARTS dict entries expected for this category. */
+  minPartCount: number;
+  /** Human-readable ergonomic constraint injected verbatim into the prompt. */
+  ergonomicNote: string;
+  /** One-sentence manufacturing constraint summary. */
+  manufacturingNote: string;
 }

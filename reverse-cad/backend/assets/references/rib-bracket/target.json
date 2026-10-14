@@ -1,0 +1,9 @@
+{
+  "w": 75,
+  "d": 30,
+  "h": 30,
+  "massG": 276,
+  "name": "Rib bracket",
+  "material": "Steel (assumed - drawing has no title block)",
+  "source": "drawing dimensions; mass = volume 35.2 cm3 x 7.85 g/cm3"
+}

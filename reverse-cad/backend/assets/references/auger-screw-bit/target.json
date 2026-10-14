@@ -1,0 +1,10 @@
+{
+  "w": 42.6,
+  "d": 10.4,
+  "h": 10.4,
+  "massG": 3.4,
+  "name": "Auger screw bit",
+  "material": "Steel",
+  "source": "drawing dimensions; mass from built volume 427 mm3 x 7.85 g/cm3, material assumed",
+  "note": "42.6 overall, 2.8 shaft, 5.6 tip, flight 26 long x 0.8 thick with a 7.6 radial rise (outer dia 10.4), 3 turns. Flight must be built as SHORT lofts unioned together - a single 73-section loft spanning 1080 deg self-intersects and encloses no volume."
+}

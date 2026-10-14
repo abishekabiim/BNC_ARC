@@ -1,0 +1,10 @@
+{
+  "w": 200,
+  "d": 100,
+  "h": 100,
+  "massG": 2135.0,
+  "name": "twin flange bush housing",
+  "material": "Steel (assumed)",
+  "source": "drawing callouts; mass = 271967 mm3 x 7.85 g/cm3",
+  "note": "bore dia80 through; THREE dia90 internal reliefs at z 10-25, 35-65, 75-90, leaving two dia80 lands 10 tall at z 25-35 and 65-75 (section reads 15/10/30/10/15 bottom-up)"
+}

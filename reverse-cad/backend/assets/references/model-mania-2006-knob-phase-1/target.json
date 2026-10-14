@@ -1,0 +1,8 @@
+{
+  "w": 92,
+  "d": 60,
+  "h": 32,
+  "name": "Model Mania 2006 knob phase 1",
+  "source": "drawing title block",
+  "note": "Overall 92 long x 60 wide (R30 dome) x 32 high (R32 ridge). Volume 36165.1 mm3 measured in BNC CAD on the exported feature tree (4 mm shell, boss, three ribs, every inside edge rounded); no material or weight on the drawing, so no mass given."
+}

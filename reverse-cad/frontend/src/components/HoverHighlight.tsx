@@ -62,7 +62,7 @@ export function HoverHighlight({ mesh, topologyMap, hovered, selected }: HoverHi
     hlMesh.geometry = newGeo;
 
     const mat   = hlMesh.material as THREE.MeshBasicMaterial;
-    mat.color.set(showSel ? "#3b82f6" : "#93c5fd");
+    mat.color.set(showSel ? "#10A37E" : "#7FC0AC");
     mat.opacity = showSel ? 0.5 : 0.25;
 
     hlMesh.visible = true;

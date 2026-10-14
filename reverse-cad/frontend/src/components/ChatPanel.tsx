@@ -1,34 +1,70 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Sparkles, ImagePlus, X, ArrowUp, LoaderCircle } from "lucide-react";
+import { Sparkles, ImagePlus, X, ArrowUp, LoaderCircle, Cpu, Radio } from "lucide-react";
 import { ProgressSteps } from "./ProgressSteps";
 import logo from "../logo.png";
-import type { ClarifyQuestion } from "../types";
+import {
+  REFERENCE_IMAGE_MIME as ALLOWED_MIME, PDF_MIME, REFERENCE_ACCEPT,
+  MAX_REFERENCE_IMAGES as MAX_ATTACHMENTS, MAX_PDF_PAGES,
+  imageFileToReference, pdfToReferences, isPdfFile,
+} from "../lib/referenceImages";
+
+/**
+ * A question the ARC engine put to the user while its run waits — the draft angle of a plastic
+ * or cast part whose drawing does not state it. It lives in the bubble of the request that
+ * asked; while it waits, the composer below answers it.
+ */
+export interface ChatQuestion {
+  requestId: string;
+  text: string;
+  /** Answers offered as buttons. */
+  suggestions: string[];
+  unit?: string | null;
+  /** What the user answered, once they have. */
+  answer?: string | null;
+  /** Nobody answered in time: the engine went on with an assumed value. */
+  gaveUp?: boolean;
+}
+
+/** "deg" is written as the degree sign; any other unit after a space. */
+const unitLabel = (unit: string | null | undefined): string =>
+  !unit ? "" : /^(deg|degrees?|°)$/i.test(unit) ? "°" : ` ${unit}`;
 
 export interface ChatMessage {
   id: number;
   role: "user" | "assistant";
   text: string;
-  /** Object URL of an attached reference image (user messages only). */
-  image?: string;
-  /** Assistant lifecycle: pending = in flight; clarify = awaiting answers. */
-  status?: "pending" | "done" | "error" | "clarify";
+  /** The engine's question on this request, if it asked one. */
+  question?: ChatQuestion;
+  /** Object URLs of attached reference image(s) (user messages only). */
+  images?: string[];
+  /** Assistant lifecycle: pending = in flight. */
+  status?: "pending" | "done" | "error";
   kind?: "generate" | "modify";
-  /** Present when status === "clarify": questions to render as option chips. */
-  questions?: ClarifyQuestion[];
+}
+
+export interface SentImage {
+  base64: string;
+  mimeType: string;
+  label: string;
+  /** The page's own text (every dimension string, exactly) when it came from a vector PDF. */
+  text?: string;
 }
 
 interface ImageAttachment {
+  id: string;
   base64: string;
   mime: string;
   objectUrl: string;
   name: string;
+  /** Original filename when derived from a PDF page, for grouping. */
+  sourceFile?: string;
+  /** PDF text layer of the page (see SentImage.text). */
+  text?: string;
 }
 
 interface Props {
   messages: ChatMessage[];
-  onSend: (text: string, imageBase64?: string, imageMime?: string, imagePreviewUrl?: string) => void;
-  /** Dismiss the clarification card without generating anything. */
-  onSkipClarify: () => void;
+  onSend: (text: string, images?: SentImage[], imagePreviewUrls?: string[]) => void;
   busy: boolean;
   kernelReady: boolean;
   genStatus: string | null;
@@ -37,36 +73,40 @@ interface Props {
   /** When set, pre-fill the input (e.g. "Modify the X part: ") and focus. */
   pendingEditPart?: string | null;
   onPendingEditPartConsumed?: () => void;
+  /** Engine selector: "ai" = normal generate, "mcp" = Claude Code (free, VS Code). */
+  engine: "ai" | "mcp";
+  onEngineChange: (e: "ai" | "mcp") => void;
+  effort: "medium" | "high" | "xhigh";
+  onEffortChange: (e: "medium" | "high" | "xhigh") => void;
+  /**
+   * What the ARC engine is building right now. The badge in the toolbar knows
+   * this from the worker heartbeat, but the chat only ever knew about THIS
+   * tab's own request — so after a reload the chat sat silent while the badge
+   * said "Building…". Shown only when this tab has no pending bubble of its
+   * own, which already carries the same news.
+   */
+  engineActivity?: string | null;
+  /** The user's answer to the engine's question (typed below, or one of its buttons). */
+  onAnswer?: (requestId: string, answer: string) => void;
 }
 
 const MAX_TEXTAREA_HEIGHT = 140;
-const ALLOWED_MIME = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 
 export function ChatPanel({
-  messages, onSend, onSkipClarify, busy, kernelReady, genStatus, genFailed,
+  messages, onSend, busy, kernelReady, genStatus, genFailed,
   samples, pendingEditPart, onPendingEditPartConsumed,
+  engine, onEngineChange, effort, onEffortChange, engineActivity, onAnswer,
 }: Props) {
   const taRef = useRef<HTMLTextAreaElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const threadRef = useRef<HTMLDivElement>(null);
   const [input, setInput] = useState("");
-  const [img, setImg] = useState<ImageAttachment | null>(null);
+  const [attachments, setAttachments] = useState<ImageAttachment[]>([]);
+  const attachmentsRef = useRef<ImageAttachment[]>([]);
+  const [attachNotice, setAttachNotice] = useState<string | null>(null);
   const [dropping, setDropping] = useState(false);
-  // Selected clarification options, keyed by message id then question text.
-  const [picks, setPicks] = useState<Record<number, Record<string, string>>>({});
 
-  const pick = useCallback((msgId: number, question: string, option: string) => {
-    setPicks((prev) => {
-      const cur = prev[msgId] ?? {};
-      return { ...prev, [msgId]: { ...cur, [question]: cur[question] === option ? "" : option } };
-    });
-  }, []);
-
-  const createFromPicks = useCallback((m: ChatMessage) => {
-    const sel = picks[m.id] ?? {};
-    const answer = (m.questions ?? []).map((q) => sel[q.question]).filter(Boolean).join(", ");
-    onSend(answer);
-  }, [picks, onSend]);
+  useEffect(() => { attachmentsRef.current = attachments; }, [attachments]);
 
   // Pre-fill from a "edit this part" request coming from the 3D viewport.
   useEffect(() => {
@@ -90,55 +130,111 @@ export function ChatPanel({
     ta.style.height = `${Math.min(ta.scrollHeight, MAX_TEXTAREA_HEIGHT)}px`;
   }, []);
 
-  const attachFile = useCallback((file: File) => {
-    if (!ALLOWED_MIME.includes(file.type)) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const dataUrl = reader.result as string;
-      const base64 = dataUrl.split(",")[1] ?? "";
-      setImg((prev) => {
-        if (prev) URL.revokeObjectURL(prev.objectUrl);
-        return { base64, mime: file.type, objectUrl: URL.createObjectURL(file), name: file.name };
-      });
-    };
-    reader.readAsDataURL(file);
+  /** Append one item if under the cap; returns false (and leaves state untouched) once full. */
+  const appendAttachment = useCallback((item: Omit<ImageAttachment, "id">): boolean => {
+    if (attachmentsRef.current.length >= MAX_ATTACHMENTS) return false;
+    const next = [...attachmentsRef.current, { ...item, id: `${Date.now()}-${Math.random().toString(36).slice(2)}` }];
+    attachmentsRef.current = next;
+    setAttachments(next);
+    return true;
   }, []);
 
-  const clearImg = useCallback(() => {
-    setImg((prev) => { if (prev) URL.revokeObjectURL(prev.objectUrl); return null; });
+  const attachFile = useCallback(async (file: File) => {
+    if (!ALLOWED_MIME.includes(file.type)) return;
+    const ref = await imageFileToReference(file);
+    if (!appendAttachment(ref)) {
+      URL.revokeObjectURL(ref.objectUrl);
+      setAttachNotice(`Max ${MAX_ATTACHMENTS} images per message.`);
+    }
+  }, [appendAttachment]);
+
+  const attachPdf = useCallback(async (file: File) => {
+    if (attachmentsRef.current.length >= MAX_ATTACHMENTS) {
+      setAttachNotice(`Max ${MAX_ATTACHMENTS} images per message.`);
+      return;
+    }
+    try {
+      // Each page shows up as it is rendered; the cap is checked page by page because
+      // other files may be attaching at the same time.
+      const { pages, totalPages } = await pdfToReferences(file, MAX_PDF_PAGES, (page) => appendAttachment(page));
+      if (pages.length < totalPages) {
+        setAttachNotice(`Showing first ${pages.length} of ${totalPages} pages of "${file.name}".`);
+      }
+    } catch (err) {
+      console.error("PDF processing failed:", err);
+      setAttachNotice(`Could not read "${file.name}" as a PDF.`);
+    }
+  }, [appendAttachment]);
+
+  const handleIncomingFile = useCallback((file: File) => {
+    if (isPdfFile(file)) {
+      void attachPdf(file);
+    } else if (ALLOWED_MIME.includes(file.type)) {
+      void attachFile(file);
+    }
+  }, [attachFile, attachPdf]);
+
+  const removeAttachment = useCallback((id: string) => {
+    setAttachments((prev) => {
+      const target = prev.find((a) => a.id === id);
+      if (target) URL.revokeObjectURL(target.objectUrl);
+      const next = prev.filter((a) => a.id !== id);
+      attachmentsRef.current = next;
+      return next;
+    });
   }, []);
 
   const handlePaste = useCallback((e: React.ClipboardEvent) => {
+    let handled = false;
     for (const item of Array.from(e.clipboardData.items)) {
-      if (item.kind === "file" && ALLOWED_MIME.includes(item.type)) {
-        const file = item.getAsFile();
-        if (file) { attachFile(file); e.preventDefault(); }
-        return;
-      }
+      if (item.kind !== "file") continue;
+      if (!ALLOWED_MIME.includes(item.type) && item.type !== PDF_MIME) continue;
+      const file = item.getAsFile();
+      if (!file) continue;
+      handleIncomingFile(file);
+      handled = true;
     }
-  }, [attachFile]);
+    if (handled) e.preventDefault();
+  }, [handleIncomingFile]);
 
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
     setDropping(false);
-    const file = e.dataTransfer.files[0];
-    if (file) attachFile(file);
-  }, [attachFile]);
+    for (const file of Array.from(e.dataTransfer.files)) handleIncomingFile(file);
+  }, [handleIncomingFile]);
 
-  const canSend = !busy && kernelReady && (input.trim().length > 0 || img !== null);
+  // The question that waits for an answer, if one does: what is typed below then answers it.
+  const asking = messages.find((m) => m.status === "pending" && m.question && !m.question.answer && !m.question.gaveUp)?.question ?? null;
+  const askingText = asking?.text ?? null;
+  useEffect(() => {
+    if (askingText) setTimeout(() => taRef.current?.focus(), 50);
+  }, [askingText]);
+
+  const canSend = asking
+    ? input.trim().length > 0
+    : !busy && kernelReady && (input.trim().length > 0 || attachments.length > 0);
 
   const send = useCallback(() => {
     if (!canSend) return;
-    // Hand the preview URL to the parent so it can live inside the user bubble.
-    // We deliberately do NOT revoke it here — the message keeps showing the thumb.
-    onSend(input.trim(), img?.base64, img?.mime, img?.objectUrl);
+    if (asking) {
+      onAnswer?.(asking.requestId, input.trim());
+      setInput("");
+      requestAnimationFrame(autoGrow);
+      return;
+    }
+    // Hand the preview URLs to the parent so they can live inside the user bubble.
+    // We deliberately do NOT revoke them here — the message keeps showing the thumbs.
+    const images: SentImage[] = attachments.map((a) => ({ base64: a.base64, mimeType: a.mime, label: a.name, text: a.text }));
+    const previewUrls = attachments.map((a) => a.objectUrl);
+    onSend(input.trim(), images.length > 0 ? images : undefined, previewUrls.length > 0 ? previewUrls : undefined);
     setInput("");
-    setImg(null);
+    setAttachments([]);
+    attachmentsRef.current = [];
+    setAttachNotice(null);
     requestAnimationFrame(autoGrow);
-  }, [canSend, input, img, onSend, autoGrow]);
+  }, [canSend, asking, onAnswer, input, attachments, onSend, autoGrow]);
 
   const empty = messages.length === 0;
-  const awaitingClarify = messages[messages.length - 1]?.status === "clarify";
 
   return (
     <div
@@ -154,7 +250,7 @@ export function ChatPanel({
               <img src={logo} alt="BNC ARC Ai" className="chat-welcome-logo" />
               <span className="chat-welcome-brand-name">BNC ARC Ai</span>
             </div>
-            <p className="chat-welcome-title">What would you like to model?</p>
+            <p className="chat-welcome-title">What would you like to <span className="hl">model</span>?</p>
             <p className="chat-welcome-sub">
               Describe the part you need — I'll research it, build the 3D model,
               and reply here. Refine with follow-ups like "make it taller"
@@ -177,8 +273,38 @@ export function ChatPanel({
           messages.map((m) => (
             <div key={m.id} className={`chat-msg chat-msg-${m.role}`}>
               <div className="chat-bubble">
-                {m.role === "user" && m.image && (
-                  <img src={m.image} className="chat-img" alt="reference" />
+                {m.role === "user" && m.images && m.images.length > 0 && (
+                  <div className="chat-img-row">
+                    {m.images.map((src, i) => (
+                      <img key={i} src={src} className="chat-img" alt="reference" />
+                    ))}
+                  </div>
+                )}
+                {m.role === "assistant" && m.question && (
+                  <div className="chat-question" data-role="chat-question">
+                    <div className="chat-question-tag">ARC asks</div>
+                    <div className="chat-text">{m.question.text}</div>
+                    {m.question.answer ? (
+                      <div className="chat-question-answer">Your answer: <b>{m.question.answer}{/^[\d.,\s-]+$/.test(m.question.answer) ? unitLabel(m.question.unit) : ""}</b></div>
+                    ) : m.question.gaveUp ? (
+                      <div className="chat-question-answer">No answer was given — ARC went on with a usual value.</div>
+                    ) : m.status === "pending" ? (
+                      <>
+                        {m.question.suggestions.length > 0 && (
+                          <div className="chat-question-chips">
+                            {m.question.suggestions.map((s) => (
+                              <button key={s} className="chip" onClick={() => onAnswer?.(m.question!.requestId, s)}>
+                                {s}{unitLabel(m.question!.unit)}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                        <div className="chat-question-hint">
+                          {m.question.suggestions.length > 0 ? "Choose one, or type your answer below and press Enter." : "Type your answer below and press Enter."}
+                        </div>
+                      </>
+                    ) : null}
+                  </div>
                 )}
                 {m.role === "assistant" && m.status === "pending" ? (
                   <div className="chat-thinking">
@@ -191,37 +317,6 @@ export function ChatPanel({
                       </span>
                     )}
                   </div>
-                ) : m.role === "assistant" && m.status === "clarify" && m.questions ? (
-                  <div className="chat-clarify">
-                    {m.text && <div className="chat-text">{m.text}</div>}
-                    {m.questions.map((q, qi) => (
-                      <div key={qi} className="clarify-q">
-                        <div className="clarify-q-label">{q.question}</div>
-                        {q.options && q.options.length > 0 && (
-                          <div className="clarify-opts">
-                            {q.options.map((opt) => (
-                              <button
-                                key={opt}
-                                className={`chip${picks[m.id]?.[q.question] === opt ? " chip-active" : ""}`}
-                                disabled={busy}
-                                onClick={() => pick(m.id, q.question, opt)}
-                              >
-                                {opt}
-                              </button>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                    <div className="clarify-actions">
-                      <button className="clarify-create" disabled={busy} onClick={() => createFromPicks(m)}>
-                        <Sparkles size={13} /> Create model
-                      </button>
-                      <button className="clarify-skip" disabled={busy} onClick={onSkipClarify}>
-                        Skip
-                      </button>
-                    </div>
-                  </div>
                 ) : (
                   m.text && (
                     <div className={`chat-text${m.status === "error" ? " chat-text-error" : ""}`}>
@@ -233,6 +328,18 @@ export function ChatPanel({
             </div>
           ))
         )}
+        {engineActivity && !messages.some((m) => m.status === "pending") && (
+          <div className="chat-msg chat-msg-assistant">
+            <div className="chat-bubble">
+              <div className="chat-thinking">
+                <span className="chat-thinking-line">
+                  <span className="chat-dots"><i /><i /><i /></span>
+                  <span className="chat-thinking-label">{engineActivity}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Composer */}
@@ -240,24 +347,78 @@ export function ChatPanel({
         <input
           ref={fileRef}
           type="file"
-          accept={ALLOWED_MIME.join(",")}
+          multiple
+          accept={REFERENCE_ACCEPT}
           style={{ display: "none" }}
-          onChange={(e) => { const f = e.target.files?.[0]; if (f) attachFile(f); e.target.value = ""; }}
+          onChange={(e) => {
+            for (const f of Array.from(e.target.files ?? [])) handleIncomingFile(f);
+            e.target.value = "";
+          }}
         />
 
-        {img && (
-          <div className="chat-img-preview">
-            <img src={img.objectUrl} className="img-thumb" alt="reference" />
-            <span className="img-name">{img.name}</span>
-            <button className="img-clear" onClick={clearImg} title="Remove image"><X size={12} /></button>
+        {attachments.length > 0 && (
+          <div className="chat-attachments-strip">
+            {attachments.map((a) => (
+              <div key={a.id} className="chat-img-preview">
+                <img src={a.objectUrl} className="img-thumb" alt={a.name} />
+                <span className="img-name" title={a.name}>{a.name}</span>
+                <button className="img-clear" onClick={() => removeAttachment(a.id)} title="Remove"><X size={12} /></button>
+              </div>
+            ))}
           </div>
         )}
+        {attachNotice && (
+          <div className="chat-attach-notice">
+            {attachNotice}
+            <button className="attach-notice-clear" onClick={() => setAttachNotice(null)} title="Dismiss"><X size={11} /></button>
+          </div>
+        )}
+
+        {/* Engine selector: AI (API path) vs MCP (Claude Code, free) + effort */}
+        <div className="chat-engine-bar">
+          <div className="chat-engine-seg">
+            <button
+              className={`chat-engine-opt${engine === "ai" ? " active" : ""}`}
+              onClick={() => onEngineChange("ai")}
+              disabled={busy}
+              title="Generate with the configured AI engine (Local / Cloud API key)"
+            >
+              <Sparkles size={12} /> AI
+            </button>
+            <button
+              className={`chat-engine-opt${engine === "mcp" ? " active" : ""}`}
+              onClick={() => onEngineChange("mcp")}
+              disabled={busy}
+              title="Generate with ARC Live — free, no API key. Needs the ARC engine running."
+            >
+              <Radio size={12} /> ARC
+            </button>
+          </div>
+          {engine === "mcp" && (
+            <label className="chat-effort">
+              <Cpu size={12} />
+              <select
+                value={effort}
+                onChange={(e) => onEffortChange(e.target.value as "medium" | "high" | "xhigh")}
+                disabled={busy}
+                title="How much effort the engine uses: medium (fast) → xhigh (best)"
+              >
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+                <option value="xhigh">XHigh</option>
+              </select>
+            </label>
+          )}
+          {engine === "mcp" && (
+            <span className="chat-engine-hint">free · no API key</span>
+          )}
+        </div>
 
         <div className="chat-input-row">
           <button
             className="chat-attach-btn"
             onClick={() => fileRef.current?.click()}
-            title="Attach reference image"
+            title="Attach reference image(s) or a PDF"
             disabled={busy}
           >
             <ImagePlus size={16} />
@@ -269,9 +430,9 @@ export function ChatPanel({
             rows={1}
             spellCheck={false}
             placeholder={
-              !kernelReady ? "Loading kernel…"
-                : awaitingClarify ? "Pick options above, or type details…"
-                : img ? "Optional: object name / details…"
+              asking ? "Type your answer and press Enter…"
+                : !kernelReady ? "Loading kernel…"
+                : attachments.length > 0 ? "Optional: object name / details…"
                 : "Type a message…"
             }
             onChange={(e) => { setInput(e.target.value); autoGrow(); }}
@@ -284,9 +445,9 @@ export function ChatPanel({
             className="chat-send-btn"
             disabled={!canSend}
             onClick={send}
-            title="Send (Enter)"
+            title={asking ? "Send your answer (Enter)" : "Send (Enter)"}
           >
-            {busy ? <LoaderCircle size={16} className="spin" /> : <ArrowUp size={16} />}
+            {busy && !asking ? <LoaderCircle size={16} className="spin" /> : <ArrowUp size={16} />}
           </button>
         </div>
       </div>

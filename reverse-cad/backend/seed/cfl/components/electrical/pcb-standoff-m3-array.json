@@ -1,0 +1,219 @@
+{
+  "name": "pcb_standoff_m3_array",
+  "slug": "pcb-standoff-m3-array",
+  "category": "electrical",
+  "subcategory": "pcb_mounting",
+  "description": "Rectangular array of M3 standoff bosses for PCB mechanical mounting on a flat internal housing face.",
+  "assembly_role": "Mechanically mounts a PCB at a fixed standoff height from the housing floor using M3 self-tapping screws or heat inserts",
+  "geometry_class": "prismatic",
+  "version": "1.0.0",
+  "is_active": true,
+  "industries": [
+    { "industry": "consumer_electronics", "priority": 1 },
+    { "industry": "robotics",             "priority": 1 },
+    { "industry": "industrial",           "priority": 2 },
+    { "industry": "ev",                   "priority": 2 },
+    { "industry": "medical",              "priority": 2 }
+  ],
+  "params": [
+    {
+      "param_name":        "pcb_width_mm",
+      "param_type":        "number",
+      "unit":              "mm",
+      "default_value":     60,
+      "min_value":         20,
+      "max_value":         300,
+      "description":       "PCB width — determines standoff X-span",
+      "is_required":       true,
+      "affects_mfg":       false,
+      "affects_strength":  false,
+      "display_order":     0
+    },
+    {
+      "param_name":        "pcb_height_mm",
+      "param_type":        "number",
+      "unit":              "mm",
+      "default_value":     40,
+      "min_value":         15,
+      "max_value":         250,
+      "description":       "PCB height — determines standoff Y-span",
+      "is_required":       true,
+      "affects_mfg":       false,
+      "affects_strength":  false,
+      "display_order":     1
+    },
+    {
+      "param_name":        "standoff_height_mm",
+      "param_type":        "number",
+      "unit":              "mm",
+      "default_value":     5,
+      "min_value":         3,
+      "max_value":         20,
+      "description":       "Height of standoff boss above mounting face — clearance for PCB underside components",
+      "is_required":       true,
+      "affects_mfg":       false,
+      "affects_strength":  true,
+      "display_order":     2
+    },
+    {
+      "param_name":        "boss_od_mm",
+      "param_type":        "number",
+      "unit":              "mm",
+      "default_value":     6,
+      "min_value":         4,
+      "max_value":         10,
+      "description":       "Outer diameter of each standoff boss cylinder",
+      "is_required":       false,
+      "affects_mfg":       false,
+      "affects_strength":  true,
+      "display_order":     3
+    },
+    {
+      "param_name":        "screw_pilot_diameter_mm",
+      "param_type":        "number",
+      "unit":              "mm",
+      "default_value":     2.5,
+      "min_value":         2.0,
+      "max_value":         3.2,
+      "description":       "Pilot hole diameter: 2.5 mm for M3 self-tapping, 3.0–3.2 mm for heat insert",
+      "is_required":       false,
+      "affects_mfg":       true,
+      "affects_strength":  false,
+      "display_order":     4
+    },
+    {
+      "param_name":        "margin_mm",
+      "param_type":        "number",
+      "unit":              "mm",
+      "default_value":     5,
+      "min_value":         3,
+      "max_value":         15,
+      "description":       "Inset margin from PCB edge to standoff center — prevents boss overhang",
+      "is_required":       false,
+      "affects_mfg":       false,
+      "affects_strength":  false,
+      "display_order":     5
+    }
+  ],
+  "constraints": [
+    {
+      "params_involved":   ["boss_od_mm", "screw_pilot_diameter_mm"],
+      "constraint_type":   "relationship",
+      "expression":        "boss_od_mm >= screw_pilot_diameter_mm * 2.0",
+      "severity":          "critical",
+      "failure_condition": "Boss too narrow — insufficient wall around pilot hole; boss will split under screw torque",
+      "repair_suggestion": "Increase boss_od_mm to at least screw_pilot_diameter_mm * 2.2",
+      "standard_ref":      null
+    },
+    {
+      "params_involved":   ["standoff_height_mm", "boss_od_mm"],
+      "constraint_type":   "relationship",
+      "expression":        "standoff_height_mm <= boss_od_mm * 4",
+      "severity":          "warning",
+      "failure_condition": "Tall narrow standoff prone to snap under lateral PCB assembly load",
+      "repair_suggestion": "Reduce standoff_height_mm or increase boss_od_mm to maintain aspect ratio <= 4",
+      "standard_ref":      null
+    },
+    {
+      "params_involved":   ["margin_mm", "boss_od_mm"],
+      "constraint_type":   "relationship",
+      "expression":        "margin_mm >= boss_od_mm * 0.7",
+      "severity":          "warning",
+      "failure_condition": "Standoff too close to PCB edge — risk of PCB corner overhanging boss",
+      "repair_suggestion": "Increase margin_mm to boss_od_mm * 0.75",
+      "standard_ref":      null
+    }
+  ],
+  "dependencies": {
+    "parent_type":            "flat_face",
+    "parent_min_area_mm2":    null,
+    "parent_min_diameter_mm": null,
+    "parent_material_family": null,
+    "requires_feature":       "shell",
+    "conflicts_with":         ["rib-pattern-structural"],
+    "count_default":          4,
+    "count_max":              12,
+    "placement_rule":         "interior_base"
+  },
+  "processes": [
+    { "process": "injection_mold", "tolerance_class": "IT8", "notes": "Draft 1° per side on boss cylinder required for mold release" },
+    { "process": "die_cast",       "tolerance_class": "IT8", "notes": null },
+    { "process": "machined_cnc",   "tolerance_class": "IT7", "notes": null }
+  ],
+  "materials": [
+    { "material_family": "engineering_thermoplastic", "wall_thickness_min_mm": 2.5, "wall_thickness_max_mm": 6.0,  "notes": "PA66, ABS, PC; boss wall >= 1.5 mm minimum" },
+    { "material_family": "metal_cast",                "wall_thickness_min_mm": 2.0, "wall_thickness_max_mm": null, "notes": null },
+    { "material_family": "metal_wrought",             "wall_thickness_min_mm": 2.0, "wall_thickness_max_mm": null, "notes": null }
+  ],
+  "feature_nodes": [
+    {
+      "node_id":              "standoff_array",
+      "operation":            "pattern",
+      "purpose":              "Four-corner boss placement grid at PCB mounting positions",
+      "param_bindings":       {
+        "x_span":   "{{pcb_width_mm - 2 * margin_mm}}",
+        "y_span":   "{{pcb_height_mm - 2 * margin_mm}}",
+        "count_x":  "2",
+        "count_y":  "2"
+      },
+      "dependency_node_ids":  [],
+      "build_index":          0,
+      "manufacturing_notes":  ["Standoffs must align with PCB mounting hole locations — verify against PCB datasheet"],
+      "is_critical":          true
+    },
+    {
+      "node_id":              "boss_cylinder",
+      "operation":            "extrude",
+      "purpose":              "Individual standoff boss cylinder",
+      "param_bindings":       {
+        "height": "{{standoff_height_mm}}",
+        "radius": "{{boss_od_mm / 2}}"
+      },
+      "dependency_node_ids":  ["standoff_array"],
+      "build_index":          1,
+      "manufacturing_notes":  ["Draft angle 1° for injection mold"],
+      "is_critical":          true
+    },
+    {
+      "node_id":              "pilot_hole",
+      "operation":            "subtract",
+      "purpose":              "M3 screw pilot hole through boss center — blind hole",
+      "param_bindings":       {
+        "depth":  "{{standoff_height_mm}}",
+        "radius": "{{screw_pilot_diameter_mm / 2}}"
+      },
+      "dependency_node_ids":  ["boss_cylinder"],
+      "build_index":          2,
+      "manufacturing_notes":  ["Blind hole — do not break through to housing exterior face"],
+      "is_critical":          true
+    }
+  ],
+  "template": {
+    "version":       "1.0.0",
+    "slug":          "pcb-standoff-m3-array@1.0.0",
+    "content_file":  "pcb-standoff-m3-array@1.0.0.dsl",
+    "param_refs":    ["pcb_width_mm", "pcb_height_mm", "standoff_height_mm", "boss_od_mm", "screw_pilot_diameter_mm", "margin_mm"]
+  },
+  "examples": [
+    {
+      "name": "Raspberry Pi Zero W mount",
+      "params": {
+        "pcb_width_mm":           65,
+        "pcb_height_mm":          30,
+        "standoff_height_mm":      5,
+        "boss_od_mm":              6,
+        "screw_pilot_diameter_mm": 2.5,
+        "margin_mm":               3.5
+      },
+      "description": "RPi Zero W footprint: 65×30 mm, four M3 standoffs matching standard mounting hole pattern"
+    }
+  ],
+  "engineering_notes": [
+    "M3 self-tapping: set screw_pilot_diameter_mm = 2.5; screw cuts its own thread on first use",
+    "M3 heat insert: set screw_pilot_diameter_mm = 3.0–3.2 and standoff_height_mm >= insert_length + 1 mm",
+    "Boss OD minimum 6 mm for reliable self-tapping — narrower bosses split under recommended 0.8 Nm torque",
+    "Add 0.5 mm clearance to pcb_width/height vs. PCB datasheet dimensions — PCB fab tolerance compensation",
+    "The depends-on 'shell' ensures standoffs are added after wall shell so they share housing material"
+  ],
+  "reviewed_by": "seed_author_v1"
+}

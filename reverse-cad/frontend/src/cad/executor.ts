@@ -40,6 +40,13 @@ function preprocess(raw: string): string {
       continue;
     }
 
+    // Tolerate '#' full-line comments (e.g. reconstructed-from-STEP DSL) by
+    // normalising them to JS '//' so new Function() can parse them.
+    if (t.startsWith("#")) {
+      out.push(line.replace(/^(\s*)#/, "$1//"));
+      continue;
+    }
+
     if (/^(const|let|var|return)\s/.test(t)) {
       // Also inject label when a const/let/var assignment calls color() directly
       const declMatch = t.match(/^(const|let|var)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*(.+)$/);

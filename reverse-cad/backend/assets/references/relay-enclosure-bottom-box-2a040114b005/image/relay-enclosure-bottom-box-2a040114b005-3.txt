@@ -1,0 +1,97 @@
+# 2a040114b005 (3).pdf p.1
+1 2 3 4 5 6 7 8 Nominal Tolerance
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+C
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+49
+52 (OD)
+A M3x0.5 8mm Thread insert PICTORIAL VIEW
+30 9.4 8
+4, Places marked as 'T'
+42
+16 2.1
+8.5
+⌀11
+0.2
+±
+3.5
+⌀ (11)
+8.45 0.2
+T 0
++1 (3)TYP
+T
+6
+B
+⌀
+B B
+80 97 117
+56.5 100
+(3)
+TYP
+T T
+C
+(0.2)
+13.9
+21.8
+8.9±0.5
+C 5.5 8.5
+5
+34.3 ⌀
+33
+42.7
+D
+SECTION C-C
+20
+17
+(8)
++0.8 0
+2 24.6 24.3 2
+Material Description,Size,Spec,Std No.
+0 -0.8
+ABS
+04/12/ Dim 6 and 3.5 removed.
+b C-5
+Note: THK:3mm 2023 Tolerance to be added SELVA VINOTH
+ANAND
+SECTION B-B Mounting Boss added Refer 3D CAD
+E Classification of characteristics:
+Critical, Key Instruction 30/05 a
+SELVA VIJAY VINOTH
+1.Tolerance for overall dimensions(OD) Major, (None) Minor
+Applies to upper limit
+should not exceed to 0.5 Applies to lower limit 02/02 NR NEW RELEASE
+SELVA VIJAY VINOTH
+Safety / Regulation
+2.Flashes are not allowed. A
+Appearance Item Date Mod. No. Sl.No Zone Modification Modified By Appd Appd
+3.Mfg calender should be updated.
+Fin.mass
+2022 SIGN DATE Surface protection as per Std.
+THIS DRAWING IS THE SOLE
+in kg
+PROPERTYOF BITS (P) LTD DRN SELVA 01/02
+IT SHOULD NOT BE COPIED OR 0.027
+INJECTION MOULDED PLASTIC PARTS
+COMMUNICATED TO ANY CHKD VIJAY 02/02 Tol. as per Std.
+PERSON WITHOUT THE WRITTEN
+DEVIATIONS FROM NOMINAL DIMENSION ACCORDING TO DIN 16742 TG 6 Replaces Drg.
+APPROVAL OF BITS (P) LTD APPD VINOTH 02/02 Product/Group No.
+TOLERAN NOMINAL DIMENSIONAL RANGE Reference Drg. No.
+Scale: 9:10
+CE-
+OVER 1 3 6 10 18 30 50 80 120 180 250 315 400 500 630 800 BITS.20.001 Opp. Hand Drg./ Pt. No.
+GROUP
+F
+UP TO 3 6 10 18 30 50 80 120 180 250 315 400 500 630 800 1000 Drg./Part No.
+Drg./Part Designation
+GENERAL TOLERANCES
+W ±0.07 ±0.12 ±0.18 ±0.22 ±0.26 ±0.31 ±0.37 ±0.57 ±0.80 ±0.93 ±1.05 ±1.15 ±1.60 ±2.20 ±2.50 ±2.80
+Booma Innovative
+TG6 RELAY ENCLOSURE BOTTOM 2A040114B005
+NW ±0.12 ±0.18 ±0.22 ±0.26 ±0.31 ±0.37 ±0.57 ±0.80 ±0.93 ±1.05 ±1.15 ±1.60 ±2.20 ±2.50 ±2.80 ±3.10 Transport Solutions (P) Ltd
+BOX
+W FOR DIMENSIONS THAT ARE TOOL-SPECIFIC / NW FOR DIMENSIONS THAT ARE NOT TOOL-SPECIFIC
+A3

@@ -1,0 +1,10 @@
+{
+  "w": 84,
+  "d": 36,
+  "h": 30,
+  "massG": 242,
+  "name": "obround eye ramped fork bracket",
+  "material": "Steel",
+  "source": "drawing (no title block); mass = built volume 30870.8 mm3 x 7.85 g/cm3",
+  "note": "84x36x30 plate: R18 eye end, 24x12 obround slot with CH 2x2 top chamfer, 164deg ramp x=24 to 45, 30 tall boss from x=48, 9 wide x 6 deep underside recess, R7.5 fork notch"
+}

@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Download, ChevronDown, LoaderCircle,
-  FileBox, Grid3x3, Layers, FileText, Ruler,
+  FileBox, Grid3x3, Layers, FileText, Ruler, PencilRuler,
 } from "lucide-react";
 
-export type ExportFormat = "step" | "stp" | "stl" | "brep" | "iges" | "fcstd" | "drawing";
+export type ExportFormat = "step" | "stp" | "stl" | "brep" | "iges" | "fcstd" | "parametric" | "drawing";
 
 const FORMATS: {
   format: ExportFormat;
@@ -18,6 +18,7 @@ const FORMATS: {
   { format: "brep",    name: "BREP",       desc: "OpenCASCADE native B-Rep",       icon: Layers   },
   { format: "iges",    name: "IGES",       desc: "Legacy CAD interchange",         icon: FileText },
   { format: "fcstd",   name: "FCStd",      desc: "FreeCAD native format",          icon: Layers   },
+  { format: "parametric", name: "Parametric", desc: "FCStd · Part Design · constrained", icon: PencilRuler },
   { format: "drawing", name: "2D Drawing", desc: "Multi-view engineering PDF",     icon: Ruler    },
 ];
 

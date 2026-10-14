@@ -1,0 +1,10 @@
+{
+  "w": 50,
+  "d": 50,
+  "h": 380,
+  "massG": 3012,
+  "name": "twin flute auger drill",
+  "material": "Iron",
+  "source": "drawing dimensions; mass = modelled volume 382731 mm3 x 7.87 g/cm3",
+  "note": "title block DRILL, drawing DAuto_A1_025; flute 200 + collar 50 + shank 70 + taper 60 = 380"
+}

@@ -1,0 +1,10 @@
+{
+  "w": 36,
+  "d": 36,
+  "h": 72,
+  "massG": 316,
+  "name": "Stepped shaft adapter",
+  "material": "Steel",
+  "source": "drawing (no title block) - mass from built volume 40298 mm3 x 7.85 g/cm3",
+  "note": "Every dimension measured off the sheet. MEASURED: 24/24/24 heights, dia-20/dia-28/36, 28 across flats, 4 collar, flat step at X +/-10 (so the corner removes 8 in X), dia-8 bore, dia-8 cross hole at Z 10, slot 16 x 4 cut 2 deep centred Z 60, R2 stud top. NOT ON THE SHEET: the corner's Y extent - the section view has no line anywhere between Y +/-4 and Y +/-14, so it is undimensioned; taken as 45 deg (8 x 8) per drawing convention. Two cuts, both on the same flat."
+}

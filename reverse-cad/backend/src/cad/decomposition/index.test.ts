@@ -256,7 +256,7 @@ describe("index barrel — STEP 6: prompt-builder", () => {
 
 describe("index barrel — completeness", () => {
   it("exports exactly 19 runtime-visible names", async () => {
-    const barrel = await import("./index");
+    const barrel = await import("./index.js");
     const exported = Object.keys(barrel).sort();
     const expected = [
       "ASSEMBLY_HINT_TYPES",

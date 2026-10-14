@@ -34,8 +34,14 @@ import { AnthropicProvider } from "./anthropic";
 
 // ── Fixtures ─────────────────────────────────────────────────────────────────
 
-const VALID_DSL = "return box(80, 50, 30);";
-const INVALID_DSL = "no valid primitives here";
+// VALID_DSL must be a Python CadQuery snippet that extractPythonCode() will
+// recognise as code (the `result =` prefix triggers looksLikePythonLine).
+const VALID_DSL = "result = cq.Workplane('XY').box(80, 50, 30)";
+
+// INVALID_DSL must produce an empty string from extractPythonCode() so that
+// `lastCode` is falsy and the retry loop continues. An empty API response
+// body achieves this reliably.
+const INVALID_DSL = "";
 
 const FAKE_MANIFEST = {
   objectType: "gear",
@@ -200,31 +206,15 @@ describe("AnthropicProvider — generation retry loop", () => {
     expect(mockFetch).toHaveBeenCalledTimes(4); // 1 research + 3 generation
   });
 
-  it("throws after MAX_ATTEMPTS when every attempt produces garbage with no usable shape", async () => {
+  it("throws after MAX_ATTEMPTS when every attempt returns no Python code", async () => {
     mockDecompose.mockResolvedValue(null);
     mockBuildGenerationPrompt.mockReturnValue("Create a 3D model: test");
+    // All fetches return empty body — extractPythonCode returns "" on every attempt.
     mockFetch.mockResolvedValue(apiResponse(INVALID_DSL));
 
     await expect(provider.generate("test")).rejects.toThrow(
-      "DSL generation failed after 5 attempts",
+      "CadQuery generation failed after 5 attempts",
     );
-    expect(mockFetch).toHaveBeenCalledTimes(6); // 1 research + 5 generation
-  });
-
-  it("returns a best-effort draft with a warning when attempts fail but a shape is present", async () => {
-    mockDecompose.mockResolvedValue(null);
-    mockBuildGenerationPrompt.mockReturnValue("Create a 3D model: test");
-    // Has a shape primitive (box) but references an undefined var → fails
-    // validation every time, yet is still a usable draft the user can fix.
-    const DRAFT = "body = box(10, 10, 10)\nunion(body, missingPart)";
-    mockFetch.mockResolvedValue(apiResponse(DRAFT));
-
-    const result = await provider.generate("test");
-
-    expect(result.code).toBe(DRAFT);
-    expect(result.attempts).toBe(5);
-    expect(result.warning).toBeDefined();
-    expect(result.warning).toContain("best attempt");
     expect(mockFetch).toHaveBeenCalledTimes(6); // 1 research + 5 generation
   });
 
@@ -233,7 +223,10 @@ describe("AnthropicProvider — generation retry loop", () => {
     mockBuildGenerationPrompt.mockReturnValue("Create a 3D model: test");
     mockFetch.mockResolvedValue(apiError(429, "rate limit exceeded"));
 
-    await expect(provider.generate("test")).rejects.toThrow("Anthropic API 429");
+    // sanitizeAiError converts 429 into a BNC-branded message (no provider name).
+    await expect(provider.generate("test")).rejects.toThrow(
+      "BNC AI rate limit reached",
+    );
   });
 });
 
@@ -245,10 +238,11 @@ describe("AnthropicProvider — self-correction messages", () => {
   it("appends assistant + user-correction messages after a failed attempt", async () => {
     mockDecompose.mockResolvedValue(null);
     mockBuildGenerationPrompt.mockReturnValue("Create a 3D model: test");
-    // calls[0]=visualResearch, calls[1]=attempt1(fail), calls[2]=attempt2(pass)
+    // calls[0]=visualResearch, calls[1]=attempt1(fail: no Python code extracted),
+    // calls[2]=attempt2(pass: Python code extracted successfully)
     mockFetch
       .mockResolvedValueOnce(apiResponse(""))             // visualResearch
-      .mockResolvedValueOnce(apiResponse(INVALID_DSL))   // attempt 1
+      .mockResolvedValueOnce(apiResponse(INVALID_DSL))   // attempt 1 — empty → no code
       .mockResolvedValueOnce(apiResponse(VALID_DSL));    // attempt 2 (retry)
 
     await provider.generate("test");
@@ -258,10 +252,13 @@ describe("AnthropicProvider — self-correction messages", () => {
     expect(retryBody.messages).toHaveLength(3);
     expect(retryBody.messages[1].role).toBe("assistant");
     expect(retryBody.messages[2].role).toBe("user");
-    expect(retryBody.messages[2].content).toContain("Your code has this error:");
+    // AnthropicProvider correction message for missing Python code (not a DSL error):
+    expect(retryBody.messages[2].content).toContain(
+      "Your response did not contain valid CadQuery Python code.",
+    );
   });
 
-  it("correction message includes the exact DSL validation error text", async () => {
+  it("correction message tells the model to return Python code assigned to result", async () => {
     mockDecompose.mockResolvedValue(null);
     mockBuildGenerationPrompt.mockReturnValue("Create a 3D model: test");
     // calls[0]=visualResearch, calls[1]=attempt1(fail), calls[2]=attempt2(pass)
@@ -274,8 +271,8 @@ describe("AnthropicProvider — self-correction messages", () => {
 
     const retryBody = JSON.parse(mockFetch.mock.calls[2][1].body);
     const correctionMsg = retryBody.messages[2].content as string;
-    // The DSL validator returns this message for code with no shape operations:
-    expect(correctionMsg).toContain("at least one shape operation");
+    // The Python correction instructs the model to assign a solid to `result`:
+    expect(correctionMsg).toContain("result");
   });
 });
 

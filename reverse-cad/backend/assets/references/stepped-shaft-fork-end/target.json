@@ -1,0 +1,10 @@
+{
+  "w": 90,
+  "d": 90,
+  "h": 160,
+  "massG": 3296.3,
+  "name": "stepped shaft fork end",
+  "material": "Steel",
+  "source": "drawing callouts; mass = built volume 419904 mm3 x 7.85 g/cm3",
+  "note": "dia90 body has a FLAT top at z=100 with a sharp outer rim; each head flank rises out of it through a concave R10; slot floor also z=100 with R10 into the walls"
+}

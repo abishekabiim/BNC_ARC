@@ -1,0 +1,47 @@
+SPAN = Param.number("Eye Centre Distance", 220, 150, 320)
+ANGLE = Param.number("Included Angle", 165, 120, 180)
+HUB_OD = Param.number("Hub Outer Dia", 60, 40, 90)
+HUB_ID = Param.number("Hub Bore Dia", 50, 30, 80)
+EYE_OD = Param.number("Eye Outer Dia", 30, 20, 50)
+EYE_ID = Param.number("Eye Bore Dia", 20, 10, 40)
+WIDTH = Param.number("Overall Width", 40, 20, 70)
+SLOT_W = Param.number("Slot Width", 10, 4, 16)
+HALF = SPAN / 2
+TILT = (180 - ANGLE) / 2
+RISE = HALF * Math.tan(TILT * Math.PI / 180)
+ER = EYE_OD / 2
+HR = HUB_OD / 2
+HW = WIDTH / 2
+RAIL = (WIDTH - 3 * SLOT_W) / 2
+SLOTY = SLOT_W / 2 + RAIL
+XEND = HALF + 20
+ZT = RISE + HW
+ZA = RISE - ER
+skA = sketch("xz", 0 - HW)
+skA.polygon([[0, ZA], [0, ZT], [HR, ZT], [HALF, ER], [XEND, ER], [XEND, 0 - ER], [HALF, 0 - ER]])
+skB = sketch("xz", HW)
+skB.polygon([[0, ZA], [0, ZT], [HR, ZT], [HALF, ER], [XEND, ER], [XEND, 0 - ER], [HALF, 0 - ER]])
+armR = loft(skA, skB)
+armL = mirror(armR, "yz")
+link = union(armR, armL)
+slotA = box(2 * XEND - 16, SLOT_W, WIDTH + 40)
+slotA = translate(slotA, 0, SLOTY, 0 - ER - 15)
+link = subtract(link, slotA)
+slotB = box(2 * XEND - 16, SLOT_W, WIDTH + 40)
+slotB = translate(slotB, 0, 0 - SLOTY, 0 - ER - 15)
+link = subtract(link, slotB)
+hub = cylinder(WIDTH, HR)
+hub = translate(hub, 0, 0, RISE - HW)
+link = union(link, hub)
+hubBore = cylinder(WIDTH + 30, HUB_ID / 2)
+hubBore = translate(hubBore, 0, 0, RISE - HW - 15)
+link = subtract(link, hubBore)
+eyeBoreR = cylinder(WIDTH + 40, EYE_ID / 2)
+eyeBoreR = rotateX(eyeBoreR, 90)
+eyeBoreR = translate(eyeBoreR, HALF, (WIDTH + 40) / 2, 0)
+link = subtract(link, eyeBoreR)
+eyeBoreL = cylinder(WIDTH + 40, EYE_ID / 2)
+eyeBoreL = rotateX(eyeBoreL, 90)
+eyeBoreL = translate(eyeBoreL, 0 - HALF, (WIDTH + 40) / 2, 0)
+link = subtract(link, eyeBoreL)
+color(link, "#8a9aa8", "rockerLink")

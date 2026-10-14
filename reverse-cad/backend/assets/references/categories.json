@@ -1,3320 +1,638 @@
 {
-  "gear": [
-    "gear",
-    "cogwheel",
-    "cog",
-    "toothed wheel"
+  "drawing-8": [
+    "drawing-8",
+    "drawing"
   ],
-  "spur-gear": [
-    "spur gear",
-    "straight gear"
+  "drawing-12": [
+    "drawing-12",
+    "drawing"
   ],
-  "bevel-gear": [
-    "bevel gear",
-    "miter gear"
+  "drawing-13": [
+    "drawing-13",
+    "drawing"
   ],
-  "helical-gear": [
-    "helical gear"
-  ],
-  "worm-gear": [
-    "worm gear",
-    "worm drive"
-  ],
-  "rack-pinion": [
-    "rack and pinion",
-    "gear rack"
-  ],
-  "sprocket": [
-    "sprocket",
-    "chain wheel"
-  ],
-  "pulley": [
-    "pulley",
-    "sheave",
-    "belt drive"
-  ],
-  "timing-belt": [
-    "timing belt",
-    "toothed belt"
-  ],
-  "chain-drive": [
-    "roller chain",
-    "drive chain"
-  ],
-  "coupling": [
-    "coupling",
-    "shaft coupling"
-  ],
-  "flywheel": [
-    "flywheel"
-  ],
-  "cam": [
-    "cam",
-    "camshaft lobe"
-  ],
-  "camshaft": [
-    "camshaft"
-  ],
-  "crankshaft": [
-    "crankshaft"
-  ],
-  "gearbox": [
-    "gearbox",
-    "transmission"
-  ],
-  "bearing": [
-    "bearing",
-    "ball bearing",
-    "roller bearing"
-  ],
-  "linear-bearing": [
-    "linear bearing",
-    "linear rail"
-  ],
-  "bushing": [
-    "bushing",
-    "bush",
-    "sleeve bearing"
-  ],
-  "shaft": [
-    "shaft",
-    "axle",
-    "spindle"
-  ],
-  "lead-screw": [
-    "lead screw",
-    "ball screw",
-    "acme screw"
-  ],
-  "bolt": [
-    "bolt",
-    "hex bolt"
-  ],
-  "screw": [
-    "screw",
-    "machine screw",
-    "wood screw"
-  ],
-  "nut": [
-    "nut",
-    "hex nut"
-  ],
-  "washer": [
-    "washer",
-    "shim"
-  ],
-  "rivet": [
-    "rivet"
-  ],
-  "anchor-bolt": [
-    "anchor bolt",
-    "wall anchor"
-  ],
-  "threaded-rod": [
-    "threaded rod",
-    "stud"
-  ],
-  "spring": [
-    "spring",
-    "coil spring",
-    "compression spring"
-  ],
-  "torsion-spring": [
-    "torsion spring"
-  ],
-  "circlip": [
-    "circlip",
-    "snap ring",
-    "retaining ring"
-  ],
-  "dowel-pin": [
-    "dowel pin",
-    "cotter pin",
-    "split pin"
-  ],
-  "hinge": [
-    "hinge",
-    "door hinge"
-  ],
-  "latch": [
-    "latch",
-    "catch"
-  ],
-  "lock": [
-    "lock",
-    "padlock",
-    "deadbolt"
-  ],
-  "hook": [
-    "hook",
-    "carabiner"
-  ],
-  "buckle": [
-    "buckle",
-    "clasp"
-  ],
-  "clamp": [
-    "clamp",
-    "c-clamp",
-    "hose clamp"
-  ],
-  "bracket": [
+  "contoured-bracket-plate": [
+    "contoured bracket plate",
+    "contoured",
     "bracket",
-    "mount",
-    "l bracket",
-    "angle bracket"
-  ],
-  "clevis": [
-    "clevis",
-    "lug",
-    "mounting lug"
-  ],
-  "standoff": [
-    "standoff",
-    "spacer"
-  ],
-  "gasket": [
-    "gasket"
-  ],
-  "o-ring": [
-    "o-ring",
-    "oring",
-    "rubber seal"
-  ],
-  "valve": [
-    "valve",
-    "ball valve",
-    "gate valve"
-  ],
-  "pump": [
-    "pump",
-    "water pump",
-    "centrifugal pump"
-  ],
-  "nozzle": [
-    "nozzle",
-    "spray nozzle"
-  ],
-  "manifold": [
-    "manifold",
-    "intake manifold"
-  ],
-  "impeller": [
-    "impeller"
-  ],
-  "compressor": [
-    "compressor",
-    "air compressor"
-  ],
-  "regulator": [
-    "pressure regulator",
-    "gas regulator"
-  ],
-  "wrench": [
-    "wrench",
-    "spanner"
-  ],
-  "socket-wrench": [
-    "socket wrench",
-    "ratchet",
-    "socket set"
-  ],
-  "screwdriver": [
-    "screwdriver"
-  ],
-  "hammer": [
-    "hammer",
-    "mallet"
-  ],
-  "pliers": [
-    "pliers",
-    "nippers"
-  ],
-  "vise": [
-    "vise",
-    "bench vice"
-  ],
-  "chisel": [
-    "chisel"
-  ],
-  "file-tool": [
-    "file tool",
-    "metal file",
-    "rasp"
-  ],
-  "tape-measure": [
-    "tape measure",
-    "measuring tape"
-  ],
-  "caliper": [
-    "caliper",
-    "vernier caliper",
-    "micrometer"
-  ],
-  "level-tool": [
-    "spirit level",
-    "bubble level"
-  ],
-  "allen-key": [
-    "allen key",
-    "hex key"
-  ],
-  "saw-hand": [
-    "hand saw",
-    "hacksaw"
-  ],
-  "drill": [
-    "drill",
-    "power drill",
-    "cordless drill"
-  ],
-  "drill-bit": [
-    "drill bit",
-    "twist drill"
-  ],
-  "angle-grinder": [
-    "angle grinder",
-    "grinder"
-  ],
-  "circular-saw": [
-    "circular saw",
-    "power saw"
-  ],
-  "jigsaw": [
-    "jigsaw"
-  ],
-  "router-tool": [
-    "wood router",
-    "router tool"
-  ],
-  "soldering-iron": [
-    "soldering iron"
-  ],
-  "lathe": [
-    "lathe",
-    "metal lathe"
-  ],
-  "milling-machine": [
-    "milling machine",
-    "cnc mill"
-  ],
-  "3d-printer": [
-    "3d printer",
-    "fdm printer"
-  ],
-  "phone": [
-    "phone",
-    "smartphone",
-    "mobile",
-    "iphone",
-    "android"
-  ],
-  "laptop": [
-    "laptop",
-    "notebook",
-    "macbook"
-  ],
-  "tablet": [
-    "tablet",
-    "ipad"
-  ],
-  "mouse": [
-    "mouse",
-    "computer mouse",
-    "gaming mouse"
-  ],
-  "keyboard": [
-    "keyboard",
-    "mechanical keyboard"
-  ],
-  "monitor": [
-    "monitor",
-    "display screen",
-    "lcd monitor"
-  ],
-  "router": [
-    "router",
-    "wifi router",
-    "modem"
-  ],
-  "speaker": [
-    "speaker",
-    "loudspeaker",
-    "bluetooth speaker"
-  ],
-  "headphones": [
-    "headphones",
-    "headset",
-    "earphones"
-  ],
-  "earbuds": [
-    "earbuds",
-    "earbud"
-  ],
-  "camera": [
-    "camera",
-    "dslr",
-    "digital camera"
-  ],
-  "webcam": [
-    "webcam"
-  ],
-  "drone": [
-    "drone",
-    "quadcopter",
-    "uav",
-    "fpv",
-    "multirotor"
-  ],
-  "circuit-board": [
-    "circuit board",
-    "pcb",
-    "motherboard"
-  ],
-  "microcontroller": [
-    "microcontroller",
-    "arduino",
-    "raspberry pi"
-  ],
-  "connector": [
-    "connector",
-    "usb connector",
-    "plug"
-  ],
-  "battery": [
-    "battery",
-    "cell battery"
-  ],
-  "heatsink": [
-    "heatsink",
-    "heat sink"
-  ],
-  "cooling-fan": [
-    "cooling fan",
-    "pc fan"
-  ],
-  "power-supply": [
-    "power supply",
-    "psu",
-    "adapter"
-  ],
-  "led": [
-    "led",
-    "light emitting diode"
-  ],
-  "transformer": [
-    "transformer",
-    "electrical transformer"
-  ],
-  "motor-electric": [
-    "electric motor",
-    "dc motor",
-    "servo motor"
-  ],
-  "actuator": [
-    "actuator",
-    "linear actuator"
-  ],
-  "relay": [
-    "relay"
-  ],
-  "switch": [
-    "switch",
-    "toggle switch",
-    "push button"
-  ],
-  "antenna": [
-    "antenna"
-  ],
-  "game-controller": [
-    "game controller",
-    "gamepad",
-    "joystick"
-  ],
-  "smartwatch": [
-    "smartwatch",
-    "wristwatch",
-    "watch"
-  ],
-  "remote-control": [
-    "remote control",
-    "tv remote"
-  ],
-  "calculator": [
-    "calculator"
-  ],
-  "printer": [
-    "printer",
-    "inkjet printer"
-  ],
-  "projector": [
-    "projector"
-  ],
-  "car": [
-    "car",
-    "automobile",
-    "sedan",
-    "coupe",
-    "hatchback"
-  ],
-  "suv": [
-    "suv",
-    "crossover"
-  ],
-  "truck": [
-    "truck",
-    "lorry",
-    "pickup truck"
-  ],
-  "bus": [
-    "bus",
-    "coach"
-  ],
-  "van": [
-    "van",
-    "minivan"
-  ],
-  "motorcycle": [
-    "motorcycle",
-    "motorbike"
-  ],
-  "scooter": [
-    "scooter",
-    "moped",
-    "electric scooter"
-  ],
-  "bicycle": [
-    "bicycle",
-    "bike",
-    "cycle"
-  ],
-  "tractor": [
-    "tractor"
-  ],
-  "forklift": [
-    "forklift"
-  ],
-  "train": [
-    "train",
-    "locomotive",
-    "railway"
-  ],
-  "tire": [
-    "tire",
-    "tyre",
-    "wheel"
-  ],
-  "wheel-rim": [
-    "rim",
-    "alloy wheel",
-    "hubcap"
-  ],
-  "brake-disc": [
-    "brake disc",
-    "brake rotor",
-    "disc brake"
-  ],
-  "engine": [
-    "engine",
-    "motor",
-    "powertrain",
-    "piston"
-  ],
-  "piston": [
-    "piston"
-  ],
-  "exhaust": [
-    "exhaust",
-    "muffler",
-    "tailpipe"
-  ],
-  "radiator": [
-    "radiator",
-    "intercooler"
-  ],
-  "turbocharger": [
-    "turbocharger",
-    "turbo"
-  ],
-  "steering-wheel": [
-    "steering wheel"
-  ],
-  "shock-absorber": [
-    "shock absorber",
-    "suspension strut",
-    "damper"
-  ],
-  "fuel-tank": [
-    "fuel tank",
-    "gas tank"
-  ],
-  "airplane": [
-    "airplane",
-    "aircraft",
-    "plane",
-    "jet"
-  ],
-  "helicopter": [
-    "helicopter",
-    "chopper"
-  ],
-  "rocket": [
-    "rocket",
-    "missile"
-  ],
-  "satellite": [
-    "satellite",
-    "cubesat"
-  ],
-  "jet-engine": [
-    "jet engine",
-    "turbofan",
-    "turbine engine"
-  ],
-  "propeller": [
-    "propeller",
-    "prop"
-  ],
-  "turbine": [
-    "turbine",
-    "wind turbine"
-  ],
-  "chair": [
-    "chair",
-    "seat",
-    "office chair",
-    "stool"
-  ],
-  "table": [
-    "table",
-    "desk",
-    "workbench"
-  ],
-  "sofa": [
-    "sofa",
-    "couch"
-  ],
-  "bed": [
-    "bed",
-    "bed frame"
-  ],
-  "shelf": [
-    "shelf",
-    "bookshelf",
-    "bookcase"
-  ],
-  "cabinet": [
-    "cabinet",
-    "cupboard",
-    "wardrobe"
-  ],
-  "drawer": [
-    "drawer",
-    "chest of drawers"
-  ],
-  "bench": [
-    "bench"
-  ],
-  "lamp": [
-    "lamp",
-    "desk lamp",
-    "floor lamp"
-  ],
-  "stool-bar": [
-    "bar stool"
-  ],
-  "mug": [
-    "mug",
-    "coffee mug",
-    "teacup",
-    "cup"
-  ],
-  "bottle": [
-    "bottle",
-    "flask",
-    "jug",
-    "water bottle"
-  ],
-  "plate": [
-    "plate",
-    "dish"
-  ],
-  "bowl": [
-    "bowl"
-  ],
-  "fork": [
-    "fork",
-    "cutlery"
-  ],
-  "spoon": [
-    "spoon"
-  ],
-  "knife": [
-    "knife",
-    "kitchen knife"
-  ],
-  "pot": [
-    "pot",
-    "cooking pot",
-    "saucepan"
-  ],
-  "pan": [
-    "pan",
-    "frying pan",
-    "skillet"
-  ],
-  "kettle": [
-    "kettle",
-    "teapot"
-  ],
-  "jar": [
-    "jar",
-    "mason jar"
-  ],
-  "vase": [
-    "vase"
-  ],
-  "bucket": [
-    "bucket",
-    "pail"
-  ],
-  "basket": [
-    "basket"
-  ],
-  "tray": [
-    "tray"
-  ],
-  "container": [
-    "container",
-    "storage box",
-    "bin"
-  ],
-  "scissors": [
-    "scissors",
-    "shears"
-  ],
-  "clock": [
-    "clock",
-    "wall clock",
-    "alarm clock"
-  ],
-  "fan-household": [
-    "fan",
-    "ceiling fan",
-    "table fan"
-  ],
-  "toothbrush": [
-    "toothbrush"
-  ],
-  "umbrella": [
-    "umbrella"
-  ],
-  "candle-holder": [
-    "candle holder",
-    "candlestick"
-  ],
-  "refrigerator": [
-    "refrigerator",
-    "fridge"
-  ],
-  "washing-machine": [
-    "washing machine",
-    "washer dryer"
-  ],
-  "microwave": [
-    "microwave",
-    "microwave oven"
-  ],
-  "oven": [
-    "oven",
-    "stove",
-    "cooker"
-  ],
-  "toaster": [
-    "toaster"
-  ],
-  "blender": [
-    "blender",
-    "mixer grinder"
-  ],
-  "vacuum-cleaner": [
-    "vacuum cleaner",
-    "vacuum"
-  ],
-  "air-conditioner": [
-    "air conditioner",
-    "ac unit"
-  ],
-  "heater": [
-    "heater",
-    "space heater"
-  ],
-  "iron": [
-    "clothes iron",
-    "flat iron"
-  ],
-  "dishwasher": [
-    "dishwasher"
-  ],
-  "coffee-machine": [
-    "coffee machine",
-    "espresso machine"
-  ],
-  "pipe": [
-    "pipe",
-    "tube",
-    "tubing"
-  ],
-  "pipe-elbow": [
-    "pipe elbow",
-    "pipe fitting"
-  ],
-  "faucet": [
-    "faucet",
-    "tap",
-    "spigot"
-  ],
-  "showerhead": [
-    "showerhead",
-    "shower head"
-  ],
-  "sink": [
-    "sink",
-    "wash basin"
-  ],
-  "drain": [
-    "drain",
-    "drainage"
-  ],
-  "hose": [
-    "hose",
-    "garden hose"
-  ],
-  "door": [
-    "door",
-    "doorway"
-  ],
-  "window": [
-    "window",
-    "casement"
-  ],
-  "stairs": [
-    "stairs",
-    "staircase",
-    "steps"
-  ],
-  "railing": [
-    "railing",
-    "handrail",
-    "balustrade"
-  ],
-  "column": [
-    "column",
-    "pillar"
-  ],
-  "beam": [
-    "beam",
-    "i-beam",
-    "girder"
-  ],
-  "brick": [
-    "brick",
+    "plate"
+  ],
+  "contour-plate": [
+    "contour plate",
+    "contour",
+    "plate"
+  ],
+  "curved-arm-lever": [
+    "curved arm lever",
+    "curved",
+    "arm",
+    "lever"
+  ],
+  "coupling-plate": [
+    "coupling plate",
+    "coupling",
+    "plate"
+  ],
+  "drawing-20": [
+    "drawing-20",
+    "drawing"
+  ],
+  "flanged-bush": [
+    "flanged bush",
+    "flanged",
+    "bush"
+  ],
+  "star-emblem-badge": [
+    "star emblem badge",
+    "star",
+    "emblem",
+    "badge"
+  ],
+  "wall-hook": [
+    "wall hook",
+    "wall",
+    "hook"
+  ],
+  "twin-post-bracket": [
+    "twin post bracket",
+    "twin",
+    "post",
+    "bracket"
+  ],
+  "rib-bracket": [
+    "rib bracket",
+    "rib",
+    "bracket"
+  ],
+  "ridge-block": [
+    "ridge block",
+    "ridge",
     "block"
   ],
-  "roof-truss": [
-    "roof truss",
-    "truss"
+  "lattice-shelf-unit": [
+    "lattice shelf unit",
+    "lattice",
+    "shelf",
+    "unit"
   ],
-  "fence": [
-    "fence",
-    "fencing"
+  "slotted-pyramid-block": [
+    "slotted pyramid block",
+    "slotted",
+    "pyramid",
+    "block"
   ],
-  "ladder": [
-    "ladder"
+  "pivot-bracket": [
+    "pivot bracket",
+    "pivot",
+    "bracket"
   ],
-  "dumbbell": [
-    "dumbbell",
-    "barbell",
-    "weights"
+  "bearing-base-plate": [
+    "bearing base plate",
+    "bearing",
+    "base",
+    "plate"
   ],
-  "helmet": [
-    "helmet",
-    "hard hat"
+  "fork-eye-bracket": [
+    "fork eye bracket",
+    "fork",
+    "eye",
+    "bracket"
   ],
-  "racket": [
-    "racket",
-    "racquet",
-    "tennis racket"
+  "cam-link-plate": [
+    "cam link plate",
+    "cam",
+    "link",
+    "plate"
   ],
-  "skateboard": [
-    "skateboard"
+  "bell-crank-lever": [
+    "bell crank lever",
+    "bell",
+    "crank",
+    "lever"
   ],
-  "ball-sports": [
-    "ball",
-    "football",
-    "basketball",
-    "soccer ball"
+  "bent-clevis-bracket": [
+    "bent clevis bracket",
+    "bent",
+    "clevis",
+    "bracket"
   ],
-  "golf-club": [
-    "golf club"
-  ],
-  "bicycle-frame": [
-    "bicycle frame",
-    "bike frame"
-  ],
-  "syringe": [
-    "syringe",
-    "needle"
-  ],
-  "beaker": [
-    "beaker",
-    "lab flask",
-    "erlenmeyer"
-  ],
-  "microscope": [
-    "microscope"
-  ],
-  "stethoscope": [
-    "stethoscope"
-  ],
-  "wheelchair": [
-    "wheelchair"
-  ],
-  "prosthetic": [
-    "prosthetic",
-    "prosthesis"
-  ],
-  "lens": [
-    "lens",
-    "optical lens",
-    "camera lens"
-  ],
-  "telescope": [
-    "telescope"
-  ],
-  "binoculars": [
-    "binoculars"
-  ],
-  "glasses": [
-    "glasses",
-    "eyeglasses",
-    "spectacles"
-  ],
-  "mirror": [
-    "mirror"
-  ],
-  "guitar": [
-    "guitar"
-  ],
-  "piano": [
-    "piano",
-    "keyboard piano"
-  ],
-  "violin": [
-    "violin"
-  ],
-  "drum": [
-    "drum",
-    "drum kit"
-  ],
-  "trumpet": [
-    "trumpet"
-  ],
-  "robot-arm": [
-    "robot arm",
-    "robotic arm",
-    "manipulator"
-  ],
-  "robot": [
-    "robot",
-    "humanoid robot"
-  ],
-  "gripper": [
-    "gripper",
-    "robot gripper",
-    "end effector"
-  ],
-  "servo": [
-    "servo",
-    "servomotor"
-  ],
-  "flange": [
+  "cross-flange-housing": [
+    "cross flange housing",
+    "cross",
     "flange",
-    "pipe flange"
-  ],
-  "conveyor": [
-    "conveyor",
-    "conveyor belt"
-  ],
-  "winch": [
-    "winch"
-  ],
-  "crane": [
-    "crane",
-    "hoist"
-  ],
-  "gear-pump": [
-    "gear pump",
-    "hydraulic pump"
-  ],
-  "heat-exchanger": [
-    "heat exchanger"
-  ],
-  "solar-panel": [
-    "solar panel",
-    "photovoltaic"
-  ],
-  "wind-vane": [
-    "wind vane",
-    "weathervane"
-  ],
-  "carabiner-tool": [
-    "shackle",
-    "d-ring"
-  ],
-  "trolley": [
-    "trolley",
-    "cart",
-    "hand truck"
-  ],
-  "toolbox": [
-    "toolbox",
-    "tool chest"
-  ],
-  "tripod": [
-    "tripod"
-  ],
-  "drone-propeller": [
-    "drone propeller",
-    "rotor blade"
-  ],
-  "fan-blade": [
-    "fan blade",
-    "blade"
-  ],
-  "bearing-housing": [
-    "bearing housing",
-    "pillow block"
-  ],
-  "thrust-bearing": [
-    "thrust bearing",
-    "thrust ball bearing",
-    "axial bearing"
-  ],
-  "tapered-roller-bearing": [
-    "tapered roller bearing",
-    "taper bearing",
-    "wheel bearing"
-  ],
-  "needle-roller-bearing": [
-    "needle bearing",
-    "needle roller bearing"
-  ],
-  "universal-joint": [
-    "universal joint",
-    "u-joint",
-    "cardan joint",
-    "hooke joint"
-  ],
-  "cv-joint": [
-    "cv joint",
-    "constant velocity joint",
-    "rzeppa joint"
-  ],
-  "differential-gear": [
-    "differential",
-    "differential gear",
-    "open differential"
-  ],
-  "ratchet-mechanism": [
-    "ratchet",
-    "ratchet and pawl",
-    "ratchet wheel"
-  ],
-  "pawl": [
-    "pawl",
-    "detent pawl",
-    "locking pawl"
-  ],
-  "detent-mechanism": [
-    "detent",
-    "spring detent",
-    "ball detent"
-  ],
-  "ball-screw": [
-    "ball screw",
-    "ballscrew",
-    "recirculating ball screw"
-  ],
-  "acme-screw": [
-    "acme screw",
-    "acme thread",
-    "trapezoidal screw"
-  ],
-  "planetary-gearset": [
-    "planetary gear",
-    "epicyclic gear",
-    "sun planet gear"
-  ],
-  "sun-gear": [
-    "sun gear",
-    "central gear planetary"
-  ],
-  "ring-gear": [
-    "ring gear",
-    "internal ring gear",
-    "annulus gear"
-  ],
-  "planet-carrier": [
-    "planet carrier",
-    "planetary carrier"
-  ],
-  "herringbone-gear": [
-    "herringbone gear",
-    "double helical gear"
-  ],
-  "internal-gear": [
-    "internal gear",
-    "ring internal gear",
-    "annular gear"
-  ],
-  "face-gear": [
-    "face gear",
-    "crown gear",
-    "crown wheel"
-  ],
-  "hypoid-gear": [
-    "hypoid gear",
-    "hypoid pinion"
-  ],
-  "worm-wheel": [
-    "worm wheel",
-    "worm gear wheel"
-  ],
-  "barrel-cam": [
-    "barrel cam",
-    "cylindrical cam",
-    "drum cam"
-  ],
-  "plate-cam": [
-    "plate cam",
-    "disc cam",
-    "radial cam"
-  ],
-  "cam-follower": [
-    "cam follower",
-    "roller follower"
-  ],
-  "geneva-mechanism": [
-    "geneva drive",
-    "geneva mechanism",
-    "maltese cross"
-  ],
-  "four-bar-linkage": [
-    "four bar linkage",
-    "four bar mechanism"
-  ],
-  "scotch-yoke": [
-    "scotch yoke",
-    "scotch yoke mechanism"
-  ],
-  "toggle-clamp": [
-    "toggle clamp",
-    "over center clamp"
-  ],
-  "bell-crank": [
-    "bell crank",
-    "bell crank lever"
-  ],
-  "rocker-arm": [
-    "rocker arm",
-    "valve rocker arm"
-  ],
-  "connecting-rod": [
-    "connecting rod",
-    "con rod",
-    "conrod"
-  ],
-  "splined-shaft": [
-    "splined shaft",
-    "spline shaft"
-  ],
-  "spline-coupling": [
-    "spline coupling",
-    "internal spline hub"
-  ],
-  "woodruff-key": [
-    "woodruff key",
-    "half moon key"
-  ],
-  "parallel-key": [
-    "machine key",
-    "parallel key",
-    "square key"
-  ],
-  "keyed-hub": [
-    "keyed hub",
-    "keyway hub"
-  ],
-  "dog-clutch": [
-    "dog clutch",
-    "jaw clutch"
-  ],
-  "disc-clutch": [
-    "clutch plate",
-    "friction disc",
-    "clutch disc"
-  ],
-  "centrifugal-clutch": [
-    "centrifugal clutch",
-    "auto clutch shoe"
-  ],
-  "one-way-clutch": [
-    "one way clutch",
-    "sprag clutch",
-    "overrunning clutch"
-  ],
-  "freewheel": [
-    "freewheel",
-    "freewheel hub",
-    "bicycle freewheel"
-  ],
-  "jaw-coupling": [
-    "jaw coupling",
-    "spider coupling",
-    "lovejoy coupling"
-  ],
-  "oldham-coupling": [
-    "oldham coupling",
-    "oldham disc"
-  ],
-  "bellows-coupling": [
-    "bellows coupling",
-    "metal bellows coupling"
-  ],
-  "beam-coupling": [
-    "beam coupling",
-    "helical beam coupling"
-  ],
-  "diaphragm-coupling": [
-    "diaphragm coupling",
-    "disc pack coupling"
-  ],
-  "fluid-coupling": [
-    "fluid coupling",
-    "hydraulic coupling"
-  ],
-  "torque-limiter": [
-    "torque limiter",
-    "slip clutch",
-    "overload clutch"
-  ],
-  "dashpot": [
-    "dashpot",
-    "oil dashpot",
-    "hydraulic damper small"
-  ],
-  "rotary-damper": [
-    "rotary damper",
-    "soft close damper"
-  ],
-  "gas-strut": [
-    "gas strut",
-    "gas spring",
-    "gas damper"
-  ],
-  "viscous-damper": [
-    "viscous damper",
-    "torsional damper",
-    "harmonic balancer"
-  ],
-  "belt-tensioner": [
-    "belt tensioner",
-    "tensioner pulley",
-    "idler tensioner"
-  ],
-  "idler-pulley": [
-    "idler pulley",
-    "idler wheel",
-    "guide pulley"
-  ],
-  "timing-chain": [
-    "timing chain",
-    "cam chain",
-    "engine timing chain"
-  ],
-  "backstop-cam": [
-    "cam clutch",
-    "backstop clutch",
-    "indexing cam clutch"
-  ],
-  "eye-bolt": [
-    "eye bolt",
-    "lifting eye bolt",
-    "threaded eye"
-  ],
-  "u-bolt": [
-    "u-bolt",
-    "u bolt clamp",
-    "pipe u-bolt"
-  ],
-  "turnbuckle": [
-    "turnbuckle",
-    "rigging turnbuckle",
-    "tensioner"
-  ],
-  "toggle-bolt": [
-    "toggle bolt",
-    "spring toggle",
-    "drywall anchor toggle"
-  ],
-  "set-screw": [
-    "set screw",
-    "grub screw",
-    "socket set screw"
-  ],
-  "grommet": [
-    "grommet",
-    "rubber grommet",
-    "cable grommet"
-  ],
-  "cable-gland": [
-    "cable gland",
-    "gland nut",
-    "cord grip"
-  ],
-  "cable-tie": [
-    "cable tie",
-    "zip tie",
-    "wire tie"
-  ],
-  "hose-barb": [
-    "hose barb",
-    "barbed fitting",
-    "barb connector"
-  ],
-  "quick-connect": [
-    "quick connect",
-    "quick coupler",
-    "push fit fitting"
-  ],
-  "banjo-fitting": [
-    "banjo fitting",
-    "banjo bolt",
-    "hydraulic banjo"
-  ],
-  "compression-fitting": [
-    "compression fitting",
-    "ferrule fitting",
-    "tube compression"
-  ],
-  "snap-fastener": [
-    "snap fastener",
-    "press stud",
-    "snap button"
-  ],
-  "clevis-pin": [
-    "clevis pin",
-    "yoke pin",
-    "headed pin"
-  ],
-  "cotter-pin": [
-    "cotter pin",
-    "split pin",
-    "r-clip"
-  ],
-  "threaded-insert": [
-    "threaded insert",
-    "helicoil",
-    "heat set insert"
-  ],
-  "wall-anchor": [
-    "wall anchor",
-    "drywall plug",
-    "expansion plug"
-  ],
-  "shackle": [
-    "shackle",
-    "bow shackle",
-    "d-shackle"
-  ],
-  "eye-nut": [
-    "eye nut",
-    "lifting eye nut",
-    "ring nut"
-  ],
-  "wing-nut": [
-    "wing nut",
-    "butterfly nut",
-    "thumb nut"
-  ],
-  "lifting-eye-bolt": [
-    "swivel hoist ring",
-    "lifting eye",
-    "rotating eye bolt"
-  ],
-  "wedge-anchor": [
-    "wedge anchor",
-    "concrete wedge anchor",
-    "expansion bolt"
-  ],
-  "sleeve-anchor": [
-    "sleeve anchor",
-    "concrete sleeve anchor",
-    "expansion sleeve"
-  ],
-  "drop-in-anchor": [
-    "drop-in anchor",
-    "concrete drop in",
-    "internal anchor"
-  ],
-  "chemical-anchor": [
-    "chemical anchor",
-    "resin anchor",
-    "epoxy stud"
-  ],
-  "toggle-wing-anchor": [
-    "toggle wing anchor",
-    "snaptoggle",
-    "hollow wall anchor"
-  ],
-  "molly-bolt": [
-    "molly bolt",
-    "cavity anchor",
-    "expansion molly"
-  ],
-  "snap-hook": [
-    "snap hook",
-    "spring snap hook",
-    "trigger snap"
-  ],
-  "swivel-snap": [
-    "swivel snap",
-    "swivel hook",
-    "rotating snap hook"
-  ],
-  "wire-rope-clip": [
-    "wire rope clip",
-    "cable clamp",
-    "u-bolt clip"
-  ],
-  "rope-thimble": [
-    "rope thimble",
-    "wire thimble",
-    "cable thimble"
-  ],
-  "cable-ferrule": [
-    "cable ferrule",
-    "swage sleeve",
-    "crimp ferrule"
-  ],
-  "swage-stud": [
-    "swage stud",
-    "rigging stud terminal",
-    "swage terminal"
-  ],
-  "lag-screw": [
-    "lag screw",
-    "lag bolt",
-    "wood lag screw"
-  ],
-  "carriage-bolt": [
-    "carriage bolt",
-    "coach bolt",
-    "round head square neck bolt"
-  ],
-  "j-bolt": [
-    "j-bolt",
-    "j hook bolt",
-    "foundation j bolt"
-  ],
-  "hook-bolt": [
-    "hook bolt",
-    "c-bolt",
-    "threaded hook bolt"
-  ],
-  "t-bolt": [
-    "t-bolt",
-    "t-slot bolt",
-    "hammerhead bolt"
-  ],
-  "t-nut": [
-    "t-nut",
-    "tee nut",
-    "prong t nut"
-  ],
-  "cap-nut": [
-    "cap nut",
-    "acorn nut",
-    "dome nut"
-  ],
-  "lock-nut": [
-    "lock nut",
-    "nylon insert nut",
-    "nyloc nut"
-  ],
-  "castle-nut": [
-    "castle nut",
-    "slotted nut",
-    "castellated nut"
-  ],
-  "coupling-nut": [
-    "coupling nut",
-    "extension nut",
-    "rod coupler nut"
-  ],
-  "barrel-nut": [
-    "barrel nut",
-    "cross dowel nut",
-    "furniture barrel nut"
-  ],
-  "rivet-nut": [
-    "rivet nut",
-    "rivnut",
-    "blind threaded insert"
-  ],
-  "clinch-nut": [
-    "clinch nut",
-    "self clinching nut",
-    "press nut"
-  ],
-  "weld-nut": [
-    "weld nut",
-    "weld-on nut",
-    "tab weld nut"
-  ],
-  "flare-fitting": [
-    "flare fitting",
-    "37 degree flare",
-    "jic fitting"
-  ],
-  "push-to-connect": [
-    "push to connect",
-    "pneumatic fitting",
-    "tube push fit"
-  ],
-  "camlock-fitting": [
-    "camlock fitting",
-    "cam and groove",
-    "quick camlock coupling"
-  ],
-  "grease-fitting": [
-    "grease fitting",
-    "zerk fitting",
-    "grease nipple"
-  ],
-  "hose-clamp": [
-    "hose clamp",
-    "worm gear clamp",
-    "jubilee clip"
-  ],
-  "rope-clutch": [
-    "rope clutch",
-    "jam cleat",
-    "line clutch"
-  ],
-  "thumb-screw": [
-    "thumb screw",
-    "knurled screw",
-    "hand screw"
-  ],
-  "split-bolt": [
-    "split bolt",
-    "line tap connector",
-    "split bolt clamp"
-  ],
-  "electrolytic-capacitor": [
-    "electrolytic capacitor",
-    "aluminum capacitor",
-    "radial capacitor"
-  ],
-  "ceramic-capacitor": [
-    "ceramic capacitor",
-    "ceramic disc capacitor",
-    "mlcc"
-  ],
-  "tantalum-capacitor": [
-    "tantalum capacitor",
-    "smd tantalum"
-  ],
-  "film-capacitor": [
-    "film capacitor",
-    "polyester capacitor",
-    "box capacitor"
-  ],
-  "variable-capacitor": [
-    "variable capacitor",
-    "tuning capacitor",
-    "trimmer capacitor"
-  ],
-  "supercapacitor": [
-    "supercapacitor",
-    "ultracapacitor",
-    "gold cap"
-  ],
-  "through-hole-resistor": [
-    "resistor",
-    "carbon resistor",
-    "axial resistor"
-  ],
-  "smd-resistor": [
-    "smd resistor",
-    "chip resistor",
-    "surface mount resistor"
-  ],
-  "wirewound-resistor": [
-    "wirewound resistor",
-    "power resistor",
-    "cement resistor"
-  ],
-  "resistor-network": [
-    "resistor array",
-    "resistor network",
-    "sip resistor"
-  ],
-  "toroidal-inductor": [
-    "toroidal inductor",
-    "toroid coil",
-    "ring inductor"
-  ],
-  "ferrite-bead": [
-    "ferrite bead",
-    "ferrite choke",
-    "emi bead"
-  ],
-  "power-inductor": [
-    "power inductor",
-    "shielded inductor",
-    "smd inductor"
-  ],
-  "choke-coil": [
-    "choke coil",
-    "rf choke",
-    "drum core inductor"
-  ],
-  "rectifier-diode": [
-    "rectifier diode",
-    "power diode",
-    "1n4007"
-  ],
-  "zener-diode": [
-    "zener diode",
-    "glass diode",
-    "voltage reference diode"
-  ],
-  "schottky-diode": [
-    "schottky diode",
-    "fast diode"
-  ],
-  "bridge-rectifier": [
-    "bridge rectifier",
-    "full wave rectifier",
-    "rectifier block"
-  ],
-  "photodiode": [
-    "photodiode",
-    "light sensor diode",
-    "ir photodiode"
-  ],
-  "bjt-transistor": [
-    "bjt transistor",
-    "npn transistor",
-    "to-92 transistor"
-  ],
-  "mosfet": [
-    "mosfet",
-    "power mosfet",
-    "to-220 transistor"
-  ],
-  "igbt-module": [
-    "igbt module",
-    "power module",
-    "igbt"
-  ],
-  "opamp-ic": [
-    "op amp",
-    "operational amplifier ic",
-    "dip8 ic"
-  ],
-  "microprocessor-chip": [
-    "microprocessor",
-    "cpu chip",
-    "bga processor"
-  ],
-  "eeprom-chip": [
-    "eeprom",
-    "memory chip",
-    "flash memory ic"
-  ],
-  "linear-voltage-regulator": [
-    "voltage regulator",
-    "7805 regulator",
-    "ldo regulator"
-  ],
-  "buck-converter-module": [
-    "buck converter",
-    "dc dc converter module",
-    "step down module"
-  ],
-  "male-header-pins": [
-    "header pins",
-    "male pin header",
-    "breakaway header"
-  ],
-  "female-header-socket": [
-    "female header",
-    "header socket",
-    "pin socket"
-  ],
-  "trimmer-potentiometer": [
-    "trimmer potentiometer",
-    "trim pot",
-    "preset resistor"
-  ],
-  "rotary-potentiometer": [
-    "potentiometer",
-    "rotary pot",
-    "volume knob potentiometer"
-  ],
-  "slide-potentiometer": [
-    "slide potentiometer",
-    "fader",
-    "linear slider pot"
-  ],
-  "glass-tube-fuse": [
-    "glass fuse",
-    "cartridge fuse",
-    "tube fuse"
-  ],
-  "blade-fuse": [
-    "blade fuse",
-    "automotive fuse",
-    "spade fuse"
-  ],
-  "resettable-fuse": [
-    "resettable fuse",
-    "polyfuse",
-    "ptc fuse"
-  ],
-  "piezo-buzzer": [
-    "piezo buzzer",
-    "buzzer",
-    "active buzzer"
-  ],
-  "crystal-oscillator": [
-    "crystal oscillator",
-    "quartz crystal",
-    "hc-49 crystal"
-  ],
-  "oscillator-can": [
-    "oscillator module",
-    "clock oscillator",
-    "metal can oscillator"
-  ],
-  "imu-sensor-module": [
-    "imu module",
-    "accelerometer module",
-    "mpu6050"
-  ],
-  "ultrasonic-sensor": [
-    "ultrasonic sensor",
-    "hc-sr04",
-    "distance sensor module"
-  ],
-  "temperature-sensor-module": [
-    "temperature sensor module",
-    "dht11",
-    "humidity sensor module"
-  ],
-  "pir-motion-sensor": [
-    "pir sensor",
-    "motion sensor module",
-    "hc-sr501"
-  ],
-  "solderless-breadboard": [
-    "breadboard",
-    "solderless breadboard",
-    "prototyping board"
-  ],
-  "perfboard": [
-    "perfboard",
-    "prototype board",
-    "stripboard"
-  ],
-  "idc-ribbon-connector": [
-    "ribbon cable connector",
-    "idc connector",
-    "flat cable header"
-  ],
-  "screw-terminal-block": [
-    "terminal block",
-    "screw terminal",
-    "pcb terminal"
-  ],
-  "din-rail-terminal": [
-    "din rail terminal block",
-    "rail terminal",
-    "feed through terminal"
-  ],
-  "tactile-push-button": [
-    "tactile button",
-    "push button switch",
-    "tact switch"
-  ],
-  "push-button-cap": [
-    "button cap",
-    "tactile switch cap",
-    "keycap button"
-  ],
-  "rotary-encoder": [
-    "rotary encoder",
-    "encoder knob",
-    "quadrature encoder"
-  ],
-  "dip-switch": [
-    "dip switch",
-    "dipswitch",
-    "slide dip switch"
-  ],
-  "led-strip": [
-    "led strip",
-    "rgb led strip",
-    "ws2812 strip"
-  ],
-  "seven-segment-display": [
-    "seven segment display",
-    "7 segment led",
-    "digit display"
-  ],
-  "opto-isolator": [
-    "optocoupler",
-    "opto isolator",
-    "optoisolator ic"
-  ],
-  "varistor": [
-    "varistor",
-    "mov",
-    "surge protector disc"
-  ],
-  "power-bank": [
-    "power bank",
-    "portable charger",
-    "battery pack"
-  ],
-  "e-reader": [
-    "e-reader",
-    "kindle",
-    "ebook reader"
-  ],
-  "smart-speaker": [
-    "smart speaker",
-    "amazon echo",
-    "google home"
-  ],
-  "action-camera": [
-    "action camera",
-    "gopro",
-    "sports camera"
-  ],
-  "vr-headset": [
-    "vr headset",
-    "virtual reality headset",
-    "oculus"
-  ],
-  "game-console": [
-    "game console",
-    "playstation",
-    "xbox console"
-  ],
-  "handheld-console": [
-    "handheld console",
-    "nintendo switch",
-    "steam deck"
-  ],
-  "nas-device": [
-    "nas",
-    "network attached storage",
-    "synology"
-  ],
-  "external-hard-drive": [
-    "external hard drive",
-    "portable hdd",
-    "usb drive enclosure"
-  ],
-  "ssd-drive": [
-    "ssd",
-    "solid state drive",
-    "sata ssd"
-  ],
-  "m2-ssd": [
-    "m.2 ssd",
-    "nvme ssd",
-    "m2 drive"
-  ],
-  "graphics-card": [
-    "graphics card",
-    "gpu",
-    "video card"
-  ],
-  "cpu-chip": [
-    "cpu",
-    "processor chip",
-    "microprocessor"
-  ],
-  "ram-module": [
-    "ram module",
-    "memory stick",
-    "dimm"
-  ],
-  "usb-hub": [
-    "usb hub",
-    "usb splitter",
-    "multiport hub"
-  ],
-  "docking-station": [
-    "docking station",
-    "laptop dock",
-    "usb-c dock"
-  ],
-  "dash-cam": [
-    "dash cam",
-    "car camera",
-    "dashboard camera"
-  ],
-  "fitness-band": [
-    "fitness band",
-    "activity tracker",
-    "fitbit"
-  ],
-  "electric-toothbrush": [
-    "electric toothbrush",
-    "sonic toothbrush",
-    "rechargeable toothbrush"
-  ],
-  "hair-clipper": [
-    "hair clipper",
-    "hair trimmer",
-    "electric clipper"
-  ],
-  "usb-flash-drive": [
-    "usb flash drive",
-    "thumb drive",
-    "memory stick usb"
-  ],
-  "sd-card": [
-    "sd card",
-    "memory card",
-    "microsd"
-  ],
-  "wireless-charger": [
-    "wireless charger",
-    "qi charging pad",
-    "charging stand"
-  ],
-  "charging-brick": [
-    "charging brick",
-    "usb wall charger",
-    "power adapter"
-  ],
-  "usb-cable": [
-    "usb cable",
-    "charging cable",
-    "usb-c cable"
-  ],
-  "hdmi-cable": [
-    "hdmi cable",
-    "video cable",
-    "hdmi connector"
-  ],
-  "ethernet-switch": [
-    "ethernet switch",
-    "network switch",
-    "lan switch"
-  ],
-  "wifi-extender": [
-    "wifi extender",
-    "range extender",
-    "wifi repeater"
-  ],
-  "mesh-router-node": [
-    "mesh router",
-    "mesh wifi node",
-    "wifi mesh unit"
-  ],
-  "streaming-stick": [
-    "streaming stick",
-    "fire stick",
-    "chromecast"
-  ],
-  "tv-set-top-box": [
-    "set top box",
-    "apple tv box",
-    "streaming box"
-  ],
-  "bluetooth-speaker": [
-    "bluetooth speaker",
-    "portable speaker",
-    "wireless speaker"
-  ],
-  "soundbar": [
-    "soundbar",
-    "tv sound bar",
-    "audio bar"
-  ],
-  "studio-microphone": [
-    "studio microphone",
-    "condenser mic",
-    "usb mic"
-  ],
-  "midi-keyboard": [
-    "midi keyboard",
-    "midi controller",
-    "music keyboard controller"
-  ],
-  "barcode-scanner": [
-    "barcode scanner",
-    "qr scanner",
-    "handheld scanner"
-  ],
-  "label-printer": [
-    "label printer",
-    "thermal label maker",
-    "label maker"
-  ],
-  "thermal-camera": [
-    "thermal camera",
-    "infrared camera",
-    "thermal imager"
-  ],
-  "trail-camera": [
-    "trail camera",
-    "game camera",
-    "wildlife camera"
-  ],
-  "360-camera": [
-    "360 camera",
-    "panoramic camera",
-    "insta360"
-  ],
-  "camera-gimbal": [
-    "camera gimbal",
-    "handheld gimbal",
-    "stabilizer gimbal"
-  ],
-  "ring-light": [
-    "ring light",
-    "selfie light",
-    "led ring light"
-  ],
-  "capture-card": [
-    "capture card",
-    "video capture device",
-    "hdmi capture"
-  ],
-  "smart-thermostat": [
-    "smart thermostat",
-    "nest thermostat",
-    "wall thermostat"
-  ],
-  "smart-doorbell": [
-    "smart doorbell",
-    "video doorbell",
-    "ring doorbell"
-  ],
-  "security-camera": [
-    "security camera",
-    "ip camera",
-    "surveillance camera"
-  ],
-  "smart-plug": [
-    "smart plug",
-    "wifi plug",
-    "smart outlet"
-  ],
-  "robot-vacuum": [
-    "robot vacuum",
-    "robotic vacuum cleaner",
-    "roomba"
-  ],
-  "graphics-tablet": [
-    "graphics tablet",
-    "drawing tablet",
-    "wacom"
-  ],
-  "stylus-pen": [
-    "stylus pen",
-    "digital pen",
-    "apple pencil"
-  ],
-  "alternator": [
-    "alternator",
-    "car alternator",
-    "automotive alternator"
-  ],
-  "starter-motor": [
-    "starter motor",
-    "car starter",
-    "engine starter"
-  ],
-  "spark-plug": [
-    "spark plug",
-    "sparkplug",
-    "ignition plug"
-  ],
-  "glow-plug": [
-    "glow plug",
-    "diesel glow plug",
-    "preheater plug"
-  ],
-  "ignition-coil": [
-    "ignition coil",
-    "coil pack",
-    "spark coil"
-  ],
-  "distributor-cap": [
-    "distributor cap",
-    "ignition distributor",
-    "distributor"
+    "housing"
+  ],
+  "flanged-pipe-elbow": [
+    "flanged pipe elbow",
+    "flanged",
+    "pipe",
+    "elbow"
+  ],
+  "45-degree-flanged-pipe-elbow": [
+    "45 degree flanged pipe elbow",
+    "degree",
+    "flanged",
+    "pipe",
+    "elbow"
+  ],
+  "shaft-support-bracket": [
+    "shaft support bracket",
+    "shaft",
+    "support",
+    "bracket"
+  ],
+  "split-shaft-support-bracket": [
+    "split shaft support bracket",
+    "split",
+    "shaft",
+    "support",
+    "bracket"
+  ],
+  "finned-heat-sink-sleeve": [
+    "finned heat sink sleeve",
+    "finned",
+    "heat",
+    "sink",
+    "sleeve"
+  ],
+  "slotted-angle-bracket": [
+    "slotted angle bracket",
+    "slotted",
+    "angle",
+    "bracket"
+  ],
+  "pointed-slide-block": [
+    "pointed slide block",
+    "pointed",
+    "slide",
+    "block"
+  ],
+  "bearing-bracket": [
+    "bearing bracket",
+    "bearing",
+    "bracket"
+  ],
+  "shaft-clamp-bracket": [
+    "shaft clamp bracket",
+    "shaft",
+    "clamp",
+    "bracket"
+  ],
+  "turned-vase-shell": [
+    "turned vase shell",
+    "turned",
+    "vase",
+    "shell"
+  ],
+  "flanged-hub": [
+    "flanged hub",
+    "flanged",
+    "hub"
+  ],
+  "helical-wire-coil": [
+    "helical wire coil",
+    "helical",
+    "wire",
+    "coil"
+  ],
+  "tripod-spider-bracket": [
+    "tripod spider bracket",
+    "tripod",
+    "spider",
+    "bracket"
+  ],
+  "slotted-channel-bracket": [
+    "slotted channel bracket",
+    "slotted",
+    "channel",
+    "bracket"
+  ],
+  "offset-lever-arm": [
+    "offset lever arm",
+    "offset",
+    "lever",
+    "arm"
+  ],
+  "pipe-tee": [
+    "pipe tee",
+    "pipe",
+    "tee"
+  ],
+  "clevis-pivot-bracket": [
+    "clevis pivot bracket",
+    "clevis",
+    "pivot",
+    "bracket"
+  ],
+  "stepped-shaft-adapter": [
+    "stepped shaft adapter",
+    "stepped",
+    "shaft",
+    "adapter"
+  ],
+  "auger-screw-bit": [
+    "auger screw bit",
+    "auger",
+    "screw",
+    "bit"
+  ],
+  "obround-eye-ramped-fork-bracket": [
+    "obround eye ramped fork bracket",
+    "obround",
+    "eye",
+    "ramped",
+    "fork",
+    "bracket"
+  ],
+  "tapered-bow-grab-handle": [
+    "tapered bow grab handle",
+    "tapered",
+    "bow",
+    "grab",
+    "handle"
+  ],
+  "angled-port-manifold-housing": [
+    "angled port manifold housing",
+    "angled",
+    "port",
+    "manifold",
+    "housing"
+  ],
+  "cradle": [
+    "cradle"
+  ],
+  "twin-bore-pump-housing-cover": [
+    "twin bore pump housing cover",
+    "twin",
+    "bore",
+    "pump",
+    "housing",
+    "cover"
+  ],
+  "twin-flute-auger-drill": [
+    "twin flute auger drill",
+    "twin",
+    "flute",
+    "auger",
+    "drill"
+  ],
+  "louvred-spider-dome-cover": [
+    "louvred spider dome cover",
+    "louvred",
+    "spider",
+    "dome",
+    "cover"
   ],
   "clutch-pressure-plate": [
-    "pressure plate",
-    "clutch cover",
-    "clutch pressure plate"
-  ],
-  "torque-converter": [
-    "torque converter",
-    "automatic transmission converter",
-    "fluid coupling"
-  ],
-  "brake-caliper": [
-    "brake caliper",
-    "caliper",
-    "disc brake caliper"
-  ],
-  "brake-pad": [
-    "brake pad",
-    "disc pad",
-    "brake pads"
-  ],
-  "brake-drum": [
-    "brake drum",
-    "drum brake",
-    "rear drum"
-  ],
-  "brake-rotor-vented": [
-    "vented rotor",
-    "drilled rotor",
-    "slotted brake rotor"
-  ],
-  "master-cylinder": [
-    "master cylinder",
-    "brake master cylinder",
-    "clutch master cylinder"
-  ],
-  "brake-booster": [
-    "brake booster",
-    "vacuum booster",
-    "power brake booster"
-  ],
-  "leaf-spring": [
-    "leaf spring",
-    "truck leaf spring",
-    "suspension leaf"
-  ],
-  "coil-spring-suspension": [
-    "coil spring",
-    "suspension coil spring",
-    "car spring"
-  ],
-  "strut-assembly": [
-    "strut",
-    "macpherson strut",
-    "strut assembly"
-  ],
-  "control-arm": [
-    "control arm",
-    "wishbone",
-    "suspension arm"
-  ],
-  "ball-joint": [
-    "ball joint",
-    "suspension ball joint",
-    "tie rod joint"
-  ],
-  "tie-rod-end": [
-    "tie rod end",
-    "steering tie rod",
-    "track rod end"
-  ],
-  "cv-axle": [
-    "cv axle",
-    "cv joint",
-    "drive axle"
-  ],
-  "cv-boot": [
-    "cv boot",
-    "axle boot",
-    "constant velocity boot"
-  ],
-  "wheel-hub": [
-    "wheel hub",
-    "hub assembly",
-    "wheel bearing hub"
-  ],
-  "wheel-hub-bearing": [
-    "hub bearing",
-    "wheel bearing",
-    "hub bearing unit"
-  ],
-  "lug-nut": [
-    "lug nut",
-    "wheel nut",
-    "lug bolt"
-  ],
-  "hubcap": [
-    "hubcap",
-    "wheel cover",
-    "hub cap"
-  ],
-  "fuel-injector": [
-    "fuel injector",
-    "injector",
-    "gasoline injector"
-  ],
-  "diesel-injector": [
-    "diesel injector",
-    "common rail injector",
-    "diesel fuel injector"
-  ],
-  "throttle-body": [
-    "throttle body",
-    "throttle valve",
-    "intake throttle"
-  ],
-  "carburetor": [
-    "carburetor",
-    "carb",
-    "carburettor"
-  ],
-  "fuel-pump": [
-    "fuel pump",
-    "gas pump",
-    "electric fuel pump"
-  ],
-  "oil-filter": [
-    "oil filter",
-    "engine oil filter",
-    "spin-on filter"
-  ],
-  "air-filter": [
-    "air filter",
-    "engine air filter",
-    "panel filter"
-  ],
-  "cabin-air-filter": [
-    "cabin filter",
-    "cabin air filter",
-    "pollen filter"
-  ],
-  "catalytic-converter": [
-    "catalytic converter",
-    "cat converter",
-    "exhaust catalyst"
-  ],
-  "muffler": [
-    "muffler",
-    "silencer",
-    "exhaust muffler"
-  ],
-  "exhaust-tip": [
-    "exhaust tip",
-    "muffler tip",
-    "tailpipe tip"
-  ],
-  "exhaust-manifold-header": [
-    "exhaust header",
-    "headers",
-    "tubular manifold"
-  ],
-  "oxygen-sensor": [
-    "oxygen sensor",
-    "o2 sensor",
-    "lambda sensor"
-  ],
-  "thermostat-housing": [
-    "thermostat housing",
-    "coolant thermostat",
-    "engine thermostat"
-  ],
-  "water-pump-auto": [
-    "water pump",
-    "coolant pump",
-    "engine water pump"
-  ],
-  "intercooler": [
-    "intercooler",
-    "charge air cooler",
-    "turbo intercooler"
-  ],
-  "serpentine-belt": [
-    "serpentine belt",
-    "drive belt",
-    "accessory belt"
-  ],
-  "engine-mount": [
-    "engine mount",
-    "motor mount",
-    "engine mounting"
-  ],
-  "gear-knob": [
-    "gear knob",
-    "shift knob",
-    "gear shift knob"
-  ],
-  "side-mirror": [
-    "side mirror",
-    "wing mirror",
-    "door mirror"
-  ],
-  "headlight": [
-    "headlight",
-    "headlamp",
-    "car headlight"
-  ],
-  "taillight": [
-    "taillight",
-    "tail lamp",
-    "rear light"
-  ],
-  "bumper": [
-    "bumper",
-    "car bumper",
-    "front bumper"
-  ],
-  "windshield-wiper": [
-    "wiper",
-    "windshield wiper",
-    "wiper blade"
-  ],
-  "trailer-hitch": [
-    "trailer hitch",
-    "tow hitch",
-    "hitch receiver"
-  ],
-  "tow-ball": [
-    "tow ball",
-    "hitch ball",
-    "trailer ball"
-  ],
-  "go-kart": [
-    "go-kart",
-    "go kart",
-    "racing kart"
-  ],
-  "landing-gear": [
-    "landing gear",
-    "aircraft undercarriage",
-    "main gear strut"
-  ],
-  "aileron": [
-    "aileron",
-    "wing control surface"
-  ],
-  "rudder-aircraft": [
-    "aircraft rudder",
-    "tail rudder",
-    "vertical stabilizer rudder"
-  ],
-  "elevator-control-surface": [
-    "elevator control surface",
-    "horizontal stabilizer flap"
-  ],
-  "wing-flap": [
-    "wing flap",
-    "trailing edge flap",
-    "fowler flap"
-  ],
-  "spoiler-airbrake": [
-    "spoiler",
-    "airbrake",
-    "speed brake"
-  ],
-  "winglet": [
-    "winglet",
-    "wingtip device",
-    "sharklet"
-  ],
-  "pitot-tube": [
-    "pitot tube",
-    "air data probe"
-  ],
-  "jet-nozzle-afterburner": [
-    "afterburner nozzle",
-    "variable exhaust nozzle",
-    "jet engine nozzle"
-  ],
-  "turbofan-blade": [
-    "turbofan blade",
-    "fan blade jet",
-    "compressor blade"
-  ],
-  "thrust-reverser": [
-    "thrust reverser",
-    "reverse thrust cowl"
-  ],
-  "helicopter-rotor-hub": [
-    "rotor hub",
-    "helicopter rotor head",
-    "swashplate"
-  ],
-  "tail-rotor": [
-    "tail rotor",
-    "helicopter anti-torque rotor"
-  ],
-  "ejection-seat": [
-    "ejection seat",
-    "fighter pilot seat"
-  ],
-  "ship-propeller": [
-    "ship propeller",
-    "marine propeller",
-    "screw propeller"
-  ],
-  "ship-rudder": [
-    "ship rudder",
-    "marine rudder",
-    "boat rudder"
-  ],
-  "anchor-marine": [
-    "ship anchor",
-    "admiralty anchor",
-    "stockless anchor"
-  ],
-  "cleat-deck": [
-    "deck cleat",
-    "boat mooring cleat",
-    "horn cleat"
-  ],
-  "capstan": [
-    "capstan",
-    "mooring capstan",
-    "vertical winch"
-  ],
-  "windlass": [
-    "windlass",
-    "anchor windlass",
-    "chain windlass"
-  ],
-  "bollard": [
-    "bollard",
-    "mooring bollard",
-    "dock bollard"
-  ],
-  "fairlead": [
-    "fairlead",
-    "panama fairlead",
-    "roller fairlead"
-  ],
-  "propeller-shaft-marine": [
-    "propeller shaft",
-    "drive shaft marine",
-    "tail shaft"
-  ],
-  "rudder-stock": [
-    "rudder stock",
-    "rudder post",
-    "steering shaft"
-  ],
-  "keel": [
-    "keel",
-    "sailboat keel",
-    "fin keel"
-  ],
-  "outboard-motor": [
-    "outboard motor",
-    "boat engine",
-    "outboard"
-  ],
-  "life-raft-canister": [
-    "life raft canister",
-    "liferaft container"
-  ],
-  "porthole": [
-    "porthole",
-    "ship window",
-    "marine portlight"
-  ],
-  "davit": [
-    "davit",
-    "lifeboat davit",
-    "boat crane arm"
-  ],
-  "excavator-bucket": [
-    "excavator bucket",
-    "digging bucket",
-    "backhoe bucket"
-  ],
-  "bulldozer-blade": [
-    "bulldozer blade",
-    "dozer blade",
-    "u-blade"
-  ],
-  "backhoe-arm": [
-    "backhoe arm",
-    "excavator boom",
-    "digger arm"
-  ],
-  "hydraulic-cylinder": [
-    "hydraulic cylinder",
-    "hydraulic ram",
-    "actuator cylinder"
-  ],
-  "crane-hook-block": [
-    "crane hook block",
-    "lifting hook block",
-    "sheave block"
-  ],
-  "excavator-track-shoe": [
-    "track shoe",
-    "excavator track pad",
-    "crawler track"
-  ],
-  "dragline-bucket": [
-    "dragline bucket",
-    "mining bucket",
-    "clamshell bucket"
-  ],
-  "ripper-tooth": [
-    "ripper tooth",
-    "dozer ripper",
-    "ripper shank"
-  ],
-  "grapple-attachment": [
-    "grapple",
-    "log grapple",
-    "excavator grapple"
-  ],
-  "auger-drill-bit": [
-    "earth auger",
-    "drilling auger",
-    "auger bit"
-  ],
-  "compactor-drum": [
-    "compactor drum",
-    "roller drum",
-    "padfoot drum"
-  ],
-  "gantry-crane": [
-    "gantry crane",
-    "portal crane",
-    "container gantry"
-  ],
-  "jib-crane": [
-    "jib crane",
-    "wall jib",
-    "slewing jib"
-  ],
-  "crane-counterweight": [
-    "crane counterweight",
-    "ballast block"
-  ],
-  "outrigger-pad": [
-    "outrigger pad",
-    "crane outrigger",
-    "stabilizer foot"
-  ],
-  "sheave-pulley-block": [
-    "sheave",
-    "wire rope sheave",
-    "crane pulley wheel"
-  ],
-  "conveyor-roller-idler": [
-    "conveyor roller",
-    "idler roller",
-    "belt idler"
-  ],
-  "forklift-fork": [
-    "forklift fork",
-    "pallet fork",
-    "fork tine"
-  ],
-  "industrial-robot-base": [
-    "robot base",
-    "robot pedestal",
-    "manipulator base"
-  ],
-  "coffee-table": [
-    "coffee table",
-    "living room table",
-    "center table"
-  ],
-  "nightstand": [
-    "nightstand",
-    "bedside table",
-    "night table"
-  ],
-  "dresser": [
-    "dresser",
-    "chest of drawers",
-    "bedroom dresser"
-  ],
-  "ottoman": [
-    "ottoman",
-    "footstool",
-    "pouf"
-  ],
-  "headboard": [
-    "headboard",
-    "bed headboard",
-    "upholstered headboard"
-  ],
-  "picture-frame": [
-    "picture frame",
-    "photo frame",
-    "wall frame"
-  ],
-  "coat-rack": [
-    "coat rack",
-    "coat stand",
-    "hall tree"
-  ],
-  "shoe-rack": [
-    "shoe rack",
-    "shoe shelf",
-    "shoe organizer"
-  ],
-  "planter-pot": [
-    "planter pot",
-    "plant pot",
-    "flower pot"
-  ],
-  "curtain-rod": [
-    "curtain rod",
-    "drapery rod",
-    "curtain pole"
-  ],
-  "doorknob": [
-    "doorknob",
-    "door knob",
-    "round door handle"
-  ],
-  "drawer-handle": [
-    "drawer handle",
-    "drawer pull",
-    "cabinet pull"
-  ],
-  "cabinet-hinge": [
-    "cabinet hinge",
-    "concealed hinge",
-    "euro hinge"
-  ],
-  "wall-clock": [
-    "wall clock",
-    "round wall clock",
-    "analog wall clock"
-  ],
-  "floor-lamp": [
-    "floor lamp",
-    "standing lamp",
-    "torchiere"
-  ],
-  "pendant-light": [
-    "pendant light",
-    "hanging lamp",
-    "ceiling pendant"
-  ],
-  "wall-sconce": [
-    "sconce",
-    "wall sconce",
-    "wall light"
-  ],
-  "magazine-rack": [
-    "magazine rack",
-    "magazine holder",
-    "periodical stand"
-  ],
-  "filing-cabinet": [
-    "filing cabinet",
-    "file cabinet",
-    "office cabinet"
-  ],
-  "whiteboard": [
-    "whiteboard",
-    "dry erase board",
-    "markerboard"
-  ],
-  "easel": [
-    "easel",
-    "artist easel",
-    "painting stand"
-  ],
-  "desk-office": [
-    "office desk",
-    "computer desk",
-    "writing desk"
-  ],
-  "wardrobe": [
-    "wardrobe",
-    "armoire",
-    "clothes closet"
-  ],
-  "bookcase": [
-    "bookcase",
-    "bookshelf unit",
-    "book shelf"
-  ],
-  "tv-stand": [
-    "tv stand",
-    "media console",
-    "television cabinet"
-  ],
-  "sideboard": [
-    "sideboard",
-    "buffet cabinet",
-    "credenza"
-  ],
-  "recliner-chair": [
-    "recliner",
-    "reclining chair",
-    "lounge recliner"
-  ],
-  "rocking-chair": [
-    "rocking chair",
+    "clutch pressure plate",
+    "clutch",
+    "pressure",
+    "plate"
+  ],
+  "moulded-shell-lounge-chair": [
+    "moulded shell lounge chair",
+    "moulded",
+    "shell",
+    "lounge",
+    "chair"
+  ],
+  "three-bolt-arched-cover-plate": [
+    "three bolt arched cover plate",
+    "three",
+    "bolt",
+    "arched",
+    "cover",
+    "plate"
+  ],
+  "bent-slotted-rocker-link": [
+    "bent slotted rocker link",
+    "bent",
+    "slotted",
     "rocker",
-    "porch rocker"
-  ],
-  "folding-chair": [
-    "folding chair",
-    "collapsible chair",
-    "event chair"
-  ],
-  "office-chair": [
-    "office chair",
-    "desk chair",
-    "swivel chair"
-  ],
-  "table-lamp": [
-    "table lamp",
-    "desk lamp",
-    "bedside lamp"
-  ],
-  "chandelier": [
-    "chandelier",
-    "crystal chandelier",
-    "hanging chandelier"
-  ],
-  "ceiling-fan": [
-    "ceiling fan",
-    "ceiling fan light",
-    "overhead fan"
-  ],
-  "door-handle-lever": [
-    "door lever",
-    "lever handle",
-    "door lever handle"
-  ],
-  "cabinet-knob": [
-    "cabinet knob",
-    "door knob furniture",
-    "furniture knob"
-  ],
-  "drawer-slide": [
-    "drawer slide",
-    "ball bearing slide",
-    "drawer runner"
-  ],
-  "towel-bar": [
-    "towel bar",
-    "towel rail",
-    "bathroom towel holder"
-  ],
-  "coat-hook": [
-    "coat hook",
-    "wall hook",
-    "robe hook"
-  ],
-  "floating-shelf": [
-    "floating shelf",
-    "wall shelf",
-    "wall mounted shelf"
-  ],
-  "wine-rack": [
-    "wine rack",
-    "bottle rack",
-    "wine holder"
-  ],
-  "umbrella-stand": [
-    "umbrella stand",
-    "umbrella holder",
-    "entryway umbrella stand"
-  ],
-  "clothes-hanger": [
-    "clothes hanger",
-    "coat hanger",
-    "garment hanger"
-  ],
-  "clothes-drying-rack": [
-    "drying rack",
-    "clothes airer",
-    "laundry rack"
-  ],
-  "ironing-board": [
-    "ironing board",
-    "iron board",
-    "laundry board"
-  ],
-  "storage-trunk": [
-    "storage trunk",
-    "chest trunk",
-    "storage chest"
-  ],
-  "bar-cart": [
-    "bar cart",
-    "drinks trolley",
-    "serving cart"
-  ],
-  "console-table": [
-    "console table",
-    "entryway table",
-    "hallway table"
-  ],
-  "vanity-table": [
-    "vanity table",
-    "dressing table",
-    "makeup table"
-  ],
-  "step-stool": [
-    "step stool",
-    "folding step stool",
-    "kitchen stool"
-  ],
-  "throw-pillow": [
-    "throw pillow",
-    "cushion",
-    "decorative pillow"
-  ],
-  "door-stopper": [
-    "door stopper",
-    "door stop",
-    "doorstop"
-  ],
-  "key-holder": [
-    "key holder",
-    "key rack",
-    "wall key organizer"
-  ],
-  "desk-organizer": [
-    "desk organizer",
-    "pen holder caddy",
-    "office organizer"
-  ],
-  "hourglass": [
-    "hourglass",
-    "sand timer",
-    "sand clock"
-  ],
-  "jewelry-box": [
-    "jewelry box",
-    "trinket box",
-    "jewelry case"
-  ],
-  "spatula-turner": [
-    "spatula",
-    "turner",
-    "fish spatula",
-    "slotted spatula"
-  ],
-  "ladle": [
-    "ladle",
-    "soup ladle",
-    "serving ladle"
-  ],
-  "whisk": [
-    "whisk",
-    "balloon whisk",
-    "wire whisk"
-  ],
-  "box-grater": [
-    "grater",
-    "box grater",
-    "cheese grater"
-  ],
-  "colander": [
-    "colander",
-    "strainer bowl",
-    "pasta colander"
-  ],
-  "cutting-board": [
-    "cutting board",
-    "chopping board",
-    "wooden board"
-  ],
-  "can-opener": [
-    "can opener",
-    "tin opener",
-    "manual can opener"
-  ],
-  "corkscrew": [
-    "corkscrew",
-    "wine opener",
-    "waiters corkscrew"
-  ],
-  "thermos-flask": [
-    "thermos",
-    "vacuum flask",
-    "insulated flask"
-  ],
-  "lunchbox": [
-    "lunchbox",
-    "bento box",
-    "food container box"
-  ],
-  "soap-dispenser": [
-    "soap dispenser",
-    "pump dispenser",
-    "liquid soap pump"
-  ],
-  "razor": [
-    "razor",
-    "safety razor",
-    "manual razor"
-  ],
-  "hair-dryer": [
-    "hair dryer",
-    "blow dryer",
-    "hairdryer"
-  ],
-  "comb": [
-    "comb",
-    "hair comb",
-    "grooming comb"
-  ],
-  "electric-shaver": [
-    "electric shaver",
-    "electric razor",
-    "rotary shaver"
-  ],
-  "dustpan": [
-    "dustpan",
-    "dust pan",
-    "sweeping pan"
-  ],
-  "mop": [
-    "mop",
-    "floor mop",
-    "string mop"
-  ],
-  "broom": [
-    "broom",
-    "sweeping broom",
-    "floor broom"
-  ],
-  "dish-rack": [
-    "dish rack",
-    "drying rack",
-    "plate rack"
-  ],
-  "salt-shaker": [
-    "salt shaker",
-    "pepper shaker",
-    "seasoning shaker"
-  ],
-  "vegetable-peeler": [
-    "peeler",
-    "vegetable peeler",
-    "potato peeler"
-  ],
-  "kitchen-tongs": [
-    "tongs",
-    "kitchen tongs",
-    "cooking tongs"
-  ],
-  "rolling-pin": [
-    "rolling pin",
-    "dough roller",
-    "baking pin"
-  ],
-  "measuring-cup": [
-    "measuring cup",
-    "liquid measuring cup",
-    "graduated cup"
-  ],
-  "measuring-spoons": [
-    "measuring spoons",
-    "spoon set",
-    "teaspoon set"
-  ],
-  "garlic-press": [
-    "garlic press",
-    "garlic crusher",
-    "garlic mincer"
-  ],
-  "potato-masher": [
-    "potato masher",
-    "masher",
-    "food masher"
-  ],
-  "pizza-cutter": [
-    "pizza cutter",
-    "pizza wheel",
-    "rolling cutter"
-  ],
-  "ice-cream-scoop": [
-    "ice cream scoop",
-    "scoop",
-    "melon scoop"
-  ],
-  "egg-beater": [
-    "egg beater",
-    "hand mixer crank",
-    "rotary beater"
-  ],
-  "mortar-pestle": [
-    "mortar and pestle",
-    "pestle",
-    "grinding bowl"
-  ],
-  "funnel": [
-    "funnel",
-    "kitchen funnel",
-    "filling funnel"
-  ],
-  "sieve-mesh": [
-    "sieve",
-    "fine mesh strainer",
-    "flour sieve"
-  ],
-  "baking-tray": [
-    "baking tray",
-    "sheet pan",
-    "cookie sheet"
-  ],
-  "muffin-pan": [
-    "muffin pan",
-    "cupcake tray",
-    "muffin tin"
-  ],
-  "cake-mold": [
-    "cake mold",
-    "springform pan",
-    "bundt pan"
-  ],
-  "toilet-brush": [
-    "toilet brush",
-    "bowl brush",
-    "cleaning brush"
-  ],
-  "plunger": [
-    "plunger",
-    "toilet plunger",
-    "sink plunger"
-  ],
-  "laundry-basket": [
-    "laundry basket",
-    "laundry hamper",
-    "clothes basket"
-  ],
-  "hair-straightener": [
-    "hair straightener",
-    "flat iron",
-    "straightening iron"
-  ],
-  "curling-iron": [
-    "curling iron",
-    "hair curler",
-    "curling wand"
-  ],
-  "nail-clipper": [
-    "nail clipper",
-    "nail cutter",
-    "clippers"
-  ],
-  "tweezers": [
-    "tweezers",
-    "eyebrow tweezers",
-    "precision tweezers"
-  ],
-  "shower-caddy": [
-    "shower caddy",
-    "shower organizer",
-    "bathroom caddy"
-  ],
-  "trash-can": [
-    "trash can",
-    "waste bin",
-    "garbage can"
-  ],
-  "napkin-holder": [
-    "napkin holder",
-    "napkin dispenser",
-    "tissue holder"
-  ],
-  "cheese-slicer": [
-    "cheese slicer",
-    "cheese plane",
-    "wire slicer"
-  ],
-  "apple-corer": [
-    "apple corer",
-    "corer",
-    "fruit corer"
-  ],
-  "egg-slicer": [
-    "egg slicer",
-    "wire egg cutter",
-    "boiled egg slicer"
-  ],
-  "trivet-mat": [
-    "trivet",
-    "pot stand",
-    "hot pad"
-  ],
-  "oven-mitt": [
-    "oven mitt",
-    "oven glove",
-    "pot holder mitt"
-  ],
-  "pressure-gauge": [
-    "pressure gauge",
-    "bourdon gauge",
-    "manometer dial"
-  ],
-  "vacuum-gauge": [
-    "vacuum gauge",
-    "vacuum meter"
-  ],
-  "u-tube-manometer": [
-    "manometer",
-    "u-tube manometer",
-    "liquid manometer"
-  ],
-  "flow-meter": [
-    "flow meter",
-    "flowmeter",
-    "rotameter"
-  ],
-  "thermocouple": [
-    "thermocouple",
-    "temperature probe"
-  ],
-  "thermometer-dial": [
-    "dial thermometer",
-    "bimetal thermometer"
-  ],
-  "pressure-transducer": [
-    "pressure transducer",
-    "pressure sensor"
-  ],
-  "load-cell": [
-    "load cell",
-    "force sensor"
-  ],
-  "multimeter": [
-    "multimeter",
-    "digital multimeter",
-    "dmm"
-  ],
-  "oscilloscope": [
-    "oscilloscope",
-    "scope meter"
-  ],
-  "tachometer": [
-    "tachometer",
-    "rpm meter"
-  ],
-  "anemometer": [
-    "anemometer",
-    "wind speed meter"
-  ],
-  "micrometer-screw": [
-    "micrometer",
-    "screw micrometer",
-    "outside micrometer"
-  ],
-  "dial-indicator": [
-    "dial indicator",
-    "dial gauge",
-    "dti"
-  ],
-  "feeler-gauge": [
-    "feeler gauge",
-    "thickness gauge"
-  ],
-  "test-tube": [
-    "test tube",
-    "culture tube"
-  ],
-  "pipette": [
-    "pipette",
-    "micropipette",
-    "lab pipette"
-  ],
-  "burette": [
-    "burette",
-    "buret",
-    "titration tube"
-  ],
-  "centrifuge": [
-    "centrifuge",
-    "lab centrifuge"
-  ],
-  "erlenmeyer-flask": [
-    "erlenmeyer flask",
-    "conical flask"
-  ],
-  "volumetric-flask": [
-    "volumetric flask",
-    "measuring flask"
-  ],
-  "graduated-cylinder": [
-    "graduated cylinder",
-    "measuring cylinder"
-  ],
-  "petri-dish": [
-    "petri dish",
-    "culture dish"
-  ],
-  "bunsen-burner": [
-    "bunsen burner",
-    "gas burner"
-  ],
-  "lab-funnel": [
-    "funnel",
-    "lab funnel",
-    "separating funnel"
-  ],
-  "lab-clamp-stand": [
-    "retort stand",
-    "clamp stand",
-    "lab stand"
-  ],
-  "blood-pressure-cuff": [
-    "blood pressure cuff",
-    "sphygmomanometer"
-  ],
-  "otoscope": [
-    "otoscope",
-    "ear scope"
-  ],
-  "surgical-forceps": [
-    "forceps",
-    "surgical forceps",
-    "tweezers medical"
-  ],
-  "scalpel": [
-    "scalpel",
-    "surgical knife",
-    "scalpel blade"
-  ],
-  "crutch": [
-    "crutch",
-    "underarm crutch",
-    "forearm crutch"
-  ],
-  "walking-cane": [
-    "walking cane",
-    "walking stick",
-    "mobility cane"
-  ],
-  "kettlebell": [
-    "kettlebell",
-    "gym kettlebell"
-  ],
-  "barbell-plate": [
-    "barbell plate",
-    "weight plate",
-    "bumper plate"
-  ],
-  "barbell-bar": [
-    "barbell",
-    "olympic bar",
-    "weightlifting bar"
-  ],
-  "dumbbell-rack": [
-    "dumbbell rack",
-    "weight rack"
-  ],
-  "treadmill": [
-    "treadmill",
-    "running machine"
-  ],
-  "exercise-bike": [
-    "exercise bike",
-    "stationary bike",
-    "spin bike"
-  ],
-  "skateboard-truck": [
-    "skateboard truck",
-    "skate truck"
-  ],
-  "ski-binding": [
-    "ski binding",
-    "snowboard binding"
-  ],
-  "ice-skate": [
-    "ice skate",
-    "skating boot"
-  ],
-  "boxing-glove": [
-    "boxing glove",
-    "fighting glove"
-  ],
-  "bicycle-pedal": [
-    "bicycle pedal",
-    "bike pedal",
-    "clipless pedal"
-  ],
-  "bicycle-derailleur": [
-    "derailleur",
-    "bike derailleur",
-    "gear shifter"
-  ],
-  "gimbal-stabilizer": [
-    "gimbal",
-    "camera gimbal",
-    "stabilizer"
-  ],
-  "action-camera-mount": [
-    "gopro mount",
-    "action camera mount"
-  ],
-  "chess-piece": [
-    "chess piece",
-    "chess knight",
-    "chessmen"
-  ],
-  "dice": [
-    "dice",
-    "die",
-    "gaming dice"
-  ],
-  "rubiks-cube": [
-    "rubiks cube",
-    "speed cube",
-    "magic cube"
-  ],
-  "flute": [
-    "flute",
-    "concert flute",
-    "transverse flute"
-  ],
-  "saxophone": [
-    "saxophone",
-    "alto sax",
-    "sax"
-  ],
-  "cymbal": [
-    "cymbal",
-    "crash cymbal",
-    "drum cymbal"
-  ],
-  "harmonica": [
-    "harmonica",
-    "mouth organ",
-    "blues harp"
-  ],
-  "metronome": [
-    "metronome",
-    "tempo keeper"
+    "link"
+  ],
+  "grooved-bell-crank-lever": [
+    "grooved bell crank lever",
+    "grooved",
+    "bell",
+    "crank",
+    "lever"
+  ],
+  "three-lobe-grooved-bearing-housing-flange": [
+    "three lobe grooved bearing housing flange",
+    "three",
+    "lobe",
+    "grooved",
+    "bearing",
+    "housing",
+    "flange"
+  ],
+  "hexagonal-boss-junction-block": [
+    "hexagonal boss junction block",
+    "hexagonal",
+    "boss",
+    "junction",
+    "block"
+  ],
+  "60-degree-vee-angle-bracket": [
+    "60 degree vee angle bracket",
+    "degree",
+    "vee",
+    "angle",
+    "bracket"
+  ],
+  "barrel-top-bearing-block": [
+    "barrel top bearing block",
+    "barrel",
+    "top",
+    "bearing",
+    "block"
+  ],
+  "twin-flange-bush-housing": [
+    "twin flange bush housing",
+    "twin",
+    "flange",
+    "bush",
+    "housing"
+  ],
+  "wing-tube-bracket": [
+    "wing tube bracket",
+    "wing",
+    "tube",
+    "bracket"
+  ],
+  "triple-saddle-ribbed-bar": [
+    "triple saddle ribbed bar",
+    "triple",
+    "saddle",
+    "ribbed",
+    "bar"
+  ],
+  "cross-boss-lever-arm": [
+    "cross boss lever arm",
+    "cross",
+    "boss",
+    "lever",
+    "arm"
+  ],
+  "stepped-shaft-fork-end": [
+    "stepped shaft fork end",
+    "stepped",
+    "shaft",
+    "fork",
+    "end"
+  ],
+  "espresso-cup-r58-loop-handle": [
+    "espresso cup r58 loop handle",
+    "espresso",
+    "cup",
+    "r58",
+    "loop",
+    "handle"
+  ],
+  "octagonal-mug-45h-43-8af": [
+    "octagonal mug 45h 43.8af",
+    "octagonal",
+    "mug",
+    "45h",
+    "8af"
+  ],
+  "open-box-frame-with-base-strip-100x50x40": [
+    "open box frame with base strip 100x50x40",
+    "open",
+    "box",
+    "frame",
+    "with",
+    "base",
+    "strip",
+    "100x50x40"
+  ],
+  "dauto-spark-plug": [
+    "dauto spark plug",
+    "dauto",
+    "spark",
+    "plug"
+  ],
+  "twin-boss-arm-support-dauto-a4-000": [
+    "twin boss arm support dauto a4 000",
+    "twin",
+    "boss",
+    "arm",
+    "support",
+    "dauto",
+    "000"
+  ],
+  "dauto-twin-cylinder-support": [
+    "dauto twin cylinder support",
+    "dauto",
+    "twin",
+    "cylinder",
+    "support"
+  ],
+  "outlet-housing": [
+    "outlet housing",
+    "outlet",
+    "housing"
+  ],
+  "inlet-housing": [
+    "inlet housing",
+    "inlet",
+    "housing"
+  ],
+  "thermostat-flange-03": [
+    "thermostat flange 03",
+    "thermostat",
+    "flange"
+  ],
+  "ball-valve-sub": [
+    "ball valve sub",
+    "ball",
+    "valve",
+    "sub"
+  ],
+  "lock-lever": [
+    "lock lever",
+    "lock",
+    "lever"
+  ],
+  "flanged-cap-screw-17-3-x-41-4": [
+    "flanged cap screw 17.3 x 41.4",
+    "flanged",
+    "cap",
+    "screw"
+  ],
+  "hexagonal-flange-bolt-40-89": [
+    "hexagonal flange bolt 40.89",
+    "hexagonal",
+    "flange",
+    "bolt"
+  ],
+  "square-drive-cranked-handle-246": [
+    "square drive cranked handle 246",
+    "square",
+    "drive",
+    "cranked",
+    "handle",
+    "246"
+  ],
+  "screw-jack-assembly": [
+    "screw jack assembly",
+    "screw",
+    "jack",
+    "assembly"
+  ],
+  "knuckle-joint-assembly-80-ctr": [
+    "knuckle joint assembly 80 ctr",
+    "knuckle",
+    "joint",
+    "assembly",
+    "ctr"
+  ],
+  "02-bracket-72x35-eye-rib": [
+    "02 bracket 72x35 eye rib",
+    "bracket",
+    "72x35",
+    "eye",
+    "rib"
+  ],
+  "exercise-162-gabled-hub-bracket": [
+    "exercise 162 gabled hub bracket",
+    "exercise",
+    "162",
+    "gabled",
+    "hub",
+    "bracket"
+  ],
+  "bored-boss-bracket-with-t-plate-and-twin-lugs-160x64": [
+    "bored boss bracket with t plate and twin lugs 160x64",
+    "bored",
+    "boss",
+    "bracket",
+    "with",
+    "plate",
+    "and",
+    "twin",
+    "lugs",
+    "160x64"
+  ],
+  "mercedes-g-class-g63-amg-w463-5-door": [
+    "mercedes g-class g63 amg w463 5-door",
+    "mercedes",
+    "class",
+    "g63",
+    "amg",
+    "w463",
+    "door"
+  ],
+  "four-port-flanged-cube-connector": [
+    "four port flanged cube connector",
+    "four",
+    "port",
+    "flanged",
+    "cube",
+    "connector"
+  ],
+  "meccanica-pezzo-9-raccordo": [
+    "meccanica pezzo 9 raccordo",
+    "meccanica",
+    "pezzo",
+    "raccordo"
+  ],
+  "valve-body-three-flange-166": [
+    "valve body three-flange 166",
+    "valve",
+    "body",
+    "three",
+    "flange",
+    "166"
+  ],
+  "ribbed-r80-flange-cover-with-hex-spigot": [
+    "ribbed r80 flange cover with hex spigot",
+    "ribbed",
+    "r80",
+    "flange",
+    "cover",
+    "with",
+    "hex",
+    "spigot"
+  ],
+  "offset-branch-flanged-fitting-ex299": [
+    "offset branch flanged fitting ex299",
+    "offset",
+    "branch",
+    "flanged",
+    "fitting",
+    "ex299"
+  ],
+  "mini-crank-case": [
+    "mini crank case",
+    "mini",
+    "crank",
+    "case"
+  ],
+  "cylindrical-work-holder-v-clamp": [
+    "cylindrical work holder v clamp",
+    "cylindrical",
+    "work",
+    "holder",
+    "clamp"
+  ],
+  "sheet-metal-01-cross-bracket": [
+    "sheet metal 01 cross bracket",
+    "sheet",
+    "metal",
+    "cross",
+    "bracket"
+  ],
+  "gearbox-housing-half-220x475": [
+    "gearbox housing half 220x475",
+    "gearbox",
+    "housing",
+    "half",
+    "220x475"
+  ],
+  "protective-shell": [
+    "protective shell",
+    "protective",
+    "shell"
+  ],
+  "pet-bottle-1000-ml-300-tall": [
+    "pet bottle 1000 ml 300 tall",
+    "pet",
+    "bottle",
+    "1000",
+    "300",
+    "tall"
+  ],
+  "vented-surface-shell-exercise-117": [
+    "vented surface shell exercise 117",
+    "vented",
+    "surface",
+    "shell",
+    "exercise",
+    "117"
+  ],
+  "model-mania-2006-knob-phase-1": [
+    "model mania 2006 knob phase 1",
+    "model",
+    "mania",
+    "2006",
+    "knob",
+    "phase"
+  ],
+  "relay-enclosure-top-box": [
+    "relay enclosure top box",
+    "relay",
+    "enclosure",
+    "top",
+    "box"
+  ],
+  "relay-enclosure-bottom-box-2a040114b005": [
+    "relay enclosure bottom box 2a040114b005",
+    "relay",
+    "enclosure",
+    "bottom",
+    "box",
+    "2a040114b005"
   ]
 }

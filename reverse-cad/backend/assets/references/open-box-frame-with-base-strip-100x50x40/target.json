@@ -1,0 +1,10 @@
+{
+  "w": 100,
+  "d": 50,
+  "h": 40,
+  "massG": 490,
+  "name": "open box frame with base strip 100x50x40",
+  "material": "Steel (assumed)",
+  "source": "drawing dimensions",
+  "note": "massG = volume 62429 mm3 x 7.85 g/cm3 (steel assumed; drawing gives no material)"
+}

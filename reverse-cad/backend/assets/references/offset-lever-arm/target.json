@@ -1,0 +1,10 @@
+{
+  "w": 118.3,
+  "d": 50,
+  "h": 47.99,
+  "massG": 775,
+  "name": "Offset lever arm",
+  "material": "Steel",
+  "source": "drawing + computed volume 98725 mm3 x 7.85 g/cm3",
+  "note": "Arm WIDTH is the one value no view dimensions - fitted to the isometric silhouette at 45 (+/-3); 25 makes the arm a stick. Sloping arm has CONSTANT PERPENDICULAR thickness 15 (vertical 17.32 at 30 deg) and a mitred end face normal to the arm axis, so the part is 47.99 tall, not 50. A 10 long x 5 deep notch crosses the top face 20 from the end, leaving a 20 long end pad; the 10 dia pin hole is normal to the arm's faces, centred in that pad."
+}

@@ -1,4 +1,4 @@
-import type { DecompositionResult, SizeHint } from "./types";
+import type { DecompositionResult, DesignIntent, SizeHint } from "./types";
 
 const BASELINE_PREFIX = "Create a 3D model: ";
 
@@ -79,5 +79,124 @@ export function buildGenerationPrompt(
     }
   }
 
+  // ── Engineering brief (injected only when design intent was inferred) ────────
+  if (manifest.engineeringIntent !== undefined) {
+    lines.push(...buildEngineeringBrief(manifest.engineeringIntent));
+  }
+
   return lines.join("\n");
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Engineering brief builder — converts DesignIntent to prompt lines
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Converts a DesignIntent into a block of prompt lines that instruct the
+ * CadQuery generation LLM on manufacturing rules, required features,
+ * feature build order, internal architecture, and quality constraints.
+ *
+ * Returns an array of lines (no trailing newline).
+ * The block is appended after the Parts / Assembly sections.
+ */
+function buildEngineeringBrief(intent: DesignIntent): string[] {
+  const lines: string[] = [""];
+
+  // ── Header ──────────────────────────────────────────────────────────────────
+  lines.push("## Engineering Brief");
+
+  const mfg =
+    intent.manufacturingProcess !== "unknown"
+      ? intent.manufacturingProcess.replace(/_/g, " ")
+      : "unknown";
+  const mat =
+    intent.materialFamily !== "unknown"
+      ? ` (${intent.materialFamily})`
+      : "";
+
+  lines.push(
+    `Category: ${intent.productCategory.replace(/_/g, " ")} | Manufacturing: ${mfg}${mat}`,
+  );
+
+  // Wall thickness + draft line (only when applicable)
+  const wallLine: string[] = [];
+  if (intent.wallThicknessMm > 0) {
+    wallLine.push(
+      `Wall: ${intent.wallThicknessMm}mm — build outer form first, then .shell(-${intent.wallThicknessMm})`,
+    );
+  }
+  if (intent.draftAngleDeg > 0) {
+    wallLine.push(`Draft: ${intent.draftAngleDeg}° on vertical faces perpendicular to mold pull`);
+  }
+  if (intent.primaryFilletRadiusMm > 0) {
+    wallLine.push(
+      `Fillet: ${intent.primaryFilletRadiusMm}mm external / ${intent.minFilletRadiusMm}mm functional slots`,
+    );
+  }
+  if (wallLine.length > 0) {
+    lines.push(wallLine.join(" | "));
+  }
+
+  // ── Required engineering features ───────────────────────────────────────────
+  if (intent.requiredFeatures.length > 0) {
+    lines.push("");
+    lines.push("### Required Engineering Features — ALL must appear in generated code");
+    intent.requiredFeatures.forEach((feat, i) => {
+      lines.push(`${i + 1}. ${feat}`);
+    });
+  }
+
+  // ── Feature build order ─────────────────────────────────────────────────────
+  if (intent.featureBuildOrder.length > 0) {
+    lines.push("");
+    lines.push("### Feature Build Order");
+    lines.push(intent.featureBuildOrder.join(" → "));
+  }
+
+  // ── Internal architecture ───────────────────────────────────────────────────
+  if (intent.internalModules.length > 0) {
+    lines.push("");
+    lines.push("### Internal Architecture — model cavities / bores to accommodate these");
+    for (const mod of intent.internalModules) {
+      lines.push(`- ${mod}`);
+    }
+  }
+
+  // ── Assembly strategy ───────────────────────────────────────────────────────
+  const asmMethod = intent.assemblyMethod.replace(/_/g, " ");
+  const fastening = intent.fasteningStrategy.replace(/_/g, " ");
+  const sym = intent.symmetryPlane !== "none"
+    ? `Symmetry: mirror across ${intent.symmetryPlane} plane`
+    : "";
+  const asmParts = [
+    `Method: ${asmMethod}`,
+    `Fastening: ${fastening}`,
+    ...(sym ? [sym] : []),
+  ];
+  lines.push("");
+  lines.push("### Assembly Strategy");
+  lines.push(asmParts.join(" | "));
+
+  // ── Quality constraints ──────────────────────────────────────────────────────
+  lines.push("");
+  lines.push("### Quality Constraints");
+  lines.push(`- Minimum ${intent.minPartCount} entries in PARTS dict`);
+  lines.push("- No solid bounding boxes — every outer surface must have visible feature detail");
+  if (intent.wallThicknessMm > 0) {
+    lines.push(
+      `- Shell required: .shell(-${intent.wallThicknessMm}) on outer housing before adding internal features`,
+    );
+  }
+  if (intent.manufacturingNote) {
+    lines.push(`- ${intent.manufacturingNote}`);
+  }
+
+  // ── Ergonomic requirements ───────────────────────────────────────────────────
+  if (intent.ergonomicNote) {
+    lines.push("");
+    lines.push("### Ergonomic / Dimensional Requirements");
+    lines.push(intent.ergonomicNote);
+  }
+
+  return lines;
 }

@@ -36,7 +36,7 @@ function parseRawSteps(code: string): RawStep[] {
   while (i < srcLines.length) {
     const raw = srcLines[i]!;
     const t = raw.trim();
-    if (!t || t.startsWith("//")) { i++; continue; }
+    if (!t || t.startsWith("//") || t.startsWith("#")) { i++; continue; }
 
     // Old-style: const/let/var declaration
     if (/^(const|let|var)\s/.test(t)) {
@@ -76,7 +76,7 @@ function parseRawSteps(code: string): RawStep[] {
         while (i < srcLines.length) {
           const next = srcLines[i]!;
           const nt = next.trim();
-          if (!nt || nt.startsWith("//")) { i++; continue; }
+          if (!nt || nt.startsWith("//") || nt.startsWith("#")) { i++; continue; }
           // Absorb sk.method(...) lines
           if (new RegExp(`^${varName}\\s*\\.`).test(nt)) {
             lines.push(next);
@@ -122,7 +122,7 @@ function buildStepCode(raw: RawStep): string {
     let code = `var ${raw.varName} = ${expr};\n`;
     for (const line of raw.lines.slice(1)) {
       const t = line.trim();
-      if (!t || t.startsWith("//")) continue;
+      if (!t || t.startsWith("//") || t.startsWith("#")) continue;
       code += t.endsWith(";") ? `${t}\n` : `${t};\n`;
     }
     code += `return ${raw.varName};`;

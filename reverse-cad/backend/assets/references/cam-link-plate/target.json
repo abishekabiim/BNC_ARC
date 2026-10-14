@@ -1,0 +1,9 @@
+{
+  "w": 301.87,
+  "d": 251.68,
+  "h": 20,
+  "massG": 5992,
+  "name": "Cam Link Plate",
+  "material": "Steel (assumed)",
+  "source": "drawing callouts R180/R80/R40/R75, 210 at 120 deg, t20; mass = volume 763.3 cm3 x 7.85 g/cm3"
+}

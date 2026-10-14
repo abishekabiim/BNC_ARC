@@ -1,0 +1,10 @@
+{
+  "w": 382,
+  "d": 140,
+  "h": 306,
+  "massG": 9000,
+  "name": "Screw Jack Assembly",
+  "material": "Cast iron body/rod/cup, stainless nut/washer/tommy bar, steel set screw",
+  "source": "drawing (CAD Experts DWG SCREW JACK ASSEMBLY)",
+  "note": "7 parts. Envelope = assembled stack: body 185 + nut + screw rod (shaft bottom at z45) + cup top at z306; X runs from body flange -70 to tommy bar end +312. Mass estimated from built volume 1249 cm3 x "
+}

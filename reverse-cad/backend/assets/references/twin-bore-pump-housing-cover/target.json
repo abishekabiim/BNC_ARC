@@ -1,0 +1,10 @@
+{
+  "w": 261,
+  "d": 122,
+  "h": 90,
+  "massG": 1031,
+  "name": "twin bore pump housing cover",
+  "material": "Cast aluminium",
+  "source": "drawing dimensions; mass = modelled volume 381935 mm3 x 2.7 g/cm3",
+  "note": "rev #91: hub bore �20 top / �24 counterbore 14 deep below; box cavity ceiling at 60 (6 wall); �30 bosses hang to z51 (�21 bore) and z9 (�18 bore through), per section A-A and isometric"
+}

@@ -1,0 +1,8 @@
+{
+  "w": 319.9,
+  "d": 152.4,
+  "h": 205.2,
+  "name": "Water Control Valve Assembly",
+  "source": "assembly drawing (The Designer Parvez); parts from the 8 part folders",
+  "note": "12 bodies: outlet + inlet housing, thermostat flange, ball valve sub, lock lever, 2 cap screws, 4 hexagonal bolts, handle. Valve shown open (handle along the pipe). Dimension-tested 2026-10-06, see TEST_REPORT.md."
+}
