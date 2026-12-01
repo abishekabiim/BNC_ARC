@@ -52,13 +52,26 @@ goes through the installed Claude Code CLI on the subscription it is signed in
 to. Nothing else has to change between the two, so the same build runs
 keyless on a developer machine and keyed in production.
 
-The **ARC engine is not part of that choice** — it runs the Claude Code CLI
-with the MCP CAD tools, so it always authenticates with
-`CLAUDE_CODE_OAUTH_TOKEN`, whichever way the generator is configured.
+The **ARC engine** runs the Claude Code CLI with the MCP CAD tools, so that
+binary must be installed on the host whichever way you configure the
+generator. But it too can authenticate either way:
+
+- `ARC_WORKER_USE_API_KEY=1` with an `ANTHROPIC_API_KEY` — the engine bills the
+  key, no subscription involved, **one credential for the whole app**. An
+  `ANTHROPIC_API_KEY` takes precedence over any stored claude.ai login, which
+  the CLI states explicitly when both are present.
+- `CLAUDE_CODE_OAUTH_TOKEN` from `claude setup-token` — the engine bills the
+  subscription. Required if you have no API key.
+
+Without the flag the key is **removed** from the engine's child process, so a
+host given only a key gets an engine that refuses every job. The backend logs a
+note at startup when it sees that combination, and
+`GET /api/worker/status` names all three remedies.
 
 | Variable | Needed | Notes |
 |---|---|---|
-| `CLAUDE_CODE_OAUTH_TOKEN` | yes | From `claude setup-token`. Authenticates the ARC engine always, and generation when no API key is set. |
+| `CLAUDE_CODE_OAUTH_TOKEN` | unless `ARC_WORKER_USE_API_KEY=1` | From `claude setup-token`. Authenticates the engine, and generation when no API key is set. |
+| `ARC_WORKER_USE_API_KEY` | no | `1` runs the engine on `ANTHROPIC_API_KEY`, replacing the token. |
 | `ANTHROPIC_API_KEY` | no | Set it and generation bills per token; omit it and generation runs on the subscription. |
 | `LLM_PROVIDER` | with a key | `anthropic`. Only needed when a key is set *and* another vendor's key might also be — Groq is picked first by default and cannot see an uploaded drawing. |
 | `LLM_TRANSPORT` | no | Override the automatic choice: `cli` ignores a key that is present, `api` insists on the key path. |
@@ -255,7 +268,8 @@ machine's `.env`: it carries that machine's own credentials.
 
 | Variable | Set it to |
 |---|---|
-| `CLAUDE_CODE_OAUTH_TOKEN` | **fill in** — the `claude setup-token` output. Required either way: without it the engine refuses every job |
+| `CLAUDE_CODE_OAUTH_TOKEN` | the `claude setup-token` output — **unless** you set `ARC_WORKER_USE_API_KEY=1`, which authenticates the engine with the API key instead |
+| `ARC_WORKER_USE_API_KEY` | `1` to put the engine on `ANTHROPIC_API_KEY` — the whole app on one credential and one meter |
 | `ANTHROPIC_API_KEY` | the key, to bill generation per token — or leave it out to run generation on the subscription too |
 | `LLM_PROVIDER` | `anthropic`, **if** you set a key and any other vendor's key could also be present |
 | `CLAUDE_CLI_MODEL` | `sonnet` (an alias, not an API id). Ignored when a key is set |

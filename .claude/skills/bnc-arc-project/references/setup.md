@@ -152,10 +152,23 @@ on its own. `llm/claude-cli.ts` is the transport; `llm/anthropic.ts` holds both 
 `post()` (the four auxiliary calls) and `callApi()` (generation). The matrix is covered by tests in
 `llm/claude-cli.test.ts`.
 
-**The ARC engine is outside this choice.** It runs the Claude Code CLI with the MCP CAD tools whatever the
-generator is doing, and always authenticates with `CLAUDE_CODE_OAUTH_TOKEN` (or an interactive login). With
-an API key set you therefore have two meters — key for generation, subscription for the engine — which
-`ARC_WORKER_USE_API_KEY=1` collapses onto the key.
+**The ARC engine needs the CLI binary either way**, because it *is* the Claude Code CLI plus the MCP CAD
+tools — no API key replaces that. But it authenticates two ways:
+
+| | Engine authenticates with | Meters |
+|---|---|---|
+| default | an interactive `/login`, or `CLAUDE_CODE_OAUTH_TOKEN` | 2 with an API key set (key for chat, subscription for the engine) |
+| `ARC_WORKER_USE_API_KEY=1` | `ANTHROPIC_API_KEY` | 1 — the whole app on the key, no subscription anywhere |
+
+Verified 2026-12-01: an `ANTHROPIC_API_KEY` **takes precedence over a stored claude.ai login** — the CLI
+says so itself ("claude.ai connectors are disabled because ANTHROPIC_API_KEY … takes precedence over your
+claude.ai login"), and an invalid key fails the run with "Invalid API key" even on a logged-in machine. So
+the flag really does move billing, it does not merely add a fallback.
+
+The trap: without the flag, `buildChildEnv()` **removes** the key from the child, so a host given only an
+API key gets an engine that refuses every job and reports "not logged in" — with nothing pointing at the
+discarded key. The backend now logs a note at startup for that exact combination, and `inactiveReason()`
+lists all three remedies.
 
 Four things it does that are easy to get wrong if you touch it:
 

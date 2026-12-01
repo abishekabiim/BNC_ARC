@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import { EventEmitter } from "events";
 import * as fs from "fs";
 import * as os from "os";
@@ -1094,5 +1094,58 @@ describe("a plastic or cast part's draft angle", () => {
     expect(describeToolUse("Bash", { command: 'npx tsx reverse-cad/mcp-server/src/ask-cli.ts 52 "What draft angle?" --suggest=1,1.5,2', description: "Ask" }))
       .toBe("asking you a question in the chat — waiting for your answer");
     expect(describeToolUse("PowerShell", { command: "npx tsx reverse-cad/mcp-server/src/build-cli.ts a.dsl", description: "Build" })).toBe("running: Build");
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Authenticating the engine with an API key instead of the subscription.
+//
+// Verified against the real CLI on 2026-12-01: an ANTHROPIC_API_KEY takes
+// precedence over a stored claude.ai login (the CLI says so itself), and an
+// invalid key fails the run with "Invalid API key" even on a logged-in
+// machine. So ARC_WORKER_USE_API_KEY=1 genuinely moves billing onto the key.
+//
+// The failure mode these cover: without the flag the key is stripped from the
+// child, so a host given ONLY a key gets an engine that refuses every job and
+// blames "not logged in" with nothing pointing at the discarded key.
+// ─────────────────────────────────────────────────────────────────────────────
+describe("engine auth via ANTHROPIC_API_KEY", () => {
+  const saved = { ...process.env };
+  afterEach(() => {
+    for (const k of ["ANTHROPIC_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN"]) delete process.env[k];
+    Object.assign(process.env, saved);
+  });
+
+  it("passApiKey keeps the key in the child; without it the key is removed", () => {
+    expect(buildChildEnv({ ANTHROPIC_API_KEY: "sk-live" }, cfg({ passApiKey: true })).ANTHROPIC_API_KEY).toBe("sk-live");
+    expect(buildChildEnv({ ANTHROPIC_API_KEY: "sk-live" }, cfg({ passApiKey: false })).ANTHROPIC_API_KEY).toBeUndefined();
+  });
+
+  it("warns at startup when only a key is configured and the flag is missing", () => {
+    process.env.ANTHROPIC_API_KEY = "sk-live";
+    delete process.env.CLAUDE_CODE_OAUTH_TOKEN;
+    const h = harness({ passApiKey: false });
+    h.worker.start();
+    const note = h.logs.find((l) => /ANTHROPIC_API_KEY is set but ARC_WORKER_USE_API_KEY is not/.test(l));
+    expect(note).toBeDefined();
+    expect(note).toMatch(/ARC_WORKER_USE_API_KEY=1/);
+    h.worker.stop();
+  });
+
+  it("does not warn once the flag is set", () => {
+    process.env.ANTHROPIC_API_KEY = "sk-live";
+    const h = harness({ passApiKey: true });
+    h.worker.start();
+    expect(h.logs.find((l) => /ARC_WORKER_USE_API_KEY is not/.test(l))).toBeUndefined();
+    h.worker.stop();
+  });
+
+  it("does not warn when a token is present, since the engine can authenticate", () => {
+    process.env.ANTHROPIC_API_KEY = "sk-live";
+    process.env.CLAUDE_CODE_OAUTH_TOKEN = "tok";
+    const h = harness({ passApiKey: false });
+    h.worker.start();
+    expect(h.logs.find((l) => /ARC_WORKER_USE_API_KEY is not/.test(l))).toBeUndefined();
+    h.worker.stop();
   });
 });

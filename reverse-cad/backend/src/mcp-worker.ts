@@ -988,6 +988,17 @@ export class McpWorker {
     // measured at ~28 s/turn. Without it in the log there is no way to tell
     // which model a slow run actually used.
     else this.log(`bin=${this.cfg.claudeBin} (${this.cfg.binSource}) · model=${this.cfg.model ?? "CLI default"} · mode=${this.cfg.permissionMode} · maxTurns=${this.cfg.maxTurns} · timeout=${Math.round(this.cfg.timeoutMs / 60_000)}min`);
+    // A deployment given ONLY an API key is the easiest way to end up with an
+    // engine that refuses every job: the key is stripped from the child unless
+    // passApiKey is set, so it falls back to a claude.ai login that a server
+    // does not have. Say so at startup rather than leaving it to whoever
+    // thinks to read /api/worker/status.
+    if (this.cfg.enabled && this.cfg.claudeBin && !this.cfg.passApiKey
+        && process.env.ANTHROPIC_API_KEY && !process.env.CLAUDE_CODE_OAUTH_TOKEN) {
+      this.log("note: ANTHROPIC_API_KEY is set but ARC_WORKER_USE_API_KEY is not — the engine will NOT use that key "
+        + "(it is removed from the child) and needs a claude.ai login or CLAUDE_CODE_OAUTH_TOKEN instead. "
+        + "Set ARC_WORKER_USE_API_KEY=1 to run the engine on the key.");
+    }
     if (this.useTimers) {
       this.kickTimer = setInterval(() => this.kick(), 2000);
       this.kickTimer.unref();
@@ -1221,8 +1232,15 @@ export class McpWorker {
     if (!this.cfg.claudeBin) return this.cfg.binSource;
     if (this.paused) return "paused via POST /api/worker/enabled";
     if (this.auth === "not_logged_in") {
-      return "Claude Code is not logged in — run `claude` once in a terminal and use /login " +
-        "(or put CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token` in backend/.env), then this worker starts by itself";
+      // Three ways to authenticate, and on a server only the last two are
+      // possible. The API-key route is the one that needs no subscription at
+      // all: an ANTHROPIC_API_KEY takes precedence over any stored claude.ai
+      // login, but it is stripped from the child unless passApiKey is set, so
+      // the flag has to be named here or it looks like the key is ignored.
+      return "Claude Code is not logged in — authenticate it one of three ways, then this worker starts by itself: " +
+        "run `claude` once in a terminal and use /login; " +
+        "or put CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token` in backend/.env; " +
+        "or set ANTHROPIC_API_KEY *and* ARC_WORKER_USE_API_KEY=1 to run the engine on that key";
     }
     if (this.auth === "error") return `Claude Code login check failed: ${this.authDetail ?? "unknown error"}`;
     if (this.auth === "unknown") return "checking Claude Code login…";
