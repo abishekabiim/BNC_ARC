@@ -1,4 +1,7 @@
-# CAD-as-Code (BNC ARC-style) — Prompt → 3D Model
+# ANVIL DRAW 3D — Prompt or 2D drawing → 3D Model
+
+(Named BNC ARC until 2026-10-15. The old name stays inside the code — the MCP server `bnc-arc-cad`, storage
+keys, temp folders — and the engine is still called ARC; only the name people see changed.)
 
 Type a prompt (e.g. **"Create a coffee mug"**) → an LLM adapter emits CAD DSL code → the
 browser executes it → a CSG solid renders live in a Three.js viewer. Edit the code and
@@ -131,6 +134,85 @@ How it works, for whoever changes it:
   (`pushFacesBack`). In the other styles the depth is exactly what it was.
 - Pictures taken of the viewport (the report PDF, the 2D drawing views) show the edges when they
   are on; the cards of Recent Projects never do.
+
+## Type: part design, sheet metal, assembly
+
+The top bar's **Type** menu says what kind of object is made, as a CAD program asks before a new file. The
+choice goes with every request to the engines, decides the Export menu, and is kept between visits; a model
+that plainly is sheet metal (it has `sheet()` parts) or an assembly (`assembly(body(…), …)`) sets it.
+
+| Type | Built as | Export menu |
+|---|---|---|
+| **Part design** | one solid from features: extrude / revolve / loft, holes, pockets, fillets | STEP · STL · Parametric · STP · 2D Drawing |
+| **Sheet metal** | `sheet(T, R, K)`: one thickness, bent; **no fillets** (refused) | the same + **DXF** (flat pattern) |
+| **Assembly** | `assembly(body("name", shape, colour), …)`: every part a body of its own, in place | STEP · STL · Parametric · STP · 2D Drawing |
+
+**Sheet metal** (`frontend/src/cad/sheetmetal.ts`, `SheetPart` in `cad/dsl.ts`):
+- A bent part is `sm.profile([[x, z], …], width, side)` — the virtual-sharp corners of one face, every corner a
+  bend of inside radius R (or its own: `[x, z, r]`), any angle; a tray is `sm.base()` + `sm.flange()`. Holes, slots and cut-outs go on
+  their face (`sm.hole(seg, u, y, dia)`, `sm.slot`, `sm.cutout`) and appear in the folded part and the flat.
+- **Whether it unfolds is decided by its class**, read from the SOLID on screen (`cad/sheet-unfold.ts`), so
+  every cut made after bending and every part joined to it is in the flat pattern:
+
+  | Class (sheet-metal bar) | How it is recognised | Unfold · DXF |
+  |---|---|---|
+  | **Bent sheet metal** (normal) | one thickness T everywhere: planes in pairs T apart, bends as coaxial cylinder pairs R and R+T | yes — the faces of one side are unrolled about the bends at R + K·T |
+  | **Flat sheet** | one thickness, no bends | already flat; DXF of the blank |
+  | **Formed sheet metal** (forming) | an emboss, louver, dimple or draw: doubly curved faces, or `sm.emboss` / `sm.louver` / `sm.formed("why")` / `formedSheet(shape, T)` | no — greyed out with the reason |
+  | **Not sheet metal** | the thickness is not one value (a block, a machined part) | no — the bar says so |
+
+  The unrolled faces are joined into ONE blank with its holes and cut-outs; the bend table is read off the
+  bends (angle, inside R, BA = angle × (R + K·T), up/down). For a part made by `sheet()` alone this is the bend
+  table's own flat (checked to 0.01 mm in `sheet-unfold.kernel.test.ts`). The bar has **Unfold / Fold** and
+  **DXF**; the 2D drawing gains a FLAT PATTERN page (blank to scale, bend lines up/down, bend table). An
+  assembly or a multi-part model keeps the flat patterns of its `sheet()` parts.
+- **Unfold asks for the face to unfold from**, as a sheet-metal CAD program does:
+  - Click **Unfold**, then click a flat wall of the part. The face under the cursor is highlighted.
+  - That face stays where it is, and the blank lies flat in its plane around it.
+  - The flat pattern, DXF and drawing are read from that face's side, so bends read up or down as seen
+    from it.
+  - **Largest face** unfolds from the biggest wall. **Cancel** or Esc stops picking.
+  - A cut edge (the sheet's thickness) or a bend is refused, with the reason.
+- **The blank is smooth.** Every unrolled edge becomes one line or one arc, and pieces that run straight on
+  across a bend are merged. A curve that is neither (a slot cut through a bend after bending) becomes a few
+  arcs within 0.05 mm. A rounded corner is therefore ONE round face of the blank, and the DXF is lines and arcs.
+- `fillet()` / `chamfer()` of anything containing a sheet part is refused: the bends carry the radius and the
+  edges stay as cut. For the engine the minimum-edge-radius rule and the draft question do not apply.
+- Parametric export: the bent profile becomes ONE Pad of a fully constrained sketch (straight runs and bend
+  arcs) plus a Pocket per cut-out.
+- DXF (`flatPatternsToDxf`): AutoCAD R12, in mm, with the blank's lower-left corner at the origin. Layers:
+  OUTLINE and CUT (the blank, lines and arcs), BEND_UP (red) / BEND_DOWN (blue), DIMENSIONS (yellow) and NOTES
+  (green). The owner had dimensions removed and asked for them back on 2026-10-22, with symbols for the bend
+  direction instead of the words: each bend note reads `↑ ∠90° R2` (up) or `↓ ∠90° R2` (down), and the title
+  block keys the symbols. Dimensions and notes are DRAWN as polylines (`cad/flatDimensions.ts`, a stroke font),
+  and each bend line is drawn as its dashes, separate LINE pieces (`dashesOf`): ANVIL CAD skips TEXT and
+  DIMENSION entities and draws every line type solid. A laser shop switches DIMENSIONS and NOTES off.
+  Every extension line starts ON its feature — the bend line's end, the end of the hole's axis line, the blank's
+  own edge — so each dimension can be followed to what it measures (owner: "every line should be complete").
+  The CENTER layer (magenta) holds the axis lines of every hole and cut-out, dash-dot as pieces; holes on one
+  line share one axis. A note along a vertical bend line is turned with it, so its arrow is chosen to point up
+  or down THE PAGE (`pageArrow`: "→" is page-up in a note turned 90°), as the level key under the title does.
+  The blank's own steps (a notch, a tab, a knuckle gap: straight outline edges off its border, 2 mm or longer)
+  are dimensioned from the datum edges too.
+- One bend is one bend line: faces unrolled round one axis together are one bend, and bends turned the same way
+  about one axis with one radius, lying edge to edge in the flat, are joined (`joinCurls` in `sheet-unfold.ts`).
+  A hinge curl made of three 100° corners about one centre therefore reads `↑ ∠300° R2.5`, as its drawing does
+  (it had shown as three `∠100°` lines: the solid has 0.02 mm flat slivers between the arcs).
+- And the curl is BUILT as one: in `solveProfile`, bends turned the same way about one centre with a straight run
+  under max(0.05, 0.02·T) between them `continue` into each other and are drawn as ONE arc through their whole
+  turn (one inside and one outside face, no line across the knuckle — the owner had seen three); a free end
+  closer than that to its bend is trimmed to the bend. The bend table counts the curl as one bend. A curl of a
+  full turn or more is refused.
+
+**Assembly:** each body is its own part in STEP (named), in Parametric (a PartDesign body each) and in the
+parts list — a 2D drawing page of item, name, quantity and size (`lib/partsList.ts`); identical parts share a
+name and are counted.
+
+The ARC engine is told the type in its task (`MODEL_TYPE_RULES` in `backend/src/mcp-worker.ts`, "Model types"
+in `worker/ARC_WORKER_PROMPT.md`); `build-cli` prints a `SHEET METAL` line per part (flat size, bends, or why it
+cannot unfold) and a `SHEET CLASS (from the solid)` line — the class the app will show (add `--sheet` to read
+a model made without `sheet()`). The engine's tools (`.mcp.json`) point at this checkout's `mcp-server`, whose script checker
+knows the sheet-metal commands.
 
 ## Report: the 2D drawing against the 3D model
 
@@ -443,7 +525,7 @@ CAD kernel (BNC CAD / FreeCAD, `backend/tools/parametric/arc_parametric.py`):
   with every request.
 
 ## Recent Projects: the objects that were downloaded
-The left nav's **Recent Projects** fills the content area (like Training) with every model the
+The left nav's **Recent Projects** fills the content area with every model the
 user has downloaded, newest first, grouped by month, each under its object's name with a
 picture, its date, size and place. A card is opened in the workbench, downloaded again, renamed
 or taken off the list; the search box and the format keys narrow it.
@@ -455,6 +537,13 @@ or taken off the list; the search box and the format keys narrow it.
   are read in place; they are added on the page ("Where your downloads are"). An entry is a
   file, known by its content (SHA-1): a download that later turns up in a watched folder is one
   entry, and its name and picture follow the file when it is renamed or moved.
+- **Each object once.** Every STEP export is a new file (its header carries the time), so the same
+  part downloaded again is another entry. The list shows one card per object (same name, case and
+  punctuation aside): the newest download, with "N downloads" when there are more. Remove and
+  rename act on the whole object, or the next older download would take the card's place. Files
+  with no name ("Unnamed object") are never merged.
+- **Nothing downloaded while a sheet-metal part is unfolded is kept** (its picture would be the flat
+  blank on screen): `rememberDownloadRef` in `App.tsx` returns while `unfolded`.
 - **Nothing in a watched folder is ever changed.** A name given on the page is kept beside the
   list; "remove" hides the entry (and can be undone); only the app's own copy of a download is
   ever deleted, and that is asked about first. The store is `backend/assets/recent-projects/`

@@ -1,4 +1,5 @@
 import { jsPDF } from "jspdf";
+import { addTypePages, type TypePages } from "./drawingTypePages";
 
 export interface DrawingShot {
   label: string;
@@ -12,6 +13,8 @@ export interface DrawingMeta {
   name: string;
   bbox?: { w: number; d: number; h: number } | null;
   triangleCount?: number;
+  /** Pages the model's type adds after the views: flat patterns (sheet metal), a parts list (assembly). */
+  pages?: TypePages;
 }
 
 /**
@@ -96,8 +99,9 @@ export function exportDrawingPdf(shots: DrawingShot[], meta: DrawingMeta): void 
   // Brand (top-left of title block area, above)
   doc.setFontSize(9);
   doc.setTextColor(120);
-  doc.text("BNC ARC — generated drawing", M + 3, PAGE_H - M - tbH - 3);
+  doc.text("ANVIL DRAW 3D — generated drawing", M + 3, PAGE_H - M - tbH - 3);
 
+  addTypePages(doc, PAGE_W, PAGE_H, M, meta.pages);
   doc.save(`${(meta.name || "drawing").replace(/\s+/g, "-").toLowerCase()}.pdf`);
 }
 
@@ -230,6 +234,7 @@ export function exportVectorDrawingPdf(views: DrawingView[], meta: DrawingMeta):
   }
 
   drawTitleBlock(doc, tbX, tbY, tbW, tbH, meta, scale);
+  addTypePages(doc, PAGE_W, PAGE_H, M, meta.pages);
   doc.save(`${(meta.name || "drawing").replace(/\s+/g, "-").toLowerCase()}-drawing.pdf`);
 }
 
@@ -299,7 +304,7 @@ function drawTitleBlock(
     doc.setTextColor(20); doc.setFontSize(8); doc.text(val, rx, ry + 9);
   };
   const dims = meta.bbox ? `${meta.bbox.w.toFixed(0)}×${meta.bbox.d.toFixed(0)}×${meta.bbox.h.toFixed(0)}` : "—";
-  rf("DRAWN", "BNC ARC", 0);
+  rf("DRAWN", "ANVIL DRAW 3D", 0);
   rf("DATE", new Date().toISOString().slice(0, 10), 1);
   rf("OVERALL (mm)", dims, 2);
   rf("SHEET", "1 / 1   A3", 3);

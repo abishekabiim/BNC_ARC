@@ -1,0 +1,303 @@
+{
+  "changed": false,
+  "summary": "3 mm SPFH 590 L-bracket (93.5 upright x 45 base x 50 wide, inside R3 bend). It has a notched R10 tab, Ø7/Ø16/Ø7 holes, an Ø38 U-slot in the base and two gusset beads pressed across the bend, so it is FORMED sheet metal and has no flat pattern. Size, holes and the 0.127 kg mass all agree with the drawing.",
+  "callouts": [
+    {
+      "callout": "50",
+      "what": "overall width (front view, development view)",
+      "parameter": "Width 50",
+      "model": 50,
+      "drawing": 50,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "93.5",
+      "what": "upright height, outside of base to top edge",
+      "parameter": "Upright height 93.5",
+      "model": 93.5,
+      "drawing": 93.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "45",
+      "what": "base leg length, outside of upright to free end (side view)",
+      "parameter": "Base leg length 45",
+      "model": 45,
+      "drawing": 45,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "3.0 THK",
+      "what": "sheet thickness (title block), SPFH 590",
+      "parameter": "Sheet thickness 3.0 THK",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 3
+      }
+    },
+    {
+      "callout": "90°",
+      "what": "bend angle between upright and base (side view)",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Inside bend radius (not stated)",
+      "what": "ASSUMED R = T = 3 (SHEET_METAL_FORMING.md rule). It matches the drawn bend tangent line at 6 from the outside in the front view. The outer bend measures R6",
+      "parameter": "Inside bend radius R3 (assumed R = T, matches drawn bend tangent)",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "58",
+      "what": "Ø16 hole centre height above the outside of the base",
+      "parameter": "Big hole height 58",
+      "model": 58,
+      "drawing": 58,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "23",
+      "what": "Ø16 centre to upper Ø7 centre (upper Ø7 at Z 81)",
+      "parameter": "Upper hole pitch 23",
+      "model": 23,
+      "drawing": 23,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "31.3",
+      "what": "Ø16 centre to lower Ø7 centre (lower Ø7 at Z 26.7)",
+      "parameter": "Lower hole pitch 31.3",
+      "model": 31.3,
+      "drawing": 31.3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "25",
+      "what": "hole column from the right edge (centred on the 50 width)",
+      "parameter": "Width 50",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Ø7 TYP",
+      "what": "two small holes in the upright",
+      "parameter": "Small holes dia 7 TYP",
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø16",
+      "what": "big hole in the upright",
+      "parameter": "Big hole dia 16",
+      "model": 16,
+      "drawing": 16,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R10",
+      "what": "top right corner of the tab",
+      "parameter": "Tab corner R10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R3",
+      "what": "top left corner of the tab. The notch's inside and outside corners are drawn at the same radius, undimensioned, and are also built R3",
+      "parameter": "Notch corners R3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "13.5",
+      "what": "notch width from the left edge (development view)",
+      "parameter": "Notch width 13.5",
+      "model": 13.5,
+      "drawing": 13.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 13.5
+      }
+    },
+    {
+      "callout": "20",
+      "what": "notch depth from the top edge (development view)",
+      "parameter": "Notch depth 20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 73.5,
+        "to": 93.5
+      }
+    },
+    {
+      "callout": "Ø38",
+      "what": "U-slot (semicircle) open at the free end of the base",
+      "parameter": "U slot dia 38",
+      "model": 38,
+      "drawing": 38,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "38",
+      "what": "U-slot width at the free end, leaving two 6-wide prongs",
+      "parameter": "U slot dia 38",
+      "model": 38,
+      "drawing": 38,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 6,
+        "to": 44
+      }
+    },
+    {
+      "callout": "5",
+      "what": "U-slot semicircle centre from the free end of the base",
+      "parameter": "U slot centre from end 5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Slot mouth lead-ins (drawn, not dimensioned)",
+      "what": "small 45° chamfers on the prongs' inner tips at the slot mouth. Scaled at about 2 x 45° from the development view; built 2 x 45° as a cut of the outline (not an edge chamfer)",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "= 27 =",
+      "what": "pitch of the two gusset beads, symmetric about the centre line (beads at X 11.5 and 38.5)",
+      "parameter": "Rib pitch 27",
+      "model": 27,
+      "drawing": 27,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "8°",
+      "what": "gusset bead ridge (inside of the angle) leans 8° from the upright: ridge y = 3 + tan8°·(42.7 − z) at every loft section",
+      "parameter": null,
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "39.7",
+      "what": "gusset bead height above the base's inside face. The ridge reaches the upright at Z 42.7 (= 3 + 39.7) by construction, but the loft is closed at Z 41.5, where the bead stands only 0.17 above the face, because sections finer than that will n",
+      "parameter": null,
+      "model": 38.5,
+      "drawing": 39.7,
+      "status": "mismatch",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 3,
+        "to": 41.5
+      }
+    },
+    {
+      "callout": "Gusset bead width (not dimensioned)",
+      "what": "groove mouth on the outside face, scaled from the front view outline: 15.6 wide at the bend, narrowing to a point at the tip",
+      "parameter": null,
+      "model": 15.6,
+      "drawing": 15.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "132.7",
+      "what": "development length. Formed part, so no flat pattern from the solid: 87.5 + 39 straight runs + BA 1.5708·(3 + 0.316·3) = 132.70. K worked back from this length",
+      "parameter": "K-factor (from development 132.7)",
+      "model": 132.7,
+      "drawing": 132.7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "42.1",
+      "what": "development: free end of the base to the bend line = 39 straight + half the bend allowance 3.10",
+      "parameter": "K-factor (from development 132.7)",
+      "model": 42.1,
+      "drawing": 42.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fin. mass 0.127 kg",
+      "what": "built volume 16162.8 mm3 x 7.85 g/cm3 steel = 126.9 g",
+      "parameter": null,
+      "model": 126.9,
+      "drawing": 127,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Note 1: Deburr the sharp corners",
+      "what": "a shop note. Sheet metal carries no fillets (the user's rule): the cut edges stay as cut and the bend carries the radius",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 50,
+    "d": 45,
+    "h": 93.5,
+    "massG": 127,
+    "name": "Steering Lock Mtg Bkt 2A040511B013",
+    "material": "SPFH 590, 3.0 THK"
+  }
+}

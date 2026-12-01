@@ -7,7 +7,7 @@ import {
 const at = (text: string) => new Date(text).getTime();
 const project = (over: Partial<RecentProject>): RecentProject => ({
   id: "0123456789abcdef", name: "Bracket", named: true, parametric: false, fileName: "bracket-20261001-0900.step", format: "STEP",
-  bytes: 302058, at: at("2026-10-01T09:00:00"), folder: null, origin: "download", thumbAt: null, script: false, ...over,
+  bytes: 302058, at: at("2026-10-01T09:00:00"), folder: null, origin: "download", thumbAt: null, script: false, copies: 1, ...over,
 });
 const LIST: RecentProject[] = [
   project({ id: "a", name: "Water control valve assembly", fileName: "water-control-valve-assembly-tested-20261006.step", at: at("2026-10-06T11:21:21"), bytes: 2994570, folder: "Y:\\Sanjai J\\2D to 3D\\new objects\\object 1\\whole object", origin: "folder" }),
@@ -70,7 +70,7 @@ describe("an imported file's name", () => {
   });
 
   it("is nothing when the file is called after the request that made it", () => {
-    for (const f of ["create-a-3d-model-of-this-image-20260924-1445.step", "bnc-arc-model-20260930-1524.step", "model.step", "step (3).step", "-20261001-0900.step"]) {
+    for (const f of ["create-a-3d-model-of-this-image-20260924-1445.step", "bnc-arc-model-20260930-1524.step", "anvil-draw-3d-model-20261015-1130.step", "model.step", "step (3).step", "-20261001-0900.step"]) {
       expect(nameFromFile(f)).toBe("");
     }
   });

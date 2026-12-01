@@ -3,9 +3,9 @@ import { Sparkles, ImagePlus, X, ArrowUp, LoaderCircle, Cpu, Radio } from "lucid
 import { ProgressSteps } from "./ProgressSteps";
 import logo from "../logo.png";
 import {
-  REFERENCE_IMAGE_MIME as ALLOWED_MIME, PDF_MIME, REFERENCE_ACCEPT,
+  REFERENCE_IMAGE_MIME as ALLOWED_MIME, PDF_MIME, SVG_MIME, REFERENCE_ACCEPT,
   MAX_REFERENCE_IMAGES as MAX_ATTACHMENTS, MAX_PDF_PAGES,
-  imageFileToReference, pdfToReferences, isPdfFile,
+  imageFileToReference, pdfToReferences, svgToReference, isPdfFile, isSvgFile,
 } from "../lib/referenceImages";
 
 /**
@@ -46,7 +46,7 @@ export interface SentImage {
   base64: string;
   mimeType: string;
   label: string;
-  /** The page's own text (every dimension string, exactly) when it came from a vector PDF. */
+  /** The page's own text (every dimension string, exactly) when it came from a vector PDF or an SVG. */
   text?: string;
 }
 
@@ -58,7 +58,7 @@ interface ImageAttachment {
   name: string;
   /** Original filename when derived from a PDF page, for grouping. */
   sourceFile?: string;
-  /** PDF text layer of the page (see SentImage.text). */
+  /** Text layer of the page or SVG (see SentImage.text). */
   text?: string;
 }
 
@@ -91,6 +91,15 @@ interface Props {
 }
 
 const MAX_TEXTAREA_HEIGHT = 140;
+
+/** Ready-made requests that need a picture: a chip writes one in the box and opens the file picker. */
+const IMAGE_REQUESTS = [
+  "Create a 3D model of this image",
+  "Create a 3D model of this 2D drawing",
+  "Create an exact model of this drawing with every dimension",
+  "Create a sheet metal part from this drawing",
+  "Create a plastic part from this drawing",
+];
 
 export function ChatPanel({
   messages, onSend, busy, kernelReady, genStatus, genFailed,
@@ -166,13 +175,28 @@ export function ChatPanel({
     }
   }, [appendAttachment]);
 
+  const attachSvg = useCallback(async (file: File) => {
+    try {
+      const ref = await svgToReference(file);
+      if (!appendAttachment(ref)) {
+        URL.revokeObjectURL(ref.objectUrl);
+        setAttachNotice(`Max ${MAX_ATTACHMENTS} images per message.`);
+      }
+    } catch (err) {
+      console.error("SVG processing failed:", err);
+      setAttachNotice(`Could not read "${file.name}" as an SVG.`);
+    }
+  }, [appendAttachment]);
+
   const handleIncomingFile = useCallback((file: File) => {
     if (isPdfFile(file)) {
       void attachPdf(file);
+    } else if (isSvgFile(file)) {
+      void attachSvg(file);
     } else if (ALLOWED_MIME.includes(file.type)) {
       void attachFile(file);
     }
-  }, [attachFile, attachPdf]);
+  }, [attachFile, attachPdf, attachSvg]);
 
   const removeAttachment = useCallback((id: string) => {
     setAttachments((prev) => {
@@ -188,7 +212,7 @@ export function ChatPanel({
     let handled = false;
     for (const item of Array.from(e.clipboardData.items)) {
       if (item.kind !== "file") continue;
-      if (!ALLOWED_MIME.includes(item.type) && item.type !== PDF_MIME) continue;
+      if (!ALLOWED_MIME.includes(item.type) && item.type !== PDF_MIME && item.type !== SVG_MIME) continue;
       const file = item.getAsFile();
       if (!file) continue;
       handleIncomingFile(file);
@@ -247,8 +271,8 @@ export function ChatPanel({
         {empty ? (
           <div className="chat-welcome">
             <div className="chat-welcome-brand">
-              <img src={logo} alt="BNC ARC Ai" className="chat-welcome-logo" />
-              <span className="chat-welcome-brand-name">BNC ARC Ai</span>
+              <img src={logo} alt="ANVIL DRAW 3D AI" className="chat-welcome-logo" />
+              <span className="chat-welcome-brand-name">ANVIL DRAW 3D AI</span>
             </div>
             <p className="chat-welcome-title">What would you like to <span className="hl">model</span>?</p>
             <p className="chat-welcome-sub">
@@ -256,6 +280,28 @@ export function ChatPanel({
               and reply here. Refine with follow-ups like "make it taller"
               or "add a hole through the center".
             </p>
+            {/* Requests that start from a picture: the request is written in the box and the picture asked for. */}
+            <div className="chat-quick-label">Start from a drawing or photo</div>
+            <div className="chat-quick" data-role="chat-quick">
+              {IMAGE_REQUESTS.map((r) => (
+                <button
+                  key={r}
+                  className="chat-quick-btn"
+                  disabled={busy || !kernelReady}
+                  onClick={() => {
+                    setInput(r);
+                    requestAnimationFrame(autoGrow);
+                    setTimeout(() => taRef.current?.focus(), 50);
+                    if (attachmentsRef.current.length === 0) fileRef.current?.click();
+                  }}
+                  title="Writes this request in the box and opens the picture to attach"
+                >
+                  <ImagePlus size={13} />
+                  <span>{r}</span>
+                </button>
+              ))}
+            </div>
+            <div className="chat-quick-label">Or try a part</div>
             <div className="chat-samples">
               {samples.map((s) => (
                 <button
@@ -418,7 +464,7 @@ export function ChatPanel({
           <button
             className="chat-attach-btn"
             onClick={() => fileRef.current?.click()}
-            title="Attach reference image(s) or a PDF"
+            title="Attach reference image(s), a PDF or an SVG"
             disabled={busy}
           >
             <ImagePlus size={16} />

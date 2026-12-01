@@ -1,0 +1,362 @@
+{
+  "changed": false,
+  "summary": "Hat-section bracket in 1.6 mm SPFH 590 built from Section A-A (walls 59.5 deg = 120.5 deg / 61 deg included, 45 deg end flanges), with the 22/17 x 1.6 stiffening bead running flange to flange, 4 bend darts at y = +/-18 and 2 slots 8x10 at 140 pitch; FORMED sheet metal (bead and darts stretch the metal), so it has no flat pattern.",
+  "callouts": [
+    {
+      "callout": "272.3 +/-0.5",
+      "what": "overall length, tip to tip",
+      "parameter": "Overall length 272.3",
+      "model": 272.36,
+      "drawing": 272.3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "=50=",
+      "what": "overall width",
+      "parameter": "Width 50",
+      "model": 50,
+      "drawing": 50,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "overall height (24 + 3.2 bead + 25.2)",
+      "what": "flange tip bottom to bead top on crown",
+      "parameter": null,
+      "model": 52.4,
+      "drawing": 52.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "THK 1.6",
+      "what": "sheet thickness (flat bottom to flat top)",
+      "parameter": "Thickness 1.6",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 25.2,
+        "to": 26.8
+      }
+    },
+    {
+      "callout": "24",
+      "what": "crown height, flat underside to crown underside",
+      "parameter": "Crown height 24",
+      "model": 24,
+      "drawing": 24,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 25.2,
+        "to": 49.2
+      }
+    },
+    {
+      "callout": "25.2",
+      "what": "flat underside to lowest point of the end-flange tip",
+      "parameter": "End flange drop 25.2",
+      "model": 25.2,
+      "drawing": 25.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "3.2 (Section A-A and B-B)",
+      "what": "bead top to sheet underside (bead raised 1.6)",
+      "parameter": "Bead height 1.6 (3.2 overall)",
+      "model": 3.2,
+      "drawing": 3.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 25.2,
+        "to": 28.4
+      }
+    },
+    {
+      "callout": "60",
+      "what": "crown width over the bead top, virtual sharps",
+      "parameter": null,
+      "model": 59.88,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "58",
+      "what": "crown width at the sheet's top face, virtual sharps (24, 84.5 and 59.5 deg give it)",
+      "parameter": null,
+      "model": 58.06,
+      "drawing": 58,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "120.5 deg",
+      "what": "angle between lower flat and wall: wall 59.5 deg from horizontal",
+      "parameter": "Wall angle 59.5 (120.5 / 61 incl.)",
+      "model": 120.5,
+      "drawing": 120.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "61 deg",
+      "what": "included angle between the two walls (180 - 2 x 59.5)",
+      "parameter": "Wall angle 59.5 (120.5 / 61 incl.)",
+      "model": 61,
+      "drawing": 61,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "135 deg",
+      "what": "angle between lower flat and end flange (45 deg bend), both ends",
+      "parameter": "End flange bend 45 (135 incl.)",
+      "model": 135,
+      "drawing": 135,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "36.3",
+      "what": "end flange length on its top face, outer virtual sharp to tip",
+      "parameter": null,
+      "model": 36.3,
+      "drawing": 36.3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "26.3 Typ",
+      "what": "tip to end-bend inner (underside) virtual sharp",
+      "parameter": "Tip to end bend 26.3",
+      "model": 26.3,
+      "drawing": 26.3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "67.6 Typ",
+      "what": "end bend to wall-foot bend, underside virtual sharps",
+      "parameter": null,
+      "model": 67.6,
+      "drawing": 67.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "84.5 Typ",
+      "what": "between the two wall-foot bends, underside virtual sharps",
+      "parameter": "Wall bends apart 84.5",
+      "model": 84.5,
+      "drawing": 84.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "25.6 Typ",
+      "what": "tip to end-bend outer (top) virtual sharp",
+      "parameter": null,
+      "model": 25.67,
+      "drawing": 25.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "62 Typ",
+      "what": "end-bend top sharp to the dart toe on the flat",
+      "parameter": "End bend to dart toe 62",
+      "model": 62,
+      "drawing": 62,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "19.4 Typ",
+      "what": "crown top sharp to the dart toe",
+      "parameter": null,
+      "model": 19.48,
+      "drawing": 19.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "18.2",
+      "what": "dart length along its ridge, toe on the flat to the wall",
+      "parameter": "Dart length 18.2",
+      "model": 18.2,
+      "drawing": 18.2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "18 (x2)",
+      "what": "darts 18 either side of the centreline; 4 darts, one each side of each wall-foot bend (dart faces at y +/-15 / +/-21)",
+      "parameter": "Dart offset 18",
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R1.6",
+      "what": "inside bend radius: end bends and crown bends; at the wall-foot bends the bead top is R1.6 (sheet top R3.2, assumed so the bead can cross the bend)",
+      "parameter": "Inside bend radius R1.6",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "50 / 22 / 14 (Section B-B)",
+      "what": "bead base width 22, starting 14 from each edge",
+      "parameter": "Bead base width 22",
+      "model": 22,
+      "drawing": 22,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "14 (Section B-B)",
+      "what": "edge to bead base",
+      "parameter": null,
+      "model": 14,
+      "drawing": 14,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "17",
+      "what": "bead top width (plan view)",
+      "parameter": "Bead top width 17",
+      "model": 17,
+      "drawing": 17,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "16.5",
+      "what": "edge to bead top (plan view), (50 - 17) / 2",
+      "parameter": null,
+      "model": 16.5,
+      "drawing": 16.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "SLOT 8x10 TYP",
+      "what": "2 obround slots through the bead on the lower flats, 8 along X, 10 along Y (R4 ends)",
+      "parameter": "Slot width 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 66,
+        "to": 74
+      }
+    },
+    {
+      "callout": "slot length 10",
+      "what": "slot end to end across the width",
+      "parameter": "Slot length 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "8",
+      "what": "slot width in plan",
+      "parameter": "Slot width 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -74,
+        "to": -66
+      }
+    },
+    {
+      "callout": "140 +/-0.3",
+      "what": "slot pitch (left side of one slot to left side of the other)",
+      "parameter": "Slot pitch 140",
+      "model": 140,
+      "drawing": 140,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -74,
+        "to": 66
+      }
+    },
+    {
+      "callout": "66",
+      "what": "right slot centre to right tip",
+      "parameter": null,
+      "model": 66.18,
+      "drawing": 66,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "symmetry 0.3 to A",
+      "what": "slots and profile symmetric about the centre (model built by mirroring)",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fin. mass 0.202 kg",
+      "what": "volume 26170 mm3 x 7.85 g/cm3 steel (assumed density); 1.7 % over the sheet's mass, within what the assumed density and the scaled bead ends and darts account for",
+      "parameter": null,
+      "model": 205.4,
+      "drawing": 202,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "NOTE 2: forming shape as per 3D model",
+      "what": "bead end on the end flanges (17.5 from the end bend, corners R3) scaled off the plan view; dart width 6 not dimensioned, scaled",
+      "parameter": "Bead end on flange 17.5",
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "parameter"
+    }
+  ],
+  "part": {
+    "w": 272.3,
+    "d": 50,
+    "h": 52.4,
+    "massG": 202,
+    "name": "B Part Front Mtg Bkt 2A040511B016",
+    "material": "SPFH 590, THK 1.6 mm"
+  }
+}

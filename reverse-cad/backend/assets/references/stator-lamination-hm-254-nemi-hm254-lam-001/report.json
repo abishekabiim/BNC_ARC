@@ -1,0 +1,222 @@
+{
+  "changed": false,
+  "summary": "One 0.35 mm M250-35A stator lamination of the HM-254 14-inch hub motor (outer-rotor stator: 36 outward-open slots, parallel 13.69 teeth, R1.8 slot bottoms, 20 deg tapered tip overhangs, 3 x R1.25 bore notches), laid flat in XY; every profile radius of the sheet is built and measured, and the volume (6435.2 mm3) gives the sheet's 49.22 g mass at 7.65 g/cm3.",
+  "callouts": [
+    {
+      "callout": "Ø254 (R127 tooth tip, air gap)",
+      "what": "outside diameter over the tooth tips; the bounding box reads 253.96 only because slot openings sit on the X and Y axes",
+      "parameter": "Outside diameter 254 (R127 tooth tip)",
+      "model": 254,
+      "drawing": 254,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø183.12 (R91.56 bore)",
+      "what": "bore; split into 3 faces by the notches (MEASURED R91.56x3)",
+      "parameter": "Bore diameter 183.12 (R91.56)",
+      "model": 183.12,
+      "drawing": 183.12,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "0.35 mm (material thickness)",
+      "what": "lamination thickness",
+      "parameter": "Lamination thickness 0.35",
+      "model": 0.35,
+      "drawing": 0.35,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 0.35
+      }
+    },
+    {
+      "callout": "36 slots equally spaced, slot pitch 10°",
+      "what": "slots counted by their R1.8 bottoms (HOLE CHECK R1.8 x36); slot centres at 0°, 10°, … (one on +Y, under detail A)",
+      "parameter": "Slot count 36 (pitch 10 deg)",
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Teeth parallel-sided 13.69 wide",
+      "what": "tooth flanks parallel to the tooth centreline, 13.69 apart (flat faces 5°, 15°, … off the axes)",
+      "parameter": "Tooth width 13.69 (parallel-sided)",
+      "model": 13.69,
+      "drawing": 13.69,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "3.32 (slot opening)",
+      "what": "parallel opening walls, measured on the slot at +Y: flat faces at X -1.66 and 1.66",
+      "parameter": "Slot opening 3.32",
+      "model": 3.32,
+      "drawing": 3.32,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -1.66,
+        "to": 1.66
+      }
+    },
+    {
+      "callout": "1.2 (tip at the opening) / R125.8 tip underside at the opening",
+      "what": "tip underside meets the opening wall at R125.8 = R127 - 1.2",
+      "parameter": "Tip depth at the opening 1.2 (R125.8)",
+      "model": 1.2,
+      "drawing": 1.2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "20° taper (tip underside)",
+      "what": "tip underside runs at 20° to the tip's local tangent at the opening, out to the tooth flank",
+      "parameter": "Tip underside taper 20 deg",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "tip 2.1 at the root",
+      "what": "derived: with 20° taper from R125.8 at the opening, the underside meets the 13.69 flank at R124.95, i.e. 2.05 below R127; 2.1 cannot hold together with 3.32 / 1.2 / 20° / 13.69 — within ISO 2768-m (±0.1, note 5)",
+      "parameter": null,
+      "model": 2.05,
+      "drawing": 2.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "8.26 (slot width below the tips)",
+      "what": "derived: flank-to-flank width at the R125.8 level = 2 x (125.79 tan5° - 6.871) = 8.27",
+      "parameter": null,
+      "model": 8.27,
+      "drawing": 8.26,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Overhang 2.47 each side of the opening",
+      "what": "derived: (8.27 - 3.32) / 2 = 2.47 at the opening level",
+      "parameter": null,
+      "model": 2.47,
+      "drawing": 2.47,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "28.42 (slot depth, slot bottom to tip underside)",
+      "what": "derived: R125.8 - R97.39",
+      "parameter": null,
+      "model": 28.41,
+      "drawing": 28.42,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R97.38 slot bottom (deepest point)",
+      "what": "derived: the R1.8 full round tangent to two flanks 10° apart (teeth 13.69) bottoms at R97.39",
+      "parameter": null,
+      "model": 97.39,
+      "drawing": 97.38,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R1.8 slot bottom full round",
+      "what": "36 slot bottoms",
+      "parameter": "Slot bottom full round R1.8",
+      "model": 1.8,
+      "drawing": 1.8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R0.5 (4 corners) tip corners",
+      "what": "both corners of each tip at the opening (top at R127, bottom at the underside): MEASURED R0.5 x144 = 36 x 4",
+      "parameter": "Tip corners R0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Root fillets R0.3",
+      "what": "tip underside to tooth flank: MEASURED R0.3 x72 = 36 x 2",
+      "parameter": "Tip root fillets R0.3",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "3 x R1.25 anti-rotation notches",
+      "what": "semicircular notches centred on the bore at 90°, 210°, 330° (on slot centrelines, as detail A and the main view show)",
+      "parameter": "Anti-rotation notch R1.25",
+      "model": 1.25,
+      "drawing": 1.25,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "3.82 (detail A, slot bottom to bore)",
+      "what": "printed 3.82, but R97.38 - R91.56 = 5.82 and the drawn distance measures ~5.8-6.1 mm at the 2:1 scale; built 5.82 from the R notes (read as a misprint of 5.82)",
+      "parameter": null,
+      "model": 5.83,
+      "drawing": 3.82,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Slot area 161.03 mm² (below the tips)",
+      "what": "derived from the built volume: (ring area - lamination area 18386.3 - notches) / 36 - opening above R125.8 = 160.9; the 0.13 difference is within how 'below the tips' is bounded",
+      "parameter": null,
+      "model": 160.9,
+      "drawing": 161.03,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Mass 49.22 g per lamination",
+      "what": "derived: built volume 6435.2 mm3 x 7.65 g/cm3 = 49.23 g (48.91 g at the EN 10106 conventional 7.60)",
+      "parameter": null,
+      "model": 49.23,
+      "drawing": 49.22,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Stack 38 mm = 103 laminations, stacking factor 0.95",
+      "what": "assembly note: 103 x 0.35 / 0.95 = 37.95; this drawing is ONE lamination, modelled as one body",
+      "parameter": null,
+      "model": 37.95,
+      "drawing": 38,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "MIN R0.5 — no sharp edges (standing rule, not on the sheet)",
+      "what": "not applied: a punched 0.35 electrical-steel lamination is sheet metal, its cut edges stay as cut (note 4: burr ≤ 0.03, no edge break); every profile radius on the sheet is built",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 254,
+    "d": 254,
+    "h": 0.35,
+    "massG": 49.22,
+    "name": "Stator lamination HM-254 NEMI-HM254-LAM-001",
+    "material": "M250-35A electrical steel 0.35 mm"
+  }
+}

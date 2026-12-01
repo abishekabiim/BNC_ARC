@@ -1,0 +1,216 @@
+{
+  "changed": false,
+  "summary": "One flat 0.35 mm M250-35A stator lamination: Ø120 outside, Ø81 bore, 36 open slots at 10° pitch with parallel-sided 5.42 teeth, slot bottom R56.59, R0.5 tip and slot-bottom corners, R0.3 root fillets, 3 × R1.25 anti-rotation notches at 90°/210°/330°. It is built with sheet() and reads as Flat sheet, which is its own flat pattern; volume 1532.3 mm³.",
+  "callouts": [
+    {
+      "callout": "Ø120 / R60 outside",
+      "what": "outside diameter",
+      "parameter": "Outside Ø120 (R60)",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø120 (Y extent)",
+      "what": "outside diameter across Y",
+      "parameter": "Outside Ø120 (R60)",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "0.35 mm (M250-35A)",
+      "what": "lamination thickness",
+      "parameter": "Thickness 0.35 (M250-35A)",
+      "model": 0.35,
+      "drawing": 0.35,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 0.35
+      }
+    },
+    {
+      "callout": "Ø81 / R40.5 tooth tip (air gap)",
+      "what": "bore: the 36 tooth-tip arcs (measured R40.5 x36)",
+      "parameter": "Bore Ø81 (air gap R40.5)",
+      "model": 40.5,
+      "drawing": 40.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "36 slots equally spaced, slot pitch 10°",
+      "what": "slot count, one slot centred on each 10° line (one under the top notch, as Detail A shows)",
+      "parameter": "Slots 36 (pitch 10°)",
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "5.42 (Teeth parallel-sided 5.42 wide)",
+      "what": "tooth width; the slot sides are each 2.71 from the tooth centreline, so the slots taper",
+      "parameter": "Teeth parallel-sided 5.42",
+      "model": 5.42,
+      "drawing": 5.42,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R56.59 slot bottom (deepest point)",
+      "what": "slot bottom: its centre and both corner points lie on R56.59",
+      "parameter": "Slot bottom R56.59",
+      "model": 56.59,
+      "drawing": 56.59,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "3.41",
+      "what": "yoke behind the slot bottom: R60 - R56.59",
+      "parameter": "Slot bottom R56.59",
+      "model": 3.41,
+      "drawing": 3.41,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "14.89",
+      "what": "slot depth from the tip underside to the bottom: R56.59 - R41.7",
+      "parameter": "Tip underside R41.7",
+      "model": 14.89,
+      "drawing": 14.89,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R41.7 tip underside at the opening",
+      "what": "where the slot opening meets the parallel-tooth slot sides",
+      "parameter": "Tip underside R41.7",
+      "model": 41.7,
+      "drawing": 41.7,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "1.2 (Detail B)",
+      "what": "height of the slot opening from the bore R40.5 to R41.7",
+      "parameter": "Tip underside R41.7",
+      "model": 1.2,
+      "drawing": 1.2,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "2 (Detail B) slot opening",
+      "what": "slot opening width at the bore, between the opening walls (before the R0.5 tip corners); the walls narrow to the slot width 1.85 at R41.7",
+      "parameter": "Slot opening 2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R0.5 (4 corners) / tip corners R0.5",
+      "what": "tooth-tip corners at the bore, 2 per slot (72)",
+      "parameter": "Tip and slot-bottom corners R0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "slot bottom corners R0.5",
+      "what": "2 per slot (72); with the tip corners, R0.5 x144 on the solid",
+      "parameter": "Tip and slot-bottom corners R0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "root fillets R0.3",
+      "what": "at the junction of the opening wall and the slot side, at R41.7, 2 per slot (R0.3 x72 on the solid)",
+      "parameter": "Root fillets R0.3",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "tip underside 20° taper",
+      "what": "not built as a separate face. The sheet also says 'Open slots: no tip overhang', and its own numbers (opening 2, R41.7, teeth 5.42) leave no tip overhang whose underside could carry a 20° taper. The opening walls run from the 2 mm opening a",
+      "parameter": null,
+      "model": null,
+      "drawing": 20,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Slot area 46.8 mm² (below the tips)",
+      "what": "computed from the script: the polar area between R41.7 and R56.59 inside the tooth sides is 46.97, minus the two R0.5 bottom corners (0.11) and the chord bottom (0.03); total solid volume 1532.3 mm³ agrees",
+      "parameter": null,
+      "model": 46.83,
+      "drawing": 46.8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "3 × R1.25 anti-rotation notches",
+      "what": "half-round notches centred on R60 at 90°, 210° and 330° (as the 1:1 view places them); HOLE CHECK R1.25 x3",
+      "parameter": "Anti-rotation notches R1.25",
+      "model": 1.25,
+      "drawing": 1.25,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Mass ≈ 11.73 g per lamination",
+      "what": "volume 1532.3 mm³ (measured) × 7.65 g/cm³ = 11.72 g; at 7.60 g/cm³ it would be 11.65 g",
+      "parameter": null,
+      "model": 11.72,
+      "drawing": 11.73,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Stack 80 mm, ≈ 217 laminations, interlocked; stacking factor ≥ 0.95",
+      "what": "describes the stack: one lamination is modelled, as the sheet draws it. No interlock dimples are shown on the sheet, so none are modelled",
+      "parameter": null,
+      "model": null,
+      "drawing": 217,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Burr ≤ 0.03 mm",
+      "what": "the cut edges are modelled clean and square (sheet metal has no edge rounds)",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0.03,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 120,
+    "d": 120,
+    "h": 0.35,
+    "massG": 11.73,
+    "name": "Stator Lamination Mid-Drive 36N24P ANV-12080-LAM",
+    "material": "M250-35A electrical steel 0.35 mm"
+  }
+}

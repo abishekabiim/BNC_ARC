@@ -1,0 +1,533 @@
+{
+  "changed": false,
+  "summary": "Hat-section sheet-metal bracket 1.6 CR3, R1.6 bends, built with sheet(): envelope 176 x 123.4 x 70 and all 10 holes match. The plain part unfolds to 264.71 x 259.84 (drawing 264.7 x 259.8) with K 0.32 fitted to the development view. The 8 stiffening darts make it FORMED sheet metal, so the app does not unfold it. Mass 355 g at 7.85 g/cm3 (drawing 0.355 kg).",
+  "callouts": [
+    {
+      "callout": "176",
+      "what": "overall length over the two end tabs (X)",
+      "parameter": "Overall length 176",
+      "model": 176,
+      "drawing": 176,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "123.4",
+      "what": "overall depth, rear flange edge to joggle tab end (Y)",
+      "parameter": "Overall depth 123.4",
+      "model": 123.4,
+      "drawing": 123.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "70",
+      "what": "overall height (Z)",
+      "parameter": "Height 70",
+      "model": 70,
+      "drawing": 70,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "172.8",
+      "what": "body length (walls and flanges); walls end 0.1 short of each end tab's inside face so the tabs stay separate sheet (clearance), within the pressing tolerance of +/-1.2",
+      "parameter": "End tab clearance",
+      "model": 172.6,
+      "drawing": 172.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -86.3,
+        "to": 86.3
+      }
+    },
+    {
+      "callout": "THK 1.6",
+      "what": "sheet thickness (lip 13.4 to 15)",
+      "parameter": "Thickness 1.6",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 13.4,
+        "to": 15
+      }
+    },
+    {
+      "callout": "R1.6 TYP",
+      "what": "inside bend radius of every bend (outside R3.2)",
+      "parameter": "Inside bend radius R1.6",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "30",
+      "what": "rear flange edge to the rear wall's inside face",
+      "parameter": "Rear flange 30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 18.4,
+        "to": 48.4
+      }
+    },
+    {
+      "callout": "36.8",
+      "what": "inside width between the two walls",
+      "parameter": "Inside width 36.8",
+      "model": 36.8,
+      "drawing": 36.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -18.4,
+        "to": 18.4
+      }
+    },
+    {
+      "callout": "41.2",
+      "what": "front wall inside face to the joggle rise's front face (the development view's 27.4/15.5/9.7 fix which face)",
+      "parameter": "Joggle position 41.2",
+      "model": 41.2,
+      "drawing": 41.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -59.6,
+        "to": -18.4
+      }
+    },
+    {
+      "callout": "15",
+      "what": "joggle height to the top of the tab lip",
+      "parameter": "Joggle height 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 15
+      }
+    },
+    {
+      "callout": "20 (section A-A)",
+      "what": "read as the lower edge of the right end tab, seen beyond the section",
+      "parameter": "Right end tab bottom 20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 20
+      }
+    },
+    {
+      "callout": "23.5 / (23.5) TYP",
+      "what": "dart height: the pressed dart meets the outer wall face 23.5 above the base, 8 darts",
+      "parameter": null,
+      "model": 23.5,
+      "drawing": 23.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "12 deg TYP",
+      "what": "dart ridge angle to the wall (detail B): ridge foot 21.9 x tan 12 = 4.65 out on the flange",
+      "parameter": null,
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "88.7 deg TYP",
+      "what": "dart angle in the plan view. The front view's dart width (13.4 at the base) and the 12 deg ridge give 110 deg between the flank traces, so this reading of 88.7 does not fit; darts built to the front view and detail B",
+      "parameter": null,
+      "model": 110.5,
+      "drawing": 88.7,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "16",
+      "what": "notch in the top at the rear bend (X -8..8)",
+      "parameter": "Top notch width 16",
+      "model": 16,
+      "drawing": 16,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -8,
+        "to": 8
+      }
+    },
+    {
+      "callout": "Dia 20 +/-0.2",
+      "what": "hole in the front wall",
+      "parameter": "Dia 20 hole X (90/2 + 15)",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "33",
+      "what": "top of part to the Dia 20 hole centre (z 37)",
+      "parameter": "Dia 20 hole below top 33",
+      "model": 33,
+      "drawing": 33,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "15",
+      "what": "front window edge to the Dia 20 hole centre (X 45 -> 60)",
+      "parameter": "Dia 20 hole X (90/2 + 15)",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "90",
+      "what": "front window width, running over the top bend",
+      "parameter": "Front window width 90",
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -45,
+        "to": 45
+      }
+    },
+    {
+      "callout": "22",
+      "what": "front window bottom edge above the base",
+      "parameter": "Front window bottom 22",
+      "model": 22,
+      "drawing": 22,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 22
+      }
+    },
+    {
+      "callout": "11 (plan)",
+      "what": "top-hole centre line to the front window's end on the top",
+      "parameter": "Front window end on top 11",
+      "model": 11,
+      "drawing": 11,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "21.5",
+      "what": "joggle tab width",
+      "parameter": "Joggle tab width 21.5",
+      "model": 21.5,
+      "drawing": 21.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -10.75,
+        "to": 10.75
+      }
+    },
+    {
+      "callout": "162 +/-0.5",
+      "what": "pitch of the 2 holes 'D' in the rear flange",
+      "parameter": "Hole D pitch 162",
+      "model": 162,
+      "drawing": 162,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Dia 7.2 +0.2 - 2 Nos 'D'",
+      "what": "rear flange holes",
+      "parameter": "Hole D dia 7.2",
+      "model": 7.2,
+      "drawing": 7.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "120 +/-0.5",
+      "what": "pitch of the 2 rear holes 'C'",
+      "parameter": "Hole C pitch 120",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Dia 8.5 +0.2 - 3 Nos 'C'",
+      "what": "2 in the rear flange + 1 in the joggle tab (the 5 R4.25 faces measured include the 2 slot ends)",
+      "parameter": "Hole C dia 8.5",
+      "model": 8.5,
+      "drawing": 8.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "8.4",
+      "what": "rear flange edge to the D/C hole row (Y 48.4 -> 40)",
+      "parameter": null,
+      "model": 8.4,
+      "drawing": 8.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "40",
+      "what": "D/C hole row to the top-hole centre line (Y 40 -> 0)",
+      "parameter": null,
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "80 +/-0.2",
+      "what": "D/C hole row to the front slot centres (Y 40 -> -40)",
+      "parameter": null,
+      "model": 80,
+      "drawing": 80,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Dia 11.5 0/-0.2 TYP",
+      "what": "2 holes in the top",
+      "parameter": "Top hole dia 11.5",
+      "model": 11.5,
+      "drawing": 11.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "142.4 +/-0.5",
+      "what": "pitch of the 2 top holes",
+      "parameter": "Top hole pitch 142.4",
+      "model": 142.4,
+      "drawing": 142.4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "95",
+      "what": "rear flange notch width",
+      "parameter": "Rear flange notch 95",
+      "model": 95,
+      "drawing": 95,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -47.5,
+        "to": 47.5
+      }
+    },
+    {
+      "callout": "87.1",
+      "what": "opening in the rear wall, through the bottom bend",
+      "parameter": "Rear wall opening 87.1",
+      "model": 87.1,
+      "drawing": 87.1,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -43.55,
+        "to": 43.55
+      }
+    },
+    {
+      "callout": "R8 TYP",
+      "what": "front flange outer corners",
+      "parameter": null,
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Dia 8.5 TYP / 8.5",
+      "what": "2 open slots in the front flange, 8.5 wide",
+      "parameter": "Hole C dia 8.5",
+      "model": 8.5,
+      "drawing": 8.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 55.75,
+        "to": 64.25
+      }
+    },
+    {
+      "callout": "8.4",
+      "what": "slot centre to the front flange edge (Y -40 -> -48.4)",
+      "parameter": null,
+      "model": 8.4,
+      "drawing": 8.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "27",
+      "what": "slot centre row to the joggle tab hole (Y -40 -> -67)",
+      "parameter": null,
+      "model": 27,
+      "drawing": 27,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "60",
+      "what": "left 'C' hole/slot line to the tab hole (X -60 -> 0)",
+      "parameter": "Hole C pitch 120",
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "264.7 (development)",
+      "what": "flat length across the bends: the unformed part (no darts) unfolds to 264.71 at K 0.32; the darted part is formed and has no flat in the app",
+      "parameter": "K-factor 0.32 (fitted to development 264.7 x 259.8)",
+      "model": 264.71,
+      "drawing": 264.7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "259.8 (development)",
+      "what": "flat length along the part including both end tabs: 259.84",
+      "parameter": "K-factor 0.32 (fitted to development 264.7 x 259.8)",
+      "model": 259.84,
+      "drawing": 259.8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "38.5 / 48.5 (development)",
+      "what": "end tab flats: BA/2 1.66 + 36.8 / 46.8 straight = 38.46 / 48.46 (tab lower edges z 30 / 20)",
+      "parameter": "Left end tab bottom (38.5 flat)",
+      "model": 38.46,
+      "drawing": 38.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "28.5 x2 / 95.4 x2 (development)",
+      "what": "flange flat 26.8 + 1.66 = 28.46; flange + wall to top bend line 95.38",
+      "parameter": null,
+      "model": 95.38,
+      "drawing": 95.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "76 / 49 (development)",
+      "what": "front window flat length 75.9; flange edge to window 48.9",
+      "parameter": "Front window bottom 22",
+      "model": 75.9,
+      "drawing": 76,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "9.4 / 17 (development)",
+      "what": "window end to notch end 9.4 (notch down to z 66.5); window end to rear opening 17 (opening top z 58.9)",
+      "parameter": "Rear wall opening top (17 flat)",
+      "model": 17,
+      "drawing": 17,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "34 TYP / 19.1 / 11 (development)",
+      "what": "rear opening: 34 to the tongue each side, tongue 19.1 wide hanging 11 into the opening",
+      "parameter": "Tongue width 19.1",
+      "model": 19.1,
+      "drawing": 19.1,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -9.55,
+        "to": 9.55
+      }
+    },
+    {
+      "callout": "27.4 / 15.5 / 75.7 (development)",
+      "what": "joggle tab flats 27.38 / 15.46; body end to tab edge 75.65",
+      "parameter": "Joggle position 41.2",
+      "model": 27.38,
+      "drawing": 27.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "90.00 deg (all bends)",
+      "what": "11 bends, all 90 deg, R1.6",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Fin. mass 0.355 kg",
+      "what": "model volume 45262 mm3 x 7.85 g/cm3 = 355 g",
+      "parameter": null,
+      "model": 355.3,
+      "drawing": 355,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 176,
+    "d": 123.4,
+    "h": 70,
+    "massG": 355,
+    "name": "Seat lock mtg bkt 2A042211B001",
+    "material": "IS 513 CR3, THK 1.6 mm"
+  }
+}

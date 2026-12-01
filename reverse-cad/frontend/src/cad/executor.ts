@@ -1,4 +1,4 @@
-import { createDslScope, Shape, MultiBody, type CadNode } from "./dsl";
+import { createDslScope, collectSheetParts, Shape, MultiBody, type CadNode, type SheetInfo } from "./dsl";
 import { validateDsl } from "./validator";
 import { ParamRegistry, type ParamDef, type ParamValues } from "./params";
 
@@ -17,6 +17,8 @@ export interface RunResult {
   paramDefs: ParamDef[];
   /** Non-null when the DSL returned assembly() or body(). */
   multiBody: MultiBodyResult | null;
+  /** The sheet-metal parts the script made (sheet() … solid(), formedSheet()): their flat patterns, or why none. */
+  sheets: SheetInfo[];
 }
 
 /**
@@ -142,8 +144,9 @@ export function runScript(code: string, paramValues: ParamValues = {}): RunResul
   }
 
   let result: unknown;
+  let sheets: SheetInfo[] = [];
   try {
-    result = fn(...values);
+    ({ result, sheets } = collectSheetParts(() => fn(...values)));
   } catch (e) {
     throw new Error(`Runtime error in DSL: ${(e as Error).message}`);
   }
@@ -170,6 +173,7 @@ export function runScript(code: string, paramValues: ParamValues = {}): RunResul
           node:  b.node,
         })),
       },
+      sheets,
     };
   }
 
@@ -180,5 +184,5 @@ export function runScript(code: string, paramValues: ParamValues = {}): RunResul
     );
   }
 
-  return { node: result.node, paramDefs: registry.getDefs(), multiBody: null };
+  return { node: result.node, paramDefs: registry.getDefs(), multiBody: null, sheets };
 }

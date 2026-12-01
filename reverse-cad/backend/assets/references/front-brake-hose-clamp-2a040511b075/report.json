@@ -1,0 +1,161 @@
+{
+  "changed": false,
+  "summary": "Built as part design, not sheet metal: the drawing is a bent AISI 1018 rod Ø3.0 (a wire form with round section, no sheet thickness, no flat pattern) — a U with R6.5 bottom bends, 106.5° arms with R2.5 bends and a closed eye on each end; every callout is built, but the eye is modelled as DRAWN (Ø9 inside / Ø15 outside, which the 15 depth callout and the 0.011 kg mass confirm), not at the printed Ø11.0.",
+  "callouts": [
+    {
+      "callout": "96",
+      "what": "overall width over the two eyes (X)",
+      "parameter": "Overall width over the eyes 96",
+      "model": 96,
+      "drawing": 96,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "40",
+      "what": "overall height, bottom of the U to the top of the eyes (Z); the drawing itself draws it 40.4 (measured off the sheet at 5.366 px/mm) — the model follows from 34 + 106.5° + the eye, within ISO 2768-m ±0.8",
+      "parameter": null,
+      "model": 40.38,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "15",
+      "what": "overall depth, front of the rod to the back of the eyes (Y)",
+      "parameter": null,
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "61",
+      "what": "inside width between the two legs (leg centrelines 64 apart)",
+      "parameter": "Inside width between legs 61",
+      "model": 61,
+      "drawing": 61,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "34",
+      "what": "bottom of the U to the inside R2.5 bend's tangent point on the arm (where the drawing's extension line lands, 34.03 measured on the sheet); leg/arm centreline vertex at 34.59",
+      "parameter": "Leg height to the R2.5 bend 34",
+      "model": 34,
+      "drawing": 34,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "106.5°",
+      "what": "angle between each leg and its arm (arm rises 16.5° above horizontal), both sides",
+      "parameter": "Leg to arm angle 106.5",
+      "model": 106.5,
+      "drawing": 106.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R6.5 TYP",
+      "what": "inside radius of the two bottom bends (centreline R8)",
+      "parameter": "Bottom bend inside radius R6.5",
+      "model": 6.5,
+      "drawing": 6.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R2.5 TYP",
+      "what": "inside radius of the two leg-to-arm bends (centreline R4)",
+      "parameter": "Top bend inside radius R2.5",
+      "model": 2.5,
+      "drawing": 2.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "ROD 3.0mm",
+      "what": "rod diameter; --measure: cylindrical faces R1.5 x7, circular edges R1.5",
+      "parameter": "Rod diameter 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø11.0 TYP",
+      "what": "eye inside diameter, both eyes. The eye is DRAWN Ø9.0 inside / Ø12 centreline / Ø15 outside (measured on the top view, Y and X/cos16.5° agree) and the model follows the drawing. Ø11 inside would make the depth 17, contradicting the 15 callo",
+      "parameter": "Eye inside diameter 9 (drawn; callout reads 11.0)",
+      "model": 9,
+      "drawing": 11,
+      "status": "mismatch",
+      "basis": "parameter"
+    },
+    {
+      "callout": "1.5 TYP",
+      "what": "gap between each eye's tail end and the rod (tail end face measured flat at Y 3, rod back at Y 1.5)",
+      "parameter": "Eye tail to rod gap 1.5",
+      "model": 1.5,
+      "drawing": 1.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "2 eyes (TYP)",
+      "what": "one closed 270° eye with a straight tail at each arm end, in the arm's own 16.5° plane",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "DEVELOPMENT LENGTH : 210mm approx.",
+      "what": "rod centreline length of the model = volume 1429.9 / (π·1.5²) ≈ 202.3 mm; the drawn geometry gives 202.4. 210 would need the eyes larger than drawn (Ø11 inside gives ≈214)",
+      "parameter": null,
+      "model": 202.4,
+      "drawing": 210,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fin. mass 0.011 kg",
+      "what": "volume 1429.9 mm³ (measured) × 7.87 g/cm³ (AISI 1018) = 11.25 g",
+      "parameter": null,
+      "model": 11.25,
+      "drawing": 11,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "2) DEBURR ALL SHARP EDGES / MIN R0.5 — no sharp edges (standing rule)",
+      "what": "the two cut rod ends at the eye tails rounded R0.5; every other edge is a tangent blend. Sharp-edge check: 0 of 39 edges sharp",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 96,
+    "d": 15,
+    "h": 40,
+    "massG": 11,
+    "name": "FRONT BRAKE HOSE CLAMP 2A040511B075",
+    "material": "AISI 1018 rod 3.0 mm"
+  }
+}

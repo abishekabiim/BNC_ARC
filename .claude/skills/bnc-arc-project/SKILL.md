@@ -1,7 +1,7 @@
 ---
 name: bnc-arc-project
 description: >
-  For Claude Code sessions working ON the BNC ARC project (not for the unattended ARC worker run, which
+  For Claude Code sessions working ON the ANVIL DRAW 3D project (formerly BNC ARC) (not for the unattended ARC worker run, which
   follows backend/worker/ARC_WORKER_PROMPT.md and should not load this). How to set up, run, operate and
   change the BNC ARC reverse-CAD app (reverse-cad/: React + Three.js
   frontend on :5174, Express backend on :4001, the ARC engine = headless Claude Code worker that turns 2D
@@ -13,9 +13,15 @@ description: >
   STEP, the Report or direct fix, the Display/viewer, Recent Projects, or any UI.
 ---
 
-# BNC ARC: working on the project the way it works now
+# ANVIL DRAW 3D (formerly BNC ARC): working on the project the way it works now
 
-BNC ARC takes a prompt, or a 2D engineering drawing (image or PDF), and produces an exact, editable 3D model
+The app was renamed from BNC ARC to **ANVIL DRAW 3D** on 2026-10-15: the name people see (top bar, browser tab,
+chat, report PDF, drawing title block, file metadata, default download name `anvil-draw-3d-model-…`). Inside
+the code the old name stays on purpose: the repo folder, the MCP server id `bnc-arc-cad` (tool names in the
+worker's allow-list), localStorage keys (renaming them would lose saved settings), temp folders and the queue
+file. The engine is still called ARC. Use the new name in anything users see.
+
+ANVIL DRAW 3D takes a prompt, or a 2D engineering drawing (image, PDF or SVG), and produces an exact, editable 3D model
 in the browser. That model can be exported as STEP/STL or as a parametric BNC CAD (FreeCAD) file, and
 checked against the drawing in a dimension report. This skill holds what is not obvious from the code: how
 the pieces fit, the rules the project owner has set (each learned from a model or a run that went wrong),
@@ -67,7 +73,11 @@ does not name.
    A model that passes size and hole checks but has a feature of the wrong kind is wrong.
 3. **Validate against the drawing in about five passes:** overlay the built mesh on the drawing, diff the
    outline column by column, look from outside with edges drawn and from below, and ray-probe shells. One
-   build-and-check pass has never been enough.
+   build-and-check pass has never been enough. First, stand the part as the drawing stands it: the
+   pictorial's vertical is Z, and the front view's face looks −Y. A scan turned 90° on the page is read
+   with its title block and text upright before any of that (cell base rubber, 2026-10-29). Build in any frame, then turn the part
+   at the end of the script. `render-cli.ts x.dsl view.png` shows it as the app does; it must read like the
+   pictorial.
 4. **Plastic and cast parts have draft on every wall.** The angle comes from the prompt, then the drawing,
    otherwise ASK the user (the engine's only allowed question). The draft is geometry (`draft()`), and is
    verified on the solid (`build-cli --measure` prints the tilted faces).
@@ -121,6 +131,21 @@ Full modelling rules, gates and kernel pitfalls: [references/modeling.md](refere
     parameter / engine), mismatches are shown, even our own, and it downloads as a real PDF.
 19. **New UI follows the Nemi LMM theme:** one green ramp, Space Grotesk + IBM Plex Mono, no rounded
     corners. [references/app.md](references/app.md) §3.
+20. **Top bar ▸ Type decides what kind of object is made** (owner, 2026-10-21): Part design, Sheet metal or
+    Assembly. It goes with every request and sets the Export menu:
+    - Part design and Assembly offer STEP, STL, Parametric, STP and 2D Drawing.
+    - Sheet metal offers the same plus DXF.
+
+    Sheet metal is built with `sheet()`. It has **no fillets** (refused in the DSL), and a plain part **must
+    unfold** (Unfold, DXF, a flat-pattern page). A FORMED part (emboss, louver, drawn) is sheet metal that
+    cannot unfold. **Unfolding follows the class read from the solid on screen** (`cad/sheet-unfold.ts`):
+    bent and flat unfold, formed does not, and a part of varying thickness is "not sheet metal". The flat
+    pattern carries every cut made after bending and every joined part. An assembly is `assembly(body(…), …)` with every part separate and a parts list.
+    The Type stays set between requests, so it cannot make a part something it is not: a drawing that is
+    plainly a moulding or casting (rubber, plastic, cast metal; a thickness that is not one value; draft or
+    fillet callouts) is built as part design and the reply says so (2026-10-29: an EPDM pad sent as sheet
+    metal lost its draft and every round).
+    [references/modeling.md](references/modeling.md) §10, README "Type".
 
 ## Working with the owner
 
@@ -138,6 +163,7 @@ Full modelling rules, gates and kernel pitfalls: [references/modeling.md](refere
 |---|---|
 | Install on a new machine, or "works there, not here" | [references/setup.md](references/setup.md) |
 | Build or fix a model from a drawing yourself | [references/modeling.md](references/modeling.md) |
+| Sheet metal, stamped / drawn parts, press tools: bend radius, K-factor, gauge, blank, die sizes | `reverse-cad/backend/worker/SHEET_METAL_FORMING.md` (the owner's forming books, 2026-11-14) and [references/modeling.md](references/modeling.md) §10 |
 | Change the engine, explain an engine message, "status" | [references/engine.md](references/engine.md) |
 | Export ▸ Parametric, FCStd, Import STEP, the converter, any BNC CAD run | [references/parametric.md](references/parametric.md) |
 | Any UI or viewer work, Report, direct fix, Display, Recent Projects | [references/app.md](references/app.md) |

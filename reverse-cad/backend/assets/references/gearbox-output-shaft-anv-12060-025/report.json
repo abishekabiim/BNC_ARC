@@ -1,0 +1,196 @@
+{
+  "changed": false,
+  "summary": "Turned 42CrMo4 output shaft, 89 long, five diameters (Ø20 k5 / Ø25 / Ø31 collar / Ø20 k5 / Ø18 spline), DIN 332 centre holes at both ends, all edges broken R0.3. Built as ONE body; the sheet dimensions only the overall length, the Ø callouts and the spline length 34.5, so the step lengths and the collar were scaled off the drawing (2.51 px/mm, line centres) and agree with it to within 0.25 mm.",
+  "callouts": [
+    {
+      "callout": "89 ±0.1",
+      "what": "overall length, end face to end face",
+      "parameter": "Overall length 89",
+      "model": 89,
+      "drawing": 89,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø20 k5 (left)",
+      "what": "bearing seat for 6204-2RS, left end",
+      "parameter": "Bearing seat dia 20 k5 (left)",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø20 k5 left seat length (scaled, not dimensioned)",
+      "what": "measured 13.97 off the drawing; 14 = width of a 6204 bearing",
+      "parameter": "Bearing seat length 14 (left)",
+      "model": 14,
+      "drawing": 14,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 14
+      }
+    },
+    {
+      "callout": "Ø25 – gear seat / spline",
+      "what": "gear seat diameter",
+      "parameter": "Gear seat dia 25",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø25 gear seat length (scaled, not dimensioned)",
+      "what": "measured 22.07 off the drawing",
+      "parameter": "Gear seat length 22",
+      "model": 22,
+      "drawing": 22,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 14,
+        "to": 36
+      }
+    },
+    {
+      "callout": "Collar Ø (scaled, not dimensioned)",
+      "what": "shoulder collar between gear seat and right bearing seat; measured Ø30.95 off the drawing",
+      "parameter": "Collar dia 31",
+      "model": 31,
+      "drawing": 31,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Collar width (scaled, not dimensioned)",
+      "what": "measured 4.07 off the drawing",
+      "parameter": "Collar width 4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 36,
+        "to": 40
+      }
+    },
+    {
+      "callout": "Ø20 k5 (right)",
+      "what": "bearing seat for 6204-2RS, right of the collar",
+      "parameter": "Bearing seat dia 20 k5 (right)",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø20 k5 right seat length (scaled, not dimensioned)",
+      "what": "the remainder 89 - 14 - 22 - 4 - 34.5; measured 14.17 off the drawing (0.33 short of the chain, within 1 px)",
+      "parameter": null,
+      "model": 14.5,
+      "drawing": 14.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 40,
+        "to": 54.5
+      }
+    },
+    {
+      "callout": "DIN 5480 spline Ø18",
+      "what": "drawn plain (no tooth form on the sheet): built as a plain Ø18 cylinder at the spline's major diameter",
+      "parameter": "Spline dia 18 DIN 5480",
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "spline × 34.5",
+      "what": "spline length, step to right end face (measured 34.72 off the drawing)",
+      "parameter": "Spline length 34.5",
+      "model": 34.5,
+      "drawing": 34.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 54.5,
+        "to": 89
+      }
+    },
+    {
+      "callout": "+ M11 nut",
+      "what": "the note names an M11 nut on the spline end, but the sheet draws no M11 thread, no Ø11 journal and no length for one: the Ø18 section runs to the end face. Not built.",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Centre holes DIN 332 N (note 3)",
+      "what": "both end faces; the sheet gives no size, built as DIN 332-1 form A d1 2 × d2 4.25, 60° countersink, 4 deep (the size for Ø>10-25 shafts)",
+      "parameter": "Centre hole pilot dia 2 (DIN 332 A)",
+      "model": 2,
+      "drawing": 2,
+      "status": "unclear",
+      "basis": "measured"
+    },
+    {
+      "callout": "edges broken 0.3 (general note) — MIN R0.3, no sharp edges",
+      "what": "every edge, outside steps, shoulder roots, end faces and centre-hole mouths; nothing left sharp (build-cli: 0 of 57 edges sharp)",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Material 42CrMo4 QT",
+      "what": "title block",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Mass ≈ 224.4 g",
+      "what": "title block. The model's volume is 31503 mm3 = 247.3 g at 7.85 g/cm3; the drawn and dimensioned sizes give that volume, so the sheet's approximate mass does not follow from its own geometry (not built to it)",
+      "parameter": null,
+      "model": 247.3,
+      "drawing": 224.4,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ra 0.2-0.4 seal surface, Ra 0.4 seats, run-out 0.01, ≥55 HRC (notes 1-3)",
+      "what": "surface finish / heat-treatment notes, no geometry",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 89,
+    "d": 31,
+    "h": 31,
+    "massG": 224.4,
+    "name": "Gearbox output shaft ANV-12060-025",
+    "material": "42CrMo4 QT"
+  }
+}

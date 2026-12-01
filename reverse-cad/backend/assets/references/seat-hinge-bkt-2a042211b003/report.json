@@ -1,0 +1,349 @@
+{
+  "changed": false,
+  "summary": "Formed sheet-metal seat hinge bracket, 1.6 thick: web with 4x Ø8.5 holes and a Ø17 emboss, 8-deep flanges on three sides with drawn corners, a 150° jog in each side wall into two arms with R9 eyes and Ø8.5 holes, and an apron bent 18° with a 36-wide notch. Every callout is built and the mass is 105 g against 0.105 kg. It is FORMED (drawn corners and emboss), so it has no flat pattern. Inside bends are R2.4 and outside R4 per the drawing. These are not dimensioned and were traced from the views (note 2: 'as per 3D model'): the flange S-curve, the apron's second bend to 8.9°, the notch corners R",
+  "callouts": [
+    {
+      "callout": "111.5 +0.5/-1.5",
+      "what": "overall length, top flange tip to bottom of the eye (X)",
+      "parameter": "Eye centre from top 102.5",
+      "model": 111.92,
+      "drawing": 111.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "73.4±0.8",
+      "what": "overall width over the side flanges (Y)",
+      "parameter": "Inner width 70.2",
+      "model": 73.4,
+      "drawing": 73.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "31 0/-1",
+      "what": "overall depth, web outer face to the eye's outer edge (Z)",
+      "parameter": "Eye end R9",
+      "model": 31,
+      "drawing": 31,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "THK 1.6mm",
+      "what": "sheet thickness (web)",
+      "parameter": "Sheet thickness 1.6",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 1.6
+      }
+    },
+    {
+      "callout": "1.6 (section A-A)",
+      "what": "side wall thickness",
+      "parameter": "Sheet thickness 1.6",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 35.1,
+        "to": 36.7
+      }
+    },
+    {
+      "callout": "=70.2 +0.5/0= (section A-A)",
+      "what": "inside width between the side flanges",
+      "parameter": "Inner width 70.2",
+      "model": 70.2,
+      "drawing": 70.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -35.1,
+        "to": 35.1
+      }
+    },
+    {
+      "callout": "R2.4 TYP",
+      "what": "inside bend radius, every bend (flanges, drawn corners, jog, apron)",
+      "parameter": "Inside bend radius R2.4",
+      "model": 2.4,
+      "drawing": 2.4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R4",
+      "what": "outside radius of the top flange bend (R2.4 + 1.6)",
+      "parameter": "Inside bend radius R2.4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "8",
+      "what": "flange depth (top and side flanges), web outer face to flange edge",
+      "parameter": "Flange depth 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 8
+      }
+    },
+    {
+      "callout": "93°",
+      "what": "top flange to web angle (flange leans 3° outward)",
+      "parameter": null,
+      "model": 93,
+      "drawing": 93,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "=44=",
+      "what": "hole pitch across the web",
+      "parameter": null,
+      "model": 44,
+      "drawing": 44,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "14.7",
+      "what": "outer flange face to hole centre (36.7 - 22)",
+      "parameter": null,
+      "model": 14.7,
+      "drawing": 14.7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "22",
+      "what": "centre line to hole column",
+      "parameter": null,
+      "model": 22,
+      "drawing": 22,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "18",
+      "what": "top edge to first hole row",
+      "parameter": null,
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "25",
+      "what": "hole row pitch (rows at 18 and 43 from the top)",
+      "parameter": null,
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Ø8.5 (Typ) x4",
+      "what": "web holes, 4 off",
+      "parameter": "Hole dia 8.5",
+      "model": 8.5,
+      "drawing": 8.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø8.5 TYP (eyes)",
+      "what": "arm eye holes, 2 off (6 x R4.25 found in total)",
+      "parameter": "Hole dia 8.5",
+      "model": 8.5,
+      "drawing": 8.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R9 TYP",
+      "what": "arm eye ends, 2 off",
+      "parameter": "Eye end R9",
+      "model": 9,
+      "drawing": 9,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "59.6±1",
+      "what": "lower hole row to eye centre (102.5 - 43)",
+      "parameter": "Eye centre from top 102.5",
+      "model": 59.5,
+      "drawing": 59.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "72",
+      "what": "emboss centre (30.5 from the top) to eye centre",
+      "parameter": "Eye centre from top 102.5",
+      "model": 72,
+      "drawing": 72,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "59",
+      "what": "top to the start of the apron bend on the web outer face",
+      "parameter": "Web length to bend 59",
+      "model": 59,
+      "drawing": 59,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "22±1",
+      "what": "web outer face to eye centre (depth)",
+      "parameter": "Eye centre depth 22",
+      "model": 22,
+      "drawing": 22,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "8.9°",
+      "what": "arm back edge angle, parallel to the apron's lower leg",
+      "parameter": "Arm back edge 8.9 deg",
+      "model": 8.9,
+      "drawing": 8.9,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "5.6",
+      "what": "depth of the apron end (outer face). It follows from the 18° and 8.9° legs and the 80.2 end position; it is within the ISO 2768 ±0.3 tolerance for sizes up to 6",
+      "parameter": null,
+      "model": 5.47,
+      "drawing": 5.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "18°",
+      "what": "apron bend from the web plane (section B-B)",
+      "parameter": "Apron bend 18 deg",
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "150° TYP",
+      "what": "side wall jog into the arms, both sides (measured 29.62° / 29.84° off the length axis on the two faces)",
+      "parameter": null,
+      "model": 150.3,
+      "drawing": 150,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "=55=",
+      "what": "inside span between the arms",
+      "parameter": "Arm inner span 55",
+      "model": 55,
+      "drawing": 55,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -27.5,
+        "to": 27.5
+      }
+    },
+    {
+      "callout": "27.5",
+      "what": "centre line to arm inside face",
+      "parameter": "Arm inner span 55",
+      "model": 27.5,
+      "drawing": 27.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "=36=",
+      "what": "apron notch width",
+      "parameter": "Notch width 36",
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -18,
+        "to": 18
+      }
+    },
+    {
+      "callout": "Ø17 (section B-B)",
+      "what": "emboss flat diameter (pressed 2.0 toward the flange side)",
+      "parameter": "Emboss flat dia 17",
+      "model": 17,
+      "drawing": 17,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "3.6",
+      "what": "web outer face to the emboss's inner (top) face",
+      "parameter": "Emboss inner face 3.6",
+      "model": 3.6,
+      "drawing": 3.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 3.6
+      }
+    },
+    {
+      "callout": "Fin. mass 0.105 kg",
+      "what": "13400 mm3 x 7.85 g/cm3 (steel)",
+      "parameter": null,
+      "model": 105.2,
+      "drawing": 105,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 111.92,
+    "d": 73.4,
+    "h": 31,
+    "massG": 105,
+    "name": "Seat Hinge Bkt 2A042211B003",
+    "material": "IS 513 CR3, THK 1.6 mm"
+  }
+}

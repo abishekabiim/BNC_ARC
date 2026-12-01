@@ -1,0 +1,68 @@
+# 2a040511b067.pdf p.1
+1 2 3 4 5 6 7 8 Nominal Tolerance
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+A
+24.1
+SLOT 6.5x16.5
+19.1
+8
+B
+⌀5
+65.5
+65.5
+60
+43.1
+∠↑90.00°
+16.1 ∠↑90.00°
+12.5
+C
+74.4
+16.5
+10.3
+= =
+DEVELOPMENT VIEW
+2.5 THK
+D R2.5
+TYP
+26.5
+18.5
+39
+Material Description,Size,Spec.Std.No
+IS 513
+E THK:2.5mm
+Classification of characteristics:
+Critical, Key Instruction
+Major, (None) Minor
+Applies to upper limit
+02/02 NR NEW RELEASE
+Applies to lower limit NANTHA VIJAY VINOTH
+Safety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+THIS DRAWING IS THE SOLE 2023 SIGN DATE Fin.mass Surface protection as per Std.
+PROPERTYOF BITS (P) LTD in kg
+DRN NANTHA 02/02
+IT SHOULD NOT BE COPIED OR
+0.051
+COMMUNICATED TO ANY
+CHKD VIJAY 02/02 Tol. as per Std.
+PERSON WITHOUT THE WRITTEN
+Note: APPROVAL OF BITS (P) LTD
+APPD VINOTH 02/02 Replaces Drg.
+Product/Group No.
+PICTORIAL VIEW Reference Drg. No.
+Scale: 1.000
+F BITS.21.004
+1.Deburr the sharp corners Opp. Hand Drg./ Pt. No.
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+Drg./Part Designation
+Over - 6 30 120 400 1000 2000
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A040511B067
+B PART CENTER MTG BKT
+Transport Solutions (P) Ltd
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4
+Sheet No....1.... of ....1.... Sheets
+A3

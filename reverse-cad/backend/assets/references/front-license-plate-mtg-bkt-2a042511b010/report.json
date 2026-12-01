@@ -1,0 +1,238 @@
+{
+  "changed": false,
+  "summary": "Bent 1.2 mm sheet bracket (two 16-wide arms with Ø6 tabs bent up 91.5°, front strip bent down 66° with two Ø5 holes) built with sheet(1.2, R1.2, K0.44 assumed); unfolds to 108.91 x 120.6 against the development view's 108.8 x 120.6; the four pressed bend darts are modelled as solid gussets.",
+  "callouts": [
+    {
+      "callout": "120.6 (development width; (121) formed)",
+      "what": "overall width of the front strip, X",
+      "parameter": "Flange width 120.6",
+      "model": 120.6,
+      "drawing": 120.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "(121)",
+      "what": "reference width of the formed strip; the strip's edges are not across a bend, so the formed width equals the developed 120.6 (ISO 2768-m ±1.2)",
+      "parameter": "Flange width 120.6",
+      "model": 120.6,
+      "drawing": 121,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "68.6",
+      "what": "overall depth, tab back face to flange tip, Y. Follows from 59 + 19.7 at 114°; within ISO 2768-m ±0.8",
+      "parameter": null,
+      "model": 68.23,
+      "drawing": 68.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "106.7",
+      "what": "outside width across the two tabs/arms",
+      "parameter": "Tab outer width 106.7",
+      "model": 106.7,
+      "drawing": 106.7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -53.35,
+        "to": 53.35
+      }
+    },
+    {
+      "callout": "90±0.5",
+      "what": "pitch of the two Ø6 tab holes",
+      "parameter": "Tab hole pitch 90",
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "7.4",
+      "what": "Ø6 hole centre below the tab top",
+      "parameter": "Tab hole from top 7.4",
+      "model": 7.4,
+      "drawing": 7.4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "32.9±0.5",
+      "what": "vertical distance Ø6 hole centre to Ø5 hole centre (front view); the Ø5 position along the flange is solved from it",
+      "parameter": "Tab hole to flange hole 32.9",
+      "model": 32.9,
+      "drawing": 32.9,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "102±0.5",
+      "what": "pitch of the two Ø5 flange holes",
+      "parameter": "Flange hole pitch 102",
+      "model": 102,
+      "drawing": 102,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "6 TYP",
+      "what": "sideways offset of each Ø5 hole from the Ø6 hole above it = (102 - 90) / 2",
+      "parameter": null,
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "32.7",
+      "what": "tab height, top of tab to the outside (bottom) face of the middle at the back bend",
+      "parameter": "Tab height 32.7",
+      "model": 32.7,
+      "drawing": 32.7,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "88.5°",
+      "what": "angle between tab and middle (bend 91.5°)",
+      "parameter": "Tab bend angle 88.5",
+      "model": 88.5,
+      "drawing": 88.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "59",
+      "what": "tab back face to the front bend's virtual sharp (taken at the inner face, which makes 68.6 and the 108.8 blank agree)",
+      "parameter": "Tab back to front bend 59",
+      "model": 59,
+      "drawing": 59,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "114°",
+      "what": "angle between middle and front flange (bend 66°)",
+      "parameter": "Front bend angle 114",
+      "model": 114,
+      "drawing": 114,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "19.7",
+      "what": "front flange length on its outside face from the virtual sharp",
+      "parameter": "Front flange 19.7",
+      "model": 19.7,
+      "drawing": 19.7,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "1.2 / THK 1.2mm",
+      "what": "sheet thickness, one value everywhere",
+      "parameter": "Thickness 1.2",
+      "model": 1.2,
+      "drawing": 1.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø6 +0.2/0",
+      "what": "2 tab holes",
+      "parameter": "Tab hole dia 6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø5 +0.2/0",
+      "what": "2 flange holes",
+      "parameter": "Flange hole dia 5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "∠↑91.50° (x2)",
+      "what": "development view bend at the tabs",
+      "parameter": "Tab bend angle 88.5",
+      "model": 91.5,
+      "drawing": 91.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "∠↓66.00° (x2)",
+      "what": "development view bend at the front strip",
+      "parameter": "Front bend angle 114",
+      "model": 66,
+      "drawing": 66,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "108.8",
+      "what": "developed length (build-cli flat pattern, R1.2 K0.44 assumed)",
+      "parameter": null,
+      "model": 108.91,
+      "drawing": 108.8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "31.8 TYP",
+      "what": "tab top to the 91.5° bend line in the blank = 32.7 - setback 2.46 + BA/2 1.38",
+      "parameter": null,
+      "model": 31.62,
+      "drawing": 31.8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "18.4 TYP",
+      "what": "66° bend line to the strip's end in the blank. 19.7 outside at 114° with R1.2/K0.44 gives 19.7 - 1.56 + 1.00 = 19.14; no inside radius or K the drawing could mean brings this to 18.4 while keeping 108.8 and 31.8, so the model keeps the form",
+      "parameter": "Front flange 19.7",
+      "model": 19.14,
+      "drawing": 18.4,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "(3)",
+      "what": "bracketed reference size at the pressed stiffening dart of the 88.5° bend. Its extension lines are unclear (it seems to be the dart's extent along the bend). The darts are modelled as solid gussets reaching 8 mm up the tab and 8.5 mm along ",
+      "parameter": null,
+      "model": null,
+      "drawing": 3,
+      "status": "unclear",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 120.6,
+    "d": 68.23,
+    "h": 48.23,
+    "massG": 42,
+    "name": "Front License Plate MTG BKT 2A042511B010",
+    "material": "IS 513, 1.2 mm sheet"
+  }
+}

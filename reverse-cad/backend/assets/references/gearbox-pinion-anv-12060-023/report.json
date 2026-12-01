@@ -1,0 +1,166 @@
+{
+  "changed": false,
+  "summary": "Helical pinion z20 mn1.25 beta20 RH cut on a Ø19.5 motor shaft extension (one integral body, no bore); involute teeth with root fillets built exactly from the gear data; the 0.3 / 0.2 edge breaks could not be built by the kernel on the helical faces and are reported as mismatches.",
+  "callouts": [
+    {
+      "callout": "Ø29.1 tip (da 29.1)",
+      "what": "tip diameter, X and Z extent",
+      "parameter": "Tip diameter da 29.1",
+      "model": 29.1,
+      "drawing": 29.1,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Face width b 15",
+      "what": "toothed length along the shaft (Y)",
+      "parameter": "Face width b 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø19.5 shaft",
+      "what": "motor shaft extension either side of the teeth",
+      "parameter": "Shaft diameter 19.5",
+      "model": 19.5,
+      "drawing": 19.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Shaft stub lengths (not dimensioned, scaled off the 1:1.5 section)",
+      "what": "both stubs measured 24.9-25.2 at 1.68 px/mm; built 25 each, overall 65",
+      "parameter": "Shaft extension, motor side (scaled) 25",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "parameter",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Number of teeth z 20",
+      "what": "circular pattern of the tooth space",
+      "parameter": "Number of teeth z 20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Normal module 1.25",
+      "what": "mt = 1.25/cos20 = 1.33022; tooth profile computed from it",
+      "parameter": "Normal module mn 1.25",
+      "model": 1.25,
+      "drawing": 1.25,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Pressure angle αn 20°",
+      "what": "transverse αt 21.173°, base Ø24.809; involute flanks",
+      "parameter": null,
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Helix angle β 20° RH",
+      "what": "tooth space twisted +1.5677°/mm (right hand), 23.5° over the face width",
+      "parameter": "Helix angle 20 RH",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Profile shift x 0",
+      "what": "transverse tooth thickness at d = π·mt/2 = 2.090",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Reference diameter d 26.6",
+      "what": "z·mt = 26.604",
+      "parameter": null,
+      "model": 26.604,
+      "drawing": 26.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Root diameter df 23.48",
+      "what": "root arc of each tooth space",
+      "parameter": "Root diameter df 23.48",
+      "model": 23.48,
+      "drawing": 23.48,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Basic rack ISO 53 profile A",
+      "what": "root fillet ρf = 0.38·mn = 0.475 tangent to flank and root circle",
+      "parameter": null,
+      "model": 0.475,
+      "drawing": 0.475,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Edges broken 0.3 (general note) = minimum edge radius",
+      "what": "NOT BUILT: fillet(…, \"break\") failed in the kernel on the lofted helical flank faces (build reported FAILED); edges are sharp",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0,
+      "drawing": 0.3,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Tip and root edges broken 0.2 (note 2)",
+      "what": "NOT BUILT: same kernel failure on the helical tooth edges; left sharp",
+      "parameter": "Tip and root edges broken 0.2",
+      "model": 0,
+      "drawing": 0.2,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Mass ≈ 70.5 g",
+      "what": "toothed section measured 8195.8 mm3 = 64.3 g at 7.85 g/cm3; the shaft stubs (motor shaft, unhatched) are not in the drawing's mass",
+      "parameter": null,
+      "model": 64.3,
+      "drawing": 70.5,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "Centre distance 44.56 ± 0.02, mating gear z47, backlash 0.08-0.12, accuracy ISO ",
+      "what": "assembly / inspection data, no geometry on this part",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 29.1,
+    "d": 65,
+    "h": 29.1,
+    "massG": 70.5,
+    "name": "Gearbox - Pinion ANV-12060-023",
+    "material": "20MnCr5, case carburised 58-62 HRC"
+  }
+}

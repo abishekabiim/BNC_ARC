@@ -1,0 +1,610 @@
+{
+  "changed": false,
+  "summary": "This is formed sheet metal, 1.2 thick, with R1.2 bends. The embossed stiffening pad, the 8.7 raised boss and the two gusset ribs mean it has no flat pattern. The holes, tabs, walls and ears follow the drawing's dimensions. Outline sizes the drawing does not dimension were read off the plan and development views, to about 1 mm.",
+  "callouts": [
+    {
+      "callout": "238.4±0.8",
+      "what": "overall length",
+      "parameter": null,
+      "model": 238.4,
+      "drawing": 238.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "68",
+      "what": "tall tab height above base underside",
+      "parameter": "Tall tab height 68",
+      "model": 68,
+      "drawing": 68,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 68
+      }
+    },
+    {
+      "callout": "THK 1.2mm",
+      "what": "sheet thickness everywhere",
+      "parameter": "Sheet thickness 1.2 (THK 1.2mm)",
+      "model": 1.2,
+      "drawing": 1.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 1.2
+      }
+    },
+    {
+      "callout": "R1.2 Typ",
+      "what": "inside bend radius of every bend (9 bends)",
+      "parameter": null,
+      "model": 1.2,
+      "drawing": 1.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "8x Ø7.2±0.2 MARKED AS 'A'",
+      "what": "4 in base/boss, 2 in ear flanges, 2 in tall tab",
+      "parameter": "Hole dia 7.2 (8x A)",
+      "model": 7.2,
+      "drawing": 7.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø6",
+      "what": "hole in the lobe, 3 left of column 2",
+      "parameter": null,
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "120±0.5",
+      "what": "hole column pitch X",
+      "parameter": "Hole pitch X 120",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "59",
+      "what": "hole row pitch Y",
+      "parameter": "Hole pitch Y 59",
+      "model": 59,
+      "drawing": 59,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "117 (plan, X)",
+      "what": "column 1 to Ø6 hole",
+      "parameter": null,
+      "model": 117,
+      "drawing": 117,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "3",
+      "what": "Ø6 hole to column 2",
+      "parameter": null,
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "37 (plan, right)",
+      "what": "column 2 to boss hole",
+      "parameter": null,
+      "model": 37,
+      "drawing": 37,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "18",
+      "what": "lower hole row to boss hole",
+      "parameter": null,
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "50",
+      "what": "column 2 to plate end / short tab right edge",
+      "parameter": null,
+      "model": 50.4,
+      "drawing": 50,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "117 (plan, Y)",
+      "what": "ear hole to ear hole",
+      "parameter": null,
+      "model": 117,
+      "drawing": 117,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "101.8±0.5",
+      "what": "side walls outside",
+      "parameter": null,
+      "model": 101.8,
+      "drawing": 101.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -50.9,
+        "to": 50.9
+      }
+    },
+    {
+      "callout": "99.4",
+      "what": "side walls inside",
+      "parameter": null,
+      "model": 99.4,
+      "drawing": 99.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -49.7,
+        "to": 49.7
+      }
+    },
+    {
+      "callout": "41",
+      "what": "front ear hole to lower hole row",
+      "parameter": null,
+      "model": 41,
+      "drawing": 41,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "37 (plan, left)",
+      "what": "front ear hole to column 1",
+      "parameter": null,
+      "model": 37,
+      "drawing": 37,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "14",
+      "what": "back ear hole to column 1",
+      "parameter": null,
+      "model": 14,
+      "drawing": 14,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "25.4",
+      "what": "left end to window",
+      "parameter": null,
+      "model": 25.4,
+      "drawing": 25.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 25.4
+      }
+    },
+    {
+      "callout": "20",
+      "what": "window width",
+      "parameter": null,
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 25.4,
+        "to": 45.4
+      }
+    },
+    {
+      "callout": "46",
+      "what": "window length",
+      "parameter": null,
+      "model": 46,
+      "drawing": 46,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -24.4,
+        "to": 21.6
+      }
+    },
+    {
+      "callout": "55 TYP",
+      "what": "column 1 to R25 centre",
+      "parameter": null,
+      "model": 55,
+      "drawing": 55,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R25",
+      "what": "scallop in the front edge",
+      "parameter": null,
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "47",
+      "what": "plate width at the right end",
+      "parameter": null,
+      "model": 47,
+      "drawing": 47,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -25.5,
+        "to": 21.5
+      }
+    },
+    {
+      "callout": "12.6",
+      "what": "folded tongue width at the top of the tall tab",
+      "parameter": null,
+      "model": 12.6,
+      "drawing": 12.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 84,
+        "to": 96.6
+      }
+    },
+    {
+      "callout": "5",
+      "what": "folded strip width beside the tongue",
+      "parameter": null,
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 77.2,
+        "to": 82.2
+      }
+    },
+    {
+      "callout": "1.8 TYP",
+      "what": "slits between strip, tongue and tall tab",
+      "parameter": null,
+      "model": 1.8,
+      "drawing": 1.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 82.2,
+        "to": 84
+      }
+    },
+    {
+      "callout": "18.6",
+      "what": "slit depth: tall tab top to fold",
+      "parameter": null,
+      "model": 18.4,
+      "drawing": 18.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 49.6,
+        "to": 68
+      }
+    },
+    {
+      "callout": "45",
+      "what": "tall tab width",
+      "parameter": null,
+      "model": 45,
+      "drawing": 45,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 77.2,
+        "to": 122.2
+      }
+    },
+    {
+      "callout": "37 (front)",
+      "what": "tall tab left edge to 2nd hole",
+      "parameter": null,
+      "model": 37,
+      "drawing": 37,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "15",
+      "what": "tall tab hole spacing",
+      "parameter": null,
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "34",
+      "what": "tall tab holes height",
+      "parameter": null,
+      "model": 34,
+      "drawing": 34,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "104",
+      "what": "tall tab 2nd hole to slot centre",
+      "parameter": null,
+      "model": 104.4,
+      "drawing": 104,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "82",
+      "what": "gap between tabs",
+      "parameter": null,
+      "model": 82.4,
+      "drawing": 82,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 122.2,
+        "to": 204.6
+      }
+    },
+    {
+      "callout": "27.4",
+      "what": "short tab width",
+      "parameter": null,
+      "model": 27.4,
+      "drawing": 27.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 204.6,
+        "to": 232
+      }
+    },
+    {
+      "callout": "50 (front)",
+      "what": "short tab height",
+      "parameter": "Short tab height 50",
+      "model": 50,
+      "drawing": 50,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 50
+      }
+    },
+    {
+      "callout": "13.4",
+      "what": "slot centre to short tab right edge",
+      "parameter": null,
+      "model": 13.4,
+      "drawing": 13.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Slot 7x9",
+      "what": "slot in short tab, 9 along X, 7 high",
+      "parameter": null,
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 31,
+        "to": 38
+      }
+    },
+    {
+      "callout": "R3.5",
+      "what": "slot ends",
+      "parameter": null,
+      "model": 3.5,
+      "drawing": 3.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "34.5",
+      "what": "slot centre height",
+      "parameter": null,
+      "model": 34.5,
+      "drawing": 34.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R3 TYP",
+      "what": "tab top corners (2 on short tab, 1 on tall tab)",
+      "parameter": null,
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "3.2",
+      "what": "embossed stiffening pad top above base underside",
+      "parameter": "Emboss top 3.2",
+      "model": 3.2,
+      "drawing": 3.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 3.2
+      }
+    },
+    {
+      "callout": "8.7",
+      "what": "raised boss at the right end, top face",
+      "parameter": null,
+      "model": 8.7,
+      "drawing": 8.7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 8.7
+      }
+    },
+    {
+      "callout": "23 TYP",
+      "what": "ear flange top height",
+      "parameter": null,
+      "model": 23,
+      "drawing": 23,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 23
+      }
+    },
+    {
+      "callout": "10 TYP",
+      "what": "left and side wall height",
+      "parameter": null,
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 10
+      }
+    },
+    {
+      "callout": "16 TYP",
+      "what": "ear flange reach from the wall's inside face",
+      "parameter": null,
+      "model": 16,
+      "drawing": 16,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "1.2 (side view)",
+      "what": "flange thickness",
+      "parameter": null,
+      "model": 1.2,
+      "drawing": 1.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 21.8,
+        "to": 23
+      }
+    },
+    {
+      "callout": "17.3",
+      "what": "folded tongue reach from the tab's outer face",
+      "parameter": null,
+      "model": 17.3,
+      "drawing": 17.3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 4.2,
+        "to": 21.5
+      }
+    },
+    {
+      "callout": "45.6",
+      "what": "inside wall to tongue tip",
+      "parameter": null,
+      "model": 45.5,
+      "drawing": 45.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "90°",
+      "what": "all bends",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Development view 246 x 171, 8.8, 35.5, 14.8, 90.00° bend notes",
+      "what": "the flat blank. The part is formed, so it has no exact flat. The bend lengths agree with R1.2 and K 0.41 (35.5 flat against 35.8 computed, 8.8 against 8.9).",
+      "parameter": null,
+      "model": null,
+      "drawing": 246,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "K-factor 0.41 (assumed)",
+      "what": "not on the drawing: R/T = 1.0, from SHEET_METAL_FORMING.md, B Table 5.3",
+      "parameter": null,
+      "model": 0.41,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 238.4,
+    "d": 131.4,
+    "h": 68,
+    "massG": 197,
+    "name": "DC-DC Convertor Mtg Base Plate 2A040111B001",
+    "material": "IS 513 CR3, THK 1.2 mm"
+  }
+}

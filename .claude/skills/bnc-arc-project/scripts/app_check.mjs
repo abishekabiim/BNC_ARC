@@ -17,6 +17,8 @@
 //   click:<css>        click an element                    text:<label>      click the button whose text starts so
 //   zoom:<n>[,fx,fy]   mouse-wheel n clicks (+ in) at a fraction of the viewport (default its middle)
 //   orbit:<dx>,<dy>    drag the view by pixels             wait:<seconds>
+//   pick:<fx>,<fy>     a mouse click on the 3D view at a fraction of it (0.5,0.5 = its middle)
+//   push:<file.json>   show {dsl, report?, target?} as the engine would push it (for checking the Report)
 //   eval:<js>          run JavaScript in the page and print the result (async allowed)
 //   save:<file>        write the next download to <out dir>/<file>
 //   reload             load the page again (same profile: localStorage kept) and show the model again
@@ -166,6 +168,30 @@ try {
       for (let i = 1; i <= 8; i++) { await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: x + dx * i / 8, y: y + dy * i / 8, button: "left", buttons: 1 }); await sleep(60); }
       await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: x + dx, y: y + dy, button: "left", clickCount: 1 });
       await sleep(1500);
+    } else if (what === "push") {
+      // a stored part as the engine would push it: a JSON file {dsl, report?, target?} — the report and the
+      // target are what the Report window compares; the model reaches only this page
+      const p = JSON.parse(fs.readFileSync(arg, "utf8"));
+      const preview = JSON.stringify({ type: "preview", dsl: p.dsl, ...(p.report ? { report: p.report } : {}) });
+      const tgt = p.target ? JSON.stringify({ type: "target", target: p.target }) : null;
+      await js(`(() => { const s = window.__streams.find((x) => x.url.includes("/api/preview/stream")); s.onmessage({ data: ${JSON.stringify(preview)} }); return true; })()`);
+      await until("the build to start", building, 40).catch(() => {});
+      await until("the build to finish", `!(${building})`, 600);
+      if (tgt) await js(`(() => { const s = window.__streams.find((x) => x.url.includes("/api/preview/stream")); s.onmessage({ data: ${JSON.stringify(tgt)} }); return true; })()`);
+      await sleep(2500);
+      say(`pushed ${path.basename(arg)} to this page${p.report ? " with its report" : ""}${tgt ? " and target" : ""}`);
+    } else if (what === "pick") {
+      // a real mouse click on the 3D view (a face, a part), at a fraction of the viewport
+      const b = await js(canvasBox);
+      const [fx, fy] = arg.split(",").map(Number);
+      const x = b.x + b.width * fx, y = b.y + b.height * fy;
+      await send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
+      await sleep(200);
+      await send("Input.dispatchMouseEvent", { type: "mousePressed", x, y, button: "left", buttons: 1, clickCount: 1 });
+      await sleep(60);
+      await send("Input.dispatchMouseEvent", { type: "mouseReleased", x, y, button: "left", buttons: 0, clickCount: 1 });
+      say(`pick at ${fx},${fy} of the view`);
+      await sleep(1000);
     } else if (what === "wait") {
       await sleep(Number(arg) * 1000);
     } else if (what === "click") {

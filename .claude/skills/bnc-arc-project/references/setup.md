@@ -10,6 +10,7 @@ machine (Windows 10, Node 24.18, Claude Code in VS Code, BNC CAD installed, as o
 3. Step by step
 4. Check that it works the same
 5. Differences from the original machine to know about
+6. Which transport reaches Claude (subscription CLI vs API key)
 
 ## 1. What has to travel with the project
 
@@ -57,19 +58,23 @@ library, `.mcp.json`, `.claude/` and the engine prompt included) and clone. Neve
    Install the frontend FIRST: the backend's `package.json` takes `opencascade.js` from
    `../frontend/node_modules` (a `file:` dependency), and `build-cli.ts` and its siblings load it from
    there too. `sharp` arrives with the backend's packages.
-3. Point the MCP server at THIS checkout: edit the repo-root `.mcp.json`. On the original machine it points
-   at `d:/BNC_ARC/...`, an older second copy. Use your own absolute path:
+3. Nothing to do for the MCP server. Since 2026-11-30 the repo-root `.mcp.json` names the server by a path
+   **relative to the repo root**, so it resolves on any checkout and on any OS:
    ```json
    { "mcpServers": { "bnc-arc-cad": { "command": "node", "args": [
-       "C:/path/to/BNC_ARC/reverse-cad/mcp-server/node_modules/tsx/dist/cli.mjs",
-       "C:/path/to/BNC_ARC/reverse-cad/mcp-server/src/server.ts" ] } } }
+       "reverse-cad/mcp-server/node_modules/tsx/dist/cli.mjs",
+       "reverse-cad/mcp-server/src/server.ts" ] } } }
    ```
-   The backend's ARC engine runs `claude -p` with the repo root as its working folder, so it uses this
-   file too. With a wrong path the engine starts with no CAD tools and every request fails.
+   It used to carry an absolute path, which had to be re-pointed on every machine and silently gave the
+   engine no CAD tools when it was wrong. The backend's ARC engine runs `claude -p` with the repo root as
+   its working folder (`cwd: repoRoot` in `mcp-worker.ts`), and a session is started there too, so the
+   relative path resolves in both. Start `claude` from the repo root, not from a subfolder.
 4. `cp reverse-cad/backend/.env.example reverse-cad/backend/.env`, then **comment out the line
-   `ANTHROPIC_API_KEY=sk-ant-`** (or put a real key there). Left as it is, the non-ARC engine picks Anthropic
-   with an invalid key instead of falling back to the keyless local engine. Nothing in `.env` is required for
-   the ARC engine. On the original machine no `ARC_*` setting is overridden, so the defaults ARE the
+   `ANTHROPIC_API_KEY=sk-ant-`**. That is not just to avoid an invalid key: with no key present the backend
+   reaches Claude through the installed Claude Code binary on the signed-in subscription, which is how a
+   local checkout is meant to run (§6). So a working local setup needs **no API key at all** — leave the key
+   for a hosted deployment, where adding it moves generation to the API by itself. Nothing in `.env` is
+   required for the ARC engine either. On the original machine no `ARC_*` setting is overridden, so the defaults ARE the
    behaviour: newest prompt wins (`ARC_PREEMPT=1`), no refinement after done (`ARC_REFINE_AFTER_DONE=0`),
    150 turns, a 30-min safety kill per run (`ARC_WORKER_TIMEOUT_MS`, moved out while a question waits),
    draft question timeout 15 min (`ARC_ASK_TIMEOUT_MIN`). The settings are explained in `.env.example`; a
@@ -98,6 +103,9 @@ Run these in order and compare with the expected result:
 
 ## 5. Differences from the original machine to know about
 
+- **The engine's tools.** `.mcp.json` resolves `mcp-server` relative to the repo root, so it always means THIS
+  checkout and needs no editing. (Until 2026-11-30 it held an absolute path; on 2026-10-21 that had to be moved
+  off the older `d:\BNC_ARC` copy, whose script checker rejected the new sheet-metal commands.)
 - **The second checkout.** The original machine has `d:\BNC_ARC`, an OLDER copy whose MCP server validates
   scripts with an older DSL. That is why newer DSL features were added as extra ARGUMENTS of existing
   functions (`fillet(s, r, "break")`, `box(w, d, h, "imported:<key>")`, `offset(p, d, "z", at)`) and not as
@@ -114,3 +122,63 @@ Run these in order and compare with the expected result:
   `C:\Users\dsk01` paths in it. Review it on a new machine; it is personal, not part of the project.
 - **Owner-specific folders.** The Recent Projects page watches folders chosen on the page (the owner's are
   on a `Y:` drive). Nothing about them is hard-coded; add your own there.
+
+## 6. Which transport reaches Claude
+
+The backend's own model calls — chat generation, reading an uploaded drawing, the quality critique — go
+through one of two transports. The model is the same; what pays for it is not.
+
+| | `LLM_TRANSPORT=cli` | `LLM_TRANSPORT=api` |
+|---|---|---|
+| Credential | `CLAUDE_CODE_OAUTH_TOKEN`, or an interactive `claude` login | `ANTHROPIC_API_KEY` |
+| Billing | the subscription | per token |
+| Model naming | aliases: `CLAUDE_CLI_MODEL=sonnet` | ids: `LLM_MODEL=claude-sonnet-4-6` |
+| Per-call overhead | ~25 k tokens of CLI preamble | none |
+| Speed | slower (~75 s for a simple plate) | faster |
+
+**The key decides, automatically.** `useCliTransport()` in `llm/index.ts`:
+
+| Configuration | Generation runs on |
+|---|---|
+| no `ANTHROPIC_API_KEY`, a CLI present | the **CLI** — this is the local default |
+| `ANTHROPIC_API_KEY` set | **that key** — the usual hosted choice |
+| no key, no CLI | neither; falls through to the keyless `LocalProvider` |
+| `LLM_TRANSPORT=cli` | the CLI, overriding a key that is present |
+| `LLM_TRANSPORT=api` | the key path, even with no key configured |
+
+So the intended split needs no switching: locally the key is commented out of `.env` and everything runs on
+the subscription with the MCP CAD tools; on a host, add `ANTHROPIC_API_KEY` and generation moves to the API
+on its own. `llm/claude-cli.ts` is the transport; `llm/anthropic.ts` holds both and picks between them in
+`post()` (the four auxiliary calls) and `callApi()` (generation). The matrix is covered by tests in
+`llm/claude-cli.test.ts`.
+
+**The ARC engine is outside this choice.** It runs the Claude Code CLI with the MCP CAD tools whatever the
+generator is doing, and always authenticates with `CLAUDE_CODE_OAUTH_TOKEN` (or an interactive login). With
+an API key set you therefore have two meters — key for generation, subscription for the engine — which
+`ARC_WORKER_USE_API_KEY=1` collapses onto the key.
+
+Four things it does that are easy to get wrong if you touch it:
+
+- **It deletes `ANTHROPIC_API_KEY` from the child.** That is the point — with the key present the CLI
+  spends it and you are back on two meters. `buildCliEnv()`.
+- **It runs the child in a scratch directory, never the repo root.** From the repo root the nested CLI
+  loads this project's `CLAUDE.md`, its skills and `.mcp.json` — tens of thousands of tokens and a CAD MCP
+  server — on a call that only has to describe a bracket. `--strict-mcp-config` keeps MCP out.
+- **It strips `CLAUDECODE` and friends**, because the backend is often started from inside a Claude Code
+  session and a CLI that sees them refuses to run at all.
+- **Images are files, not content blocks.** The CLI has no image input: an uploaded drawing is written to
+  the scratch dir and the prompt tells the model to `Read` that path. So vision needs `--allowedTools Read`
+  and a turn budget above 1, which is why `maxTurns` is `images.length + 3`.
+
+**Model ids are NOT shared between the transports.** The CLI resolves its own catalogue, and an API-style
+id the subscription doesn't carry fails the whole call with *"It may not exist or you may not have access
+to it"* — `claude-sonnet-4-5` does exactly that today. Use an alias on the CLI path.
+
+A key sent by the browser's settings modal is **declined** while the server is on the CLI transport
+(`resolveBaseProvider` in `backend/src/index.ts`), so a stale key saved in someone's browser cannot quietly
+put the server back on per-token billing. The server's own environment is the only place a key is honoured
+— which is also what makes the local/hosted split above reliable.
+
+**Python is still required for chat generation.** That path emits CadQuery, and the backend executes it to
+build the STEP the viewer shows. Without `python` + `cadquery` the request returns 200 with the code, no
+geometry, and a warning — which reads like a rendering bug. The ARC drawing→3D path does not need it.

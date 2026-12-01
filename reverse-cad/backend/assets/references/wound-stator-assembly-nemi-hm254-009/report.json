@@ -1,0 +1,159 @@
+{
+  "changed": false,
+  "summary": "HM-254 hub-motor wound stator: 36-slot lamination stack Ø254 x 38 on its carrier, 36 concentrated coils inside the Ø251.6 x 58 end-winding envelope, Nomex slot liners, Hall PCB with H1-H3 in the slot openings and the NTC; axis along X, cable side +X. Stack bore Ø183.3, carrier (hub bore Ø35 with a 10 x 3.3 keyway, hub Ø59.4 x 40, web 6.4, rim 41.3 with a 3.3 locating lip) and slot geometry (36 teeth 6.7 wide, slot bottom R97.5, tip R123, 2 mm openings) are scaled off section A-A, which has no callouts for them; parts are spaced 0.1-0.2 mm apart (bond / varnish gaps) so every part stays its own",
+  "callouts": [
+    {
+      "callout": "Ø254 -0.05 (stack OD)",
+      "what": "lamination stack outside diameter, modelled at the middle of the tolerance",
+      "parameter": "Stack OD 254 -0.05",
+      "model": 253.975,
+      "drawing": 254,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "38 (stack length)",
+      "what": "stack end faces at X -19 / +19",
+      "parameter": "Stack length 38",
+      "model": 38,
+      "drawing": 38,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -19,
+        "to": 19
+      }
+    },
+    {
+      "callout": "≤ 58 (end-winding axial envelope)",
+      "what": "coil end turns at X -29 / +29",
+      "parameter": "End-winding envelope axial 58",
+      "model": 58,
+      "drawing": 58,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -29,
+        "to": 29
+      }
+    },
+    {
+      "callout": "Note 3: axially ≤ 29 from the stack centre",
+      "what": "end turns end 29 from the stack centre on both sides",
+      "parameter": "End-winding envelope axial 58",
+      "model": 29,
+      "drawing": 29,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 29
+      }
+    },
+    {
+      "callout": "≤ Ø251.6 (end-winding OD envelope)",
+      "what": "coil end turns clipped to a cylinder R125.8",
+      "parameter": "End-winding envelope OD 251.6",
+      "model": 251.6,
+      "drawing": 251.6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "36 concentrated coils (note 2, view B sequence A a A B b B C c C x 4)",
+      "what": "one coil round each tooth, 10° pitch; all 36 identical parts named Coil",
+      "parameter": "Slots / coils 36",
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "9 turns x 8 strands Ø0.81 (AWG 20)",
+      "what": "each coil is modelled as its winding envelope (one solid), not as 72 individual wires",
+      "parameter": null,
+      "model": null,
+      "drawing": 0.81,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Slot liners Nomex 410 0.25",
+      "what": "a 0.25 liner on both flanks of every tooth, 36 parts",
+      "parameter": "Slot liner Nomex 410 0.25",
+      "model": 0.25,
+      "drawing": 0.25,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Hall sensors in slot openings at 0° / 60° / 120° (note 4, view B H1-H3)",
+      "what": "H1, H2, H3 in the slot openings 60° apart (view B: 85°, 25°, -35°), on the Hall PCB arc on the cable side",
+      "parameter": null,
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Hall PCB NEMI-HM254-010 on the cable-side end",
+      "what": "134° PCB arc R96-R120, 1.6 thick, 0.2 off the cable-side end winding (X 29.2-30.8)",
+      "parameter": null,
+      "model": 1.6,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "NTC 10k (B3950) bonded in the cable-side end winding",
+      "what": "Ø1.8 x 5 bead between two cable-side end turns",
+      "parameter": null,
+      "model": 1.8,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Leads 3 x 6 mm² + 6-core 0.3 mm², 900 beyond the axle end",
+      "what": "not modelled: the axle is not in this drawing, and the carrier lead hole has no size or position on the sheet",
+      "parameter": null,
+      "model": null,
+      "drawing": 900,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Edges broken 0.3 (general note)",
+      "what": "edges broken R0.3 on the stack, carrier, Hall PCB, Hall sensors and NTC (gate passed on those). NOT on the 36 coil winding envelopes (only their inner corners are R1) and the 36 Nomex liners: with those rounded too, the kernel could not fus",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "mismatch",
+      "basis": "parameter"
+    },
+    {
+      "callout": "0.88 air gap (note 7)",
+      "what": "gap to the rotor, which is not part of this assembly; stack OD as drawn",
+      "parameter": null,
+      "model": null,
+      "drawing": 0.88,
+      "status": "unclear",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 59.8,
+    "d": 253.975,
+    "h": 253.975,
+    "massG": 7200,
+    "name": "Wound stator assembly NEMI-HM254-009",
+    "material": "see parts list"
+  }
+}

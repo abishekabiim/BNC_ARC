@@ -1,0 +1,215 @@
+{
+  "changed": false,
+  "summary": "1.6 mm CR2 strip 20 wide with a 45/45 deg joggle (14 overall), Ø6.3 hole, R5/R3.2 end corners and two pressed V gusset beads across the bends; formed sheet metal (the beads), so no kernel flat pattern; folded size, hole and mass match the sheet, the development lengths come out 0.3-0.45 mm long (within the ±1.2 pressing tolerance) because the folded dimensions were made to govern.",
+  "callouts": [
+    {
+      "callout": "123.1",
+      "what": "overall height, folded (front view)",
+      "parameter": "Overall height 123.1",
+      "model": 123.1,
+      "drawing": 123.1,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "20",
+      "what": "strip width (front view)",
+      "parameter": "Strip width 20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "14",
+      "what": "joggle overall, outside face to outside face (side view)",
+      "parameter": "Joggle overall 14",
+      "model": 14,
+      "drawing": 14,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "THK:1.6mm",
+      "what": "sheet thickness (title block)",
+      "parameter": "Sheet thickness THK 1.6",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 1.6
+      }
+    },
+    {
+      "callout": "⌀6.3 +0.2/0",
+      "what": "hole in the upper leg, through",
+      "parameter": "Hole dia 6.3",
+      "model": 6.3,
+      "drawing": 6.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "10 (development view)",
+      "what": "hole centre from the top end",
+      "parameter": "Hole centre from top end 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "10 (front view)",
+      "what": "strip edge to the centreline (hole and beads on the centreline)",
+      "parameter": "Strip width 20",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "20 (development view)",
+      "what": "blank width",
+      "parameter": "Strip width 20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "R5 TYP",
+      "what": "both top-end corners of the blank (built R5x2 faces)",
+      "parameter": "Top corners R5 TYP",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R3.2",
+      "what": "both bottom-end corners of the blank",
+      "parameter": "Bottom corners R3.2",
+      "model": 3.2,
+      "drawing": 3.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "(60.1)",
+      "what": "top end to the start of bend 1 on the outside face (side view)",
+      "parameter": "Top end to first bend (60.1)",
+      "model": 60.1,
+      "drawing": 60.1,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "(74.5)",
+      "what": "top end to the end of bend 2 on the same face; derived 123.1 - 49.646 (neutral sharp 2) + 0.954 (bend setback) = 74.41, within the ±1.2 pressing tolerance of a reference dimension",
+      "parameter": null,
+      "model": 74.41,
+      "drawing": 74.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "∠↓45.00°",
+      "what": "bend 1 angle",
+      "parameter": null,
+      "model": 45,
+      "drawing": 45,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "∠↑45.00°",
+      "what": "bend 2 angle (opposite direction: joggle)",
+      "parameter": null,
+      "model": 45,
+      "drawing": 45,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "127.6",
+      "what": "developed length; part is FORMED (beads) so the kernel gives no flat pattern - derived from the bend table with assumed R1.6, K0.44: 61.054 + 17.536 + 49.646 - 2 x 0.099 = 128.04. The sheet's folded dims (123.1, 14, (60.1), (74.5)) were mad",
+      "parameter": null,
+      "model": 128.04,
+      "drawing": 127.6,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "60.9",
+      "what": "top end to bend-1 line in the development; derived 61.054 - 0.954 + 0.905 = 61.00, within ±0.7",
+      "parameter": null,
+      "model": 61,
+      "drawing": 60.9,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "78.1",
+      "what": "top end to bend-2 line in the development; derived 61.00 + 17.44 = 78.44 (same cause as 127.6), within ±1.2",
+      "parameter": null,
+      "model": 78.44,
+      "drawing": 78.1,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "NOTE 2: forming shape as per 3D model",
+      "what": "2 pressed V gusset beads, one across each bend, point-symmetric; not dimensioned - tips measured off the front/side views at 31 and 103 mm from the top end, ~13 wide at the bends, crest 4.8 proud at the bend; built as a 1.6 thick pressed sh",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fin. mass 0.032 kg",
+      "what": "4105.2 mm3 (build) x 7.85 g/cm3",
+      "parameter": null,
+      "model": 32.2,
+      "drawing": 32,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "IS 513 CR2",
+      "what": "material (cold-rolled steel)",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 14,
+    "d": 20,
+    "h": 123.1,
+    "massG": 32,
+    "name": "Inner mudguard front mtg bkt 2A040711B007",
+    "material": "IS 513 CR2, THK 1.6 mm"
+  }
+}

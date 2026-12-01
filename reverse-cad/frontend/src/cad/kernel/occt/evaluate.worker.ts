@@ -137,7 +137,7 @@ function makeKernel(o: OcctOps): CadKernel<TopoDS_Shape> {
     offset:         (s, dist)          => o.offset(s, dist),
     offsetAt:       (s, dist, w, at, c) => o.offsetAt(s, dist, w, at, c),
     rib:            (sk, t, h, da)     => o.rib(sk, t, h, da),
-    thread:         (md, p, l, tt)     => o.thread(md, p, l, tt),
+    thread:         (md, p, l, tt, lc, ro) => o.thread(md, p, l, tt, lc, ro),
     surfaceLoft:    (sks)              => o.surfaceLoft(sks),
     boundarySurface:(bs)               => o.boundarySurface(bs),
     linearPattern:  (s, n, dx, dy, dz) => o.linearPattern(s, n, dx, dy, dz),
@@ -229,7 +229,10 @@ self.onmessage = async (e: MessageEvent<EvalWorkerMsg>) => {
 
       if (multiBodies && multiBodies.length > 0) {
         // ── Multi-body path ──
-        const mbr = buildMultiBody({ bodies: multiBodies } as MultiBodyResult, k);
+        const mbr = buildMultiBody({ bodies: multiBodies } as MultiBodyResult, k, {
+          skipSelectionMesh,
+          onProgress: (done, total) => send({ type: "progress", id, done, total }),
+        });
         mainGeom      = serializeMesh(mbr.merged.mesh) ?? emptyGeom();
         topologyMap   = mbr.merged.topologyMap;
         triangleCount = mbr.totalTriangleCount;

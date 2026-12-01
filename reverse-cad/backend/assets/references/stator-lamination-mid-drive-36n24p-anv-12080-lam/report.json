@@ -1,0 +1,216 @@
+{
+  "changed": true,
+  "summary": "One flat 0.35 mm M250-35A stator lamination: Ø120 outside, Ø81 bore, 36 open slots at 10° pitch with parallel-sided 5.42 teeth running straight to the tips, slot bottom R56.59, R0.5 tip and slot-bottom corners, 3 × R1.25 anti-rotation notches at 90°/210°/330°. It is built with sheet() and reads as Flat sheet, which is its own flat pattern; volume 1534.7 mm³. The notes' tip relief (opening 2, R41.7 tip underside, 1.2, 20° taper, root fillets R0.3) is not drawn on the profile and is not built: those rows are mismatches.",
+  "callouts": [
+    {
+      "callout": "Ø120 / R60 outside",
+      "what": "outside diameter",
+      "parameter": "Outside Ø120 (R60)",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø120 (Y extent)",
+      "what": "outside diameter across Y",
+      "parameter": "Outside Ø120 (R60)",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "0.35 mm (M250-35A)",
+      "what": "lamination thickness",
+      "parameter": "Thickness 0.35 (M250-35A)",
+      "model": 0.35,
+      "drawing": 0.35,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 0.35
+      }
+    },
+    {
+      "callout": "Ø81 / R40.5 tooth tip (air gap)",
+      "what": "bore: the 36 tooth-tip arcs (measured R40.5 x36)",
+      "parameter": "Bore Ø81 (air gap R40.5)",
+      "model": 40.5,
+      "drawing": 40.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "36 slots equally spaced, slot pitch 10°",
+      "what": "slot count, one slot centred on each 10° line (one under the top notch, as Detail A shows)",
+      "parameter": "Slots 36 (pitch 10°)",
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "5.42 (Teeth parallel-sided 5.42 wide)",
+      "what": "tooth width; the slot sides are each 2.71 from the tooth centreline, so the slots taper",
+      "parameter": "Teeth parallel-sided 5.42",
+      "model": 5.42,
+      "drawing": 5.42,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R56.59 slot bottom (deepest point)",
+      "what": "slot bottom: its centre and both corner points lie on R56.59",
+      "parameter": "Slot bottom R56.59",
+      "model": 56.59,
+      "drawing": 56.59,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "3.41",
+      "what": "yoke behind the slot bottom: R60 - R56.59",
+      "parameter": "Slot bottom R56.59",
+      "model": 3.41,
+      "drawing": 3.41,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "14.89",
+      "what": "R56.59 - R41.7 along the slot. The flank runs straight through R41.7: nothing drawn changes there",
+      "parameter": null,
+      "model": 14.89,
+      "drawing": 14.89,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R41.7 tip underside at the opening",
+      "what": "no tip underside is built: the drawing's own profile (Detail B at 5:1, and the SVG's paths) draws each tooth flank as ONE straight line, 15.05 long and 5.0° off the slot centre, from the R0.5 slot-bottom corner to the R0.5 tip corner. Building one at R41.7 put an 8.5° step in every flank (the owner circled it, 2026-10-30)",
+      "parameter": null,
+      "model": null,
+      "drawing": 41.7,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "1.2 (Detail B)",
+      "what": "marks R41.7 on the flank, 1.2 above the bore. The flank is drawn straight through that point, so nothing is built there",
+      "parameter": null,
+      "model": null,
+      "drawing": 1.2,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "2 (Detail B) slot opening",
+      "what": "the slot opening at the bore is 1.64 between the flanks (before the R0.5 tip corners): the drawing's own profile (Detail B at 5:1, and the SVG's paths) draws each tooth flank as ONE straight line, 15.05 long and 5.0° off the slot centre, from the R0.5 slot-bottom corner to the R0.5 tip corner, and parallel 5.42 teeth at 10° pitch are 1.64 apart at R40.5. 2 cannot hold on that profile without the tip relief the owner rejected",
+      "parameter": null,
+      "model": 1.64,
+      "drawing": 2,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "R0.5 (4 corners) / tip corners R0.5",
+      "what": "tooth-tip corners at the bore, 2 per slot (72)",
+      "parameter": "Tip and slot-bottom corners R0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "slot bottom corners R0.5",
+      "what": "2 per slot (72); with the tip corners, R0.5 x144 on the solid",
+      "parameter": "Tip and slot-bottom corners R0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "root fillets R0.3",
+      "what": "not built: the drawing's own profile (Detail B at 5:1, and the SVG's paths) draws each tooth flank as ONE straight line, 15.05 long and 5.0° off the slot centre, from the R0.5 slot-bottom corner to the R0.5 tip corner, so there is no inside corner for an R0.3 (the R0.5 corners are the only rounds; R0.5 x144 on the solid)",
+      "parameter": null,
+      "model": null,
+      "drawing": 0.3,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "tip underside 20° taper",
+      "what": "not built: the drawing's own profile (Detail B at 5:1, and the SVG's paths) draws each tooth flank as ONE straight line, 15.05 long and 5.0° off the slot centre, from the R0.5 slot-bottom corner to the R0.5 tip corner. The sheet also says 'Open slots: no tip overhang'",
+      "parameter": null,
+      "model": null,
+      "drawing": 20,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "Slot area 46.8 mm² (below the tips)",
+      "what": "computed from the script: the polar area between R41.7 and R56.59 inside the tooth sides is 46.97, minus the two R0.5 bottom corners (0.11) and the chord bottom (0.03); total solid volume 1534.7 mm³ agrees",
+      "parameter": null,
+      "model": 46.83,
+      "drawing": 46.8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "3 × R1.25 anti-rotation notches",
+      "what": "half-round notches centred on R60 at 90°, 210° and 330° (as the 1:1 view places them); HOLE CHECK R1.25 x3",
+      "parameter": "Anti-rotation notches R1.25",
+      "model": 1.25,
+      "drawing": 1.25,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Mass ≈ 11.73 g per lamination",
+      "what": "volume 1534.7 mm³ (measured) × 7.65 g/cm³ = 11.74 g; at 7.60 g/cm³ it would be 11.66 g",
+      "parameter": null,
+      "model": 11.74,
+      "drawing": 11.73,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Stack 80 mm, ≈ 217 laminations, interlocked; stacking factor ≥ 0.95",
+      "what": "describes the stack: one lamination is modelled, as the sheet draws it. No interlock dimples are shown on the sheet, so none are modelled",
+      "parameter": null,
+      "model": null,
+      "drawing": 217,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Burr ≤ 0.03 mm",
+      "what": "the cut edges are modelled clean and square (sheet metal has no edge rounds)",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0.03,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 120,
+    "d": 120,
+    "h": 0.35,
+    "massG": 11.73,
+    "name": "Stator Lamination Mid-Drive 36N24P ANV-12080-LAM",
+    "material": "M250-35A electrical steel 0.35 mm"
+  }
+}

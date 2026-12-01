@@ -1,0 +1,307 @@
+{
+  "changed": false,
+  "summary": "3 mm sheet-metal bracket: two lobed uprights joined by a U-bend back flange, feet bent outward on R6/R3 bends; every callout of the drawing is built and the 52 x 48 x 50 envelope and all 8 x Ø5 holes measure as drawn.",
+  "callouts": [
+    {
+      "callout": "52.00",
+      "what": "overall width, foot end to foot end (front view)",
+      "parameter": "Overall width 52",
+      "model": 52,
+      "drawing": 52,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "48.00",
+      "what": "overall depth, front of foot/lobe to back of U flange (side view)",
+      "parameter": "Overall depth 48",
+      "model": 48,
+      "drawing": 48,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "50.00",
+      "what": "overall height, base to top of upper lobe (43 + R7)",
+      "parameter": "Upper hole height 43",
+      "model": 50,
+      "drawing": 50,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "3.00",
+      "what": "sheet thickness (upright)",
+      "parameter": "Sheet thickness 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 7,
+        "to": 10
+      }
+    },
+    {
+      "callout": "20.00",
+      "what": "outside width across the two uprights",
+      "parameter": "Inside gap between uprights 14",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -10,
+        "to": 10
+      }
+    },
+    {
+      "callout": "14.00",
+      "what": "inside gap between the uprights / inside width of the U bend (top view)",
+      "parameter": "Inside gap between uprights 14",
+      "model": 14,
+      "drawing": 14,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -7,
+        "to": 7
+      }
+    },
+    {
+      "callout": "16.00",
+      "what": "foot end to upright outside face",
+      "parameter": "Overall width 52",
+      "model": 16,
+      "drawing": 16,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -26,
+        "to": -10
+      }
+    },
+    {
+      "callout": "19.00",
+      "what": "upright inside face to foot end (top view)",
+      "parameter": "Overall width 52",
+      "model": 19,
+      "drawing": 19,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 7,
+        "to": 26
+      }
+    },
+    {
+      "callout": "13.00",
+      "what": "foot hole centre from upright inside face (hole at X = 7 + 13 = 20)",
+      "parameter": "Foot hole from upright 13",
+      "model": 13,
+      "drawing": 13,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "6.00",
+      "what": "foot hole centre from the back edge of the foot",
+      "parameter": "Foot hole from back edge 6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "24.00 (top view)",
+      "what": "foot hole pitch along Y",
+      "parameter": "Foot hole pitch 24",
+      "model": 24,
+      "drawing": 24,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "38.00",
+      "what": "foot / upright base length (side view)",
+      "parameter": "Foot length 38",
+      "model": 38,
+      "drawing": 38,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -24,
+        "to": 14
+      }
+    },
+    {
+      "callout": "R6.00 (front view)",
+      "what": "foot bend outside radius (inside R3 = R6 - t), both feet",
+      "parameter": "Bend radius outside R6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R6.00 (top view, U)",
+      "what": "outside radius of the U bend joining the uprights at the back (inside R3)",
+      "parameter": "Bend radius outside R6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R6.00 (top view, foot corner)",
+      "what": "outer plan corners of both feet, 4 corners",
+      "parameter": "Foot corner R6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "24.00 (side view)",
+      "what": "upright hole pitch along Y (lower hole Y 7, upper hole Y 31 from the front)",
+      "parameter": "Upright hole pitch 24",
+      "model": 24,
+      "drawing": 24,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "17.00",
+      "what": "lower upright hole height",
+      "parameter": "Lower hole height 17",
+      "model": 17,
+      "drawing": 17,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "43.00",
+      "what": "upper upright hole height",
+      "parameter": "Upper hole height 43",
+      "model": 43,
+      "drawing": 43,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R7.00 (upper)",
+      "what": "upper lobe around the upper hole, tangent to the diagonal edge",
+      "parameter": "Lobe radius R7",
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R7.00 (lower)",
+      "what": "lower front lobe around the lower hole, tangent to the front edge and the diagonal",
+      "parameter": "Lobe radius R7",
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R3.00",
+      "what": "concave fillet between upper lobe and top of back flange (Z 36)",
+      "parameter": "Upper fillet R3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "22.00",
+      "what": "back flange height, Z 14 to Z 36 (= 43 - R7 - 14)",
+      "parameter": null,
+      "model": 22,
+      "drawing": 22,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 14,
+        "to": 36
+      }
+    },
+    {
+      "callout": "14.0",
+      "what": "back flange bottom edge above the base",
+      "parameter": "Back flange bottom 14",
+      "model": 14,
+      "drawing": 14,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 14
+      }
+    },
+    {
+      "callout": "R6.00 (side view)",
+      "what": "concave cut-out radius under the back flange",
+      "parameter": "Back cut-out R6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "ALL Holes Ø5.00",
+      "what": "8 holes: 4 in the feet, 2 through each upright",
+      "parameter": "Hole diameter 5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "hole count 8",
+      "what": "HOLE CHECK R2.5 expected 8 found 8",
+      "parameter": null,
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "MIN R0.5 — no sharp edges (standing rule, not on the sheet)",
+      "what": "every undimensioned edge; nothing left sharp (0 of 322 edges)",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 52,
+    "d": 48,
+    "h": 50,
+    "name": "sheet metal bracket twin upright u-back 52x48x50"
+  }
+}

@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type React from "react";
-import { Sparkles, RefreshCw, FlaskConical } from "lucide-react";
+import { Sparkles, RefreshCw } from "lucide-react";
 import { Converter } from "./Converter";
-import { InjectionDFMPanel, type PendingStep } from "./InjectionDFMPanel";
 import { ChatPanel, type ChatMessage, type SentImage } from "./ChatPanel";
 
 interface Props {
@@ -17,8 +16,6 @@ interface Props {
   pendingEditPart?: string | null;
   onPendingEditPartConsumed?: () => void;
   kernel: { name: string } | null;
-  /** Render a STEP uploaded in the DFM panel into the 3D viewport (reconstruct). */
-  onImportStep?: (file: File) => void;
   /** Show a converted mesh (from its source STL) directly in the workbench viewer. */
   onViewMesh?: (file: File) => void;
   /** Chat box engine selector: "ai" = normal path, "mcp" = Claude Code bridge. */
@@ -34,16 +31,10 @@ interface Props {
 
 export function LeftPanel({
   messages, onSend, busy, kernelReady, genStatus, genFailed, samples,
-  pendingEditPart, onPendingEditPartConsumed, kernel, onImportStep, onViewMesh,
+  pendingEditPart, onPendingEditPartConsumed, kernel, onViewMesh,
   engine, onEngineChange, effort, onEffortChange, engineActivity, onAnswer,
 }: Props) {
-  const [mode, setMode] = useState<"chat" | "convert" | "dfm">("chat");
-  const [pendingStep, setPendingStep] = useState<PendingStep | null>(null);
-
-  const handleSendToDFM = useCallback((bytes: Uint8Array, name: string) => {
-    setPendingStep({ bytes, name });
-    setMode("dfm");
-  }, []);
+  const [mode, setMode] = useState<"chat" | "convert">("chat");
 
   // ── Drag-to-resize (left edge) ────────────────────────────────────────────
   // This panel sits on the right side of the screen, so dragging its LEFT
@@ -99,12 +90,6 @@ export function LeftPanel({
         >
           <RefreshCw size={12} /> Converter
         </button>
-        <button
-          className={`left-mode-btn${mode === "dfm" ? " left-mode-active" : ""}`}
-          onClick={() => setMode("dfm")}
-        >
-          <FlaskConical size={12} /> DFM
-        </button>
       </div>
 
       {mode === "chat" ? (
@@ -125,17 +110,12 @@ export function LeftPanel({
           engineActivity={engineActivity}
           onAnswer={onAnswer}
         />
-      ) : mode === "dfm" ? (
-        <div className="left-scroll">
-          <InjectionDFMPanel pendingStep={pendingStep} onImportStep={onImportStep} />
-        </div>
       ) : (
         <div className="left-scroll">
           <div className="panel-section">
             <Converter
               kernel={kernel}
               kernelReady={kernelReady}
-              onSendToDFM={handleSendToDFM}
               onViewMesh={onViewMesh}
             />
           </div>

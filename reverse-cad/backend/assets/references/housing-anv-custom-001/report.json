@@ -1,0 +1,140 @@
+{
+  "changed": false,
+  "summary": "Turned Al 6061-T6 housing tube Ø122.81 / Ø115.46 x 41.8 with an 11 mm inner land at each end carrying 6 x M4 x 8 tapped holes on PCD Ø111. The axis runs along X, as the section A-A front view draws it. One body. The land bore is opened from the scaled Ø107.9 to Ø106 so that the stated M4 holes on PCD 111 stay in metal.",
+  "callouts": [
+    {
+      "callout": "41.8",
+      "what": "overall length of the housing (axis along X)",
+      "parameter": "Housing length 41.8",
+      "model": 41.8,
+      "drawing": 41.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø122.81",
+      "what": "outside diameter",
+      "parameter": "Outside diameter 122.81",
+      "model": 122.81,
+      "drawing": 122.81,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø115.46",
+      "what": "bore between the end lands (cylindrical face R57.73 measured)",
+      "parameter": "Bore diameter 115.46",
+      "model": 115.46,
+      "drawing": 115.46,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "6 × M4 ↧8 on PCD Ø111, both ends",
+      "what": "12 tapped holes, 6 per end face at 60° pitch, one at top and one at bottom as in view B. They are drawn plain, so they are built plain at the Ø3.3 tap drill the view draws. The 'Cut the M4 x 0.7 thread' switch cuts the form. HOLE CHECK foun",
+      "parameter": "Tapped hole PCD 111",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "PCD Ø111",
+      "what": "pitch circle of the tapped holes",
+      "parameter": "Tapped hole PCD 111",
+      "model": 111,
+      "drawing": 111,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "M4 ↧8 (thread depth)",
+      "what": "hole depth from each end face: hole bottoms at flat faces X 8 and X 33.8",
+      "parameter": "M4 thread depth 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 8
+      }
+    },
+    {
+      "callout": "End land length (not dimensioned, scaled 11.0 off section A-A)",
+      "what": "inner land at each end; land faces measured at X 11 and X 30.8",
+      "parameter": "End land length 11.0 (scaled)",
+      "model": 11,
+      "drawing": 11,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 11
+      }
+    },
+    {
+      "callout": "End land inside diameter (not dimensioned, scaled Ø107.9 off section A-A)",
+      "what": "At the scaled Ø107.9 the stated Ø3.3 tap drill on PCD 111 (r 53.85) breaks through the land bore (r 53.95), so the first build had an open slit. The land bore is held at Ø106: 0.85 mm of wall under the tap drill and 0.5 mm under the M4 majo",
+      "parameter": "End land inside diameter 106 (scaled 107.9, held under PCD 111 for the M4)",
+      "model": 106,
+      "drawing": 107.9,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "Wall thickness (from Ø122.81 / Ø115.46)",
+      "what": "(122.81 − 115.46) / 2",
+      "parameter": null,
+      "model": 3.675,
+      "drawing": 3.675,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "edges broken 0.3 (general note) — no sharp edges",
+      "what": "every undimensioned edge rounded R0.3 with fillet(part, 0.3, \"break\"); the SHARP EDGE CHECK passed. 8 edges are left sharp: each has only 0.21 mm of face beside it, at hole mouths next to the land bore round.",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "MASS ≈ 202 g",
+      "what": "Built volume is 92 848 mm³, which is ≈ 251 g at 2.70 g/cm³. The plain tube alone would be ≈ 155 g. Lands built at the drawn length and depth take the mass above the sheet's approximate figure, and the sheet does not dimension the lands.",
+      "parameter": null,
+      "model": 251,
+      "drawing": 202,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Material Al 6061-T6, clear anodise",
+      "what": "machined part, so no draft",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "parameter"
+    }
+  ],
+  "part": {
+    "w": 41.8,
+    "d": 122.81,
+    "h": 122.81,
+    "massG": 202,
+    "name": "Housing ANV-custom-001",
+    "material": "Al 6061-T6"
+  }
+}

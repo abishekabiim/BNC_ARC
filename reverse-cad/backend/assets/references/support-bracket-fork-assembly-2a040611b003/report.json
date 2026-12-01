@@ -1,0 +1,381 @@
+{
+  "changed": false,
+  "summary": "3 mm SPFH 590 bent sheet-metal fork support bracket: arched web, 90 deg eye tab with a 28 x 33 obround, two 45 deg legs bent 90 deg off the web, each with an R3 up-strip and an R15 lip. Every callout is built; the solid reads as bent sheet metal with 7 bends and unfolds, and the blank comes to 232.6 x 127.7 against the drawing's 232.5 x 127.6.",
+  "callouts": [
+    {
+      "callout": "162.5",
+      "what": "overall width over the outside faces of the two lips",
+      "parameter": "Overall width over lips 162.5",
+      "model": 162.5,
+      "drawing": 162.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "70",
+      "what": "web front face to the end of the eye tab (plan view)",
+      "parameter": "Tab length from front face 70",
+      "model": 70,
+      "drawing": 70,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "71.3",
+      "what": "overall height, lip bottoms to the top face of the tab",
+      "parameter": "Overall height 71.3",
+      "model": 71.3,
+      "drawing": 71.3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "45 (side view)",
+      "what": "leg depth, web front face to the free edge of the legs and lips",
+      "parameter": "Leg depth 45",
+      "model": 45,
+      "drawing": 45,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 45
+      }
+    },
+    {
+      "callout": "59.8 (side view)",
+      "what": "tab top face to the web's straight bottom edge",
+      "parameter": "Tab top to web bottom 59.8",
+      "model": 59.8,
+      "drawing": 59.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 11.5,
+        "to": 71.3
+      }
+    },
+    {
+      "callout": "63.8",
+      "what": "outside faces of the two R3 up-strips at the top of the legs; also the tab width",
+      "parameter": "Width over top strips 63.8",
+      "model": 63.8,
+      "drawing": 63.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -31.9,
+        "to": 31.9
+      }
+    },
+    {
+      "callout": "58",
+      "what": "between the inside faces of the up-strips. This equals 63.8 - 2 x 3 = 57.8, inside the ISO 2768 general tolerance of +/-0.8",
+      "parameter": null,
+      "model": 57.8,
+      "drawing": 58,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -28.9,
+        "to": 28.9
+      }
+    },
+    {
+      "callout": "2",
+      "what": "relief between a strip's inside face and the web/tab bend edge (bend 54 wide, x = +/-27). The drawing's 2 runs from its 58 line (x 29), so the strip-to-web gap is 1.9",
+      "parameter": "Tab bend relief half-width 27 (58 - 2x2)",
+      "model": 1.9,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -28.9,
+        "to": -27
+      }
+    },
+    {
+      "callout": "3 (front view, top)",
+      "what": "tab thickness = sheet thickness",
+      "parameter": "Sheet thickness 3.0 (SPFH 590 3.0mm THK)",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 68.3,
+        "to": 71.3
+      }
+    },
+    {
+      "callout": "3.0mm THK",
+      "what": "sheet thickness, web",
+      "parameter": "Sheet thickness 3.0 (SPFH 590 3.0mm THK)",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 3
+      }
+    },
+    {
+      "callout": "45°",
+      "what": "leg angle from horizontal (both legs)",
+      "parameter": null,
+      "model": 45,
+      "drawing": 45,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "15",
+      "what": "lip height, bottom to the outside virtual-sharp corner of the R15 bend. This also checks against the development's 13.8 lip",
+      "parameter": "Lip height 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R3 TYP",
+      "what": "inside radius of the strip/leg bends, the tab/web bend and the two web/leg bends (5 R3 faces, R6 outside)",
+      "parameter": "Inside bend radius R3 TYP",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R15 TYP",
+      "what": "inside radius of the leg/lip bends, both sides (R18 outside)",
+      "parameter": "Lip bend inside radius R15 TYP",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø110",
+      "what": "arch in the web's bottom edge (R55). The apex height, 36.4 above the lip bottoms, is not dimensioned and was scaled off the front view",
+      "parameter": "Arch diameter 110",
+      "model": 110,
+      "drawing": 110,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R25",
+      "what": "blends between the web's straight bottom edge and the arch, both sides",
+      "parameter": "Arch blend radius R25",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "28 +0.3/0",
+      "what": "eye width (obround, 2 x R14)",
+      "parameter": "Eye width 28 (R14)",
+      "model": 28,
+      "drawing": 28,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -14,
+        "to": 14
+      }
+    },
+    {
+      "callout": "R14",
+      "what": "eye end radii (HOLE CHECK R14 x2)",
+      "parameter": "Eye width 28 (R14)",
+      "model": 14,
+      "drawing": 14,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "33±0.4",
+      "what": "eye length along Y (slot length end to end)",
+      "parameter": "Eye length 33",
+      "model": 33,
+      "drawing": 33,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "5",
+      "what": "spacing of the eye's two arc centres = 33 - 28",
+      "parameter": "Eye length 33",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "36",
+      "what": "web front face to the eye's lower arc centre",
+      "parameter": "Eye lower centre from front face 36",
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "15 (plan view)",
+      "what": "tab end to the top of the eye = 70 - (36 + 5 + 14)",
+      "parameter": null,
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "= = (eye)",
+      "what": "eye centred on the part's centre plane",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R12 TYP",
+      "what": "the four corners of the tab outline (R12 x4)",
+      "parameter": "Tab corner radius R12 TYP",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "56°",
+      "what": "tab chamfer edges at 56 deg from the tab's sides (34 deg from X). The flat at the tab end, +/-10.0 virtual sharp, was scaled off the plan view",
+      "parameter": "Tab chamfer angle 56",
+      "model": 56,
+      "drawing": 56,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R4",
+      "what": "lip bottom corners, front and rear, both lips (R4 x4)",
+      "parameter": "Lip corner radius R4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "∠↓90.00° x3 / ∠45.00° x4 (development)",
+      "what": "7 bends: tab/web 90, two web/leg 90, two strip 45 R3, two lip 45 R15. SHEET CLASS reads 7 bends",
+      "parameter": null,
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "232.5 (development)",
+      "what": "blank width with the web held flat. Worked by hand from the folded model with K 0.33: 232.6. The app's unfold reports 166.82 x 166.82 because it measures along the arm axes",
+      "parameter": "K-factor 0.33 (from the development view)",
+      "model": 232.6,
+      "drawing": 232.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "127.6 (development)",
+      "what": "blank height, tab end to the lowest R4 lip corner = 135.57 - 7.91 (K 0.33)",
+      "parameter": "K-factor 0.33 (from the development view)",
+      "model": 127.66,
+      "drawing": 127.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "67.1 (development)",
+      "what": "tab length from its bend line = 64 flat + half the R3 90-deg bend allowance (3.13)",
+      "parameter": "Tab length from front face 70",
+      "model": 67.13,
+      "drawing": 67.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "42.1 TYP (development)",
+      "what": "arm width from its bend line = 39 flat + 3.13",
+      "parameter": "Leg depth 45",
+      "model": 42.13,
+      "drawing": 42.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "13.8 TYP (development)",
+      "what": "lip length from its bend line = 7.54 straight + half the R15 45-deg bend allowance (6.28)",
+      "parameter": "Lip height 15",
+      "model": 13.82,
+      "drawing": 13.8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "4.1 TYP (development)",
+      "what": "up-strip length from its bend line = 2.41 + 1.57. The strip stops 0.3 below the tab's underside so the tab and strip stay separate sheet. At 4.1 it would reach 0.12 into the tab. Inside the +/-0.3 general tolerance",
+      "parameter": "Top strip clearance under tab 0.3",
+      "model": 3.97,
+      "drawing": 4.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fin. mass 0.345 kg",
+      "what": "volume 44181.9 mm3 x 7.85 g/cm3 (steel) = 346.8 g",
+      "parameter": null,
+      "model": 346.8,
+      "drawing": 345,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 1: Unspecified radius 3.0mm",
+      "what": "every bend not otherwise dimensioned is R3. Sheet metal carries no fillets, so cut edges stay as cut",
+      "parameter": "Inside bend radius R3 TYP",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 162.5,
+    "d": 70,
+    "h": 71.3,
+    "massG": 345,
+    "name": "Support Bracket - Fork Assembly 2A040611B003",
+    "material": "SPFH 590, 3.0 mm THK"
+  }
+}

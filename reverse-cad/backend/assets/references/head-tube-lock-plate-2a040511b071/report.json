@@ -1,0 +1,230 @@
+{
+  "changed": false,
+  "summary": "Bent sheet-metal saddle plate, 2.5 thick: an inside-Ø42 arch over 120.45° with R5 reverse bends of 43.73° into two sloping slotted wings. It unfolds to the drawing's 117.2 x 32 blank, with K 0.3183 taken from the drawing's own development (33.5 / 25.1 / 25.1 / 33.5).",
+  "callouts": [
+    {
+      "callout": "106.6 (a)",
+      "what": "overall length, outer corners of the wing ends",
+      "parameter": null,
+      "model": 106.59,
+      "drawing": 106.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "32",
+      "what": "overall width (top view, development)",
+      "parameter": "Width 32",
+      "model": 32,
+      "drawing": 32,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "25.4 (a)",
+      "what": "overall height: crown of the arch to the bottom corner of the wing ends",
+      "parameter": null,
+      "model": 25.41,
+      "drawing": 25.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "2.5 / 2.5mm THK",
+      "what": "sheet thickness",
+      "parameter": "Thickness 2.5",
+      "model": 2.5,
+      "drawing": 2.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø42 (a)",
+      "what": "inside diameter of the arch (R21 inside, R23.5 outside)",
+      "parameter": "Arc inside dia 42",
+      "model": 42,
+      "drawing": 42,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R5 TYP",
+      "what": "inside radius of the two reverse bends between arch and wings (outside R7.5)",
+      "parameter": "Wing bend inside radius R5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "∠↑120.45°",
+      "what": "bend angle of the arch (development)",
+      "parameter": "Arc bend angle 120.45",
+      "model": 120.45,
+      "drawing": 120.45,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "∠↓43.73° (2x)",
+      "what": "bend angle of the two R5 bends (development); the wings slope 16.5° from horizontal",
+      "parameter": "Wing bend angle 43.73",
+      "model": 43.73,
+      "drawing": 43.73,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "117.2",
+      "what": "developed length; build-cli unfolds the solid to 117.2 x 32",
+      "parameter": "Developed length 117.2",
+      "model": 117.2,
+      "drawing": 117.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "33.5 (development)",
+      "what": "blank end to the R5 bend line. Derived: straight wing 31.27 + half the R5 bend allowance 2.21 (K 0.3183)",
+      "parameter": "K-factor 0.3183",
+      "model": 33.48,
+      "drawing": 33.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "25.1 (development, 2x)",
+      "what": "R5 bend line to the arch centre line. Derived: half R5 allowance 2.21 + half arch allowance 22.91",
+      "parameter": "K-factor 0.3183",
+      "model": 25.12,
+      "drawing": 25.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "SLOT 8.8x12.8 TYP (width)",
+      "what": "obround slot width, one slot in each wing (2 slots, 4 R4.4 ends found)",
+      "parameter": "Slot width 8.8",
+      "model": 8.8,
+      "drawing": 8.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -9.4,
+        "to": -0.6
+      }
+    },
+    {
+      "callout": "SLOT 8.8x12.8 TYP (length)",
+      "what": "obround slot length along the wing, end to end",
+      "parameter": "Slot length 12.8",
+      "model": 12.8,
+      "drawing": 12.8,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "4 TYP",
+      "what": "distance between the slot's two end-arc centres (12.8 - 8.8)",
+      "parameter": "Slot length 12.8",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "34 TYP",
+      "what": "arch centre to the inner slot-end centre, measured along the wing. The slot is placed from it: the slot centre sits 36 along the wing direction",
+      "parameter": "Slot pitch from arc centre 34",
+      "model": 34,
+      "drawing": 34,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "11",
+      "what": "slot centre line from the straight (notched) edge: the slot faces at Y -9.4 / -0.6 put its centre at Y -5, 11 from the edge at Y -16",
+      "parameter": "Slot centre from straight edge 11",
+      "model": 11,
+      "drawing": 11,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "19",
+      "what": "width of the notch in the straight edge at the crown of the arch",
+      "parameter": "Notch width 19",
+      "model": 19,
+      "drawing": 19,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -9.5,
+        "to": 9.5
+      }
+    },
+    {
+      "callout": "2",
+      "what": "depth of the notch (side view step, development recess)",
+      "parameter": "Notch depth 2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -16,
+        "to": -14
+      }
+    },
+    {
+      "callout": "23°",
+      "what": "taper of the wing's far edge in the top view, from the R5 bend line to the wing end. In the flat it is 22.15° (tan23 x cos16.5)",
+      "parameter": "Wing taper angle 23",
+      "model": 23,
+      "drawing": 23,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Wing end corner radii (drawn, not dimensioned)",
+      "what": "the four rounded blank corners at the wing ends are cut at R5, fitted to the top view and development. Not a fillet: they are part of the blank outline",
+      "parameter": "Wing end corner radius 5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Fin. mass 0.060 kg",
+      "what": "built volume 7752 mm3 = 60.9 g at 7.85 g/cm3 (the sheet gives no density; 7.75 g/cm3 would give 60.1 g). The geometry checks out: 117.2 x 32 blank less the cut-outs, plus the bend volume K 0.3183 adds",
+      "parameter": null,
+      "model": 60.9,
+      "drawing": 60,
+      "status": "mismatch",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 106.6,
+    "d": 32,
+    "h": 25.4,
+    "massG": 60,
+    "name": "Head Tube Lock Plate 2A040511B071",
+    "material": "E34 steel, 2.5 mm THK"
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "changed": false,
+  "summary": "2.5 mm IS 513 bent U-bracket (sheet metal, 2 x 90 deg bends R2.5), stood as the pictorial shows it (base on top, legs down); every called-out size matches and it unfolds to the drawing's 74.4 x 65.5 development. The tapered leg edges, R18 scallops and the ear's S-curve are not dimensioned on the sheet and were scaled off the side and development views.",
+  "callouts": [
+    {
+      "callout": "39",
+      "what": "outside width across the two legs",
+      "parameter": "Outside width 39",
+      "model": 39,
+      "drawing": 39,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "65.5 (side view)",
+      "what": "overall length, short end to ear end",
+      "parameter": "Length 65.5",
+      "model": 65.5,
+      "drawing": 65.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "26.5",
+      "what": "ear leg height, outside of base to the leg edge (plan view)",
+      "parameter": "Ear leg height 26.5",
+      "model": 26.5,
+      "drawing": 26.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 26.5
+      }
+    },
+    {
+      "callout": "18.5",
+      "what": "short leg height, outside of base to the leg edge",
+      "parameter": "Short leg height 18.5",
+      "model": 18.5,
+      "drawing": 18.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 8,
+        "to": 26.5
+      }
+    },
+    {
+      "callout": "2.5 THK",
+      "what": "sheet thickness (base)",
+      "parameter": "Thickness 2.5 THK",
+      "model": 2.5,
+      "drawing": 2.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 24,
+        "to": 26.5
+      }
+    },
+    {
+      "callout": "R2.5 TYP",
+      "what": "inside radius of both 90 deg bends (outside R5)",
+      "parameter": "Inside bend radius R2.5 TYP",
+      "model": 2.5,
+      "drawing": 2.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "90.00 deg (x2)",
+      "what": "both bend angles, development view",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "43.1",
+      "what": "base length from the short end to the base's cut end",
+      "parameter": "Base length 43.1",
+      "model": 43.1,
+      "drawing": 43.1,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 43.1
+      }
+    },
+    {
+      "callout": "60",
+      "what": "short leg length, short end to the top of its tab",
+      "parameter": "Short leg length 60",
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 60
+      }
+    },
+    {
+      "callout": "SLOT 6.5x16.5 (width)",
+      "what": "slot width, along the channel",
+      "parameter": "Slot width 6.5",
+      "model": 6.5,
+      "drawing": 6.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 9.25,
+        "to": 15.75
+      }
+    },
+    {
+      "callout": "SLOT 6.5x16.5 (length) / 16.5 = =",
+      "what": "slot length end to end, centred across the base (R3.25 ends measured)",
+      "parameter": "Slot length 16.5",
+      "model": 16.5,
+      "drawing": 16.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "12.5",
+      "what": "slot centre from the short end (faces at Y 9.25 and 15.75)",
+      "parameter": "Slot centre from end 12.5",
+      "model": 12.5,
+      "drawing": 12.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Ø5",
+      "what": "hole in the ear leg",
+      "parameter": "Ear hole dia 5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "8",
+      "what": "ear hole centre from the ear end",
+      "parameter": "Ear hole from ear end 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "19.1",
+      "what": "ear hole centre from the outside face of the base",
+      "parameter": "Ear hole from base face 19.1",
+      "model": 19.1,
+      "drawing": 19.1,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "10.3",
+      "what": "leg depth at the short end (to the tangent of the R2 end corner); the tapered edge is scaled at 9.8 deg",
+      "parameter": "Leg depth at the end 10.3",
+      "model": 10.3,
+      "drawing": 10.3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "74.4 (development)",
+      "what": "flat blank width, unfolded by the build",
+      "parameter": "K-factor (from the 74.4 development)",
+      "model": 74.4,
+      "drawing": 74.4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "65.5 (development)",
+      "what": "flat blank height",
+      "parameter": "Length 65.5",
+      "model": 65.5,
+      "drawing": 65.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "16.1 (development)",
+      "what": "short flange flat, edge to bend line: 18.5 - (R+T) + BA/2 = 18.5 - 5 + 2.6",
+      "parameter": null,
+      "model": 16.1,
+      "drawing": 16.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "24.1 (development)",
+      "what": "ear flange flat, bend line to ear edge: 26.5 - 5 + 2.6",
+      "parameter": null,
+      "model": 24.1,
+      "drawing": 24.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "K 0.324 (not on the sheet)",
+      "what": "K-factor worked back from the 74.4 development (BA 5.2 per 90 deg bend at R2.5, T2.5)",
+      "parameter": "K-factor (from the 74.4 development)",
+      "model": 0.324,
+      "drawing": 0.324,
+      "status": "ok",
+      "basis": "parameter"
+    }
+  ],
+  "part": {
+    "w": 39,
+    "d": 65.5,
+    "h": 26.5,
+    "massG": 51,
+    "name": "B Part Center Mtg Bkt 2A040511B067",
+    "material": "IS 513, THK 2.5 mm"
+  }
+}

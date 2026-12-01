@@ -1,0 +1,196 @@
+{
+  "changed": false,
+  "summary": "4 mm E-34 sheet-metal bracket. It has a Z-joggle (two 90° bends on a bend line inclined 11.63°) and a 90° side tab with a notched relief. Every callout on the sheet is built. The solid reads as bent sheet metal with 3 bends and unfolds to 118.25 x 164.73 mm. R4 bend radius measured off the views; K 0.32 solved from the development's 95.1 and 30.8.",
+  "callouts": [
+    {
+      "callout": "78.8",
+      "what": "lower plate: tab outer face to plate right edge",
+      "parameter": "Lower plate width 78.8",
+      "model": 78.8,
+      "drawing": 78.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 78.8
+      }
+    },
+    {
+      "callout": "24",
+      "what": "side tab: plate front face to tab tip",
+      "parameter": "Tab depth 24",
+      "model": 24,
+      "drawing": 24,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 24
+      }
+    },
+    {
+      "callout": "34.5±0.2",
+      "what": "joggle offset, lower plate back face to upper plate back face",
+      "parameter": "Joggle offset 34.5",
+      "model": 34.5,
+      "drawing": 34.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -30.5,
+        "to": 4
+      }
+    },
+    {
+      "callout": "THK-4mm",
+      "what": "sheet thickness (lower plate faces)",
+      "parameter": "Sheet thickness 4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 4
+      }
+    },
+    {
+      "callout": "123.7",
+      "what": "top Ø8.5 hole centre above the bottom edge",
+      "parameter": "Top hole height 123.7",
+      "model": 123.7,
+      "drawing": 123.7,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "85.5",
+      "what": "middle Ø8.5 hole centre above the bottom edge",
+      "parameter": "Middle hole height 85.5",
+      "model": 85.5,
+      "drawing": 85.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "48",
+      "what": "Ø18 hole centre above the bottom edge",
+      "parameter": "Centre hole height 48",
+      "model": 48,
+      "drawing": 48,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "7.5 (x2)",
+      "what": "the two lower Ø8.5 holes, each 7.5 above / below the Ø18 centre line",
+      "parameter": "Small hole pitch 7.5",
+      "model": 7.5,
+      "drawing": 7.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "28.5",
+      "what": "lower Ø8.5 holes to Ø18 centre, horizontally",
+      "parameter": "Small holes to centre hole 28.5",
+      "model": 28.5,
+      "drawing": 28.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "13.7",
+      "what": "top hole right of the Ø18 centre line",
+      "parameter": "Top hole offset 13.7",
+      "model": 13.7,
+      "drawing": 13.7,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "33.5",
+      "what": "middle hole right of the Ø18 centre line",
+      "parameter": "Middle hole offset 33.5",
+      "model": 33.5,
+      "drawing": 33.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Ø8.5 - 4 nos TYP",
+      "what": "2 holes in the upper plate, 2 in the lower plate",
+      "parameter": "Hole dia 8.5",
+      "model": 8.5,
+      "drawing": 8.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø18",
+      "what": "centre hole in the lower plate",
+      "parameter": "Centre hole dia 18",
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "∠↑90.00° / ∠↓90.00° / ∠↑90.00°",
+      "what": "three bends: joggle up, joggle down, side tab up (SHEET CLASS: up 90, down 90, up 90, all R4)",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "62.6 (development)",
+      "what": "flat: lobe top tangent to the upper bend line, perpendicular to the bend lines; it places the joggle",
+      "parameter": "Flat lobe top to bend line 62.6",
+      "model": 62.6,
+      "drawing": 62.6,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "30.8 (development)",
+      "what": "flat: between the two joggle bend lines = 34.5 - 2 x (R + T/2) + BA, with BA = 8.294 (R4, K0.32, T4)",
+      "parameter": null,
+      "model": 30.79,
+      "drawing": 30.8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "95.1 (development)",
+      "what": "flat: lower plate right edge to tab tip = (78.8 - 8) + 8.294 + (24 - 8)",
+      "parameter": null,
+      "model": 95.09,
+      "drawing": 95.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fin. mass 0.323 kg",
+      "what": "volume 40985.6 mm3 x 7.85 g/cm3 (steel density assumed) = 321.7 g, within 0.4 %",
+      "parameter": null,
+      "model": 321.7,
+      "drawing": 323,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 96.5,
+    "d": 58.5,
+    "h": 138.2,
+    "massG": 323,
+    "name": "Front axle mtg bkt LH 2A040611B020",
+    "material": "E-34 steel, 4 mm sheet"
+  }
+}

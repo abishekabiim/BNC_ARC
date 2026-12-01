@@ -1,0 +1,98 @@
+{
+  "changed": false,
+  "summary": "One-body assembly: an 80 x 50 x 0.5 anodised aluminium nameplate with 4 x Ø3.2 rivet holes and every edge broken per the sheet's 0.3 note. Laser marking has no depth and is not modelled.",
+  "callouts": [
+    {
+      "callout": "80",
+      "what": "plate length",
+      "parameter": "Plate length 80",
+      "model": 80,
+      "drawing": 80,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "50",
+      "what": "plate height",
+      "parameter": "Plate height 50",
+      "model": 50,
+      "drawing": 50,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Al 0.5 (note 1)",
+      "what": "plate thickness",
+      "parameter": "Plate thickness 0.5 (Al 0.5)",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "4 x Ø3.2 (note 1)",
+      "what": "rivet holes for Ø3 rivets, through",
+      "parameter": "Rivet hole dia 3.2",
+      "model": 3.2,
+      "drawing": 3.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "4 holes (count)",
+      "what": "one hole in each corner",
+      "parameter": null,
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "hole position (not dimensioned, scaled at 5.55 px/mm)",
+      "what": "hole centres 4 mm in from each edge (scaled 3.96-4.1 on all four sides)",
+      "parameter": "Hole centre from edge 4 (scaled)",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "edges broken 0.3 (general note)",
+      "what": "every edge: R0.3 on the plate corners; R0.15 on the face edges and hole mouths, since the 0.5 thick sheet leaves room only for half the break; nothing left sharp",
+      "parameter": "Edge break 0.3 (sheet note)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "MASS ≈ 5 g",
+      "what": "title block; model 80x50x0.5 less holes ≈ 1.98 cm³ x 2.70 g/cm³ ≈ 5.3 g",
+      "parameter": null,
+      "model": 5.3,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 80,
+    "d": 0.5,
+    "h": 50,
+    "massG": 5,
+    "name": "Nameplate ANV-12060-020",
+    "material": "Anodized Al 0.5, laser marked"
+  }
+}

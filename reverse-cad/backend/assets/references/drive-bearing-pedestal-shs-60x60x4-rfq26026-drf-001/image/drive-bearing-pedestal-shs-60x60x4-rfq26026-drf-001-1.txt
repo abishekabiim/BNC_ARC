@@ -1,0 +1,50 @@
+# RFQ26026-DRF-001_RevA.pdf p.1
+ISOMETRIC (not to scale)
+250
+210.5
+95
+48.5
+HOLE TABLE (from datum 0,0,0)
+TAG SIZE X Y Z
+A1 Ø18 (+0.300/+0.000) THRU (clearance M16) 39.5 35 287.25
+A2 Ø18 (+0.300/+0.000) THRU (clearance M16) 210.5 35 287.25
+287.3
+0,0,0
+LEFT SIDE VIEW
+A1 A2
+70
+35
+PLAN (below front view, first angle)
+DIMENSIONS WITH TOLERANCE (linked to Params in the FreeCAD file) NOTES REVISIONS
+1. All dimensions in mm. Do not scale the drawing. First-angle projection (IS
+Param Nominal Class Upper Lower Feature REV DESCRIPTION DATE BY
+10711 / ISO 128).
+pit_d 200 ISO 13920-B +2.000 -2.000 Pit depth 2. General tolerances: welded dimensions ISO 13920-BF; machined features ISO A First issue for manufacture 2026-11-11 BNC Engg.
+top_z 87.25 ISO 13920-B +2.000 -2.000 Bearing base level ( 2768-mK.
+bolt_c 171 Position +0.300 -0.300 UCP 211 bolt centres 3. Material: IS 4923 / IS 2062, welded. COMPANY DRAWING / PART NO.
+hole_d 18 Drilled +0.300 +0.000 M16 clearance
+4. Welding: continuous fillet welds a4 all round at member joints unless stated
+(ISO 2553 / IS 816), E7018 or ER70S-6; welders qualified to ISO 9606-1.
+BNC Motors RFQ26026-DRF-001
+5. Stress relieving not required.
+TITLE
+6. Remove weld spatter and slag; grind sharp edges.
+Drive bearing pedestal SHS 60x60x4, base plate, drilled top plate
+7. Finish: shot blast Sa 2.5, epoxy primer 40 um + PU top coat 60 um (colour as
+agreed); mask machined faces.
+8. Mark the part number with a tag or paint pen (no stamping on functional faces). MATERIAL MASS QTY / MACHINE
+9. Critical characteristics (fits and geometric tolerances on this drawing) to be
+IS 4923 / IS 2062, welded 4.77 kg 2
+measured and reported in the first-article inspection.
+FINISH / TREATMENT SCALE SHEET
+shot blast Sa 2.5, epoxy primer 40 um + PU top coat 60 um 1:5 A3 · 1 / 1
+GENERAL TOLERANCES SURFACE (UNLESS STATED) UNITS / PROJECTION
+ISO 13920-BF as cut / as rolled mm · first angle
+DRAWN CHECKED (sign / date) APPROVED FOR MANUFACTURE (sign / date)
+BNC Engineering · 2026-11-11
+PROJECT / ASSEMBLY MAKE TYPE REV
+RFQ-26-026 · RFQ 25 Weldment A
+Do not scale. Model, drawing and Params sheet are one definition: the FreeCAD file of this part
+carries the same dimensions. Interpret dimensions and tolerances to ISO 128 / ISO 129 / ISO 1101 /
+ISO 2768. Release only when checked and approved above.
+* critical characteristic: measure and record at first-article inspection

@@ -117,9 +117,10 @@ export interface TopologyMap {
   /**
    * The edges where two faces still meet at an angle — measured on the solid (the `convexity`
    * of an EdgeRecord cannot say this for a fillet, a torus or a loft). `count` of `total`
-   * edges; `at`: the middles of the first few. Absent when it was not worked out.
+   * edges; `at`: the middles of the first few; `threadForm`: sharp edges of a thread's form, left
+   * as they are and not in `count`. Absent when it was not worked out.
    */
-  sharp?: { count: number; total: number; at: Vec3[]; room?: number | null };
+  sharp?: { count: number; total: number; at: Vec3[]; room?: number | null; threadForm?: number };
   /**
    * The solid's bounding box worked out on its surfaces, not its triangles - exact where it ends
    * in a curve, which the triangles (and every other box here) fall short of by up to the mesh's

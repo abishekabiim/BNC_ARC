@@ -1,0 +1,77 @@
+# 2a041811b010.pdf p.1
+1 2 3 4 5 7 8 Nominal Tolerance
+6
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+20.3
+A
+A
+1.6
+R1.6
+12
+Typ
+18.4
+PICTORIAL VIEW
+110
+⌀6.8
+°
+Typ
+B
+7°
+119.9 ∠↓63.00°
+57
+∠↑70.00°
+C
+37.8
+9.8
+11.1
+SECTION A-A
+A
+=87=
+∠↑90.00°
+∠↑90.00°
+D
+18.8
+∠↑45.00°
+∠↓52.00°
+139.4
+E
+DEVELOPMENT VIEW
+Material Description,Size,Spec.Std.No
+E 34
+THK : 1.6 mm
+Classification of characteristics:
+Critical, Key Instruction
+L2 Major, (None) Minor
+FOR PROTO PARTS ONLY
+Applies to upper limit
+BETA 12/07 NR NEW RELEASE
+Applies to lower limit PRABHU VIJAY VINOTH
+Safety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+THIS DRAWING IS THE SOLE 2022 SIGN DATE Fin.mass Surface protection as per Std.
+PROPERTYOF BITS (P) LTD in kg
+DRN PRABHU 12/07
+IT SHOULD NOT BE COPIED OR
+0.997
+NOTE: COMMUNICATED TO ANY
+CHKD VIJAY 12/07 Tol. as per Std.
+F PERSON WITHOUT THE WRITTEN
+DEBURR ALL SHARP EDGES AND CORNERS AS NEEDED. APPROVAL OF BITS (P) LTD
+APPD VINOTH 12/07 Replaces Drg.
+Product/Group No.
+Reference Drg. No.
+Scale: 1:1
+BITS.22.006
+Opp. Hand Drg./ Pt. No.
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+Drg./Part Designation
+Over - 6 30 120 400 1000 2000
+MOUNTING PLATE
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A041811B010
+Transport Solutions (P) Ltd
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4 SECONDARY BOX Sheet No....1.... of ....1.... Sheets
+A2

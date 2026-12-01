@@ -1,5 +1,5 @@
 /**
- * Level 1 DFM — wall-thickness heatmap.
+ * Wall-thickness heatmap.
  *
  * Computes a per-vertex wall thickness on a Three.js mesh by casting a ray from
  * each surface vertex inward (along −normal) and measuring the distance to the
@@ -14,7 +14,19 @@
 import * as THREE from "three";
 import { MeshBVH } from "three-mesh-bvh";
 import { buildBVH } from "./topology/bvh-picker";
-import { MATERIALS } from "./injection-dfm";
+
+/** A moulding plastic and the wall thickness it is usually moulded at (mm). */
+export interface WallMaterial { name: string; minWall: number; maxWall: number }
+
+/** The plastics the heat map's nominal wall is held against. */
+export const MATERIALS: Record<string, WallMaterial> = {
+  ABS:  { name: "ABS",  minWall: 1.2, maxWall: 4.0 },
+  PP:   { name: "PP",   minWall: 0.8, maxWall: 3.5 },
+  PC:   { name: "PC",   minWall: 1.0, maxWall: 3.8 },
+  PA66: { name: "PA66", minWall: 0.8, maxWall: 3.0 },
+  POM:  { name: "POM",  minWall: 0.8, maxWall: 3.0 },
+  HDPE: { name: "HDPE", minWall: 0.8, maxWall: 3.5 },
+};
 
 export interface WallConsistency {
   /** uniform ≤ 25 % spread · minor ≤ 50 % · inconsistent above. */

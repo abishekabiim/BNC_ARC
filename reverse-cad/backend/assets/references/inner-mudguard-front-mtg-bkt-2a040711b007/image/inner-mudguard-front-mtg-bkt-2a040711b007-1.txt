@@ -1,0 +1,71 @@
+# 2a040711b007.pdf p.1
+1 2 3 4 5 6 7 8 Nominal Tolerance
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+A
+20 R5
+TYP
+10
++0.2
+⌀6.3
+0
+(60.1)
+B
+60.9
+(74.5)
+78.1
+∠↓45.00°
+123.1
+127.6
+C
+PICTORIAL VIEW
+∠↑45.00°
+10
+D
+R3.2
+20
+14
+DEVELOPMENT VIEW
+L3- PILOT PRODUCTION
+NOTE:
+1.DEBURR ALL SHARP EDGES AND CORNERS AS NEEDED. Material Description,Size,Spec.Std.No
+2.FORMING SHAPE AND DIMENSION MAINTAIN AS PER 3D MODEL IS 513 CR2
+E THK:1.6mm
+Classification of characteristics:
+TOL. FOR PRESSING
+Critical, Key Instruction
+Major, (None) Minor
+NOM DIMN. LENGTH INSIDE ⌀ TOL. FOR WELDING
+Applies to upper limit
+12/11 NR NEW RELEASE
+Applies to lower limit SELVA VIJAY VINOTH
+t≤2.3 t>2.3 NOM. DIMN LENGTH Safety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+≤4 ±0.3 +0.2 +0.4 ≤4 ±0.4
+THIS DRAWING IS THE SOLE 2021 SIGN DATE Fin.mass Surface protection as per Std.
+PROPERTYOF BITS (P) LTD in kg
+4-16 ±0.5 +0.4 +0.8 4-16 ±0.8 DRN SELVA 12/11
+IT SHOULD NOT BE COPIED OR
+0.032
+COMMUNICATED TO ANY
+16-63 ±1.2 CHKD VIJAY 15/11 Tol. as per Std.
+6-63 ±0.7 +0.6 +1.2 PERSON WITHOUT THE WRITTEN
+APPROVAL OF BITS (P) LTD
+APPD VINOTH 15/11 Replaces Drg.
+63-250 ±1.2 +1.0 +2.0 63-250 ±2.0 Product/Group No.
+Reference Drg. No.
+Scale: 1:1
+F 250-1000 ±2.0 +1.6 +3.2 >250 ±3.2 BITS.21.004
+Opp. Hand Drg./ Pt. No.
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+Drg./Part Designation
+Over - 6 30 120 400 1000 2000
+INNER MUDGUARD FRONT
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A040711B007
+Transport Solutions (P) Ltd
+Tolerance ±0.3 ±0.5 ±0.8 ±1.2 ±2.0 ±3 ±4 MTG BKT
+Sheet No....1.... of ....1.... Sheets
+A3

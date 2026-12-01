@@ -1,0 +1,105 @@
+# 2a040111b001.pdf p.1
+1 2 3 4 5 7 8 Nominal Tolerance
+6
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+37 104 99.4
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+45.6
+13.4
+17.3
+A
+18.6
+Slot 7x9
+1.8 R3
+TYP
+16
+TYP
+TYP
+23TYP
+90°
+68
+1.2
+A R3.5 50
+A 10TYP
+34 3.2
+34.5
+23
+R1.2
+Typ
+B
+15 82 27.4
+8.7
+45 ∠↓90.00°
+14.8
+A 35.5
+14 117 37
+25.4
+3 ∠↑90.00°
+⌀6
+A
+C
+∠↑90.00°
+12.6 8.8
+A
+59
+∠↑90.00°
+0.5 20
+±
+171
+117 46 5
+47
+∠↑90.00°
+18
+101.8
+R25
+D
+A ∠↑90.00°
+8x⌀7.2±0.2
+41
+MARKED AS 'A'
+A
+A 37 55
+TYP ∠↓90.00°
+120±0.5 50
+238.4±0.8
+246
+E
+DEVELOPMENT VIEW
+Material Description,Size,Spec.Std.No
+IS 513 CR3
+THK :1.2mm
+Classification of characteristics:
+Critical, Key Instruction
+Major, (None) Minor
+Applies to upper limit 10/10
+NR NEW RELEASE
+Applies to lower limit /2023 NANTHA VIJAY VINOTH
+Safety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+L3 - PILOT PRODUCTION
+THIS DRAWING IS THE SOLE 2023 SIGN DATE Fin.mass Surface protection as per Std.
+PROPERTYOF BITS (P) LTD in kg
+DRN NANTHA 07/12
+IT SHOULD NOT BE COPIED OR
+NOTE: 0.197
+COMMUNICATED TO ANY
+CHKD VIJAY 07/12 Tol. as per Std.
+F PERSON WITHOUT THE WRITTEN
+1.DEBURR ALL SHARP EDGES AND CORNERS AS NEEDED. APPROVAL OF BITS (P) LTD
+APPD VINOTH 07/12 Replaces Drg.
+Product/Group No.
+2.FORMING SHAPE AND DIMENSION MAINTAIN AS PER 3D MODEL Reference Drg. No.
+Scale: 0.500
+BITS.21.004
+Opp. Hand Drg./ Pt. No.
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+PICTORIAL VIEW Drg./Part Designation
+Over - 6 30 120 400 1000 2000
+DC-DC CONVERTOR MTG
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A040111B001
+Transport Solutions (P) Ltd
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4 BASE PLATE Sheet No....1.... of ....1.... Sheets
+A2

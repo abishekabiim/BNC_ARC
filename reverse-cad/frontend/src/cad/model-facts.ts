@@ -40,9 +40,10 @@ export interface ModelFacts {
    * edges; `room`, the width (mm) of face the roomiest of them has beside it — a few tenths is
    * the step of a shallow groove, too small for a round; millimetres is an edge nobody rounded
    * (null when not measured); and the middles of the first few, the roomiest first. Null when
-   * the kernel did not work it out.
+   * the kernel did not work it out. `threadForm`: sharp edges of a thread's form, left as they
+   * are (a thread is not broken) and not in `count`.
    */
-  sharp: { count: number; total: number; at: Array<[number, number, number]>; room: number | null } | null;
+  sharp: { count: number; total: number; at: Array<[number, number, number]>; room: number | null; threadForm?: number } | null;
 }
 
 /** Radii closer than this (mm) are one feature — kernel radii are floats. */
@@ -127,7 +128,7 @@ export function modelFacts(topo: TopologyMap | null | undefined): ModelFacts | n
     circles: tally(circ),
     planes: { x: distinct(planes.x), y: distinct(planes.y), z: distinct(planes.z) },
     tilted: [...tilts.values()].sort((a, b) => a.angleDeg - b.angleDeg || a.from.localeCompare(b.from)),
-    sharp: topo.sharp ? { count: topo.sharp.count, total: topo.sharp.total, at: topo.sharp.at.map((p) => [p.x, p.y, p.z]), room: topo.sharp.room ?? null } : null,
+    sharp: topo.sharp ? { count: topo.sharp.count, total: topo.sharp.total, at: topo.sharp.at.map((p) => [p.x, p.y, p.z]), room: topo.sharp.room ?? null, threadForm: topo.sharp.threadForm ?? 0 } : null,
   };
 }
 
@@ -169,9 +170,10 @@ const mm = (n: number) => (Math.round(n * 100) / 100).toString();
 /** The sharp edges of a solid in words, for the report: how many, and how much room the roomiest has. */
 export function describeSharp(sharp: ModelFacts["sharp"]): string {
   if (!sharp) return "not counted";
-  if (sharp.count === 0) return `none — all ${sharp.total} edges are rounded or smooth`;
+  const form = sharp.threadForm ? ` (and ${sharp.threadForm} on a thread's form, left as they are)` : "";
+  if (sharp.count === 0) return `none — all ${sharp.total} edges are rounded or smooth${form}`;
   const room = sharp.room === null ? "" : ` — the roomiest has ${mm(sharp.room)} mm of face beside it`;
-  return `${sharp.count} of ${sharp.total}${room}`;
+  return `${sharp.count} of ${sharp.total}${room}${form}`;
 }
 
 /**
@@ -186,19 +188,21 @@ export const SHARP_ROOM_FACTOR = 1.2;
  * maintain sharp edges, add minimum radius for all the parts". It passes when no edge is sharp,
  * or when every sharp edge left is a step too small for a round (the roomiest has less than
  * SHARP_ROOM_FACTOR × r of face beside it: a 0.2 deep groove, raised lettering). It fails when
- * a sharp edge has room for a round and did not get one.
+ * a sharp edge has room for a round and did not get one. The edges of a thread's form are not
+ * counted (the engine prompt: a thread's form is left as it is); the text says how many there are.
  */
 export function sharpEdgeCheck(sharp: ModelFacts["sharp"], minRadius: number): { ok: boolean; text: string } {
   const head = (word: string) => `SHARP EDGE CHECK ${word} (minimum radius R${mm(minRadius)})`;
   if (!sharp) return { ok: true, text: `${head("NOT DONE")}\n  the kernel did not count this solid's edges (more than 6000 of them)` };
-  if (sharp.count === 0) return { ok: true, text: `${head("PASSED")}\n  ok   no edge of this solid is sharp (${sharp.total} edges)` };
+  const form = sharp.threadForm ? `\n  ok   ${sharp.threadForm} sharp edges on a thread's form (its crest, its groove's ends), left as they are` : "";
+  if (sharp.count === 0) return { ok: true, text: `${head("PASSED")}\n  ok   no ${form ? "other " : ""}edge of this solid is sharp (${sharp.total} edges)${form}` };
   if (sharp.room === null) return { ok: true, text: `${head("NOT DONE")}\n  ${sharp.count} of ${sharp.total} edges are sharp; how much room they have was not measured (too many)` };
   const where = sharp.at.slice(0, 5).map((p) => `(${p.map(mm).join(", ")})`).join(" ");
   if (sharp.room < SHARP_ROOM_FACTOR * minRadius) {
     return {
       ok: true,
       text: `${head("PASSED")}\n  ok   ${sharp.count} of ${sharp.total} edges are sharp, every one a step too small for a round: ` +
-        `the roomiest has ${mm(sharp.room)} mm of face beside it`,
+        `the roomiest has ${mm(sharp.room)} mm of face beside it${form}`,
     };
   }
   return {
@@ -207,7 +211,7 @@ export function sharpEdgeCheck(sharp: ModelFacts["sharp"], minRadius: number): {
       `${mm(sharp.room)} mm of face beside the roomiest\n  the roomiest first: ${where}\n` +
       `  -> round them. fillet(part, ${mm(minRadius)}, "break") rounds every sharp edge that has the room: put it on each simple\n` +
       `     solid BEFORE features smaller than the radius are cut into it (a round cannot end at a 0.2 step), and once\n` +
-      `     more on the finished part for the edges its last cut made.`,
+      `     more on the finished part for the edges its last cut made.${form}`,
   };
 }
 

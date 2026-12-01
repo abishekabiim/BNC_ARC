@@ -1,0 +1,296 @@
+{
+  "changed": false,
+  "summary": "Machined P20 mounting flange built as one body: 120 x 80 R10 plate 18 high on four 25 x 25 x 6 corner feet (inner corners chamfered 8 x 45), Ø62 boss to 35, Ø40 H7 x 20 bore over a Ø24 H7 through bore, 4X Ø9 thru with Ø15 x 8 counterbores; all callouts built, edges broken 0.5.",
+  "callouts": [
+    {
+      "callout": "120.00 ±0.05",
+      "what": "overall width (X)",
+      "parameter": "Width 120",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "80.00 ±0.05",
+      "what": "overall depth (Y)",
+      "parameter": "Depth 80",
+      "model": 80,
+      "drawing": 80,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "35.00 ±0.05",
+      "what": "overall height, base to boss top",
+      "parameter": "Overall height 35",
+      "model": 35,
+      "drawing": 35,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 35
+      }
+    },
+    {
+      "callout": "18.00 ±0.05",
+      "what": "flange top above the feet' underside",
+      "parameter": "Flange height 18",
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 18
+      }
+    },
+    {
+      "callout": "6.00 ±0.05",
+      "what": "foot height (underside recess depth)",
+      "parameter": "Foot height 6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 6
+      }
+    },
+    {
+      "callout": "25.00 ±0.05 (left)",
+      "what": "foot width along X, left feet",
+      "parameter": "Foot width X 25",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -60,
+        "to": -35
+      }
+    },
+    {
+      "callout": "70.00 ±0.05",
+      "what": "gap between feet along X",
+      "parameter": "Foot width X 25",
+      "model": 70,
+      "drawing": 70,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -35,
+        "to": 35
+      }
+    },
+    {
+      "callout": "25.00 ±0.05 (right)",
+      "what": "foot width along X, right feet",
+      "parameter": "Foot width X 25",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 35,
+        "to": 60
+      }
+    },
+    {
+      "callout": "30.00 ±0.05",
+      "what": "gap between feet along Y (hidden lines in plan); feet 25 x 25 per note 6",
+      "parameter": "Gap between feet Y 30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -15,
+        "to": 15
+      }
+    },
+    {
+      "callout": "NOTE 6: 4 corner feet 25.00 x 25.00 x 6.00",
+      "what": "four feet, 25 in X (-60..-35, 35..60) and 25 in Y (-40..-15, 15..40), 6 high",
+      "parameter": "Foot width X 25",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 15,
+        "to": 40
+      }
+    },
+    {
+      "callout": "4X 8.00 x 45° CHAMFER (underside feet)",
+      "what": "inner corner of each foot; measure shows 45° faces on all four",
+      "parameter": "Foot inner chamfer 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "4X R10.00",
+      "what": "plan corners of the flange and feet",
+      "parameter": "Corner radius R10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "90.00 ±0.05",
+      "what": "hole pitch along X",
+      "parameter": "Hole pitch X 90",
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "55.00 ±0.05",
+      "what": "hole pitch along Y",
+      "parameter": "Hole pitch Y 55",
+      "model": 55,
+      "drawing": 55,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "4X Ø9.00 THRU",
+      "what": "through flange and feet (R4.5 x4 found)",
+      "parameter": "Hole dia 9 thru",
+      "model": 9,
+      "drawing": 9,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø15.00 ↧ 8.00 (C'BORE) - diameter",
+      "what": "counterbore diameter (R7.5 x4 found)",
+      "parameter": "C'bore dia 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø15.00 ↧ 8.00 (C'BORE) - depth",
+      "what": "counterbore floor at Z 10, top at Z 18",
+      "parameter": "C'bore depth 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 10,
+        "to": 18
+      }
+    },
+    {
+      "callout": "Ø62.00 ±0.05",
+      "what": "boss diameter (R31 found)",
+      "parameter": "Boss dia 62",
+      "model": 62,
+      "drawing": 62,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø40.00 H7 (+0.025/0)",
+      "what": "upper bore, built at nominal (R20 found)",
+      "parameter": "Bore dia 40 H7",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø40 ↧ 20.00 / 20.00 ±0.05 (section)",
+      "what": "bore depth: floor at Z 15, boss top at Z 35",
+      "parameter": "Bore depth 20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 15,
+        "to": 35
+      }
+    },
+    {
+      "callout": "Ø24.00 H7 (+0.021/0)",
+      "what": "through bore below the Ø40 bore, built at nominal (R12 found)",
+      "parameter": "Through bore dia 24 H7",
+      "model": 24,
+      "drawing": 24,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "NOTE 7: boss Ø62 and bores Ø40/Ø24 concentric, centred; symmetric about both cen",
+      "what": "all built on the origin; holes and feet mirrored",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "NOTE 3: break sharp edges 0.2-0.5 x 45° / MIN R0.5 no sharp edges (standing rule",
+      "what": "every undimensioned edge rounded R0.5 (R0.25 where the face is narrow) by fillet break; sharp-edge check: 0 of 353 sharp; nothing left sharp",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "NOTE 8: internal corners R0.5 max",
+      "what": "internal corners (boss root, recess corners, c'bore floors) R0.5",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Material P20 (machined, no draft)",
+      "what": "machined tool steel: no draft angle applies",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 120,
+    "d": 80,
+    "h": 35,
+    "name": "Mounting Flange PTP001",
+    "material": "P20 tool steel (AISI P20 / 1.2311)"
+  }
+}

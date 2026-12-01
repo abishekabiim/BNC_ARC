@@ -1,0 +1,217 @@
+{
+  "changed": false,
+  "summary": "Assembly of the R96-R120 x 130 deg FR4 1.6 hall-sensor arc board with its 2 x Ø3.2 locating holes and 3 x SS41F TO-92S sensors at 0/60/120 deg mech, faces at R126.2, bodies inserted 4 axially; stator centre at the origin, board top view = XY.",
+  "callouts": [
+    {
+      "callout": "Overall W (derived: sensors H1/H3 at R126.2 set the X extent)",
+      "what": "whole assembly extent along X",
+      "parameter": null,
+      "model": 220.36,
+      "drawing": 220.36,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Overall D (derived: R126.2 sensor face to R96 x sin25 board end)",
+      "what": "whole assembly extent along Y",
+      "parameter": null,
+      "model": 85.53,
+      "drawing": 85.53,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "R96 (PCB inner radius)",
+      "what": "inner arc of the board",
+      "parameter": "PCB inner radius R96",
+      "model": 96,
+      "drawing": 96,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R120 (PCB outer radius)",
+      "what": "outer arc of the board",
+      "parameter": "PCB outer radius R120",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "x 130°",
+      "what": "board arc angle, symmetric about H2 (25° to 155°)",
+      "parameter": "PCB arc angle 130",
+      "model": 130,
+      "drawing": 130,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "FR4 1.6 (title block material)",
+      "what": "board thickness",
+      "parameter": "PCB thickness FR4 1.6",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 1.6
+      }
+    },
+    {
+      "callout": "2 x Ø3.2 locating (RTV points)",
+      "what": "two through holes in the board",
+      "parameter": "Locating hole dia 3.2",
+      "model": 3.2,
+      "drawing": 3.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "2 x (hole count)",
+      "what": "HOLE CHECK R1.6 x 2",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Locating hole pitch radius (scaled, not dimensioned)",
+      "what": "measured off the 1:1 top view at 3.219 px/mm: 348 px from the stator centre",
+      "parameter": "Locating hole radius R108",
+      "model": 108,
+      "drawing": 108,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Locating hole angle ±40° from H2 (scaled, not dimensioned)",
+      "what": "measured off the top view: 39.9°",
+      "parameter": "Locating hole angle from H2 40",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "H1 (0°) / H2 (60°) / H3 (120°) — 3 x SS41F",
+      "what": "three sensors 60° mech apart, H2 on the board's centre line",
+      "parameter": "Hall sensor pitch 60 mech",
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "3 x SS41F (count)",
+      "what": "assembly bodies named Hall sensor SS41F",
+      "parameter": null,
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Sensor face at R126.2 ±0.2 (note 2)",
+      "what": "sensing face of each TO-92S body, radially outward",
+      "parameter": "Sensor face radius R126.2",
+      "model": 126.2,
+      "drawing": 126.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Inserted 4 axially into the stack end (note 2)",
+      "what": "sensor body bottom 4 below the board underside (stack end taken at the board underside plane, Z 0; flat faces Z -4 and 0)",
+      "parameter": "Sensor axial insertion 4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": -4,
+        "to": 0
+      }
+    },
+    {
+      "callout": "TO-92S body 4.0 x 1.52 x 3.0, leads bent 90° (note 1)",
+      "what": "SS41F datasheet body size (not dimensioned on the sheet); 3 leads 0.43 x 0.38 at 1.27 pitch, bent 90° over the board edge onto pads at R118",
+      "parameter": null,
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -2,
+        "to": 2
+      }
+    },
+    {
+      "callout": "R127 tooth tips (reference)",
+      "what": "stator reference circle, drawn dashed — not part of this assembly; sensor face sits 0.8 inside it (127 - 126.2)",
+      "parameter": null,
+      "model": 0.8,
+      "drawing": 0.8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Edges broken 0.3 (general note) — MIN R0.3, no sharp edges",
+      "what": "every edge of the board and the sensor bodies rounded R0.3 (R0.15 on the 0.38 x 0.43 leads); left sharp: 72 lead-root / lead-body junction edges with under 0.21 mm of face beside them",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Mass ≈ 8 g (title block)",
+      "what": "the board alone is 9.4 cm3 of FR4 (R96-R120 x 130° x 1.6 = 9410 mm3 less the holes) ≈ 17.4 g at 1.85 g/cm3; the sheet's ≈8 g cannot hold for the drawn outline and thickness",
+      "parameter": null,
+      "model": 17.4,
+      "drawing": 8,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "6-core 0.3 mm² lead (note 3)",
+      "what": "off-board wiring harness: no route, length or exit point on the sheet, so not modelled; the 100 nF + 1 kΩ per channel and the pads have no footprint or position on the sheet either",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "No copper within 1 of the edge (note 4)",
+      "what": "a copper keep-out on the board, not geometry of the solid",
+      "parameter": null,
+      "model": null,
+      "drawing": 1,
+      "status": "unclear",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 220.36,
+    "d": 85.53,
+    "h": 6.03,
+    "massG": 8,
+    "name": "Hall sensor PCB arc NEMI-HM254-010",
+    "material": "FR4 1.6, 1 oz Cu, HASL, green mask"
+  }
+}

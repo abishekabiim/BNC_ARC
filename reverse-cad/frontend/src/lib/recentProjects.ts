@@ -77,7 +77,7 @@ export const withoutPicture = (projects: RecentProject[]): RecentProject[] =>
   projects.filter((p) => p.thumbAt === null && (p.format === "STEP" || p.format === "STL"));
 
 /** What the app calls a download it has no name for, and other stems that name nothing. */
-const NO_NAME = /^(bnc arc model|model|untitled|export|download|step|part|object|file)$/i;
+const NO_NAME = /^(anvil draw 3d model|bnc arc model|model|untitled|export|download|step|part|object|file)$/i;
 /** A request typed in the chat ("create a 3D model of this image") is not the object's name. */
 const A_REQUEST = /^(please |can you |could you )?(create|make|build|generate|design|draw|convert|give|show|turn)\b.*\b(3d|model|image|drawing|picture|photo|step|object|part|this)\b/i;
 

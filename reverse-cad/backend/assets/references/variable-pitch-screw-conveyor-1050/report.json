@@ -1,0 +1,272 @@
+{
+  "changed": false,
+  "summary": "Two-part screw conveyor assembly from a hand sketch: Ø50 x 1050 shaft and a 6 mm helical flight of 5 turns (pitch 100/110/120/130/150) plus a 70 mm part-turn, flight OD stepping 195 -> 191 -> 187; the sketch's right free end 220 contradicts the 1050 overall (chain sums to 1100), so 1050 was kept and the free end is 170.",
+  "callouts": [
+    {
+      "callout": "1050 +10 (overall shaft length)",
+      "what": "shaft end face to end face",
+      "parameter": "Overall length 1050",
+      "model": 1050,
+      "drawing": 1050,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø50 (shaft, side view and both end views)",
+      "what": "shaft diameter",
+      "parameter": "Shaft diameter 50",
+      "model": 50,
+      "drawing": 50,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø195 (circled, first flight)",
+      "what": "flight outside diameter, turns 1-3; overall Y/Z extent",
+      "parameter": "Flight OD 195",
+      "model": 195,
+      "drawing": 195,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "195φ (second crest)",
+      "what": "same OD, turn 3 crest",
+      "parameter": "Flight OD 195",
+      "model": 195,
+      "drawing": 195,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "195φ (written upside-down at the first trough)",
+      "what": "first flight's lower side, same OD",
+      "parameter": "Flight OD 195",
+      "model": 195,
+      "drawing": 195,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "191φ",
+      "what": "flight OD at the 4th turn (x 530-660), the crest the leader touches; built as that turn's radius 95.5 in the section script",
+      "parameter": "Flight OD 191",
+      "model": 191,
+      "drawing": 191,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "(undimensioned crest between 191 and 187)",
+      "what": "5th turn (x 660-810) set to Ø189, interpolated on the drawn crest line between the 191 and 187 crests",
+      "parameter": null,
+      "model": 189,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "187φ",
+      "what": "flight OD of the last part-turn (x 810-880), radius 93.5 in the section script",
+      "parameter": "Flight OD 187",
+      "model": 187,
+      "drawing": 187,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "188φ (right end view, overwritten)",
+      "what": "end view of the last flight; the side view says 187 for the same flight - modelled 187",
+      "parameter": "Flight OD 187",
+      "model": 187,
+      "drawing": 188,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "6mm Thick",
+      "what": "flight plate thickness, normal to the helicoid (axial width of each section computed from 6 mm at every radius)",
+      "parameter": "Flight thickness 6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "200 (free shaft end before the flight)",
+      "what": "shaft end to flight start",
+      "parameter": "Free shaft end before flight 200",
+      "model": 200,
+      "drawing": 200,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 200
+      }
+    },
+    {
+      "callout": "300 (end to first trough)",
+      "what": "200 + 100",
+      "parameter": null,
+      "model": 300,
+      "drawing": 300,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 300
+      }
+    },
+    {
+      "callout": "100 (pitch, turn 1)",
+      "what": "flight turn 1",
+      "parameter": "Pitch 1 (100)",
+      "model": 100,
+      "drawing": 100,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 200,
+        "to": 300
+      }
+    },
+    {
+      "callout": "110 (pitch, turn 2)",
+      "what": "flight turn 2",
+      "parameter": "Pitch 2 (110)",
+      "model": 110,
+      "drawing": 110,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 300,
+        "to": 410
+      }
+    },
+    {
+      "callout": "120 (pitch, turn 3)",
+      "what": "flight turn 3",
+      "parameter": "Pitch 3 (120)",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 410,
+        "to": 530
+      }
+    },
+    {
+      "callout": "130 (pitch, turn 4)",
+      "what": "flight turn 4",
+      "parameter": "Pitch 4 (130)",
+      "model": 130,
+      "drawing": 130,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 530,
+        "to": 660
+      }
+    },
+    {
+      "callout": "150 (pitch, turn 5)",
+      "what": "flight turn 5",
+      "parameter": "Pitch 5 (150)",
+      "model": 150,
+      "drawing": 150,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 660,
+        "to": 810
+      }
+    },
+    {
+      "callout": "70 (last part-turn)",
+      "what": "168° of flight at pitch 150, ends at x 879.95",
+      "parameter": "Pitch 5 (150)",
+      "model": 69.95,
+      "drawing": 70,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 810,
+        "to": 879.95
+      }
+    },
+    {
+      "callout": "220 (free shaft end after the flight; faint 200/290 written over it)",
+      "what": "the chain 200+100+110+120+130+150+70+220 = 1100 contradicts the 1050 +10 overall; the sketch measures ~1058 overall at its own scale, so 1050 was kept and this end is 170.05",
+      "parameter": null,
+      "model": 170.05,
+      "drawing": 220,
+      "status": "unclear",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 879.95,
+        "to": 1050
+      }
+    },
+    {
+      "callout": "5 full turns + part-turn (count)",
+      "what": "flight turns between the pitch lines, as in the sketch and the isometric (5 flights + end tab)",
+      "parameter": null,
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Ø350 (light pencil arc, left end view)",
+      "what": "not part of the screw (trough / clearance circle or an earlier draft); not modelled",
+      "parameter": null,
+      "model": null,
+      "drawing": 350,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "5 / ±5 marks at both shaft ends",
+      "what": "unreadable (tolerance or a 5 mm chamfer?); shaft ends only carry the minimum edge radius",
+      "parameter": null,
+      "model": null,
+      "drawing": 5,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "MIN R0.5 - no sharp edges (standing rule, not on the sheet)",
+      "what": "shaft: every edge rounded R0.5 (its gate passes on its own). Left sharp: the flight's cut edges - it is formed 6 mm plate (sheet metal), which takes no fillets",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 1050,
+    "d": 195,
+    "h": 195,
+    "name": "Variable pitch screw conveyor 1050"
+  }
+}

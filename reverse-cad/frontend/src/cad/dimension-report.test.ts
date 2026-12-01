@@ -69,6 +69,13 @@ describe("the overall size", () => {
     expect(buildDimensionReport(input([], { target: { w: 92, massG: 100 } })).overall.map((o) => o.what)).toEqual(["Overall size along X"]);
     const steel = buildDimensionReport(input([], { target: { w: 92, massG: 283.9, material: "Mild steel" } }));
     expect(steel.overall.map((o) => [o.what, o.status])).toEqual([["Overall size along X", "match"], ["Weight", "match"]]);   // 36.164 cm³ × 7.85
+    // a steel named only by its standard is steel; a material the app does not know is not weighed at all —
+    // never as the default aluminium (the battery box door's "IS 513 CR3" read 309 g for an 898 g part)
+    const cr3 = buildDimensionReport(input([], { target: { w: 92, massG: 283.9, material: "IS 513 CR3, THK 1.6 mm" } }));
+    expect(cr3.overall.map((o) => [o.what, o.status])).toEqual([["Overall size along X", "match"], ["Weight", "match"]]);
+    const odd = buildDimensionReport(input([], { target: { w: 92, massG: 283.9, material: "Unobtainium 9" } }));
+    expect(odd.overall.map((o) => o.what)).toEqual(["Overall size along X"]);
+    expect(odd.model.material).toMatch(/"Unobtainium 9" is not a material this app knows, so the weight is not compared/);
   });
 });
 

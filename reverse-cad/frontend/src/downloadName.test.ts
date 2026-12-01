@@ -7,7 +7,7 @@ describe("safeDownloadName", () => {
   // deduplicated every later export to "step (2)" ... "step (7)".
   it("gives a nameless export a real stem", () => {
     const n = safeDownloadName(".step");
-    expect(n.startsWith("bnc-arc-model-")).toBe(true);
+    expect(n.startsWith("anvil-draw-3d-model-")).toBe(true);
     expect(n.endsWith(".step")).toBe(true);
   });
 
@@ -30,7 +30,7 @@ describe("safeDownloadName", () => {
   });
 
   it("falls back when the stem is only illegal characters", () => {
-    expect(safeDownloadName("///.step")).toMatch(/^bnc-arc-model-\d{8}-\d{4}\.step$/);
+    expect(safeDownloadName("///.step")).toMatch(/^anvil-draw-3d-model-\d{8}-\d{4}\.step$/);
   });
 
   it("supplies an extension when there is none", () => {

@@ -1,0 +1,309 @@
+{
+  "changed": false,
+  "summary": "Bent sheet-metal steel hinge, 2.5 thick: top lip, 63 high wall with two Ø9 holes, two R2 joggles, and a 300° knuckle curl on two 24-wide tabs with a 27 x 20 gap between them. It unfolds to 117.31 x 75 (drawing 117 x 75).",
+  "callouts": [
+    {
+      "callout": "63",
+      "what": "overall height, bottom face to top of lip",
+      "parameter": "Overall height 63",
+      "model": 63,
+      "drawing": 63,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "75",
+      "what": "width (Y), side view and flat pattern",
+      "parameter": "Width 75",
+      "model": 75,
+      "drawing": 75,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "45",
+      "what": "knuckle centre to wall outside face",
+      "parameter": "Overall length 45",
+      "model": 45,
+      "drawing": 45,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "10",
+      "what": "top lip, tip to wall outside",
+      "parameter": "Top lip 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 35,
+        "to": 45
+      }
+    },
+    {
+      "callout": "44.5",
+      "what": "top of lip to underside of upper step",
+      "parameter": "Wall to upper step 44.5",
+      "model": 44.5,
+      "drawing": 44.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 18.5,
+        "to": 63
+      }
+    },
+    {
+      "callout": "11",
+      "what": "upper joggle rise, underside of upper step to underside of middle step",
+      "parameter": "Upper joggle 11",
+      "model": 11,
+      "drawing": 11,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 7.5,
+        "to": 18.5
+      }
+    },
+    {
+      "callout": "7.5",
+      "what": "lower joggle rise, bottom face to underside of middle step",
+      "parameter": "Lower joggle 7.5",
+      "model": 7.5,
+      "drawing": 7.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 7.5
+      }
+    },
+    {
+      "callout": "22.5",
+      "what": "knuckle centre (x 0) to outside face of lower joggle riser",
+      "parameter": "Knuckle to lower joggle 22.5",
+      "model": 22.5,
+      "drawing": 22.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "8.5",
+      "what": "lower riser outside face to upper riser outside face",
+      "parameter": "Middle step 8.5",
+      "model": 8.5,
+      "drawing": 8.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 22.5,
+        "to": 31
+      }
+    },
+    {
+      "callout": "14",
+      "what": "upper riser outside face to wall outside face",
+      "parameter": "Upper step 14",
+      "model": 14,
+      "drawing": 14,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 31,
+        "to": 45
+      }
+    },
+    {
+      "callout": "R2.5 (wall to upper step)",
+      "what": "inside bend radius; the top lip bend is not called out and is built R2.5 too",
+      "parameter": "Wall bends R2.5",
+      "model": 2.5,
+      "drawing": 2.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R2 (x2)",
+      "what": "inside radius of the joggle bends; all four joggle bends are R2 (2 called out, the other 2 assumed)",
+      "parameter": "Joggle bends R2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R2.5 (knuckle)",
+      "what": "knuckle curl inside radius (pin bore Ø5), outside R5",
+      "parameter": "Knuckle inside R2.5",
+      "model": 2.5,
+      "drawing": 2.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø9 (2 holes)",
+      "what": "two through holes in the wall",
+      "parameter": "Hole dia 9",
+      "model": 9,
+      "drawing": 9,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "22",
+      "what": "hole centres below the top of the lip",
+      "parameter": "Hole from top 22",
+      "model": 22,
+      "drawing": 22,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "50",
+      "what": "hole pitch across the width",
+      "parameter": "Hole pitch 50",
+      "model": 50,
+      "drawing": 50,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "12.5",
+      "what": "hole centre to side edge: (75 - 50) / 2",
+      "parameter": null,
+      "model": 12.5,
+      "drawing": 12.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "24 / 27 / 24",
+      "what": "knuckle tabs 24 wide each side of a 27 wide gap",
+      "parameter": "Knuckle gap width 27",
+      "model": 27,
+      "drawing": 27,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -13.5,
+        "to": 13.5
+      }
+    },
+    {
+      "callout": "20",
+      "what": "knuckle gap depth, from knuckle outside (x -5) to the gap end (x 15)",
+      "parameter": "Knuckle gap depth 20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "117 (flat)",
+      "what": "flat pattern length; K 0.32 fitted to the flat dims (no K on the sheet)",
+      "parameter": "K-factor 0.32",
+      "model": 117.31,
+      "drawing": 117,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "75 (flat)",
+      "what": "flat pattern width",
+      "parameter": "Width 75",
+      "model": 75,
+      "drawing": 75,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "8 (flat)",
+      "what": "lip edge to first bend line: 5 + pi/4 x (2.5 + 0.32 x 2.5)",
+      "parameter": "K-factor 0.32",
+      "model": 7.59,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "39.7 (flat)",
+      "what": "first to second bend line: pi/2 x 3.3 + 34.5",
+      "parameter": "K-factor 0.32",
+      "model": 39.68,
+      "drawing": 39.7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "32 (flat)",
+      "what": "gap length in the flat: curl 17.28 + 15 of bottom",
+      "parameter": "Knuckle gap depth 20",
+      "model": 32.28,
+      "drawing": 32,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "27 / 24 (flat)",
+      "what": "same gap and tabs in the flat",
+      "parameter": "Knuckle gap width 27",
+      "model": 27,
+      "drawing": 27,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "90.00° (x6 bend lines)",
+      "what": "six 90° bends: lip, wall-step, four joggle bends",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "300.00° (x2)",
+      "what": "knuckle curl on each tab, built as 3 x 100°",
+      "parameter": null,
+      "model": 300,
+      "drawing": 300,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Fin. mass 0.161 kg",
+      "what": "model volume ~19500 mm3 at 2.5 thick (steel 7.85 g/cm3 gives ~153 g); the thickness is not on the sheet, it was measured at 2.5 off the front view",
+      "parameter": "Sheet thickness 2.5",
+      "model": 153,
+      "drawing": 161,
+      "status": "mismatch",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 50,
+    "d": 75,
+    "h": 63,
+    "massG": 161,
+    "name": "Steel hinge",
+    "material": "Steel"
+  }
+}

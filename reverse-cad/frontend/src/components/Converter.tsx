@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Upload, LoaderCircle, Download, CheckCircle, AlertTriangle, Info, FlaskConical, Eye } from "lucide-react";
+import { Upload, LoaderCircle, Download, CheckCircle, AlertTriangle, Info, Eye } from "lucide-react";
 
 interface Props {
   kernel: { name: string } | null;
   kernelReady: boolean;
-  onSendToDFM?: (bytes: Uint8Array, name: string) => void;
   /** Show the converted model in the 3D workspace (renders the source mesh). */
   onViewMesh?: (file: File) => void;
 }
@@ -51,7 +50,7 @@ function readTriCount(bytes: Uint8Array): number {
 
 type Pending = { resolve: (v: Uint8Array) => void; reject: (e: Error) => void };
 
-export function Converter({ kernel: _kernel, kernelReady: _kernelReady, onSendToDFM, onViewMesh }: Props) {
+export function Converter({ kernel: _kernel, kernelReady: _kernelReady, onViewMesh }: Props) {
   const fileRef      = useRef<HTMLInputElement>(null);
   const sourceFileRef = useRef<File | null>(null); // source STL, for "View in workspace"
   const workerRef    = useRef<Worker | null>(null);
@@ -402,17 +401,6 @@ export function Converter({ kernel: _kernel, kernelReady: _kernelReady, onSendTo
               <Eye size={13} /> View in workspace
             </button>
           )}
-          {onSendToDFM && (
-            <button
-              className="conv-btn-dfm"
-              onClick={() => {
-                const name = fileName?.replace(/\.stl$/i, "") ?? "Part";
-                onSendToDFM(resultBytes, name);
-              }}
-            >
-              <FlaskConical size={13} /> Check DFM
-            </button>
-          )}
         </div>
       )}
 
@@ -433,7 +421,7 @@ export function Converter({ kernel: _kernel, kernelReady: _kernelReady, onSendTo
         <span>
           <strong>Flat surfaces</strong> (walls, lids, flanges) export as smooth analytical planes.
           <strong> Curved surfaces</strong> (spheres, fillets, cylinders from STL mesh) remain faceted
-          — for fully smooth curved STEP, generate the model directly in BNC ARC and use Export → STEP.
+          — for fully smooth curved STEP, generate the model directly in ANVIL DRAW 3D and use Export → STEP.
         </span>
       </div>
 

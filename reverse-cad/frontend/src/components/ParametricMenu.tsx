@@ -197,7 +197,7 @@ export function ParametricMenu({
             <span className="export-item-icon"><ImageUp size={15} /></span>
             <span className="export-item-body">
               <span className="export-item-name">2D drawing → Parametric</span>
-              <span className="export-item-desc">Image or PDF · build 3D · download</span>
+              <span className="export-item-desc">Image, PDF or SVG · build 3D · download</span>
             </span>
           </button>
 
@@ -214,7 +214,7 @@ export function ParametricMenu({
                 <span className="export-item-icon"><ScanSearch size={15} /></span>
                 <span className="export-item-body">
                   <span className="export-item-name">Check against 2D drawing…</span>
-                  <span className="export-item-desc">{cannotCheck ?? "Image or PDF · compare callouts · correct"}</span>
+                  <span className="export-item-desc">{cannotCheck ?? "Image, PDF or SVG · compare callouts · correct"}</span>
                 </span>
               </button>
               {lastDrawingName && onCheckLastDrawing && (

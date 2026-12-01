@@ -1,0 +1,370 @@
+{
+  "changed": false,
+  "summary": "Bent sheet metal, 3 mm, one 128 deg R3 bend (52 deg included). It unfolds to 68.20 x 164.50, the drawing's development. It stands as the pictorial shows it: the plain leg on the floor and the slotted leg rising at 52 deg, so 35.4 / 24.4 / 26.8 are measured square to the slotted leg, not along X/Z. The model's steel mass (159.7 g at 7.85) is below the title block's 0.190 kg.",
+  "callouts": [
+    {
+      "callout": "164.5 (overall length)",
+      "what": "tab end to top of R6 sweep",
+      "parameter": "Overall length 164.5",
+      "model": 164.5,
+      "drawing": 164.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "35.4",
+      "what": "slotted leg: free edge to the bend's outside, measured square to the leg (front view). Bend start 29.4 + R3 + T3",
+      "parameter": "Slotted leg outside width 35.4",
+      "model": 35.4,
+      "drawing": 35.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "THK 3.0",
+      "what": "sheet thickness (floor leg Z 0 to 3)",
+      "parameter": "Thickness THK 3.0",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 3
+      }
+    },
+    {
+      "callout": "R3",
+      "what": "inside bend radius (outside R6)",
+      "parameter": "Inside bend radius R3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "52 deg",
+      "what": "included angle between the legs (slotted leg faces lean 38 deg from X = 52 deg from the floor leg)",
+      "parameter": "Included angle 52 (bend 128)",
+      "model": 52,
+      "drawing": 52,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "128.00 deg (development bend note)",
+      "what": "bend angle; build-cli reads 128.0 deg from the solid",
+      "parameter": "Included angle 52 (bend 128)",
+      "model": 128,
+      "drawing": 128,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "68.2 (development)",
+      "what": "flat width at the tab. build-cli unfolds 68.20 with K 0.41 (assumed, R/T = 1)",
+      "parameter": "Development width 68.2",
+      "model": 68.2,
+      "drawing": 68.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "164.5 (development)",
+      "what": "flat length",
+      "parameter": "Overall length 164.5",
+      "model": 164.5,
+      "drawing": 164.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "37.4 (development)",
+      "what": "bend line to the blank's edge. With R3, T3, 128 deg and 35.4 the bend centre line lies 34.1 from the slotted edge, and the bend ends at 38.9. The drawing's own line sits about 33.8 from the outline, and the 37.4 extension line ends 3.5 mm o",
+      "parameter": null,
+      "model": 34.1,
+      "drawing": 37.4,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "18.5",
+      "what": "tab length below the slotted leg",
+      "parameter": "Tab length 18.5",
+      "model": 18.5,
+      "drawing": 18.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -82.25,
+        "to": -63.75
+      }
+    },
+    {
+      "callout": "11.5",
+      "what": "lower edge notch (slotted leg free edge)",
+      "parameter": "Lower notch 11.5",
+      "model": 11.5,
+      "drawing": 11.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -63.75,
+        "to": -52.25
+      }
+    },
+    {
+      "callout": "40 (front view, lower)",
+      "what": "full-width land between the notches",
+      "parameter": "Edge land 40",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -52.25,
+        "to": -12.25
+      }
+    },
+    {
+      "callout": "30",
+      "what": "middle edge notch",
+      "parameter": "Middle notch 30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -12.25,
+        "to": 17.75
+      }
+    },
+    {
+      "callout": "40 (front view, upper)",
+      "what": "full-width land up to the top sweep",
+      "parameter": "Edge land 40",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 17.75,
+        "to": 57.75
+      }
+    },
+    {
+      "callout": "121.5",
+      "what": "slotted leg bottom edge to the base of the top sweep",
+      "parameter": "Slotted leg length 121.5",
+      "model": 121.5,
+      "drawing": 121.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -63.75,
+        "to": 57.75
+      }
+    },
+    {
+      "callout": "R6",
+      "what": "top corner of the sweep",
+      "parameter": "Top corner R6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R16",
+      "what": "concave sweep into the bend",
+      "parameter": "Top sweep R16",
+      "model": 16,
+      "drawing": 16,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "SLOT 12x36 TYP (x2)",
+      "what": "two obround slots on the slotted leg; R6 ends measured",
+      "parameter": "Slot width 12",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "36 (slot length)",
+      "what": "slot length end to end",
+      "parameter": "Slot length 36",
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "14.4",
+      "what": "slot centreline from the slotted leg's free edge",
+      "parameter": "Slot centre from edge 14.4",
+      "model": 14.4,
+      "drawing": 14.4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "13.5",
+      "what": "slotted leg bottom edge to the lower slot's lower end centre",
+      "parameter": "Lower slot end centre 13.5",
+      "model": 13.5,
+      "drawing": 13.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "24",
+      "what": "end-centre to end-centre of each slot (36 - 12)",
+      "parameter": "Slot length 36",
+      "model": 24,
+      "drawing": 24,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "43",
+      "what": "lower slot upper end centre to upper slot lower end centre",
+      "parameter": "Slot to slot 43",
+      "model": 43,
+      "drawing": 43,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "24.4",
+      "what": "plain leg depth from the slotted leg's outside face, L 37.5-77.5 and 117.5-137.9 (edge at 30.96 from the virtual sharp x sin 52)",
+      "parameter": "Leg depth 24.4",
+      "model": 24.4,
+      "drawing": 24.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "26.8",
+      "what": "plain leg depth in the middle step, L 77.5-117.5 (edge at 34.01 x sin 52)",
+      "parameter": "Leg depth 26.8",
+      "model": 26.8,
+      "drawing": 26.8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "37.5",
+      "what": "tab end to the first leg step",
+      "parameter": "Leg step 37.5",
+      "model": 37.5,
+      "drawing": 37.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -82.25,
+        "to": -44.75
+      }
+    },
+    {
+      "callout": "40 (side view, lower)",
+      "what": "leg step pitch",
+      "parameter": "Leg step pitch 40",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -44.75,
+        "to": -4.75
+      }
+    },
+    {
+      "callout": "40 (side view, upper)",
+      "what": "26.8 step length",
+      "parameter": "Leg step pitch 40",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -4.75,
+        "to": 35.25
+      }
+    },
+    {
+      "callout": "Edge notch depths 3 / 2 (scaled, not dimensioned)",
+      "what": "read from the front view and the development: 3 at L 18.5-30 and above 140, 2 at L 70-100",
+      "parameter": "Notch depth 3 (scaled)",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Tab root corner and S-blend (scaled, not dimensioned)",
+      "what": "R2.5 inside corner at the tab root, and a two-arc S blend (R11.25) from the tab edge back to the 26.8 edge by L 35.4, both read from the side and development views",
+      "parameter": "Tab root corner R2.5 (scaled)",
+      "model": 2.5,
+      "drawing": 2.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Plain leg and bend end (scaled, not dimensioned)",
+      "what": "the plain leg and the bend end at L 137.9, read from the side and development views. The drawing curves the end up to 140 across the bend; the model ends the bend square at 137.9, which leaves a 2.1 mm step where the slotted leg's R16 runs ",
+      "parameter": "Leg and bend end 137.9 (scaled)",
+      "model": 137.9,
+      "drawing": 137.9,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -82.25,
+        "to": 55.65
+      }
+    },
+    {
+      "callout": "Fin. mass 0.190 kg",
+      "what": "the built solid is 20344.7 mm3, which is 159.7 g in steel at 7.85 g/cm3. Every dimensioned size agrees, and no reading of the views adds 4,000 mm3 of metal",
+      "parameter": null,
+      "model": 159.7,
+      "drawing": 190,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Material E34",
+      "what": "steel; sheet metal, no fillets or edge breaks",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "parameter"
+    }
+  ],
+  "part": {
+    "w": 35.35,
+    "d": 164.5,
+    "h": 32.86,
+    "massG": 190,
+    "name": "KEY LOCK BKT 2A040511B064",
+    "material": "E34, THK 3.0 mm"
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "changed": false,
+  "summary": "2 mm IS 513 U-clamp built as bent sheet metal (sheet T2 R2 K0.32): 25 wide U with two 12.5 x 30 chamfered flanges over a flat Ø27 round end, Ø10 and Ø6 holes; it unfolds to 42.29 x 49.5, matching the drawing's 42.3 x 49.5 development view.",
+  "callouts": [
+    {
+      "callout": "Overall width (Ø27 round end, wider than the 25 U)",
+      "what": "X extent of the solid",
+      "parameter": "Round end dia 27",
+      "model": 27,
+      "drawing": 27,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "12.5",
+      "what": "flange height, outside of base to flange tip (Y extent)",
+      "parameter": "Flange height 12.5",
+      "model": 12.5,
+      "drawing": 12.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -12.5,
+        "to": 0
+      }
+    },
+    {
+      "callout": "49.5",
+      "what": "overall height (Z extent), also the flat-pattern height",
+      "parameter": "Overall height 49.5",
+      "model": 49.5,
+      "drawing": 49.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "25 +1/0",
+      "what": "outside width across the U",
+      "parameter": "Outside width 25",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -12.5,
+        "to": 12.5
+      }
+    },
+    {
+      "callout": "21 +0.2/0",
+      "what": "inside width between the flanges",
+      "parameter": "Outside width 25",
+      "model": 21,
+      "drawing": 21,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -10.5,
+        "to": 10.5
+      }
+    },
+    {
+      "callout": "2 (THK:2mm)",
+      "what": "sheet thickness",
+      "parameter": "Thickness 2 (THK:2mm)",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -2,
+        "to": 0
+      }
+    },
+    {
+      "callout": "30",
+      "what": "flange length from the top edge down to the flange's bottom edge",
+      "parameter": "Flange length 30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 19.5,
+        "to": 49.5
+      }
+    },
+    {
+      "callout": "R2 (top view)",
+      "what": "inside bend radius of both 90° bends",
+      "parameter": "Inside bend radius R2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R2 (side view)",
+      "what": "flange corner between the tip edge and the bottom edge, both flanges",
+      "parameter": "Flange corner R2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "28.6°",
+      "what": "flange top chamfer, from vertical (measured: tilted flat faces 28.6deg from Z x2)",
+      "parameter": "Flange chamfer angle 28.6",
+      "model": 28.6,
+      "drawing": 28.6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø10 +0.2/0",
+      "what": "upper hole in the base (HOLE CHECK R5 x1)",
+      "parameter": "Hole dia 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "14",
+      "what": "Ø10 centre below the top edge",
+      "parameter": "Hole 10 from top 14",
+      "model": 14,
+      "drawing": 14,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "22",
+      "what": "Ø6 centre below the Ø10 centre",
+      "parameter": "Hole 6 below hole 10 22",
+      "model": 22,
+      "drawing": 22,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Ø6",
+      "what": "lower hole, concentric with the Ø27 round end (HOLE CHECK R3 x1)",
+      "parameter": "Hole dia 6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø27",
+      "what": "round lower end (measured cylindrical face R13.5)",
+      "parameter": "Round end dia 27",
+      "model": 27,
+      "drawing": 27,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "42.3 (development view)",
+      "what": "flat-pattern width; K-factor 0.32 was derived from this number with R2 and T2",
+      "parameter": "K-factor (from flat 42.3)",
+      "model": 42.29,
+      "drawing": 42.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "49.5 (development view)",
+      "what": "flat-pattern height (SHEET CLASS unfolds to 42.29 x 49.5)",
+      "parameter": "Overall height 49.5",
+      "model": 49.5,
+      "drawing": 49.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "10.6 TYP (development view)",
+      "what": "bend line from the flat edge = straight leg 8.5 + half bend allowance 2.07",
+      "parameter": "K-factor (from flat 42.3)",
+      "model": 10.57,
+      "drawing": 10.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "∠↑90.00° x2",
+      "what": "both bends 90°, up (SHEET CLASS: up 90.0deg R2.00 x2)",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Fin. mass 0.021 kg",
+      "what": "volume 2779.8 mm3 x 7.85 g/cm3 (steel, assumed) = 21.8 g; rounds to 0.022 kg, 0.8 g over the sheet's 0.021",
+      "parameter": null,
+      "model": 21.8,
+      "drawing": 21,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Relief slot 2 wide, R1 end (not dimensioned, measured off the development view)",
+      "what": "relief notch under each flange, z 17.5-19.5, ending 8.43 from the centre at the bend start; the 0.6 mm sliver of its R1 end that falls inside the bend zone is left open",
+      "parameter": "Relief slot width 2 (measured)",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 17.5,
+        "to": 19.5
+      }
+    },
+    {
+      "callout": "Chamfer across the bend (not dimensioned, measured)",
+      "what": "flange chamfer drops 4.6 across each bend (development view 4.63, side view 4.44); it is cut as 6 planar facets per bend, within 0.13 mm of the true edge",
+      "parameter": "Chamfer drop across bend 4.6 (measured)",
+      "model": 4.6,
+      "drawing": 4.6,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "IS 513 THK:2mm",
+      "what": "material and sheet thickness",
+      "parameter": "Thickness 2 (THK:2mm)",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "parameter"
+    }
+  ],
+  "part": {
+    "w": 27,
+    "d": 12.5,
+    "h": 49.5,
+    "massG": 21,
+    "name": "CRASH GUARD MTG CLAMP 2A042511B002",
+    "material": "IS 513, THK 2 mm"
+  }
+}

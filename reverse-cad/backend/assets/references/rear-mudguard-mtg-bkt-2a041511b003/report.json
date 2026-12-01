@@ -1,0 +1,343 @@
+{
+  "changed": false,
+  "summary": "A formed 1.6 mm E34 strap with the front-view profile (197.5 x 257.2, 150/210 deg legs, R18.4/R82.7 crown) folded about skew 28.47 deg bend lines (the strap leans 4.78 deg, from the 3 mm hole offset over the 36 pitch). It has cross-shaped 60 mm ears with 2 x Ø8 holes each, vertical end tabs with Ø8 holes, pressed beads on both angled legs and darts across both crown corners. Size and hole checks pass. Because of the beads and darts it is formed sheet metal with no flat pattern.",
+  "callouts": [
+    {
+      "callout": "=197.5 +1/0 =",
+      "what": "overall width over the bottom legs (outside faces)",
+      "parameter": null,
+      "model": 197.5,
+      "drawing": 197.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "257.2",
+      "what": "overall height, bottom of the tabs to the top of the crown",
+      "parameter": null,
+      "model": 257.21,
+      "drawing": 257.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "129 0/-0.5",
+      "what": "outside width over the upright legs that carry the ears",
+      "parameter": null,
+      "model": 129,
+      "drawing": 129,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -64.5,
+        "to": 64.5
+      }
+    },
+    {
+      "callout": "THK 1.6mm / 1.6",
+      "what": "sheet thickness, measured on the bottom leg",
+      "parameter": "Sheet thickness 1.6 (THK)",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -98.75,
+        "to": -97.15
+      }
+    },
+    {
+      "callout": "R1.6 TYP",
+      "what": "inside radius of the six press-brake bends (four 28.47 deg skew bends and two 8.1 deg bends at 178.3). The build measured R1.6 x6 inside and R3.2 x6 outside",
+      "parameter": "Inside bend radius R1.6 TYP",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R18.4",
+      "what": "inside radius of the two crown corners. The build measured R18.4 x4 faces: each corner is split in two by its dart",
+      "parameter": "Crown corner radius R18.4",
+      "model": 18.4,
+      "drawing": 18.4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R82.7",
+      "what": "inside radius of the crown. Built at R82.65 so the profile keeps a 0.04 mm run between the tangent arcs (inside the 0.05 tolerance). Measured R82.65 / R84.25",
+      "parameter": "Crown radius R82.7",
+      "model": 82.65,
+      "drawing": 82.7,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "72",
+      "what": "height of the 150 deg bend (bottom leg to angled leg), world Z at the strap centreline",
+      "parameter": null,
+      "model": 72.15,
+      "drawing": 72,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "131.6",
+      "what": "height of the 210 deg bend (angled leg to upright leg), at the strap centreline",
+      "parameter": null,
+      "model": 131.6,
+      "drawing": 131.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "178.3",
+      "what": "height where the upright leg turns into the 8.1 deg taper towards the crown, at the strap centreline",
+      "parameter": null,
+      "model": 178.3,
+      "drawing": 178.3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "150°",
+      "what": "angle between the bottom leg and the angled leg in the front view: 34.25 across over 59.45 up, i.e. 150.06 deg projected; the true bend is 28.47 deg about the skew bend line",
+      "parameter": null,
+      "model": 150.06,
+      "drawing": 150,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "210°",
+      "what": "angle between the angled leg and the upright leg in the front view (same bend geometry)",
+      "parameter": null,
+      "model": 209.94,
+      "drawing": 210,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "∠28.47° (4 places, development)",
+      "what": "bend angle of the four skew bends, and the strap's turn in the flat, set in the script",
+      "parameter": null,
+      "model": 28.47,
+      "drawing": 28.47,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "∩71.81° (development)",
+      "what": "sweep of the R82.7 crown arc, set in the script",
+      "parameter": null,
+      "model": 71.81,
+      "drawing": 71.81,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "∩46.23° (development, 2 places)",
+      "what": "sweep of each R18.4 corner. It comes out at 45.97 deg because the taper must also meet the 178.3 bend at the 129 width; a 46.23 deg corner would put that bend 1.7 mm lower",
+      "parameter": null,
+      "model": 45.97,
+      "drawing": 46.23,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "20 (strap width)",
+      "what": "strap width everywhere outside the ears, measured on the bottom tab",
+      "parameter": null,
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -62.24,
+        "to": -42.24
+      }
+    },
+    {
+      "callout": "60",
+      "what": "width of the cross-shaped ears across the strap (y' -30 to +30), 25.4 long along the strap (development)",
+      "parameter": null,
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "20 (strap edge to ear edge)",
+      "what": "ear projection beyond each strap edge, (60 - 20) / 2",
+      "parameter": null,
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R4 Typ",
+      "what": "the ear corners (8 convex, 8 concave) and the tab-end corners (4). The build measured R4 x26 faces = these 20 corners + the 6 Ø8 holes",
+      "parameter": null,
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø8 +0.2/0 Typ (ears)",
+      "what": "4 holes, two per ear. The build counted R4 x26 = 6 holes + 20 R4 outline corners",
+      "parameter": "Hole diameter 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø8 +0.2/0 (b) Typ (tabs)",
+      "what": "2 holes, one per bottom tab",
+      "parameter": "Hole diameter 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "36±0.5",
+      "what": "pitch of the two ear holes across the strap",
+      "parameter": null,
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "3",
+      "what": "height difference of the two ear holes: the strap leans 4.78 deg (asin 3/36), so 36 x sin(4.78 deg) = 3.0",
+      "parameter": null,
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "123.2±0.5",
+      "what": "tab hole centre to the higher ear hole (Z 40 to Z 163.2)",
+      "parameter": null,
+      "model": 123.2,
+      "drawing": 123.2,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "40",
+      "what": "tab hole centre above the bottom end of the vertical tab",
+      "parameter": null,
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "144°",
+      "what": "side-view angle between the vertical tab and the diagonal run on the bottom leg. The development's straight 28.47 deg run plus the 4.78 deg lean puts that run 33.25 deg off vertical, i.e. 146.75 deg. A 144 deg angle would need a 31.2 deg ru",
+      "parameter": null,
+      "model": 146.75,
+      "drawing": 144,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "(64)",
+      "what": "length of the pressed bead on each angled leg, end to end at its base",
+      "parameter": null,
+      "model": 64,
+      "drawing": 64,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "(12)",
+      "what": "bead width at its base, centred on the strap",
+      "parameter": null,
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "(5)",
+      "what": "read as the bead's flat crown width (the inner outline of the bead in the side view). The leader cannot be resolved for certain: it may instead be the bead's offset from the strap edge",
+      "parameter": null,
+      "model": 5,
+      "drawing": 5,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "4±1 (4-Places)",
+      "what": "depth of the four pressed features: the beads stand 4 above the inner face (2.4 proud of the outside) and the darts push the corner's inner apex in by 4",
+      "parameter": null,
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "(11)",
+      "what": "width of the dart across each crown corner",
+      "parameter": "Corner dart width (11)",
+      "model": 11,
+      "drawing": 11,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "96.7 / 96.68 (development)",
+      "what": "flat height from the ear top to the lowest kink corner. The script's strap layout gives 30 + 66.23 = 96.23, inside ISO 2768-m ±0.8. The formed part cannot be unfolded to measure it",
+      "parameter": null,
+      "model": 96.23,
+      "drawing": 96.7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "618.5 (development)",
+      "what": "flat length of the blank. The part is formed (beads, darts), so the app has no flat pattern to check it against. The strap layout follows this view: the virtual-sharp estimate is about 620",
+      "parameter": null,
+      "model": null,
+      "drawing": 618.5,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fin. mass 0.188 kg",
+      "what": "drawing mass. The model's area x 1.6 x 7.85 g/cm3 comes to about 0.21 kg (it was not measured in this build); the app's own weight check will show the difference",
+      "parameter": null,
+      "model": null,
+      "drawing": 188,
+      "status": "unclear",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 197.5,
+    "d": 106.4,
+    "h": 257.2,
+    "massG": 188,
+    "name": "Rear mudguard mtg bkt 2A041511B003",
+    "material": "E34 steel sheet, THK 1.6"
+  }
+}

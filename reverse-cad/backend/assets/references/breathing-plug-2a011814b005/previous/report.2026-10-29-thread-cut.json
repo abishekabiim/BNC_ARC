@@ -1,0 +1,231 @@
+{
+  "changed": true,
+  "summary": "M12x1.5 breather plug (BITS 2A011814B005) re-measured and rebuilt 2026-10-29: only Ø12 is dimensioned, so every other size is scaled off the front view against it, now from line centres to 0.1 px (Ø12 = 178.63 px, 14.886 px/mm; the first build read whole pixels at 14.92 px/mm, which gave hex 17.93, height 14.68, spigot 5.06). The M12 x 1.5 thread is now cut (ISO profile), the ring under the collar is the O-ring of note 3 (its ends are drawn as full semicircles tangent to the collar), and the vent bore is read from the pictorial's ellipses: Ø7.6 with a 0.3 x 45° mouth. 1° draft on the hex, coll",
+  "callouts": [
+    {
+      "callout": "Overall height 14.75 (scaled, not dimensioned)",
+      "what": "spigot end to hex top: front view 219.52 px between line centres at 14.886 px/mm (Ø12 = 178.63 px) = 14.75",
+      "parameter": null,
+      "model": 14.75,
+      "drawing": 14.75,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Hex across flats 18 (scaled, not dimensioned)",
+      "what": "front view sides at 210.28 / 477.98 px = 267.70 px = 17.98; a vertex faces the viewer (rounded-corner tangent lines either side of the centre); holds at the parting plane, drafted 1° above it",
+      "parameter": "Hex across flats 18",
+      "model": 18,
+      "drawing": 17.98,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Hex across corners (follows from AF 18 + R1.45 corners)",
+      "what": "Y extent of the rounded hexagon: 20.785 - 0.309 x R1.46 = 20.33",
+      "parameter": null,
+      "model": 20.33,
+      "drawing": 20.33,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Hex height 5.62 (scaled)",
+      "what": "83.69 px = 5.62",
+      "parameter": "Hex height 5.62",
+      "model": 5.62,
+      "drawing": 5.62,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 9.13,
+        "to": 14.75
+      }
+    },
+    {
+      "callout": "Hex corner radius R1.45 (scaled)",
+      "what": "the four corner tangent lines sit 10.69-11.02 px (mean 0.729 mm) from their vertex = 0.5 r, so r = 1.46",
+      "parameter": "Hex corner radius 1.45",
+      "model": 1.45,
+      "drawing": 1.46,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Collar Ø17.15 (scaled)",
+      "what": "216.68 / 472.00 px = 255.33 px = 17.15; holds at its top (the parting plane)",
+      "parameter": "Collar dia 17.15",
+      "model": 17.15,
+      "drawing": 17.15,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Collar height 3.03 (scaled)",
+      "what": "45.07 px = 3.03",
+      "parameter": "Collar height 3.03",
+      "model": 3.03,
+      "drawing": 3.03,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 6.1,
+        "to": 9.13
+      }
+    },
+    {
+      "callout": "Collar edge rounds R0.3 (scaled)",
+      "what": "tangent lines 4.35 px (top, the round into the hex) and 4.40 px (bottom edge) from the faces = 0.29 / 0.30",
+      "parameter": "Minimum edge radius 0.3",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "NOTE 3: O-ring (the ring under the collar), OD 13.48 x cord 1.01 (scaled)",
+      "what": "243.88 / 444.55 px = 200.67 px = 13.48 across, 15.06 px = 1.01 high; both ends drawn as full semicircles tangent to the collar face, which is an O-ring's outline, not a moulded step (the first build made it a Ø13.5 x 1.0 step with R0.3 corn",
+      "parameter": "O-ring outside dia 13.48",
+      "model": 13.48,
+      "drawing": 13.48,
+      "status": "corrected",
+      "basis": "measured"
+    },
+    {
+      "callout": "O-ring seat Ø11.46 x 1.01 (hidden behind the O-ring)",
+      "what": "not drawn: the O-ring's inside diameter 11.46 is smaller than the Ø12 thread, so the plug has a seat of that diameter under the collar",
+      "parameter": null,
+      "model": 11.46,
+      "drawing": null,
+      "status": "added",
+      "basis": "derived",
+      "at": {
+        "axis": "z",
+        "from": 5.09,
+        "to": 6.1
+      }
+    },
+    {
+      "callout": "Ø12",
+      "what": "thread major diameter (the crests); not drafted",
+      "parameter": "Thread M12 major dia",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "NOTE 1: M12 x 1.5 pitch",
+      "what": "thread cut over the spigot: ISO 68-1 profile, 60° flanks, crest flat 0.19, root R0.22, minor Ø10.16, pitch 1.5 (the first build left a plain Ø12 cylinder and called it cosmetic)",
+      "parameter": "Thread pitch 1.5",
+      "model": 1.5,
+      "drawing": 1.5,
+      "status": "corrected",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Spigot length 5.09 (scaled)",
+      "what": "O-ring bottom to the spigot end: 75.70 px = 5.09",
+      "parameter": "Threaded spigot length 5.09",
+      "model": 5.09,
+      "drawing": 5.09,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 5.09
+      }
+    },
+    {
+      "callout": "Spigot end chamfer 0.3 x 45° (scaled)",
+      "what": "front view: a second line 4.64 px (0.31) above the end face, a 45° corner; pictorial: the end-face edge is 0.30 inside Ø12, 0.31 below it",
+      "parameter": "Spigot end chamfer 0.3",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "added",
+      "basis": "measured"
+    },
+    {
+      "callout": "Vent bore Ø7.6, 0.3 x 45° mouth (pictorial only, not dimensioned)",
+      "what": "ellipses fitted to the pictorial's spigot end (view 54° off the axis, 14.74 px/mm from the Ø12 ellipse): mouth Ø8.19 on the end face, inner edge Ø7.60 0.32 deeper, a 0.3 x 45° chamfer into a Ø7.6 bore (the first build read Ø9.5 / Ø8.5 from ",
+      "parameter": "Vent bore dia 7.6",
+      "model": 7.6,
+      "drawing": 7.6,
+      "status": "corrected",
+      "basis": "measured"
+    },
+    {
+      "callout": "Vent bore depth: through (not shown)",
+      "what": "no hidden lines on the sheet. The pictorial draws no floor inside the bore, and a floor within 5.8 mm of the mouth would show there as an arc, so the 4 mm of the first build is ruled out; a breather passes air, so built through (slider 6 to",
+      "parameter": "Vent bore depth (14.75 = through)",
+      "model": 14.75,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "derived",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 14.75
+      }
+    },
+    {
+      "callout": "DRAFT 1° (given by the user)",
+      "what": "hex tapers up from the parting plane z = 9.13 (AF 18 -> 17.80), the collar down from it, the vent bore from its mouth. The thread and the O-ring seat are not drafted: a drafted thread is a taper thread and would not take the M12 nut",
+      "parameter": "Draft angle 1 (hex and collar)",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "MIN R0.3 — no sharp edges (standing rule, not on the sheet)",
+      "what": "every edge; R0.3 is the round the sheet draws on the collar. The thread's crest edges (0.19 flat) are too narrow for it",
+      "parameter": "Minimum edge radius 0.3",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Fin. mass 0.003 kg",
+      "what": "plug volume 2248.5 mm3 (build-cli) x 1.14 g/cm3 (PA66 assumed; the sheet names no grade) = 2.56 g, which is 0.003 kg to the gram the sheet gives; the O-ring adds 0.04 g. At 1.10 g/cm3 it would be 2.47 g",
+      "parameter": null,
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Scale 4.000",
+      "what": "sheet scale; sizes taken against Ø12 instead (image pixels)",
+      "parameter": null,
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 18,
+    "d": 20.33,
+    "h": 14.75,
+    "massG": 3,
+    "name": "Breathing plug 2A011814B005",
+    "material": "Injection moulded plastic (bought out, Ortac / Porvent)"
+  }
+}

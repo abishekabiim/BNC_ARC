@@ -3,8 +3,8 @@
  * what the reference (a dimensioned drawing / PDF the ARC engine read, or its
  * research) says it should measure.
  *
- * Everything is measured in MODEL space (Z-up, mm) — the frame the DFM stats
- * and the "Dim" bounding-box overlay use, so all three agree. Transforms on
+ * Everything is measured in MODEL space (Z-up, mm) — the frame the "Dim"
+ * bounding-box overlay and the drawing export use, so they agree. Transforms on
  * parts INSIDE an assembly (a moved or scaled part) are applied; transforms at
  * or above the root are not: the display group's Z-up → Y-up rotation is a
  * rendering convenience, and a whole-model scale applied as a transform is
@@ -61,10 +61,20 @@ export const DEFAULT_DENSITY_KEY = "aluminium";
 export function densityKeyFor(material: string | undefined | null): string | null {
   if (!material) return null;
   const m = material.toLowerCase();
+  // Sheet and structural steels are named by their standard or grade, often with no word "steel" at all:
+  // "IS 513 CR3" (the battery box door, 2026-10-24) fell through every alias and its weight was worked out as
+  // aluminium — 309 g for an 898 g part, a mismatch that was the app's own.
   const aliases: Array<[string, RegExp]> = [
-    ["stainless", /stainless|\bss ?3\d\d\b|inox/],
-    ["steel",     /steel|\ben\d|\bc45\b|\b10\d\d\b|mild/],
-    ["aluminium", /alu|\bal ?\d{4}\b/],
+    ["stainless", /stainless|\bss ?[234]\d\d\b|\bsus ?\d{3}\b|inox/],
+    ["steel",     new RegExp([
+      "steel", "mild", "\\bms\\b", "\\ben\\d", "\\bc45\\b", "\\b10\\d\\d\\b",
+      "\\bis ?(513|1079|2062|10748|11513)\\b",              // Indian standards: CR sheet, HR sheet, structural
+      "\\bcr ?[1-5]\\b", "\\bhr ?[1-5]\\b", "\\bcrca\\b", "\\bcrc\\b", "\\bhrpo\\b", "\\bhrc\\b",
+      "\\bgi\\b", "\\bgp\\b", "galvani[sz]", "\\bd[cdx] ?0?\\d\\d\\b",   // galvanised; EN 10130/10111 DC01…, DD11…
+      "\\bs ?(235|275|355|420|460)", "\\be ?(250|350|410|450)\\b", "\\bst ?(37|42|52)\\b",
+      "\\bsp[ch][ce]\\b", "\\bsgcc\\b",                       // JIS SPCC / SPHC / SGCC
+    ].join("|"))],
+    ["aluminium", /alu|\bal ?\d{4}\b|\baa ?\d{4}\b|\b[1-7]\d{3}-?[th]\d+\b/],
     ["titanium",  /titan|\bti-?6/],
     ["brass",     /brass/],
     ["copper",    /copper|\bcu\b/],

@@ -1,0 +1,204 @@
+{
+  "changed": false,
+  "summary": "M12x1.5 breather plug (BITS 2A011814B005), one moulded body: hex 18 AF x 5.6, collar Ø17.1 x 3, seal step Ø13.5 x 1, spigot Ø12 x 5; only Ø12 is dimensioned, so every other size was scaled off the front view against Ø12 (14.92 px/mm); 1° draft as answered by the user; min edge R0.3.",
+  "callouts": [
+    {
+      "callout": "Overall height 14.6 (scaled, not dimensioned)",
+      "what": "spigot end to hex top; front view 219 px at 14.92 px/mm = 14.68",
+      "parameter": null,
+      "model": 14.6,
+      "drawing": 14.68,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Hex across flats 18 (scaled, not dimensioned)",
+      "what": "front view silhouette 267.5 px = 17.93; vertex toward the viewer (the tangent lines of the rounded corners at ±0.7 and ±8.24 mm); holds at the parting plane z=9, drafted 1° above it",
+      "parameter": "Hex across flats 18",
+      "model": 18,
+      "drawing": 17.93,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Hex across corners (follows from AF 18 + R1.4 corners)",
+      "what": "Y extent of the rounded hexagon",
+      "parameter": null,
+      "model": 20.34,
+      "drawing": 20.35,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Hex height 5.6 (scaled)",
+      "what": "83.5 px = 5.60",
+      "parameter": "Hex height 5.6",
+      "model": 5.6,
+      "drawing": 5.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 9,
+        "to": 14.6
+      }
+    },
+    {
+      "callout": "Hex corner radius R1.4 (scaled)",
+      "what": "the corner tangent lines sit 0.70-0.73 mm either side of each vertex = 0.5 r",
+      "parameter": "Hex corner radius 1.4",
+      "model": 1.4,
+      "drawing": 1.4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Collar Ø17.1 (scaled)",
+      "what": "255.5 px = 17.12; holds at its top (parting plane)",
+      "parameter": "Collar dia 17.1",
+      "model": 17.1,
+      "drawing": 17.12,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Collar height 3.0 (scaled)",
+      "what": "45 px = 3.02",
+      "parameter": "Collar height 3.0",
+      "model": 3,
+      "drawing": 3.02,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 6,
+        "to": 9
+      }
+    },
+    {
+      "callout": "Seal step Ø13.5 (scaled)",
+      "what": "201 px = 13.47",
+      "parameter": "Seal step dia 13.5",
+      "model": 13.5,
+      "drawing": 13.47,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Seal step height 1.0 (scaled)",
+      "what": "15 px = 1.01",
+      "parameter": "Seal step height 1.0",
+      "model": 1,
+      "drawing": 1.01,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 5,
+        "to": 6
+      }
+    },
+    {
+      "callout": "Ø12",
+      "what": "spigot (M12 thread major dia); R6 at the shoulder, R5.92 at the tip because of the 1° draft",
+      "parameter": "Spigot dia 12 (M12x1.5)",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Spigot length 5.0 (scaled)",
+      "what": "75.5 px = 5.06",
+      "parameter": "Spigot length 5.0",
+      "model": 5,
+      "drawing": 5.06,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 5
+      }
+    },
+    {
+      "callout": "NOTE 1: M12 x 1.5 pitch",
+      "what": "thread form not cut: the sheet draws the spigot plain (no thread lines) and the plug is bought out; modelled at the Ø12 major diameter as a cosmetic thread",
+      "parameter": null,
+      "model": null,
+      "drawing": 1.5,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Vent bore Ø8.5 x 4 deep, 0.5 mouth chamfer (pictorial only, not dimensioned)",
+      "what": "the pictorial shows a recess in the spigot end; ellipse ratios 0.79 / 0.71 of Ø12 give Ø9.5 mouth / Ø8.5 bore; depth not shown (no hidden lines) - assumed 4",
+      "parameter": "Vent bore dia 8.5",
+      "model": 8.5,
+      "drawing": 8.5,
+      "status": "unclear",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 4
+      }
+    },
+    {
+      "callout": "DRAFT 1° (given by the user)",
+      "what": "every wall along Z: hex tapers up from the parting plane z=9 (loft AF18 -> AF17.80); collar, seal step and spigot taper down from their tops; the vent bore tapers from its mouth; measured half-angle 1deg on every cone",
+      "parameter": "Draft angle 1",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "MIN R0.3 — no sharp edges (standing rule, not on the sheet)",
+      "what": "every edge; R0.3 taken from the edge rounds the sheet itself draws on the collar (0.3 mm tangent lines), 0.5 would swallow the 0.75 mm seal-step ledge; left sharp: the collar-to-hex-face junction (0.14 mm of face, too small for a round)",
+      "parameter": "Minimum edge radius 0.3",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Fin. mass 0.003 kg",
+      "what": "volume 2706 mm3 (this build) x ~1.1 g/cm3 (nylon-type plastic, density assumed - the material is not named) = 3.0 g",
+      "parameter": null,
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Scale 4.000",
+      "what": "sheet scale; sizes taken against Ø12 instead (image pixels)",
+      "parameter": null,
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 18,
+    "d": 20.35,
+    "h": 14.6,
+    "massG": 3,
+    "name": "Breathing plug 2A011814B005",
+    "material": "Injection moulded plastic (bought out, Ortac / Porvent)"
+  }
+}

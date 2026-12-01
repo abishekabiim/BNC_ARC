@@ -1,0 +1,225 @@
+{
+  "changed": false,
+  "summary": "18-body assembly: a 252° FR4 arc board R40.7-R52.7 x 1.6, three A3144 TO-92S Hall sensors (H1-H3-H2 at 120°) on 13 mm sleeved legs with sensing faces at R38.5, nine silicone sleeves and five solder-side wire pads; size, holes and edge-break gates passed.",
+  "callouts": [
+    {
+      "callout": "Overall width (2 x R52.7)",
+      "what": "outer diameter of the arc board along X",
+      "parameter": "PCB outer radius R52.7",
+      "model": 105.37,
+      "drawing": 105.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Overall depth (R52.7 + board ends at 126°)",
+      "what": "Y extent: top of the arc to the board end corners; 0.13 less because the end corners carry the 0.3 edge break (within ISO 2768-m ±0.3)",
+      "parameter": null,
+      "model": 83.55,
+      "drawing": 83.68,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Overall height (lead tails 1 + FR4 1.6 + legs 13 + body 3)",
+      "what": "Z extent from the soldered lead tails under the board to the top of the sensor bodies; tails 1.0 and body 3.0 are assumed (TO-92S datasheet), not on the sheet",
+      "parameter": "Leg length to body 13",
+      "model": 18.6,
+      "drawing": 18.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "R40.7",
+      "what": "board inner edge",
+      "parameter": "PCB inner radius R40.7",
+      "model": 40.7,
+      "drawing": 40.7,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R52.7",
+      "what": "board outer edge",
+      "parameter": "PCB outer radius R52.7",
+      "model": 52.7,
+      "drawing": 52.7,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "(12 wide)",
+      "what": "radial width of the board = R52.7 - R40.7",
+      "parameter": "PCB outer radius R52.7",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "FR4 1.6",
+      "what": "board thickness, flat faces Z 0 and 1.6",
+      "parameter": "FR4 thickness 1.6",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 1.6
+      }
+    },
+    {
+      "callout": "252°",
+      "what": "arc span of the board, symmetric about the A (top) position; opening 108° at the bottom",
+      "parameter": "Board arc span 252 deg",
+      "model": 252,
+      "drawing": 252,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "chord 85.3",
+      "what": "chord across the board ends at R52.7: 2 x 52.7 x sin(54°)",
+      "parameter": "Board arc span 252 deg",
+      "model": 85.27,
+      "drawing": 85.3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "120° (91.5 arc)",
+      "what": "sensor spacing H1-H3-H2 at 120° mech; 91.5 arc over 120° puts the legs/foot holes on R43.7 (43.7 x 2.094 = 91.52)",
+      "parameter": "Sensor spacing 120 deg",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "91.5 arc",
+      "what": "arc length between sensor legs at the leg circle R43.7",
+      "parameter": "Leg circle R43.7 (91.5 arc over 120 deg)",
+      "model": 91.52,
+      "drawing": 91.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "3x sensor face R38.5",
+      "what": "branded (sensing) face of each TO-92S body; H3's face measured as the flat face at Y 38.5",
+      "parameter": "Sensing face R38.5",
+      "model": 38.5,
+      "drawing": 38.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "13 legs",
+      "what": "board top (Z 1.6) to the underside of the sensor bodies (Z 14.6), legs perpendicular to the board",
+      "parameter": "Leg length to body 13",
+      "model": 13,
+      "drawing": 13,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 1.6,
+        "to": 14.6
+      }
+    },
+    {
+      "callout": "3 x A3144 / SS41F (TO-92S)",
+      "what": "three sensors H1, H3, H2; body 4.0 x 3.0 x 1.52 and leads 0.43 x 0.38 at 1.27 pitch from the TO-92S package (not on the sheet); legs bent inward at the top so the face sits at R38.5",
+      "parameter": null,
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "silicone sleeves on the legs",
+      "what": "one sleeve per leg, 9 in all, OD 1.0 x 11.8 long from the board up (size assumed)",
+      "parameter": null,
+      "model": 9,
+      "drawing": 9,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "foot holes ±0.1",
+      "what": "9 through holes, 3 per sensor at 1.27 pitch on R43.7; diameter not on the sheet, 0.8 assumed",
+      "parameter": "Foot hole dia 0.8 (assumed)",
+      "model": 9,
+      "drawing": 9,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "5 wire pads + − A B C on the solder side",
+      "what": "5 copper pads 2.0 x 1.5 x 0.07 under the board at R49.8 (radius and size scaled off the top view): + at H1, − at 60° left, A top, B 60° right, C at H2",
+      "parameter": "Wire pad radius R49.8",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "no mounting holes, no other components",
+      "what": "only the sensors, sleeves and pads are on the board",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "edges broken 0.3 (general note; standing no-sharp-edges rule)",
+      "what": "every undimensioned edge rounded 0.3 (0.15 on the 0.38 leads); left sharp: the 0.07 copper pad edges and the lead-to-body joints, steps too small for a round",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "MASS ≈ 4 g",
+      "what": "the board as dimensioned (R40.7-R52.7 x 252° x 1.6 = 3944 mm3) weighs about 7.3 g in FR4 at 1.85 g/cm3; the sheet's ≈4 g does not follow from its own dimensions, so the geometry follows the dimensions",
+      "parameter": null,
+      "model": 7.5,
+      "drawing": 4,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Material FR4 1.6 mm",
+      "what": "PCB material; no draft (not moulded or cast)",
+      "parameter": "FR4 thickness 1.6",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "parameter"
+    }
+  ],
+  "part": {
+    "w": 105.4,
+    "d": 83.68,
+    "h": 18.6,
+    "massG": 4,
+    "name": "Hall sensor PCB ANV-12060-016",
+    "material": "FR4 1.6 mm"
+  }
+}

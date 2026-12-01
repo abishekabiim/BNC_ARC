@@ -273,15 +273,24 @@ export function composeRequestPrompt(
   // rebuild of a model that exists — so the fixed path gains a step and the ban
   // is narrowed to every folder EXCEPT the matched one.
   const storedMatch = !!req.imagePath && !!libraryBriefing;
+  const sheet = req.modelType === "sheet";
+  const stepFour = [
+    "  4. ONE build-cli run, WITH the drawing's numbers: build-cli.ts <your.dsl> --expect=<W>x<D>x<H>",
+    "     --expect-holes=R3x8,R4x8 --min-radius=<RMIN>  (size in mm, W=X D=Y H=Z, 0 for an axis the drawing omits;",
+    "     holes as radius x count, one entry per callout — a Ø22 hole is R11x1, a drafted (cored) hole counts at its",
+    "     mouth; --min-radius fails while an edge that has room for a round is still sharp). It exits non-zero and",
+    "     names what is wrong. Overall",
+  ];
   return [
     `ARC web-app request #${req.id} — ALREADY CLAIMED for you. Do NOT call get_pending_request.`,
     `Effort: ${req.effort}`,
+    ...MODEL_TYPE_RULES[req.modelType ?? "part"],
     `Reference image: ${req.imagePath ?? "none"}`,
     ...((req.imagePaths?.length ?? 0) > 1
       ? [`Additional reference images (${req.imagePaths!.length - 1} — the same upload: a PDF's pages / more views; Read EVERY one): ${req.imagePaths!.slice(1).join(", ")}`]
       : []),
     ...(req.textPaths?.length
-      ? [`Drawing text layer (the PDF's own text — every dimension string exactly as written; trust these numbers over what you read off the pixels): ${req.textPaths.join(", ")}`]
+      ? [`Drawing text layer (the vector PDF's or SVG's own text — every dimension string exactly as written; trust these numbers over what you read off the pixels): ${req.textPaths.join(", ")}`]
       : []),
     `Attempt: ${req.attempts}`,
     ...(req.imagePath && req.reportPath ? [`Dimension report (you write it — step 4a): ${req.reportPath}`] : []),
@@ -295,25 +304,33 @@ export function composeRequestPrompt(
         ...(storedMatch
           ? ["  1a. READ THE STORED MODEL named in the STORED DRAWING MATCH below and start from it. The",
              "      drawing is already built, so steps 2-4 become checking and improving THAT model",
-             "      against the reference — not writing a new one. (A stored model of a plastic or cast part",
-             "      with no draft( in its script is NOT finished: step 2a applies to it. So is one with no",
-             "      \"break\" in its script: step 3a applies to it.)"]
+             "      against the reference — not writing a new one.",
+             ...(sheet
+               ? ["      (The type is SHEET METAL: a stored model not built with sheet() must be REBUILT as sheet metal.)"]
+               : ["      (A stored model of a plastic or cast part with no draft( in its script is NOT finished: step 2a applies to it.",
+                  "      So is one with no \"break\" in its script: step 3a applies to it.)"])]
           : []),
         "  2. Read the reference image(s) and any text-layer .txt above. Take every dimension off them in ONE pass —",
         "     bracketed ones, angles and the title block (material, mass) included. A DRAFT / TAPER angle on a wall, e.g.",
         "     \"(1.5°)\", is geometry: build it with draft(shape, { angle, direction, neutral }) on the outside AND on the",
         "     hollow (same angle, same neutral plane = where the sheet's size holds). Count repeated features (grooves,",
         "     ribs, holes) in every view that shows them.",
-        ...DRAFT_QUESTION_STEP(req.id),
-        "  3. Write the DSL to a scratch .dsl file (Param.number per called-out dimension). For an outline with R",
-        "     callouts use sk.roundedPoly([[x, y, r], ...]) — corner points plus each corner's R, tangent arcs solved",
-        "     exactly (concave corners included) — then loft() it. Do NOT hand-derive arc centres with sk.arc(), and do",
-        "     not use polygon()/spline(): straight lines and fitted curves both discard the drawing's radii.",
-        ...NO_SHARP_EDGES_STEP,
-        "  4. ONE build-cli run, WITH the drawing's numbers: build-cli.ts <your.dsl> --expect=<W>x<D>x<H>",
-        "     --expect-holes=R3x8,R4x8 --min-radius=<RMIN>  (size in mm, W=X D=Y H=Z, 0 for an axis the drawing omits;",
-        "     holes as radius x count, one entry per callout — a Ø22 hole is R11x1; --min-radius fails while an edge that",
-        "     has room for a round is still sharp). It exits non-zero and names what is wrong. Overall",
+        ...(sheet ? [] : DRAFT_QUESTION_STEP(req.id)),
+        ...(sheet ? SHEET_METAL_STEP : [
+          "  3. Write the DSL to a scratch .dsl file (Param.number per called-out dimension). For an outline with R",
+          "     callouts use sk.roundedPoly([[x, y, r], ...]) — corner points plus each corner's R, tangent arcs solved",
+          "     exactly (concave corners included) — then loft() it. Do NOT hand-derive arc centres with sk.arc(), and do",
+          "     not use polygon()/spline(): straight lines and fitted curves both discard the drawing's radii.",
+        ]),
+        ...(sheet ? [] : NO_SHARP_EDGES_STEP),
+        ...(sheet
+          ? [
+            "  4. ONE build-cli run, WITH the drawing's numbers: build-cli.ts <your.dsl> --expect=<W>x<D>x<H>",
+            "     --expect-holes=R3x8,R4x8  (NO --min-radius: sheet metal is not rounded; size in mm, W=X D=Y H=Z, 0 for an",
+            "     axis the drawing omits; holes as radius x count, one entry per callout — a Ø22 hole is R11x1). Read its",
+            "     SHEET METAL line: the flat size and every bend, \"unfoldable\" — or why not. It exits non-zero and names what is wrong. Overall",
+          ]
+          : stepFour),
         "     size CANNOT see a missing hole, so --expect-holes is required whenever the drawing shows any. Also need:",
         "     right body count, nothing EMPTY/FAILED/FLOATING, and every R callout present as a radius in your DSL → go.",
         ...(req.reportPath ? DIMENSION_REPORT_STEP : []),
@@ -354,6 +371,65 @@ export function composeRequestPrompt(
     `If you cannot build it, call mark_request_done with id "${req.id}" and a short error message.`,
   ].join("\n");
 }
+
+/**
+ * What kind of object to make — the user's choice in the app's top bar (Type), sent with the request
+ * (2026-10-21: "if I click part design it should create an object based on the part design concept …
+ * sheet metal … should be unfoldable … sheet metal forming object should not be unfoldable … in sheet
+ * metal there should not fillet … assembly …").
+ */
+const MODEL_TYPE_RULES: Record<"part" | "sheet" | "assembly", string[]> = {
+  part: [
+    "Model type: PART DESIGN (the user's choice in the app). One solid part built from features — extrude / revolve / loft,",
+    "holes, pockets, fillets and chamfers — under every rule below.",
+  ],
+  sheet: [
+    "Model type: SHEET METAL (the user's choice in the app). Build it with sheet(thickness, bendRadius, kFactor) — see",
+    "\"MODEL TYPES\" in your standing instructions and the SHEET METAL section of get_dsl_reference:",
+    "  - ONE thickness everywhere. A bent part is sm.profile([[x, z], ...], width, side) — the virtual-sharp corners of ONE",
+    "    face, every corner a bend of inside radius R; a tray is sm.base(L, W) + sm.flange(edge, H). Holes, slots and cut-outs",
+    "    with sm.hole / sm.slot / sm.cutout on their face; sm.name(\"<part name>\"); the model is sm.solid().",
+    "  - NO fillet() and NO chamfer() — not on the sheet part, not \"break\": sheet metal has no fillets (the user's rule). The",
+    "    bends carry the radius; the cut edges stay as cut. The minimum-edge-radius rule and the draft question do NOT apply.",
+    "  - It MUST UNFOLD: plain walls, bends, holes and cut-outs only — build-cli prints its flat pattern. Only a part the",
+    "    drawing shows FORMED (an emboss, a louver, a bead, a drawn or stamped shape) is made with sm.emboss / sm.louver /",
+    "    sm.formed(\"why\") or formedSheet(shape, T): it is then sheet metal that CANNOT be unfolded — say so in your report.",
+    "  - The app unfolds by the CLASS read from the SOLID (later cuts and union-ed ears included). build-cli prints",
+    "    \"SHEET CLASS (from the solid): …\"; a plain part must read Bent sheet metal (or Flat sheet) with no WARNING. Not sheet",
+    "    metal = the thickness is not one value; Formed = a doubly curved face. Fix the model before pushing.",
+    "  - Inside bend radius and K-factor from the drawing (a note, a bend table, a flat-pattern view). Otherwise R = thickness",
+    "    (or the material's minimum radius if larger) and K from the R/T table (R = T: 0.41). Pass both to sheet(T, R, K) and",
+    "    say they were assumed. A flat-pattern length on the drawing is checked against build-cli's.",
+    "  - READ reverse-cad/backend/worker/SHEET_METAL_FORMING.md first: gauge → mm, the minimum radius by material, the K",
+    "    table, the blank of a drawn part, hole-flange pre-holes, punch and die sizes. The drawing wins; a value from there",
+    "    fills a gap only and is reported as assumed with its source. Do not change a drawn value or add process advice.",
+    "  - UNLESS the drawing is plainly not sheet metal (the Type stays set between requests): a moulding or casting (rubber,",
+    "    plastic, cast metal in the title block), a solid block whose thickness is not one value, draft or fillet callouts, no",
+    "    bends. Build that as PART DESIGN — draft from the drawing, fillet(part, RMIN, \"break\"), the --min-radius gate — and",
+    "    say so in the first line of your final message and of the report's summary. Never drop a callout to fit the type",
+    "    (cell base rubber, 2026-10-29: an EPDM pad built with sheet() lost its draft and every round).",
+  ],
+  assembly: [
+    "Model type: ASSEMBLY (the user's choice in the app). Every component is its OWN part:",
+    "  - return assembly(body(\"Part name\", shape, \"#colour\"), body(…), …) — never union two parts into one; each body is",
+    "    placed where it sits in the assembled product (no exploding, no gaps that are not in the drawing);",
+    "  - the part names are the drawing's part list / balloons when it has them (item names, not \"Part 1\"); identical parts",
+    "    (bolts, washers, pins) carry the SAME name — that is how the app's parts list counts them;",
+    "  - each part follows its own kind's rules: a machined or moulded part as part design (draft, minimum edge radius), a",
+    "    sheet-metal part built with sheet() (no fillets);",
+    "  - build-cli checks the overall size of the whole assembly; also check every part is there and none is empty.",
+  ],
+};
+
+/** Step 3 of a 2D → 3D build when the type is sheet metal. */
+const SHEET_METAL_STEP = [
+  "  3. SHEET METAL: write the DSL to a scratch .dsl file (Param.number per called-out dimension) with sheet(T, R, K):",
+  "     a bent part = sm.profile([[x, z], ...], width, \"left\"|\"right\") — the drawing's outside (or inside) face through",
+  "     its virtual-sharp corners, the metal on the given side as you walk it; a tray = sm.base(L, W) + sm.flange(…).",
+  "     Every hole, slot and cut-out on the face it is on: sm.hole(seg, u, y, dia) — seg = the profile segment, u = the",
+  "     distance along it from its first corner, y = across the width. NO fillet / chamfer anywhere on it. The model is",
+  "     sm.solid(). Plain sheet metal must unfold; only formed features (sm.emboss, sm.louver) make a formed part.",
+];
 
 /**
  * Step 2a of a 2D → 3D build — the user's rule of 2026-10-12: "plastic parts, and casting
@@ -460,7 +536,7 @@ function composeDrawingCheckPrompt(req: McpRequest, standards: string[]): string
       ? [`More pages / views of the same drawing (Read EVERY one): ${req.imagePaths!.slice(1).join(", ")}`]
       : []),
     ...(req.textPaths?.length
-      ? [`Drawing text layer (the PDF's own text — every dimension string exactly as written; trust these numbers over what you read off the pixels): ${req.textPaths.join(", ")}`]
+      ? [`Drawing text layer (the vector PDF's or SVG's own text — every dimension string exactly as written; trust these numbers over what you read off the pixels): ${req.textPaths.join(", ")}`]
       : []),
     `Model script: ${req.modelPath ?? "none"}`,
     `Comparison report (you write it): ${req.checkPath ?? "none"}`,
@@ -534,7 +610,7 @@ function composeDrawingComparePrompt(req: McpRequest, standards: string[]): stri
       ? [`More pages / views of the same drawing (Read EVERY one): ${req.imagePaths!.slice(1).join(", ")}`]
       : []),
     ...(req.textPaths?.length
-      ? [`Drawing text layer (the PDF's own text — every dimension string exactly as written; trust these numbers over what you read off the pixels): ${req.textPaths.join(", ")}`]
+      ? [`Drawing text layer (the vector PDF's or SVG's own text — every dimension string exactly as written; trust these numbers over what you read off the pixels): ${req.textPaths.join(", ")}`]
       : []),
     `Model script: ${req.modelPath ?? "none"}`,
     `Comparison report (you write it): ${req.checkPath ?? "none"}`,

@@ -1,0 +1,307 @@
+{
+  "changed": false,
+  "summary": "Rebuilt as true sheet metal (sheet() T2, K 0.44, no fillets): the omega band is one bent profile whose flat pattern is 242.25 x 45 exactly as the drawing's, the four ears are R2 edge flanges (19.52 x 33.34 flat each) and the R6/R3.5 cross is cut through the folded loop; every callout is built and the overall size is 71 x 53 x 102.",
+  "callouts": [
+    {
+      "callout": "71.00 overall width (18 + 17.5 + 17.5 + 18)",
+      "what": "ear tip to ear tip, X",
+      "parameter": "Ear width 18",
+      "model": 71,
+      "drawing": 71,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "53.00",
+      "what": "side view: overall depth over the two ears, Y",
+      "parameter": null,
+      "model": 53,
+      "drawing": 53,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "102 overall height (70 + R30 + 2, not on the sheet)",
+      "what": "loop outer top above the ear base, Z",
+      "parameter": "Loop centre height 70",
+      "model": 102,
+      "drawing": 102,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "45.00",
+      "what": "side view: band width",
+      "parameter": "Band width 45",
+      "model": 45,
+      "drawing": 45,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -22.5,
+        "to": 22.5
+      }
+    },
+    {
+      "callout": "2.00",
+      "what": "sheet thickness (sheet(T, ...)), leg faces at X 17.5 / 19.5",
+      "parameter": "Sheet thickness 2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 17.5,
+        "to": 19.5
+      }
+    },
+    {
+      "callout": "R30.00 (loop)",
+      "what": "clamp loop inside radius (three 85.1 deg bends of R30 with no flat between = one 255.3 deg arc); outer face R32",
+      "parameter": "Loop inner radius R30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R30.00 (reverse bend)",
+      "what": "loop-to-leg reverse bends, on the same face as the loop R30 (outside of that bend); inside bend radius R28",
+      "parameter": "Reverse bend inner-face radius R30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "70.00",
+      "what": "loop centre above the ear base",
+      "parameter": "Loop centre height 70",
+      "model": 70,
+      "drawing": 70,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "17.50 (x2)",
+      "what": "loop centreline to each leg's inner face",
+      "parameter": "Leg inner face from centre 17.5",
+      "model": 17.5,
+      "drawing": 17.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 17.5
+      }
+    },
+    {
+      "callout": "18.00",
+      "what": "ear width, from the leg's inner face to the ear tip",
+      "parameter": "Ear width 18",
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 17.5,
+        "to": 35.5
+      }
+    },
+    {
+      "callout": "33.34",
+      "what": "ear height = leg straight run, where the R30 reverse bend becomes tangent to the leg: 70 - sqrt(60^2 - 47.5^2) = 33.343",
+      "parameter": null,
+      "model": 33.34,
+      "drawing": 33.34,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 33.34
+      }
+    },
+    {
+      "callout": "Ch 5.00",
+      "what": "both outer corners of all four ears, 5 x 45 deg corner cuts (8 faces at 45 deg in the build)",
+      "parameter": "Ear chamfer 5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "4x Ø7.00",
+      "what": "ear holes (HOLE CHECK R3.5 x6 = these 4 plus the 2 cross-arm ends)",
+      "parameter": "Ear hole dia 7",
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "16.50 (front view)",
+      "what": "ear hole centre height",
+      "parameter": "Ear hole height 16.5",
+      "model": 16.5,
+      "drawing": 16.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "7.00",
+      "what": "ear hole centre from the ear tip (X 28.5)",
+      "parameter": "Ear hole from outer edge 7",
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R5.00",
+      "what": "leg slot ends, 2 slots x 2 ends",
+      "parameter": "Leg slot radius R5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "slot width 10 (2 x R5)",
+      "what": "leg slot flat sides",
+      "parameter": "Leg slot radius R5",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 11.5,
+        "to": 21.5
+      }
+    },
+    {
+      "callout": "22.00",
+      "what": "leg slot centre distance (slot 32 end to end)",
+      "parameter": "Leg slot centres 22",
+      "model": 22,
+      "drawing": 22,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "11.50",
+      "what": "band edge to the first slot centre (22.5 - 11)",
+      "parameter": "Leg slot centres 22",
+      "model": 11.5,
+      "drawing": 11.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "16.50 (side view)",
+      "what": "leg slot centre height (slot faces at Z 11.5 and 21.5)",
+      "parameter": "Ear hole height 16.5",
+      "model": 16.5,
+      "drawing": 16.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R6.00",
+      "what": "top slot ends, wrapped over the loop",
+      "parameter": "Top slot radius R6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "60.00 (flat pattern)",
+      "what": "top slot end centres, laid round the loop at the neutral radius 30.88 (K 0.44): +/-55.66 deg from the top",
+      "parameter": "Top slot centres 60 (flat)",
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R3.50",
+      "what": "cross arm ends",
+      "parameter": "Cross arm radius R3.5",
+      "model": 3.5,
+      "drawing": 3.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "25.00",
+      "what": "cross arm end centres, across the band",
+      "parameter": "Cross arm centres 25",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "242.25 (flat pattern length)",
+      "what": "band flat pattern printed by the build: flat 242.25 x 45.00, 5 bends (37.7 R28, 3 x 85.1 R30, 37.7 R28), K 0.44",
+      "parameter": "K-factor 0.44",
+      "model": 242.25,
+      "drawing": 242.25,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "121.13 (half flat length)",
+      "what": "flat end to the cross centre = half of 242.25; the cross sits on the loop top",
+      "parameter": "K-factor 0.44",
+      "model": 121.13,
+      "drawing": 121.13,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "ear bend R2 (not dimensioned)",
+      "what": "inside radius of the leg-to-ear bends: 53 = 45 + 2 x (R + 2) gives R = 2",
+      "parameter": "Ear bend inner radius 2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "FLAT PATTERN as one blank (band + 4 ears + cross)",
+      "what": "the kernel's sheet() cannot put a flange on the side edge of a bent profile's segment, nor a cut-out across a bend: the band unfolds to 242.25 x 45 (as the drawing), each ear flange unfolds on its own (19.52 x 33.34, 1 bend R2, Ø7 hole), an",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "mismatch",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 71,
+    "d": 53,
+    "h": 102,
+    "name": "steel omega clamp bracket R30 71x53x102",
+    "material": "Stainless steel (sheet 2 mm)"
+  }
+}

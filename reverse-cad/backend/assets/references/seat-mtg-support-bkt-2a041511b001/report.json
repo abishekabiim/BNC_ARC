@@ -1,0 +1,431 @@
+{
+  "changed": false,
+  "summary": "Stored model of this same drawing (request #32), stood as the drawing stands it (2026-10-23): the web upright at the front (tab up, notch down), the arms rising 160.7 and running 144.9 back to the R10 eyes - 252 x 144.9 x 160.7 mm (W x D x H). Tab and notch corners rounded R3 as drawn. 2 web slots + 4 arm slots + R10 eyes all present (HOLE CHECK R7.5x4, R3.5x8 slot ends, R3x8 corners). It is a 4 mm E-34 sheet bent 45/45 at R6, with a pressed stiffening bead on each arm, so it is FORMED sheet metal and has no flat pattern.",
+  "callouts": [
+    {
+      "callout": "252±0.2",
+      "what": "overall width over the arms' outer faces",
+      "parameter": "Overall width 252",
+      "model": 252,
+      "drawing": 252,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "160.7 (side view)",
+      "what": "overall height, the web's lower edge to the eye tip (Z 0 to 160.7)",
+      "parameter": "Overall depth 160.7",
+      "model": 160.7,
+      "drawing": 160.7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "145",
+      "what": "overall depth, the web's outer face to the back of the R10 eye (134.9 + R10 = 144.9, Y)",
+      "parameter": null,
+      "model": 144.9,
+      "drawing": 145,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "THK: 4mm",
+      "what": "sheet thickness everywhere (web Y 0-4, walls X -126/-122)",
+      "parameter": "Sheet thickness 4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 4
+      }
+    },
+    {
+      "callout": "R6 TYP",
+      "what": "inside radius of the four 45° bends",
+      "parameter": "Inside bend radius R6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "45.00° (x4, development view)",
+      "what": "bend angles: web to diagonal, and diagonal to arm, on each side",
+      "parameter": null,
+      "model": 45,
+      "drawing": 45,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "51",
+      "what": "web height (Z 0 to 51)",
+      "parameter": "Web height 51",
+      "model": 51,
+      "drawing": 51,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 51
+      }
+    },
+    {
+      "callout": "66",
+      "what": "web height over the tab (Z 0 to 66)",
+      "parameter": "Tab height 15 (66 overall)",
+      "model": 66,
+      "drawing": 66,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 66
+      }
+    },
+    {
+      "callout": "18",
+      "what": "tab width (X -9 to 9)",
+      "parameter": "Tab width 18",
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -9,
+        "to": 9
+      }
+    },
+    {
+      "callout": "117",
+      "what": "tab edge to the right arm's outer face (126 - 9)",
+      "parameter": "Tab width 18",
+      "model": 117,
+      "drawing": 117,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 9,
+        "to": 126
+      }
+    },
+    {
+      "callout": "28",
+      "what": "bottom notch width (X -14 to 14)",
+      "parameter": "Notch width 28",
+      "model": 28,
+      "drawing": 28,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -14,
+        "to": 14
+      }
+    },
+    {
+      "callout": "10",
+      "what": "bottom notch depth (Z 0 to 10)",
+      "parameter": "Notch depth 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 10
+      }
+    },
+    {
+      "callout": "R3 (drawn, not dimensioned)",
+      "what": "the tab's four corners and the notch's four corners, rounded in the front view; measured off it (circle fits on the six corners no extension line crosses: R2.4 to R3.5). The solid has 8 R3 faces",
+      "parameter": "Tab and notch corner radius (measured, R3)",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø15 TYP",
+      "what": "web slot width, 2 slots (Z 18.5 to 33.5); HOLE CHECK R7.5 x4 slot ends",
+      "parameter": "Web slot width 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 18.5,
+        "to": 33.5
+      }
+    },
+    {
+      "callout": "42.5",
+      "what": "web slot overall length",
+      "parameter": "Web slot length 42.5",
+      "model": 42.5,
+      "drawing": 42.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "26",
+      "what": "web slot centre height above the web edge",
+      "parameter": "Web slot centre height 26",
+      "model": 26,
+      "drawing": 26,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "43.5",
+      "what": "outer face to the first slot's end centre",
+      "parameter": "Web slot end centre from edge 43.5",
+      "model": 43.5,
+      "drawing": 43.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "27.5",
+      "what": "slot end-centre spacing (42.5 - 15)",
+      "parameter": "Web slot length 42.5",
+      "model": 27.5,
+      "drawing": 27.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "110",
+      "what": "gap between the slots' inner end centres (X -55 to 55)",
+      "parameter": null,
+      "model": 110,
+      "drawing": 110,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "165",
+      "what": "outer end centre to outer end centre (X -82.5 to 82.5)",
+      "parameter": null,
+      "model": 165,
+      "drawing": 165,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "40°",
+      "what": "both long edges of each arm, 40° from vertical",
+      "parameter": null,
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "39",
+      "what": "arm width measured square to its 40° edges",
+      "parameter": null,
+      "model": 39,
+      "drawing": 39,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "150.7",
+      "what": "web's lower edge up to the eye slot centre (Z)",
+      "parameter": null,
+      "model": 150.7,
+      "drawing": 150.7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "134.9",
+      "what": "web's outer face back to the eye slot centre (Y)",
+      "parameter": null,
+      "model": 134.9,
+      "drawing": 134.9,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "105.6",
+      "what": "web's lower edge up to the middle slot centre (Z)",
+      "parameter": null,
+      "model": 105.6,
+      "drawing": 105.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "94.4",
+      "what": "web's outer face back to the middle slot centre (Y)",
+      "parameter": null,
+      "model": 94.4,
+      "drawing": 94.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "60.6",
+      "what": "slot centre to slot centre on each arm",
+      "parameter": null,
+      "model": 60.6,
+      "drawing": 60.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "8.1°",
+      "what": "angle between the slot-centre line (41.9°) and the arm edge (50°)",
+      "parameter": null,
+      "model": 8.08,
+      "drawing": 8.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "4x SLOT 7x9 TYP",
+      "what": "two slots per arm, 7 wide x 9 long, long axis on the line between the slot centres (orientation assumed); HOLE CHECK R3.5 x8 slot ends",
+      "parameter": null,
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R10 TYP",
+      "what": "eye end radius, both arms (R10 x2 per eye)",
+      "parameter": null,
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "10 (detail A)",
+      "what": "eye slot centre to the arm's lower edge, which is tangent to the R10 eye",
+      "parameter": null,
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "84.4 / 75.2",
+      "what": "chain along the arm's 40° direction; 159.6 total from the eye tip, which the 40° edges and the eye at 150.7/134.9 fix",
+      "parameter": null,
+      "model": 159.6,
+      "drawing": 159.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "25.3",
+      "what": "bead width at the outer face",
+      "parameter": null,
+      "model": 25.3,
+      "drawing": 25.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R12.6",
+      "what": "bead upper end radius (R12.65 = 25.3 / 2)",
+      "parameter": null,
+      "model": 12.65,
+      "drawing": 12.6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "7 (bead offset)",
+      "what": "arm edge to the bead's edge",
+      "parameter": null,
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "7 (bead height)",
+      "what": "bead's lower end above the bend's tangent line (Y 21.82 to 28.82)",
+      "parameter": null,
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "7 (top view)",
+      "what": "bead depth, from the arm's outer face to the bead's inner crown (X -126 to -119)",
+      "parameter": null,
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -126,
+        "to": -119
+      }
+    },
+    {
+      "callout": "510.4 (development)",
+      "what": "flat length; the part is formed (bead), so the app draws no flat. The bend table with K 0.29 (fitted to this number) gives 510.4",
+      "parameter": "K-factor (fits 510.4 development)",
+      "model": 510.4,
+      "drawing": 510.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "160.7 (development)",
+      "what": "flat height, the same as the folded height",
+      "parameter": "Overall depth 160.7",
+      "model": 160.7,
+      "drawing": 160.7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fin. mass 0.734 kg",
+      "what": "volume 95238 mm3 x 7.85 g/cm3 = 748 g (+1.9%). The difference is the assumed density and the bead's modelled form (45° walls, not dimensioned)",
+      "parameter": null,
+      "model": 748,
+      "drawing": 734,
+      "status": "mismatch",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 252,
+    "d": 145,
+    "h": 160.7,
+    "massG": 734,
+    "name": "SEAT MTG SUPPORT BKT 2A041511B001",
+    "material": "E-34 steel sheet, 4 mm"
+  }
+}

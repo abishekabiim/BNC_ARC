@@ -1,0 +1,15 @@
+# 2a041811b011.pdf p.2
+804.6
+∠↓184.24°
+∠↓184.24° ∠↓184.24°
+∠↓184.24°
+∠↑90.00° ∠↑90.00°
+247.5
+∠↑90.00° ∠↑90.00°
+SCALE 1:1
+L2
+FOR PROTO PARTS ONLY
+BETA
+Part No : 2A041811B011
+Part Name : Side Cover Secondary Box
+Material : E34 - 1.2mm Thk

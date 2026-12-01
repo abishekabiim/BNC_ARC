@@ -50,12 +50,38 @@ const FAKE_MANIFEST = {
   generatorRequired: false,
 };
 
-/** Build a successful Anthropic API response with the given DSL text. */
+/**
+ * Build a successful Anthropic API response with the given DSL text.
+ *
+ * Carries BOTH shapes deliberately. The auxiliary calls (research, vision,
+ * critique) read a whole response through `json()`; the generation call asks
+ * for `stream: true` and reassembles SSE text deltas, so it needs `body`. A
+ * mock with only `json()` makes every generation test fail inside readStream
+ * with "returned an empty response" — which says nothing about the real code.
+ */
 function apiResponse(text: string): Response {
+  const sse =
+    `event: content_block_delta\n` +
+    `data: ${JSON.stringify({ type: "content_block_delta", delta: { type: "text_delta", text } })}\n\n` +
+    `event: message_stop\n` +
+    `data: ${JSON.stringify({ type: "message_stop" })}\n\n`;
+
   return {
     ok: true,
     json: vi.fn().mockResolvedValue({ content: [{ type: "text", text }] }),
     text: vi.fn().mockResolvedValue(""),
+    body: {
+      getReader() {
+        let sent = false;
+        return {
+          read: async () => {
+            if (sent) return { done: true, value: undefined };
+            sent = true;
+            return { done: false, value: new TextEncoder().encode(sse) };
+          },
+        };
+      },
+    },
   } as unknown as Response;
 }
 
@@ -203,7 +229,10 @@ describe("AnthropicProvider — generation retry loop", () => {
 
     expect(result.attempts).toBe(3);
     expect(result.code).toBe(VALID_DSL);
-    expect(mockFetch).toHaveBeenCalledTimes(4); // 1 research + 3 generation
+    // 1 research + 3 generation + 1 critique. The critique pass runs once after
+    // a successful attempt (see wantsCritique in generate), and this count was
+    // never updated when it was added — it asserted 4 and the code made 5.
+    expect(mockFetch).toHaveBeenCalledTimes(5);
   });
 
   it("throws after MAX_ATTEMPTS when every attempt returns no Python code", async () => {
@@ -292,7 +321,9 @@ describe("AnthropicProvider — decompose call count", () => {
     await provider.generate("test");
 
     expect(mockDecompose).toHaveBeenCalledTimes(1);
-    expect(mockFetch).toHaveBeenCalledTimes(3);
+    // 1 research + 2 generation + 1 critique: the third mock is consumed by the
+    // research call, so generation succeeds on its second attempt.
+    expect(mockFetch).toHaveBeenCalledTimes(4);
   });
 
   it("calls decompose exactly once when generation succeeds on the first attempt", async () => {

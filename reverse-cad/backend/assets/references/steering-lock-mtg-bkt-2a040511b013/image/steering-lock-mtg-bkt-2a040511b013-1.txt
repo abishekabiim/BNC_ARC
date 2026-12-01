@@ -1,0 +1,67 @@
+# 2a040511b013.pdf p.1
+1 2 3 4 5 6 7 8 Nominal Tolerance
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+A
+50
+13.5
+25
+R10
+R3
+20
+B
+23
+93.5 ⌀16
+31.3
+58 132.7
+° 39.7
+C
+⌀7 90
+TYP
+8°
+= 27 =
+⌀38
+42.1
+50 45 5
+D
+38
+DEVELOPMENT VIEW
+Material Description,Size,Spec.Std.No
+SPFH 590
+E 3.0 THK
+Classification of characteristics:
+Critical, Key Instruction
+Major, (None) Minor
+Applies to upper limit
+18/11 NR NEW RELEASE
+Applies to lower limit NANTHA VIJAY VINOTH
+Safety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+THIS DRAWING IS THE SOLE 2021 SIGN DATE Fin.mass Surface protection as per Std.
+PROPERTYOF BITS (P) LTD in kg
+DRN NANTHA 16/11
+IT SHOULD NOT BE COPIED OR
+Note: 0.127
+COMMUNICATED TO ANY
+CHKD VIJAY 16/11 Tol. as per Std.
+PERSON WITHOUT THE WRITTEN
+APPROVAL OF BITS (P) LTD
+APPD VINOTH 18/11 Replaces Drg.
+1.Deburr the sharp corners Product/Group No.
+PICTORIAL VIEW
+Reference Drg. No.
+Scale: 1.000
+F BITS.21.004
+Opp. Hand Drg./ Pt. No.
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+Drg./Part Designation
+Over - 6 30 120 400 1000 2000
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A040511B013
+STEERING LOCK MTG BKT
+Transport Solutions (P) Ltd
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4
+Sheet No....1.... of ....1.... Sheets
+A3

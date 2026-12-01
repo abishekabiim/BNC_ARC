@@ -1,0 +1,70 @@
+# 2a041511b004.pdf p.1
+1 2 3 4 5 6 7 8 Nominal Tolerance
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+68 55.4
+110.6
+A
+60
+19
+⌀8.5
+TYP
+26
+13.4 ∠↑90.00°
+R13 ∠↑90.00°
+15 ∠↑90.00°
+B 44.7
+R15
+12.3 90.6
+R2
+R2 ∠↓60.00°
+12
+∠↑116.00°
+22 23 120
+64°
+°
+C
+DEVELOPMENT VIEW
+R8
+3
+29
+D
+4
+Material Description,Size,Spec.Std.No
+E34
+E THK:4mm
+Classification of characteristics:
+Critical, Key Instruction
+Major, (None) Minor
+Applies to upper limit
+02/02 NR NEW RELEASE
+Applies to lower limit NANTHA VIJAY VINOTH
+Safety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+THIS DRAWING IS THE SOLE 2022 SIGN DATE Fin.mass Surface protection as per Std.
+PICTORIAL VIEW PROPERTYOF BITS (P) LTD in kg
+DRN NANTHA 01/02
+IT SHOULD NOT BE COPIED OR
+0.130
+COMMUNICATED TO ANY
+CHKD VIJAY 01/02 Tol. as per Std.
+NOTE: PERSON WITHOUT THE WRITTEN
+APPROVAL OF BITS (P) LTD
+APPD VINOTH 02/02 Replaces Drg.
+1) UNSPECIFIED FILLET RADIUS EQUAL TO SHEET THICKNESS. Product/Group No.
+Reference Drg. No.
+2) PARTS SHOULD BE FREE FROM DENT, DAMAGE AND SHARP CORNERS. Scale: 1.200
+F BITS.21.004
+3) AVOID CRACKS AND TEARS. Opp. Hand Drg./ Pt. No.
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+Drg./Part Designation
+Over - 6 30 120 400 1000 2000
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A041511B004
+SEAT MTG BKT
+Transport Solutions (P) Ltd
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4
+Sheet No....1.... of ....1.... Sheets
+A3

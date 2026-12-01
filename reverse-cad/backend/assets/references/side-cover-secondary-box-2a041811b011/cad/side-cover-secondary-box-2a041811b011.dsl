@@ -1,0 +1,78 @@
+T = Param.number("Sheet thickness 1.2", 1.2, 0.8, 3, 0.1)
+R = Param.number("Corner bend inside radius R5", 5, 1, 10, 0.5)
+WI = Param.number("Inner width 235", 235, 150, 300, 0.5)
+DI = Param.number("Inner depth 170.5", 170.5, 100, 250, 0.5)
+HB = Param.number("Back height 238", 238, 150, 300, 0.5)
+HF = Param.number("Front height 141.8", 141.8, 80, 200, 0.1)
+HEM = Param.number("Hem length 10", 10, 6, 15, 0.1)
+HR = Param.number("Hem inside radius 0.35", 0.35, 0.2, 1, 0.05)
+SB = Param.number("Slot bottom height 18", 18, 10, 40, 0.5)
+XO = WI / 2 + T
+YO = DI / 2 + T
+XT = WI / 2 - R
+YT = DI / 2 - R
+XS = 102.5
+G = 0.2
+ROB = HR + T
+HB0 = HB - ROB
+HF0 = HF - ROB
+TS = (HB - HF) / (2 * YO)
+TH = Math.atan(TS) * 180 / Math.PI
+ZW0 = HF + YO * TS - ROB / Math.cos(Math.atan(TS))
+A = 4.24
+KH = 0.407
+TA = ROB * Math.tan((90 + A) / 2 * Math.PI / 180)
+SE = HEM / Math.cos(A * Math.PI / 180)
+P2X = 0 - T + ROB + TA
+P3X = P2X - SE * Math.sin(A * Math.PI / 180)
+P3Z = ROB - SE * Math.cos(A * Math.PI / 180)
+sm = sheet(T, R, 0.316)
+sm.name("Side Cover Secondary Box 2A041811B011")
+sm.profile([[XS + G / 2, 0 - YO], [XO, 0 - YO], [XO, YO], [0 - XO, YO], [0 - XO, 0 - YO], [XS - G / 2, 0 - YO]], HB0, "left")
+sm.slot(1, 36.45, SB + 83.85 - HB0 / 2, 167.7, 20, 90)
+sm.slot(1, 86.45, SB + 69.5 - HB0 / 2, 139, 20, 90)
+sm.slot(1, 136.45, SB + 55 - HB0 / 2, 110, 20, 90)
+sm.slot(3, 36.45, SB + 55 - HB0 / 2, 110, 20, 90)
+sm.slot(3, 86.45, SB + 69.5 - HB0 / 2, 139, 20, 90)
+sm.slot(3, 136.45, SB + 83.85 - HB0 / 2, 167.7, 20, 90)
+sm.slot(2, 48.7, SB + 52 - HB0 / 2, 104, 24, 90)
+sm.slot(2, 123.7, SB + 52 - HB0 / 2, 104, 24, 90)
+sm.slot(2, 198.7, SB + 52 - HB0 / 2, 104, 24, 90)
+sm.slot(4, 38.7, SB + 62 - HB0 / 2, 124, 24, 90)
+sm.slot(4, 113.7, SB + 62 - HB0 / 2, 124, 24, 90)
+sm.slot(4, 188.7, SB + 62 - HB0 / 2, 124, 24, 90)
+sm.hole(4, 97.5, 216 - HB0 / 2, 8)
+loop = sm.solid()
+loop = rotateX(loop, 90)
+loop = translate(loop, 0, 0, HB0 / 2)
+cutS = box(20, 400, 150)
+cutS = rotateX(cutS, TH)
+cutSR = translate(cutS, XT + 10, 0, ZW0)
+cutSL = translate(cutS, 0 - XT - 10, 0, ZW0)
+cutF = box(2 * XT, 60, 150)
+cutF = translate(cutF, 0, 0 - YO, HF0)
+loop = subtract(loop, cutSR)
+loop = subtract(loop, cutSL)
+loop = subtract(loop, cutF)
+hs = sheet(T, HR, KH)
+hs.profile([[0 - T, -1], [0 - T, ROB], [P2X, ROB], [P3X, P3Z]], 2 * (XT - 2), "right")
+hemF = hs.solid()
+hemF = rotateZ(hemF, -90)
+hemF = translate(hemF, 0, 0 - YO, HF0)
+hb = sheet(T, HR, KH)
+hb.profile([[0 - T, -1], [0 - T, ROB], [P2X, ROB], [P3X, P3Z]], XT - 2 + XS - 2, "right")
+hemB = hb.solid()
+hemB = rotateZ(hemB, 90)
+hemB = translate(hemB, (XS - XT) / 2, YO, HB0)
+ha = sheet(T, HR, KH)
+ha.profile([[0 - T, -1], [0 - T, ROB], [P2X, ROB], [P3X, P3Z]], 2 * (YT - 2) / Math.cos(Math.atan(TS)), "right")
+hemA = ha.solid()
+hemA = rotateX(hemA, TH)
+hemA = translate(hemA, XO, 0, ZW0)
+hemC = mirror(hemA, "yz")
+part = union(loop, hemF)
+part = union(part, hemB)
+part = union(part, hemA)
+part = union(part, hemC)
+part = color(part, "#9aa0aa", "sideCoverSecondaryBox")
+part

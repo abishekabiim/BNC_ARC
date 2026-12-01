@@ -1314,26 +1314,26 @@ export class OcctOps {
   }
 
   /**
-   * Create a threaded cylinder (external) or threaded bore (internal).
-   * Constructs a B-spline helix wire, sweeps a triangular thread profile along it,
-   * then booleans the swept solid against a base cylinder.
-   * Fallback: plain cylinder if the helix/pipe construction fails.
+   * An ISO metric thread (ISO 68-1 profile) on a rod of the MAJOR diameter, z = 0..length.
    *
-   * OCCT classes: TColgp_Array1OfPnt_2, GeomAPI_PointsToBSpline_2,
-   *   Handle_Geom_Curve_2, BRepBuilderAPI_MakeEdge_24,
-   *   BRepOffsetAPI_MakePipe_1
-   */
-  /**
-   * Create a threaded cylinder (external) or threaded bore (internal).
+   * external: the rod with a helical groove cut into it — 60° flanks, a P/8 flat at the crest, the root
+   *   rounded R = H/6, so the minor diameter is d3 = d − 1.2269 P (ISO 965). No tooth stands outside d.
+   * internal: a sleeve (outer radius R + 1.5 P) whose bore is that same external thread, the space a
+   *   mating rod fills. To thread a hole in a part, subtract the EXTERNAL thread of the hole's size.
    *
-   * leadChamfer=true: ISO lead-in taper — subtracts an annular frustum from
-   *   z=0..1.5p, reducing outer diameter from full major to minor radius.
-   *   This is the standard manufacturing taper for bolt thread engagement.
-   * runout=true: thread runout at exit (z=length-2p..length), same method.
+   * The groove is its profile swept along an exact helix (a straight line in the (u,v) space of a
+   * cylinder, as helix() builds it) with the binormal held on the axis, so every section is the same
+   * profile turned and lifted. A Frenet or corrected-Frenet sweep twists it a little more each turn. The
+   * groove runs a pitch past both ends, so the thread is full to the end faces, and it is at most 0.94 P
+   * wide, so its turns never touch.
    *
-   * ISO metric geometry:
-   *   depth  = pitch × 0.6134  (thread engagement depth)
-   *   minorR = R - depth        (minor/root radius)
+   * Until 2026-10-29 this returned a plain cylinder for every call: its B-spline helix constructor does
+   * not exist in this build, and the catch swallowed that. Had it built, its teeth stood OUTSIDE the major
+   * diameter (breathing plug 2A011814B005). It now throws rather than return something that is not a
+   * thread.
+   *
+   * leadChamfer: a 45° chamfer at z = 0 down to the minor diameter. runout: the crest tapers to the minor
+   * diameter over the last 2 P.
    */
   thread(
     majorDiameter: number,
@@ -1343,112 +1343,79 @@ export class OcctOps {
     leadChamfer:   boolean = false,
     runout:        boolean = false,
   ): TopoDS_Shape {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const oc    = this.oc as OcAny;
-    const R     = majorDiameter / 2;
-    const depth = pitch * 0.6134;  // ISO 68-1 thread depth
+    const oc = this.oc as OcAny;
+    const R = majorDiameter / 2;
+    const P = pitch;
+    if (!(R > 0 && P > 0 && length > 0)) throw new Error("thread(): majorDiameter, pitch and length must all be > 0");
+    const H = (Math.sqrt(3) / 2) * P;
+    const rho = H / 6;                        // root radius
+    const rApex = R - (7 * H) / 8;            // apex of the fundamental triangle
+    const rMinor = rApex + rho;               // d3 / 2
+    if (rMinor < 0.3 * R) throw new Error(`thread(): pitch ${P} is too coarse for a ${majorDiameter} diameter`);
+    const e = 0.05 * P;                       // the groove stands this far outside the rod
+    const halfTop = (7 * P) / 16 + e * Math.tan(Math.PI / 6);
+    const z0 = -P;                            // the helix starts a pitch below the rod ...
+    const turns = (length + 2 * P) / P;       // ... and ends a pitch above it
 
-    const baseCyl = this.cylinder(length, R, R);
-    let result: TopoDS_Shape;
+    // Spine: an exact helix on the major cylinder, from (R, 0, z0).
+    const slope = P / (2 * Math.PI);
+    const origin = this.track(new oc.gp_Pnt_3(0, 0, z0));
+    const dz = this.track(new oc.gp_Dir_4(0, 0, 1));
+    const dx = this.track(new oc.gp_Dir_4(1, 0, 0));
+    const cyl = this.track(new oc.gp_Cylinder_2(this.track(new oc.gp_Ax3_3(origin, dz, dx)), R));
+    const hSurf = this.track(new oc.Handle_Geom_Surface_2(this.track(new oc.Geom_CylindricalSurface_2(cyl))));
+    const line = this.track(new oc.Geom2d_Line_3(this.track(new oc.gp_Pnt2d_3(0, 0)), this.track(new oc.gp_Dir2d_4(1, slope))));
+    const hLine = this.track(new oc.Handle_Geom2d_Curve_2(line));
+    const tEnd = 2 * Math.PI * turns * Math.sqrt(1 + slope * slope);
+    const spineEdge = this.track(this.track(new oc.BRepBuilderAPI_MakeEdge_31(hLine, hSurf, 0, tEnd)).Edge());
+    (oc.BRepLib as unknown as OcAny).BuildCurves3d_2(spineEdge);
+    const spine = this.track(new oc.BRepBuilderAPI_MakeWire_2(spineEdge));
 
-    try {
-      // ── Helix wire (B-spline through sampled points) ──────────────────
-      const turns        = Math.max(1, length / pitch);
-      const stepsPerTurn = 16;
-      const N            = Math.max(4, Math.ceil(turns * stepsPerTurn) + 1);
+    // Groove profile in the plane y = 0 at the spine's start, centred on z0: the root arc, the two
+    // flanks, and a flat top just outside the rod.
+    const pt = (r: number, z: number) => this.track(new oc.gp_Pnt_3(r, 0, z0 + z));
+    const s = (Math.sqrt(3) / 2) * rho;
+    const tL = pt(rApex + 1.5 * rho, -s), tR = pt(rApex + 1.5 * rho, s), bottom = pt(rMinor, 0);
+    const oR = pt(R + e, halfTop), oL = pt(R + e, -halfTop);
+    const arc = this.track(new oc.GC_MakeArcOfCircle_4(tL, bottom, tR));
+    const arcCurve = this.track(new oc.Handle_Geom_Curve_2(arc.Value().get()));
+    const pw = this.track(new oc.BRepBuilderAPI_MakeWire_1());
+    pw.Add_1(this.track(this.track(new oc.BRepBuilderAPI_MakeEdge_24(arcCurve as never)).Edge()));
+    for (const [a, b] of [[tR, oR], [oR, oL], [oL, tL]]) {
+      pw.Add_1(this.track(this.track(new oc.BRepBuilderAPI_MakeEdge_3(a, b)).Edge()));
+    }
+    if (!pw.IsDone()) throw new Error("thread(): the groove profile did not close");
 
-      const arr = this.track(new oc.TColgp_Array1OfPnt_2(1, N));
-      for (let i = 0; i < N; i++) {
-        const t = (i / (N - 1)) * turns * 2 * Math.PI;
-        const z = (i / (N - 1)) * length;
-        arr.SetValue(i + 1, this.track(new oc.gp_Pnt_3(R * Math.cos(t), R * Math.sin(t), z)));
-      }
+    const pipe = this.track(new oc.BRepOffsetAPI_MakePipeShell(spine.Wire()));
+    pipe.SetMode_3(dz);                       // binormal on the axis: no twist along the helix
+    pipe.Add_1(pw.Wire(), false, false);
+    pipe.Build(this.track(new oc.Message_ProgressRange_1()));
+    if (!pipe.IsDone() || !pipe.MakeSolid()) throw new Error("thread(): the groove sweep failed");
+    const groove = this.orientSolid(this.track(pipe.Shape()));
 
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const bld   = new (oc as any).GeomAPI_PointsToBSpline_2(arr);
-      const crv   = bld.Curve();
-      const hCrv  = this.track(new (oc as OcAny).Handle_Geom_Curve_2((crv as unknown as OcAny).get()));
-      const hEdge = this.track(new oc.BRepBuilderAPI_MakeEdge_24(hCrv as never));
-      if (!hEdge.IsDone()) throw new Error("helix edge failed");
-
-      const hWire = this.track(new oc.BRepBuilderAPI_MakeWire_2(oc.TopoDS.Edge_1(hEdge.Edge())));
-      if (!hWire.IsDone()) throw new Error("helix wire failed");
-
-      // ── Thread profile: ISO triangle at helix start (R, 0, 0) ─────────
-      const hw    = pitch / 2;
-      const signR = threadType === "external" ? 1 : -1;
-      const tp0   = this.track(new oc.gp_Pnt_3(R,                 0, -hw));
-      const tp1   = this.track(new oc.gp_Pnt_3(R + signR * depth, 0,   0));
-      const tp2   = this.track(new oc.gp_Pnt_3(R,                 0,  hw));
-
-      const pwb = this.track(new oc.BRepBuilderAPI_MakeWire_1());
-      const pe0 = this.track(new oc.BRepBuilderAPI_MakeEdge_3(tp0, tp1));
-      const pe1 = this.track(new oc.BRepBuilderAPI_MakeEdge_3(tp1, tp2));
-      const pe2 = this.track(new oc.BRepBuilderAPI_MakeEdge_3(tp2, tp0));
-      pwb.Add_1(this.track(oc.TopoDS.Edge_1(pe0.Edge())));
-      pwb.Add_1(this.track(oc.TopoDS.Edge_1(pe1.Edge())));
-      pwb.Add_1(this.track(oc.TopoDS.Edge_1(pe2.Edge())));
-      if (!pwb.IsDone()) throw new Error("thread profile wire failed");
-
-      const yNorm   = this.track(new oc.gp_Dir_4(0, 1, 0));
-      const orig    = this.track(new oc.gp_Pnt_3(0, 0, 0));
-      const profPln = this.track(new oc.gp_Pln_3(orig, yNorm));
-      const fMaker  = this.track(new oc.BRepBuilderAPI_MakeFace_3(profPln));
-      fMaker.Add(this.track(oc.TopoDS.Wire_1(pwb.Wire())));
-      if (!fMaker.IsDone()) throw new Error("thread profile face failed");
-
-      // ── Sweep profile along helix ─────────────────────────────────────
-      const pipe = this.track(new oc.BRepOffsetAPI_MakePipe_1(
-        oc.TopoDS.Wire_1(hWire.Wire()) as never,
-        this.track(fMaker.Face()),
-      ));
-      pipe.Build(this.track(new oc.Message_ProgressRange_1()));
-      if (!pipe.IsDone()) throw new Error("thread pipe sweep failed");
-      const threadSolid = this.track(pipe.Shape());
-
-      // ── Boolean combine ───────────────────────────────────────────────
-      if (threadType === "external") {
-        result = this.union(baseCyl, threadSolid);
-      } else {
-        const outerCyl = this.cylinder(length, R + pitch * 1.5, R + pitch * 1.5);
-        result = this.subtract(this.subtract(outerCyl, baseCyl), threadSolid);
-      }
-    } catch (e) {
-      console.warn(`thread() geometry failed: ${(e as Error).message} — returning plain cylinder`);
-      result = baseCyl;
+    const rod = this.cylinder(length, R, R);
+    let result = this.subtract(rod, groove);
+    const v = this.signedVolume(result);
+    const vMax = Math.PI * R * R * length, vMin = Math.PI * rMinor * rMinor * length;
+    if (!(v > vMin && v < vMax)) {
+      throw new Error(`thread(): the groove did not cut the rod (volume ${v.toFixed(1)}, expected ${vMin.toFixed(1)}..${vMax.toFixed(1)})`);
     }
 
-    // ── ISO lead chamfer: taper outer diameter from minorR to R over 1.5p ──
-    // Implemented as annular frustum subtraction. Only for external threads;
-    // internal thread lead is the bore entry chamfer (different geometry).
-    if (leadChamfer && threadType === "external") {
-      try {
-        const rMinor = Math.max(0.5, R - depth);
-        const cl     = pitch * 1.5;
-        // fullSection: cylinder r=R from z=0 to z=cl
-        // enterCone: frustum r=rMinor at z=0, R at z=cl (tapers outward as z increases)
-        // chamferTool = fullSection minus enterCone = outer annulus that gets removed
-        const fullSection  = this.cylinder(cl, R, R);
-        const enterCone    = this.cylinder(cl, rMinor, R);
-        const chamferTool  = this.subtract(fullSection, enterCone);
-        result = this.subtract(result, chamferTool);
-      } catch { /* keep without lead chamfer */ }
+    if (threadType === "internal") {
+      return this.subtract(this.cylinder(length, R + 1.5 * P, R + 1.5 * P), result);
     }
 
-    // ── Thread runout: taper outer diameter from R to minorR over 2p at exit ─
-    if (runout && threadType === "external") {
-      try {
-        const rMinor = Math.max(0.5, R - depth);
-        const rl     = pitch * 2;
-        if (rl < length - pitch) {
-          const endFull    = this.translate(this.cylinder(rl, R,      R     ), 0, 0, length - rl);
-          const exitCone   = this.translate(this.cylinder(rl, R,      rMinor), 0, 0, length - rl);
-          const runoutTool = this.subtract(endFull, exitCone);
-          result = this.subtract(result, runoutTool);
-        }
-      } catch { /* keep without runout */ }
+    if (leadChamfer) {
+      const c = R - rMinor + 0.05 * P;
+      const tool = this.subtract(this.cylinder(c, R + P, R + P), this.cylinder(c, rMinor, rMinor + c));
+      result = this.subtract(result, tool);
     }
-
+    if (runout && 2 * P < length - P) {
+      const rl = 2 * P;
+      const tool = this.translate(
+        this.subtract(this.cylinder(rl, R + P, R + P), this.cylinder(rl, R, rMinor)), 0, 0, length - rl);
+      result = this.subtract(result, tool);
+    }
     return result;
   }
 
@@ -1597,12 +1564,15 @@ export class OcctOps {
    *
    * Only what is geometrically the same surface is merged (the kernel's own tolerances): no
    * face moves, no volume changes. If the merge fails the boolean's result is returned as it is.
+   *
+   * A cylinder face that a helix bounds (a thread's crest) is left in its pieces: see threadForm().
    */
   refine(shape: TopoDS_Shape): TopoDS_Shape {
     const oc = this.oc as Loose;
     try {
       const unify = new oc.ShapeUpgrade_UnifySameDomain_2(shape, true, true, false);
       try {
+        for (const e of this.threadForm(shape).stripEdges) unify.KeepShape(e);
         unify.Build();
         const out = this.track(unify.Shape()) as TopoDS_Shape;
         if (out && !out.IsNull() && out.ShapeType() === shape.ShapeType()) return out;
@@ -1611,6 +1581,119 @@ export class OcctOps {
       }
     } catch { /* leave the shape as the boolean made it */ }
     return shape;
+  }
+
+  /**
+   * A thread's form in a shape: its crest strips (cylinder faces a helix bounds) and every other face
+   * a helix about the same axis bounds (its flanks and root).
+   *
+   * `stripEdges`, for refine() to keep. A thread cut into a rod leaves its crest as one strip winding
+   * round the cylinder, cut into pieces where it crosses the cylinder's seam. Merging those pieces
+   * back took UnifySameDomain over 3 minutes for an M12 x 1.5 x 5 thread; with their edges kept it
+   * took 6 ms (breathing plug 2A011814B005, 2026-10-29). Nothing is lost: the pieces are one surface
+   * and the viewer draws no line between them.
+   *
+   * `faces` (hash codes), for sharpEdgeSummary(): an edge of a thread's form is left as it is by the
+   * no-sharp-edges rule (the engine prompt lists "a thread's form" with knurling and lettering), so it
+   * is counted apart, not as an edge nobody rounded.
+   */
+  private threadForm(shape: TopoDS_Shape): { stripEdges: TopoDS_Shape[]; faces: Set<number> } {
+    const oc = this.oc as Loose;
+    const HMAX = 0x3fffffff;
+    const sEnum = (oc.GeomAbs_SurfaceType ?? {}) as Record<string, unknown>;
+    const stripEdges: TopoDS_Shape[] = [];
+    const faces = new Set<number>();
+    const axes: Array<{ O: number[]; D: number[] }> = [];
+    const edgesOf = (face: Loose): Loose[] => {
+      const out: Loose[] = [];
+      const ex = new oc.TopExp_Explorer_2(face, oc.TopAbs_ShapeEnum.TopAbs_EDGE, oc.TopAbs_ShapeEnum.TopAbs_SHAPE);
+      try { for (; ex.More(); ex.Next()) out.push(ex.Current()); } finally { ex.delete(); }
+      return out;
+    };
+    const each = (visit: (face: Loose) => void): void => {
+      const ex = new oc.TopExp_Explorer_2(shape, oc.TopAbs_ShapeEnum.TopAbs_FACE, oc.TopAbs_ShapeEnum.TopAbs_SHAPE);
+      try {
+        for (; ex.More(); ex.Next()) {
+          try { visit(oc.TopoDS.Face_1(ex.Current())); } catch { /* a face this cannot read is not counted */ }
+        }
+      } finally { ex.delete(); }
+    };
+    try {
+      each((face) => {
+        const surf = new oc.BRepAdaptor_Surface_2(face, true);
+        try {
+          if (surf.GetType() !== sEnum.GeomAbs_Cylinder) return;
+          const cyl = surf.Cylinder(), ax = cyl.Axis(), o = ax.Location(), d = ax.Direction();
+          const axis = { O: [o.X() as number, o.Y() as number, o.Z() as number], D: [d.X() as number, d.Y() as number, d.Z() as number] };
+          for (const g of [d, o, ax, cyl]) g.delete();
+          const edges = edgesOf(face);
+          if (!edges.some((e) => this.isHelix(e, axis.O, axis.D))) return;
+          stripEdges.push(...edges);
+          faces.add(face.HashCode(HMAX) as number);
+          const same = axes.some((a) => {
+            const c = Math.abs(a.D[0]! * axis.D[0]! + a.D[1]! * axis.D[1]! + a.D[2]! * axis.D[2]!);
+            const w = [axis.O[0]! - a.O[0]!, axis.O[1]! - a.O[1]!, axis.O[2]! - a.O[2]!];
+            const along = w[0]! * a.D[0]! + w[1]! * a.D[1]! + w[2]! * a.D[2]!;
+            return c > 0.9999 && Math.hypot(w[0]! - along * a.D[0]!, w[1]! - along * a.D[1]!, w[2]! - along * a.D[2]!) < 1e-4;
+          });
+          if (!same) axes.push(axis);
+        } finally { surf.delete(); }
+      });
+      if (axes.length) {
+        // the flanks and the root: swept faces, never a plane, cylinder or cone (a chamfer the groove
+        // runs through is bounded by a spiral, but its edge with the end face is still to be rounded)
+        const analytic = [sEnum.GeomAbs_Plane, sEnum.GeomAbs_Cylinder, sEnum.GeomAbs_Cone, sEnum.GeomAbs_Sphere, sEnum.GeomAbs_Torus];
+        each((face) => {
+          const h = face.HashCode(HMAX) as number;
+          if (faces.has(h)) return;
+          const surf = new oc.BRepAdaptor_Surface_2(face, true);
+          try { if (analytic.includes(surf.GetType())) return; } finally { surf.delete(); }
+          const edges = edgesOf(face);
+          if (axes.some((a) => edges.some((e) => this.isHelix(e, a.O, a.D)))) faces.add(h);
+        });
+      }
+    } catch { /* keep what was found */ }
+    return { stripEdges, faces };
+  }
+
+  /**
+   * Whether an edge is a helix about the axis through O along D: over more than a quarter turn
+   * round the axis, its height along it rises in step with the angle (a straight line in a
+   * cylinder's own (angle, height) coordinates). The curve where a hole or a plane meets a
+   * cylinder does not do that.
+   */
+  private isHelix(edge: TopoDS_Shape, O: number[], D: number[]): boolean {
+    const oc = this.oc as Loose;
+    const cEnum = (oc.GeomAbs_CurveType ?? {}) as Record<string, unknown>;
+    const U = Math.abs(D[2]!) < 0.9 ? [D[1]!, -D[0]!, 0] : [0, D[2]!, -D[1]!];
+    const ul = Math.hypot(U[0]!, U[1]!, U[2]!);
+    const u = [U[0]! / ul, U[1]! / ul, U[2]! / ul];
+    const v = [D[1]! * u[2]! - D[2]! * u[1]!, D[2]! * u[0]! - D[0]! * u[2]!, D[0]! * u[1]! - D[1]! * u[0]!];
+    let c: Loose = null;
+    try {
+      c = new oc.BRepAdaptor_Curve_2(oc.TopoDS.Edge_1(edge));
+      const ct = c.GetType();
+      if (ct === cEnum.GeomAbs_Line || ct === cEnum.GeomAbs_Circle || ct === cEnum.GeomAbs_Ellipse) return false;
+      const t0 = c.FirstParameter() as number, t1 = c.LastParameter() as number;
+      const th: number[] = [], h: number[] = [];
+      for (let i = 0; i <= 8; i++) {
+        const p = c.Value(t0 + ((t1 - t0) * i) / 8);
+        const w = [(p.X() as number) - O[0]!, (p.Y() as number) - O[1]!, (p.Z() as number) - O[2]!];
+        p.delete();
+        let a = Math.atan2(w[0]! * v[0]! + w[1]! * v[1]! + w[2]! * v[2]!, w[0]! * u[0]! + w[1]! * u[1]! + w[2]! * u[2]!);
+        if (th.length) a += 2 * Math.PI * Math.round((th[th.length - 1]! - a) / (2 * Math.PI));
+        th.push(a);
+        h.push(w[0]! * D[0]! + w[1]! * D[1]! + w[2]! * D[2]!);
+      }
+      const span = th[8]! - th[0]!, rise = h[8]! - h[0]!;
+      if (Math.abs(span) < Math.PI / 2 || Math.abs(rise) < 1e-6) return false;
+      const off = th.reduce((m, a, i) => Math.max(m, Math.abs(h[i]! - h[0]! - (rise * (a - th[0]!)) / span)), 0);
+      return off < 0.02 * Math.abs(rise);
+    } catch {
+      return false;
+    } finally {
+      c?.delete();
+    }
   }
 
   /** Two faces closer to tangent than this along an edge are one smooth surface there: nothing to round. */
@@ -2141,10 +2224,33 @@ export class OcctOps {
    * beside it is the step of a shallow groove or of raised lettering, too small for any round;
    * one with millimetres beside it is an edge nobody rounded. `room` is null when measuring it
    * would take too long (a shape of many thousand sharp edges).
+   *
+   * An edge on a thread's form (threadForm()) is counted in `threadForm`, not as sharp: a thread is
+   * not broken, and the ends of its groove have millimetres of flank beside them.
    */
-  sharpEdgeSummary(shape: TopoDS_Shape, most = 8): { count: number; total: number; at: Triple[]; room: number | null } {
+  sharpEdgeSummary(shape: TopoDS_Shape, most = 8): { count: number; total: number; at: Triple[]; room: number | null; threadForm: number } {
     const edges = this.edgesWithSharpness(shape);
-    const sharp = edges.filter((e) => e.sharp);
+    let sharp = edges.filter((e) => e.sharp);
+    const form = sharp.length ? this.threadForm(shape).faces : new Set<number>();
+    let threadForm = 0;
+    if (form.size) {
+      const oc = this.oc as Loose;
+      const map = this.track(new oc.TopTools_IndexedDataMapOfShapeListOfShape_1());
+      oc.TopExp.MapShapesAndAncestors(shape, oc.TopAbs_ShapeEnum.TopAbs_EDGE, oc.TopAbs_ShapeEnum.TopAbs_FACE, map);
+      const onForm = (edge: TopoDS_Shape): boolean => {
+        try {
+          const i = map.FindIndex(edge) as number;
+          if (i < 1) return false;
+          const list = map.FindFromIndex(i);
+          if ((list.Size() as number) < 1) return false;
+          return [list.First_1(), list.Last_1()].some((f: Loose) => form.has(f.HashCode(0x3fffffff) as number));
+        } catch { /* not found: counted as sharp */ }
+        return false;
+      };
+      const kept = sharp.filter((e) => !onForm(e.edge));
+      threadForm = sharp.length - kept.length;
+      sharp = kept;
+    }
     let rooms: number[] | null = null;
     if (sharp.length > 0) {
       try {
@@ -2165,6 +2271,7 @@ export class OcctOps {
       total: edges.length,
       at: order.slice(0, most).map((i) => sharp[i]!.mid.map((v) => Math.round(v * 100) / 100) as Triple),
       room: sharp.length === 0 ? 0 : most2 === null ? null : Math.min(9999, Math.round(most2 * 100) / 100),
+      threadForm,
     };
   }
 
@@ -3374,7 +3481,7 @@ export class OcctOps {
     try {
       if (edgeRecords.length <= 6000) {
         const s = this.sharpEdgeSummary(shape);
-        sharp = { count: s.count, total: s.total, at: s.at.map((m) => ({ x: m[0], y: m[1], z: m[2] })), room: s.room };
+        sharp = { count: s.count, total: s.total, at: s.at.map((m) => ({ x: m[0], y: m[1], z: m[2] })), room: s.room, threadForm: s.threadForm };
       }
     } catch { /* left unsaid rather than guessed */ }
 

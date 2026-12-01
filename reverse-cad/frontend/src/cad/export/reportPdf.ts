@@ -58,7 +58,7 @@ function radii(list: Array<{ radius: number; count: number }>, most = 14): strin
 
 export function buildReportPdf({ report: r, sheets, views }: ReportPdfInput): jsPDF {
   const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-  doc.setProperties({ title: pdfText(`Dimension report - ${r.title}`), subject: "2D drawing against 3D model", creator: "BNC ARC" });
+  doc.setProperties({ title: pdfText(`Dimension report - ${r.title}`), subject: "2D drawing against 3D model", creator: "ANVIL DRAW 3D" });
   doc.setLineHeightFactor(LINE);
   let y = TOP;
 
@@ -125,7 +125,7 @@ export function buildReportPdf({ report: r, sheets, views }: ReportPdfInput): js
   put(title, M, y, 17);
   y += title.length * lh(17) + 0.5;
   font(8.5, "normal", GREY);
-  put(pdfText(`${new Date(r.createdAt).toLocaleString()}${r.drawing.name ? `  ·  drawing: ${r.drawing.name}` : ""}  ·  BNC ARC`), M, y, 8.5);
+  put(pdfText(`${new Date(r.createdAt).toLocaleString()}${r.drawing.name ? `  ·  drawing: ${r.drawing.name}` : ""}  ·  ANVIL DRAW 3D`), M, y, 8.5);
   y += 7;
 
   const tone = r.verdict.ok === null ? GREY : r.verdict.ok ? ACCENT : INK;
@@ -315,7 +315,7 @@ export function buildReportPdf({ report: r, sheets, views }: ReportPdfInput): js
     stroke(RULE, 0.2);
     doc.line(M, PAGE_H - 11, M + W, PAGE_H - 11);
     font(6.8, "normal", GREY);
-    put(pdfText(`BNC ARC  ·  Dimension report  ·  ${r.title}`), M, PAGE_H - 9.6, 6.8);
+    put(pdfText(`ANVIL DRAW 3D  ·  Dimension report  ·  ${r.title}`), M, PAGE_H - 9.6, 6.8);
     put(`Page ${p} of ${pages}`, M + W, PAGE_H - 9.6, 6.8, "right");
   }
   return doc;

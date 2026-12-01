@@ -1,0 +1,175 @@
+{
+  "changed": false,
+  "summary": "U-section GI sheet-metal cable tray 150 x 60 x 4500, t1.5, R1.5 bends, K 0.33, five Ø8 holes at 1000 pitch in the base; flat blank 264.27 x 4500 as drawn. One part (the drawing has no parts list), delivered as a one-body assembly.",
+  "callouts": [
+    {
+      "callout": "4500 (length)",
+      "what": "overall length along X",
+      "parameter": "Length 4500",
+      "model": 4500,
+      "drawing": 4500,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "150 (t_w outside width)",
+      "what": "outside width across the U, along Y",
+      "parameter": "Outside width t_w 150",
+      "model": 150,
+      "drawing": 150,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "60 (t_h outside height)",
+      "what": "outside height of the side walls, along Z",
+      "parameter": "Outside height t_h 60",
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "t 1.5 (GI sheet 1.5 mm)",
+      "what": "sheet thickness: base Z 0-1.5, walls Y 0-1.5",
+      "parameter": "Sheet thickness 1.5",
+      "model": 1.5,
+      "drawing": 1.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 1.5
+      }
+    },
+    {
+      "callout": "Inside R1.5 (bend_r, B1 and B2)",
+      "what": "inside bend radius of both 90° bends (R1.5 inside, R3 outside faces)",
+      "parameter": "Inside bend radius bend_r 1.5",
+      "model": 1.5,
+      "drawing": 1.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "B1 / B2 UP 90°",
+      "what": "both bends 90°, walls up, U open toward +Z",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "K 0.33",
+      "what": "K-factor of the flat pattern",
+      "parameter": "K-factor 0.33",
+      "model": 0.33,
+      "drawing": 0.33,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "264.27 (flat blank width)",
+      "what": "unfolded width of the blank, printed by build-cli's SHEET CLASS line",
+      "parameter": null,
+      "model": 264.27,
+      "drawing": 264.27,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "58.57 (B1 from left edge, flat)",
+      "what": "bend line B1 in the flat blank: wall flat 57 + half bend allowance 1.567",
+      "parameter": null,
+      "model": 58.57,
+      "drawing": 58.57,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "205.7 (B2 from left edge, flat)",
+      "what": "bend line B2 in the flat blank: 264.27 - 58.57",
+      "parameter": null,
+      "model": 205.7,
+      "drawing": 205.7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Ø8 ±0.1 THRU x5 (A1-A5, hole_d)",
+      "what": "five through holes in the base",
+      "parameter": "Hole dia hole_d 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "A1 X 250",
+      "what": "first hole from the left end (datum 0,0,0)",
+      "parameter": "First hole from left end 250",
+      "model": 250,
+      "drawing": 250,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "1000 (hole_p) / A2 1250, A3 2250, A4 3250, A5 4250",
+      "what": "hole pitch along X; front-view chain 1250, 2250, 4250 matches",
+      "parameter": "Hole pitch hole_p 1000",
+      "model": 1000,
+      "drawing": 1000,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Y 75 (holes)",
+      "what": "holes on the base centreline, 75 from the outside face",
+      "parameter": "Outside width t_w 150",
+      "model": 75,
+      "drawing": 75,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Mass 14.04 kg",
+      "what": "title-block mass; blank 264.27 x 4500 x 1.5 x 7.85 g/cm3 = 14.0 kg",
+      "parameter": null,
+      "model": 14000,
+      "drawing": 14040,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 5: deburr all edges, no sharp edges",
+      "what": "sheet metal: the bends carry the radius and cut edges stay as cut (no fillets on sheet metal)",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 4500,
+    "d": 150,
+    "h": 60,
+    "massG": 14040,
+    "name": "Cable tray 150 x 60 RFQ26026-CTR-001",
+    "material": "GI sheet 1.5 mm"
+  }
+}

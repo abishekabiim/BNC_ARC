@@ -28,6 +28,7 @@ export class MultiBody {
 
 import { roundedPolySegments } from "./rounded-poly";
 import { IMPORTED_PREFIX, isImportedKey } from "./imported-solids";
+import { solveProfile, slotEdges, polygonEdges, type ProfileSolution, type SheetSide, type FlatPattern } from "./sheetmetal";
 
 // ── Sketch types ──────────────────────────────────────────────────────────────
 
@@ -487,8 +488,10 @@ export interface DslScope {
   shell:           (s: Shape, thickness: number) => Shape;
   /** Boolean intersection — returns the volume shared by both solids. */
   intersect:       (a: Shape, b: Shape) => Shape;
-  /** Sheet-metal part: emits both the folded solid and its flat blank. */
+  /** Sheet-metal part: a bent profile or a tray — the folded solid, its flat pattern, never a fillet. */
   sheet:           (thickness: number, bendRadius?: number, kFactor?: number) => SheetPart;
+  /** A FORMED sheet-metal part (drawn, stamped): constant thickness, no fillets, no flat pattern. */
+  formedSheet:     (s: Shape, thickness: number, name?: string) => Shape;
   /** Subtract a cylindrical bore from a solid at position (x, y, z) along Z. */
   hole:            (s: Shape, opts: HoleOpts) => Shape;
   /** Apply a mold-release draft angle to the side faces of a solid (BRepOffsetAPI_DraftAngle). */
@@ -584,42 +587,117 @@ export interface DslScope {
   assembly:        (...parts: Array<MultiBody | Shape>) => MultiBody;
 }
 
+/** What the app is told about a sheet-metal part: enough to unfold it, draw it flat, or say why it cannot be. */
+export interface SheetInfo {
+  name: string;
+  /** A bent profile (press-brake part), a tray (base + bent edge flanges), or a formed part. */
+  kind: "profile" | "tray" | "formed";
+  thickness: number;
+  radius: number | null;
+  kFactor: number | null;
+  /** Formed features (an emboss, a louver, a drawn shape) stretch the metal: such a part has no flat pattern. */
+  unfoldable: boolean;
+  reason: string | null;
+  flat: FlatPattern | null;
+  /** The flat blank as a solid (bend lines scored), for the viewer's Unfold. */
+  flatNode: CadNode | null;
+}
+
+/**
+ * Folded solids of sheet-metal parts. fillet() and chamfer() refuse anything that contains one: a sheet
+ * part's only rounds are its bends, and its edges stay as cut.
+ */
+const SHEET_NODES = new WeakSet<object>();
+
+interface SheetSource { info(index: number): SheetInfo }
+/** The sheet parts a script makes, while runScript collects them (collectSheetParts). */
+let collecting: SheetSource[] | null = null;
+
+/** Run a script and collect every sheet-metal part whose solid it asked for. */
+export function collectSheetParts<T>(run: () => T): { result: T; sheets: SheetInfo[] } {
+  const prev = collecting;
+  const mine: SheetSource[] = [];
+  collecting = mine;
+  try {
+    const result = run();
+    return { result, sheets: mine.map((p, i) => p.info(i)) };
+  } finally {
+    collecting = prev;
+  }
+}
+
+function registerSheet(source: SheetSource, solid: Shape): Shape {
+  SHEET_NODES.add(solid.node as object);
+  if (collecting && !collecting.includes(source)) collecting.push(source);
+  return solid;
+}
+
+/** Whether a shape is, or is built from, a sheet-metal part. */
+export function containsSheetMetal(node: unknown, seen: Set<object> = new Set()): boolean {
+  if (!node || typeof node !== "object") return false;
+  if (SHEET_NODES.has(node as object)) return true;
+  if (seen.has(node as object)) return false;
+  seen.add(node as object);
+  for (const v of Object.values(node as Record<string, unknown>)) {
+    if (Array.isArray(v)) { if (v.some((x) => containsSheetMetal(x, seen))) return true; }
+    else if (v && typeof v === "object" && containsSheetMetal(v, seen)) return true;
+  }
+  return false;
+}
+
+function refuseSheetMetal(s: Shape, what: string): void {
+  if (containsSheetMetal(s.node)) {
+    throw new Error(`${what} of a sheet-metal part: sheet metal has no fillets or chamfers — its only rounds are the ` +
+      "bends (set by the bend radius in sheet()), and its edges stay as cut. Round or chamfer only the solid parts.");
+  }
+}
+
 export type SheetEdge = "x+" | "x-" | "y+" | "y-";
 
 interface FlangeDef { edge: SheetEdge; height: number; angle: number }
-interface HoleDef { x: number; y: number; dia: number }
+
+/** A cut or a formed feature on one face of a sheet part: `seg` is the profile segment (0 for a tray's base). */
+type SheetCut =
+  | { kind: "hole"; seg: number; u: number; y: number; dia: number }
+  | { kind: "slot"; seg: number; u: number; y: number; length: number; width: number; angle: number }
+  | { kind: "rect"; seg: number; u: number; y: number; length: number; width: number };
+type SheetForm =
+  | { kind: "emboss"; seg: number; u: number; y: number; dia: number; depth: number }
+  | { kind: "louver"; seg: number; u: number; y: number; length: number; width: number; height: number };
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
 
 /**
- * Sheet-metal part: a base panel with bent edge flanges, which can produce BOTH
- * the folded solid and its flat blank.
+ * Sheet-metal part — one strip or blank of constant thickness, bent; never filleted. Two forms:
  *
- * The flat pattern is NOT derived by unfolding surfaces — it is arithmetic on
- * the authored bend table, which is why it is exact. For each bend, with inside
- * radius R, thickness T, K-factor K and included angle A:
+ *   BENT PROFILE (brackets, channels, Z and hat sections, clips):
+ *     sm = sheet(2, 2, 0.4); sm.profile([[0, 60], [0, 0], [80, 0]], 40)
+ *     the polyline is one face of the sheet through its virtual-sharp corners (world X, Z), the metal on
+ *     its left as you walk it (or "right"), 40 wide along Y; every corner is a bend of inside radius R.
+ *   TRAY (enclosure bottoms, covers): sm.base(length, width) + sm.flange("x+", height) per bent edge.
  *
- *     bend allowance   BA   = rad(A) * (R + K*T)
- *     outside setback  OSSB = (R + T) * tan(rad(A)/2)
+ * Cut-outs go through the sheet on one face — sm.hole(seg, u, y, dia), sm.slot(…), sm.cutout(…) (a tray:
+ * no seg, x and y on its base) — and appear in the folded part AND the flat pattern. Formed features —
+ * sm.emboss(…), sm.louver(…), or sm.formed("why") — stretch the metal: the part is still sheet metal, but
+ * it has NO flat pattern and cannot be unfolded.
  *
- * and a leg of outside height H contributes (H - OSSB) of flat length, so the
- * blank grows past the base edge by (H - OSSB) + BA. The base itself shrinks by
- * one OSSB per bent edge, because its flat length runs to the bend tangent line
- * rather than to the sharp corner. Adjacent flanges get no material in the
- * corners, which is the corner relief that lets the part actually fold.
- *
- * v1 supports 90-degree flanges — the overwhelming majority of enclosure work,
- * and what the reference part uses. The maths above is kept general so other
- * angles are a small extension rather than a rewrite.
+ * The flat pattern is arithmetic on the bend table, not an unfolding of surfaces, which is why it is exact
+ * (sheetmetal.ts): per bend of angle A, BA = rad(A)·(R + K·T); the blank is the straight runs plus every BA.
  */
 export class SheetPart {
   private readonly t: number;
   private readonly r: number;
   private readonly k: number;
+  private label: string | null = null;
+  // a tray
   private L = 0;
   private W = 0;
   private readonly flanges: FlangeDef[] = [];
-  private readonly holes: HoleDef[] = [];
+  // a bent profile
+  private prof: { points: Array<[number, number] | [number, number, number]>; width: number; side: SheetSide } | null = null;
+  private readonly cuts: SheetCut[] = [];
+  private readonly forms: SheetForm[] = [];
+  private formedWhy: string | null = null;
 
   constructor(thickness: number, bendRadius?: number, kFactor?: number) {
     this.t = num(thickness, "thickness");
@@ -629,18 +707,45 @@ export class SheetPart {
     this.k = kFactor === undefined ? 0.38 : num(kFactor, "kFactor");
   }
 
+  /** The part's name (in the flat pattern's DXF and the parts list). */
+  name(label: string): this {
+    this.label = String(label);
+    return this;
+  }
+
+  /**
+   * A bent profile: the reference face's virtual-sharp corners [x, z] — or [x, z, r] for a corner bent to its own
+   * inside radius r (a large loop beside small ear bends) — the width along Y, the metal's side.
+   */
+  profile(points: Array<[number, number] | [number, number, number]>, width: number, side: SheetSide = "left"): this {
+    if (this.L > 0 || this.flanges.length) throw new Error("a sheet part is a tray (base + flange) or a bent profile (profile), not both");
+    if (this.prof) throw new Error("this sheet part already has its profile");
+    if (!Array.isArray(points) || points.some((p) => !Array.isArray(p) || p.length < 2)) {
+      throw new Error("sheet profile(points, width): points is a list of [x, z] corners, e.g. [[0, 60], [0, 0], [80, 0]]");
+    }
+    if (side !== "left" && side !== "right") throw new Error(`sheet profile side must be "left" or "right", got "${String(side)}"`);
+    const pts = points.map((p, i) => (p.length > 2 && p[2] !== undefined
+      ? [num(p[0], `point ${i} x`), num(p[1], `point ${i} z`), num(p[2], `point ${i} bend radius`)] as [number, number, number]
+      : [num(p[0], `point ${i} x`), num(p[1], `point ${i} z`)] as [number, number]));
+    this.prof = { points: pts, width: num(width, "width"), side };
+    this.solution();                                   // (a profile that cannot be bent is said now, where it is written)
+    return this;
+  }
+
   base(length: number, width: number): void {
+    if (this.prof) throw new Error("a sheet part is a tray (base + flange) or a bent profile (profile), not both");
     this.L = num(length, "length");
     this.W = num(width, "width");
   }
 
   flange(edge: SheetEdge, height: number, angle = 90): void {
+    if (this.prof) throw new Error("a bent profile's flanges are corners of its profile, not flange()");
     if (edge !== "x+" && edge !== "x-" && edge !== "y+" && edge !== "y-") {
       throw new Error(`sheet flange edge must be "x+", "x-", "y+" or "y-", got "${String(edge)}"`);
     }
     const a = num(angle, "angle");
     if (Math.abs(a - 90) > 1e-6) {
-      throw new Error(`sheet flange angle ${a} is not supported yet — v1 bends 90 degrees only`);
+      throw new Error(`sheet flange angle ${a} is not supported on a tray — v1 bends 90 degrees only; a bent profile takes any angle`);
     }
     if (this.flanges.some((f) => f.edge === edge)) {
       throw new Error(`sheet already has a flange on edge "${edge}"`);
@@ -648,16 +753,52 @@ export class SheetPart {
     this.flanges.push({ edge, height: num(height, "height"), angle: a });
   }
 
-  hole(x: number, y: number, dia: number): void {
-    this.holes.push({ x: num(x, "x"), y: num(y, "y"), dia: num(dia, "dia") });
+  /** Where a feature goes: (seg, u, y) on a bent profile, (x, y) on a tray's base. */
+  private at(args: number[], rest: number, what: string): { seg: number; u: number; y: number; more: number[] } {
+    const lead = this.prof ? 3 : 2;
+    if (args.length < lead + rest) {
+      throw new Error(this.prof
+        ? `${what}: on a bent profile give (segment, u, y, …) — the segment index, the distance along it from its first corner, the position across the width`
+        : `${what}: on a tray give (x, y, …) on its base`);
+    }
+    const nums = args.map((v, i) => num(v, `${what} argument ${i + 1}`));
+    if (this.prof) {
+      const seg = Math.round(nums[0]!);
+      const segs = this.prof.points.length - 1;
+      if (seg < 0 || seg >= segs) throw new Error(`${what}: segment ${seg} does not exist — this profile has segments 0 to ${segs - 1}`);
+      return { seg, u: nums[1]!, y: nums[2]!, more: nums.slice(3) };
+    }
+    return { seg: 0, u: nums[0]!, y: nums[1]!, more: nums.slice(2) };
   }
 
-  /** Punched vent array, centred on (cx, cy). Appears in the solid AND the blank. */
-  holeGrid(cx: number, cy: number, cols: number, rows: number, pitch: number, dia: number): void {
-    const c = Math.max(1, Math.round(num(cols, "cols")));
-    const rw = Math.max(1, Math.round(num(rows, "rows")));
-    const p = num(pitch, "pitch");
-    const d = num(dia, "dia");
+  /** Check that a feature of half-size (hu along, hy across) lies on the flat run of its face. */
+  private fits(seg: number, u: number, y: number, hu: number, hy: number, what: string): void {
+    if (!this.prof) return;
+    const sol = this.solution();
+    const start = sol.setbackStart[seg]!, end = sol.lengths[seg]! - sol.setbackEnd[seg]!;
+    if (u - hu < start - 1e-6 || u + hu > end + 1e-6) {
+      throw new Error(`${what} on segment ${seg} at u=${u} does not fit on its flat run (u ${start.toFixed(2)} to ${end.toFixed(2)}): ` +
+        "a cut-out cannot cross a bend");
+    }
+    const half = this.prof.width / 2;
+    if (Math.abs(y) + hy > half + 1e-6) throw new Error(`${what} at y=${y} runs off the part's width (y -${half} to ${half})`);
+  }
+
+  hole(...args: number[]): void {
+    const { seg, u, y, more } = this.at(args, 1, "hole");
+    const dia = more[0]!;
+    if (dia <= 0) throw new Error("hole diameter must be greater than 0");
+    this.fits(seg, u, y, dia / 2, dia / 2, "hole");
+    this.cuts.push({ kind: "hole", seg, u, y, dia });
+  }
+
+  /** Punched vent array, centred on (cx, cy) — on a profile: (seg, cu, cy, cols, rows, pitch, dia). */
+  holeGrid(...args: number[]): void {
+    const { seg, u: cu, y: cy, more } = this.at(args, 4, "holeGrid");
+    const c = Math.max(1, Math.round(more[0]!));
+    const rw = Math.max(1, Math.round(more[1]!));
+    const p = more[2]!;
+    const d = more[3]!;
     // Minimum punched hole diameter is 1.5x thickness — below that the punch
     // breaks. Reported rather than silently produced.
     if (d < this.t * 1.5) {
@@ -665,13 +806,55 @@ export class SheetPart {
     }
     for (let i = 0; i < c; i++) {
       for (let j = 0; j < rw; j++) {
-        this.holes.push({
-          x: num(cx, "cx") + (i - (c - 1) / 2) * p,
-          y: num(cy, "cy") + (j - (rw - 1) / 2) * p,
-          dia: d,
-        });
+        const u = cu + (i - (c - 1) / 2) * p, y = cy + (j - (rw - 1) / 2) * p;
+        this.fits(seg, u, y, d / 2, d / 2, "holeGrid hole");
+        this.cuts.push({ kind: "hole", seg, u, y, dia: d });
       }
     }
+  }
+
+  /** An obround slot: length end to end, width, its long axis at `angle` degrees from the face's u direction. */
+  slot(...args: number[]): void {
+    const { seg, u, y, more } = this.at(args, 2, "slot");
+    const [length, width] = [more[0]!, more[1]!];
+    const angle = more[2] ?? 0;
+    if (width <= 0 || length < width) throw new Error("slot: length (end to end) must be at least its width");
+    const reach = length / 2;
+    this.fits(seg, u, y, Math.abs(Math.cos(rad(angle))) * (reach - width / 2) + width / 2, Math.abs(Math.sin(rad(angle))) * (reach - width / 2) + width / 2, "slot");
+    this.cuts.push({ kind: "slot", seg, u, y, length, width, angle });
+  }
+
+  /** A rectangular cut-out, `length` along u and `width` across. */
+  cutout(...args: number[]): void {
+    const { seg, u, y, more } = this.at(args, 2, "cutout");
+    const [length, width] = [more[0]!, more[1]!];
+    if (length <= 0 || width <= 0) throw new Error("cutout: length and width must be greater than 0");
+    this.fits(seg, u, y, length / 2, width / 2, "cutout");
+    this.cuts.push({ kind: "rect", seg, u, y, length, width });
+  }
+
+  /** A round emboss (dimple) raised `depth` out of the face. A FORMED feature: the part no longer unfolds. */
+  emboss(...args: number[]): void {
+    const { seg, u, y, more } = this.at(args, 2, "emboss");
+    const [dia, depth] = [more[0]!, more[1]!];
+    if (dia <= 0 || depth <= 0) throw new Error("emboss: diameter and depth must be greater than 0");
+    this.fits(seg, u, y, dia / 2, dia / 2, "emboss");
+    this.forms.push({ kind: "emboss", seg, u, y, dia, depth });
+  }
+
+  /** A louver, `length` along u, `width` across, raised `height`. A FORMED feature: the part no longer unfolds. */
+  louver(...args: number[]): void {
+    const { seg, u, y, more } = this.at(args, 3, "louver");
+    const [length, width, height] = [more[0]!, more[1]!, more[2]!];
+    if (length <= 0 || width <= 0 || height <= 0) throw new Error("louver: length, width and height must be greater than 0");
+    this.fits(seg, u, y, length / 2, width / 2, "louver");
+    this.forms.push({ kind: "louver", seg, u, y, length, width, height });
+  }
+
+  /** Mark the part as formed (a drawn, stamped or stretched shape modelled some other way): it has no flat pattern. */
+  formed(reason = "it is a formed sheet-metal part"): this {
+    this.formedWhy = String(reason);
+    return this;
   }
 
   private ossb(angle: number): number {
@@ -686,8 +869,18 @@ export class SheetPart {
     return this.flanges.find((f) => f.edge === edge);
   }
 
-  private requireBase(): void {
-    if (this.L <= 0 || this.W <= 0) throw new Error("sheet part needs base(length, width) before solid()/flat()");
+  private requireShape(): void {
+    if (this.prof) return;
+    if (this.L <= 0 || this.W <= 0) throw new Error("sheet part needs base(length, width) or profile(points, width) before solid()/flat()");
+  }
+
+  private solved: ProfileSolution | null = null;
+  private solution(): ProfileSolution {
+    if (!this.prof) throw new Error("not a bent profile");
+    if (!this.solved) {
+      this.solved = solveProfile({ points: this.prof.points, thickness: this.t, radius: this.r, kFactor: this.k, side: this.prof.side });
+    }
+    return this.solved;
   }
 
   /** Distance the base's flat edge is pulled in from the sharp corner, per edge. */
@@ -696,19 +889,85 @@ export class SheetPart {
     return f ? this.ossb(f.angle) : 0;
   }
 
-  private punch(plate: Shape, zBase: number): Shape {
-    let out = plate;
-    for (const h of this.holes) {
-      const tool = new Shape({ type: "cylinder", h: this.t + 4, rBottom: h.dia / 2, rTop: h.dia / 2 })
-        .translate(h.x, h.y, zBase - 2);
-      out = out.subtract(tool);
+  /**
+   * A tool built in a face's own frame — x along the face (u), y across (world Y), z out of the face, the
+   * metal between z = -T and 0 — moved onto that face.
+   */
+  private onFace(tool: Shape, seg: number, u: number, y: number): Shape {
+    if (!this.prof) return tool.translate(u, y, this.t);              // a tray's base: its top face is at z = T
+    const sol = this.solution();
+    const P = this.prof.points[seg]!;
+    const d = sol.dirs[seg]!;
+    const metalLeft = this.prof.side === "left";
+    const gamma = (Math.atan2(-d.y, d.x) * 180) / Math.PI;
+    // rotateY(gamma) takes x to the face's direction and z to its left; with the metal on the left the
+    // outward normal is its right, so y and z are turned over first.
+    const turned = metalLeft ? tool.rotateX(180).rotateY(gamma) : tool.rotateY(gamma);
+    return turned.translate(P[0] + d.x * u, y, P[1] + d.y * u);
+  }
+
+  /** A through-cut tool in the face frame (it reaches 2 past each side of the metal). */
+  private cutTool(c: SheetCut): Shape {
+    const H = this.t + 4;
+    const z0 = -this.t - 2;
+    if (c.kind === "hole") {
+      return new Shape({ type: "cylinder", h: H, rBottom: c.dia / 2, rTop: c.dia / 2 }).translate(0, 0, z0);
     }
+    if (c.kind === "rect") {
+      return new Shape({ type: "box", w: c.length, d: c.width, h: H }).translate(0, 0, z0);
+    }
+    const straight = Math.max(0, c.length - c.width);
+    let slot = new Shape({ type: "cylinder", h: H, rBottom: c.width / 2, rTop: c.width / 2 }).translate(-straight / 2, 0, 0);
+    if (straight > 0) {
+      slot = slot
+        .union(new Shape({ type: "box", w: straight, d: c.width, h: H }))
+        .union(new Shape({ type: "cylinder", h: H, rBottom: c.width / 2, rTop: c.width / 2 }).translate(straight / 2, 0, 0));
+    }
+    return slot.rotateZ(c.angle).translate(0, 0, z0);
+  }
+
+  /** A formed feature: what it adds out of the face, and what it takes from behind (so the wall keeps T). */
+  private formTools(f: SheetForm): { add: Shape; take: Shape } {
+    const T = this.t;
+    if (f.kind === "emboss") {
+      const rb = f.dia / 2, rt = Math.max(f.dia / 4, rb - f.depth);
+      const cone = () => new Shape({ type: "cylinder", h: f.depth, rBottom: rb, rTop: rt });
+      return { add: cone(), take: cone().translate(0, 0, -T) };
+    }
+    const hood = (l: number, w: number) => new Shape({ type: "box", w: l, d: w, h: f.height });
+    return { add: hood(f.length, f.width), take: hood(Math.max(0.1, f.length - 2 * T), Math.max(0.1, f.width - 2 * T)).translate(0, 0, -T) };
+  }
+
+  private applyFeatures(part: Shape): Shape {
+    let out = part;
+    for (const f of this.forms) {
+      const { add, take } = this.formTools(f);
+      out = out.union(this.onFace(add, f.seg, f.u, f.y)).subtract(this.onFace(take, f.seg, f.u, f.y));
+    }
+    for (const c of this.cuts) out = out.subtract(this.onFace(this.cutTool(c), c.seg, c.u, c.y));
     return out;
   }
 
-  /** The folded part: base panel, quarter-round bends, and upstanding flanges. */
+  /** The folded part. */
   solid(): Shape {
-    this.requireBase();
+    this.requireShape();
+    return registerSheet(this, this.applyFeatures(this.prof ? this.profileSolid() : this.traySolid()));
+  }
+
+  /** A bent profile: its cross-section outline (straight runs, inside and outside bend radii), across the width. */
+  private profileSolid(): Shape {
+    const sol = this.solution();
+    const width = this.prof!.width;
+    const sk = new Sketch2D("xz", 0 - width / 2);
+    for (const s of sol.outline) {
+      if (s.kind === "line") sk.line(s.x1, s.y1, s.x2, s.y2);
+      else if (s.kind === "arc") sk.arc(s.cx, s.cy, s.r, s.a1, s.a2);
+    }
+    return new Shape({ type: "extrude", sketch: sk.toDef(), depth: width });
+  }
+
+  /** A tray: base panel, quarter-round bends, and upstanding flanges. */
+  private traySolid(): Shape {
     const { t, r, L, W } = this;
     // The base stops where each bend begins, i.e. (t + r) short of the outside
     // face on every bent edge.
@@ -722,7 +981,10 @@ export class SheetPart {
       .translate((cutXm - cutXp) / 2, (cutYm - cutYp) / 2, 0);
 
     for (const f of this.flanges) {
-      const along = f.edge === "x+" || f.edge === "x-" ? W : L;
+      // A flange is as long as the base edge it is bent from: where two flanges meet, the corner stays
+      // open (the corner relief) — as the part is made, and as its flat pattern has it.
+      const along = f.edge === "x+" || f.edge === "x-" ? bw : bl;
+      const mid = f.edge === "x+" || f.edge === "x-" ? (cutYm - cutYp) / 2 : (cutXm - cutXp) / 2;
       const sign = f.edge === "x+" || f.edge === "y+" ? 1 : -1;
       const half = (f.edge === "x+" || f.edge === "x-" ? L : W) / 2;
       // Bend centre: inboard of the outside face by (t + r), and (t + r) above
@@ -734,8 +996,8 @@ export class SheetPart {
       const legH = f.height - cz;
       if (legH > 0) {
         const leg = f.edge === "x+" || f.edge === "x-"
-          ? new Shape({ type: "box", w: t, d: along, h: legH }).translate(sign * (half - t / 2), 0, cz)
-          : new Shape({ type: "box", w: along, d: t, h: legH }).translate(0, sign * (half - t / 2), cz);
+          ? new Shape({ type: "box", w: t, d: along, h: legH }).translate(sign * (half - t / 2), mid, cz)
+          : new Shape({ type: "box", w: along, d: t, h: legH }).translate(mid, sign * (half - t / 2), cz);
         part = part.union(leg);
       }
 
@@ -747,10 +1009,10 @@ export class SheetPart {
       let ring = outer.subtract(inner);
       if (f.edge === "x+" || f.edge === "x-") {
         // rotateX(90) lays the axis along -y, so shift +along/2 to centre it.
-        ring = ring.rotateX(90).translate(c, along / 2, cz);
+        ring = ring.rotateX(90).translate(c, mid + along / 2, cz);
       } else {
         // rotateY(90) lays the axis along +x, so shift -along/2 to centre it.
-        ring = ring.rotateY(90).translate(0 - along / 2, c, cz);
+        ring = ring.rotateY(90).translate(mid - along / 2, c, cz);
       }
       // Trim to the quadrant with two SUBTRACTS rather than an intersect: the
       // .FCStd exporter emits Part::Fuse and Part::Cut but not Part::Common, so
@@ -760,48 +1022,177 @@ export class SheetPart {
       const cutAxis = f.edge === "x+" || f.edge === "x-";
       // Remove everything on the far side of the bend centre, opposite the leg.
       const cutA = cutAxis
-        ? new Shape({ type: "box", w: big, d: along + 8, h: big }).translate(c - sign * big / 2, 0, cz - big / 2)
-        : new Shape({ type: "box", w: along + 8, d: big, h: big }).translate(0, c - sign * big / 2, cz - big / 2);
+        ? new Shape({ type: "box", w: big, d: along + 8, h: big }).translate(c - sign * big / 2, mid, cz - big / 2)
+        : new Shape({ type: "box", w: along + 8, d: big, h: big }).translate(mid, c - sign * big / 2, cz - big / 2);
       // Remove everything above the bend centre — the arc only sweeps downward
       // from the leg's inner face to the base's top face.
       const cutB = cutAxis
-        ? new Shape({ type: "box", w: big, d: along + 8, h: big }).translate(c, 0, cz)
-        : new Shape({ type: "box", w: along + 8, d: big, h: big }).translate(0, c, cz);
+        ? new Shape({ type: "box", w: big, d: along + 8, h: big }).translate(c, mid, cz)
+        : new Shape({ type: "box", w: along + 8, d: big, h: big }).translate(mid, c, cz);
       part = part.union(ring.subtract(cutA).subtract(cutB));
     }
+    return part;
+  }
 
-    return this.punch(part, 0);
+  private formedReason(): string | null {
+    if (this.formedWhy) return this.formedWhy;
+    if (this.forms.length) {
+      const kinds = [...new Set(this.forms.map((f) => (f.kind === "emboss" ? "an emboss" : "a louver")))].join(" and ");
+      return `it has ${kinds}: a formed feature stretches the metal, so the part has no flat pattern`;
+    }
+    return null;
   }
 
   /** The flat blank, laid in XY with its underside on z = 0 and bend lines scored. */
   flat(): Shape {
-    this.requireBase();
+    this.requireShape();
+    const why = this.formedReason();
+    if (why) throw new Error(`this sheet part cannot be unfolded: ${why}`);
+    return this.prof ? this.profileFlatSolid() : this.trayFlatSolid();
+  }
+
+  /** The flat pattern of a bent profile: x along the unrolled strip from its first point, y as in the part. */
+  private profileFlat(): FlatPattern {
+    const sol = this.solution();
+    const W = this.prof!.width;
+    const L = sol.flatLength;
+    const flatU = (seg: number, u: number) => sol.flatStart[seg]! + (u - sol.setbackStart[seg]!);
+    const circles: FlatPattern["circles"] = [];
+    const cutouts: FlatPattern["cutouts"] = [];
+    for (const c of this.cuts) {
+      const x = flatU(c.seg, c.u);
+      if (c.kind === "hole") circles.push({ x, y: c.y, r: c.dia / 2 });
+      else if (c.kind === "slot") cutouts.push(slotEdges(x, c.y, c.length, c.width, c.angle));
+      else cutouts.push(polygonEdges([[x - c.length / 2, c.y - c.width / 2], [x + c.length / 2, c.y - c.width / 2], [x + c.length / 2, c.y + c.width / 2], [x - c.length / 2, c.y + c.width / 2]]));
+    }
+    // (a curl - bends that run on into each other round one centre - is one bend: its whole angle, one line)
+    const bends: FlatPattern["bends"] = [];
+    for (let i = 0; i < sol.bends.length; i++) {
+      const b = sol.bends[i]!;
+      let angle = b.angle, ba = b.ba, j = i;
+      while (sol.bends[j]!.continues && j + 1 < sol.bends.length) { j++; angle += sol.bends[j]!.angle; ba += sol.bends[j]!.ba; }
+      const x = sol.flatStart[i]! + Math.max(0, sol.straight[i]!) + ba / 2;
+      bends.push({ x1: x, y1: -W / 2, x2: x, y2: W / 2, angle, direction: b.refInside ? "up" : "down", radius: b.radius, ba });
+      i = j;
+    }
+    return {
+      name: this.label ?? "Sheet part", thickness: this.t, radius: this.r, kFactor: this.k,
+      length: L, width: W,
+      outline: polygonEdges([[0, -W / 2], [L, -W / 2], [L, W / 2], [0, W / 2]]),
+      circles, cutouts, bends,
+    };
+  }
+
+  /** The flat pattern of a tray: the base and a tab per flange, the corners left open (the corner relief). */
+  private trayFlat(): FlatPattern {
+    const { L, W, t } = this;
+    const bl = L - this.inset("x+") - this.inset("x-");
+    const bw = W - this.inset("y+") - this.inset("y-");
+    const ox = (this.inset("x-") - this.inset("x+")) / 2;
+    const oy = (this.inset("y-") - this.inset("y+")) / 2;
+    const ext = (e: SheetEdge) => { const f = this.find(e); return f ? Math.max(0, this.ba(f.angle) + f.height - this.ossb(f.angle)) : 0; };
+    const x0 = ox - bl / 2, x1 = ox + bl / 2, y0 = oy - bw / 2, y1 = oy + bw / 2;
+    const [eXp, eXm, eYp, eYm] = [ext("x+"), ext("x-"), ext("y+"), ext("y-")];
+    const outline = polygonEdges([
+      [x0, y0 - eYm], [x1, y0 - eYm], [x1, y0], [x1 + eXp, y0], [x1 + eXp, y1], [x1, y1],
+      [x1, y1 + eYp], [x0, y1 + eYp], [x0, y1], [x0 - eXm, y1], [x0 - eXm, y0], [x0, y0],
+    ]);
+    const circles: FlatPattern["circles"] = [];
+    const cutouts: FlatPattern["cutouts"] = [];
+    for (const c of this.cuts) {
+      if (c.kind === "hole") circles.push({ x: c.u, y: c.y, r: c.dia / 2 });
+      else if (c.kind === "slot") cutouts.push(slotEdges(c.u, c.y, c.length, c.width, c.angle));
+      else cutouts.push(polygonEdges([[c.u - c.length / 2, c.y - c.width / 2], [c.u + c.length / 2, c.y - c.width / 2], [c.u + c.length / 2, c.y + c.width / 2], [c.u - c.length / 2, c.y + c.width / 2]]));
+    }
+    const bends: FlatPattern["bends"] = [];
+    const line = (xa: number, ya: number, xb: number, yb: number, f: FlangeDef) =>
+      bends.push({ x1: xa, y1: ya, x2: xb, y2: yb, angle: f.angle, direction: "up", radius: this.r, ba: this.ba(f.angle) });
+    for (const f of this.flanges) {
+      const half = this.ba(f.angle) / 2;
+      if (f.edge === "x+") line(x1 + half, y0, x1 + half, y1, f);
+      if (f.edge === "x-") line(x0 - half, y0, x0 - half, y1, f);
+      if (f.edge === "y+") line(x0, y1 + half, x1, y1 + half, f);
+      if (f.edge === "y-") line(x0, y0 - half, x1, y0 - half, f);
+    }
+    const xs = [x0 - eXm, x1 + eXp], ys = [y0 - eYm, y1 + eYp];
+    return {
+      name: this.label ?? "Sheet part", thickness: t, radius: this.r, kFactor: this.k,
+      length: xs[1]! - xs[0]!, width: ys[1]! - ys[0]!, outline, circles, cutouts, bends,
+    };
+  }
+
+  /** A flat pattern as a solid: the blank, its cut-outs, and each bend line scored lightly on the side it bends to. */
+  private patternSolid(blank: Shape, p: FlatPattern, cutsAt: Array<{ c: SheetCut; x: number; y: number }>): Shape {
+    const T = this.t;
+    let out = blank;
+    for (const { c, x, y } of cutsAt) out = out.subtract(this.cutTool(c).translate(x, y, T));
+    for (const b of p.bends) {
+      const along = Math.hypot(b.x2 - b.x1, b.y2 - b.y1);
+      const vertical = Math.abs(b.x2 - b.x1) < 1e-9;
+      const depth = Math.min(0.2, T * 0.12);
+      const z = b.direction === "up" ? T - depth : -0.01;
+      const groove = new Shape({ type: "box", w: vertical ? 0.6 : along + 2, d: vertical ? along + 2 : 0.6, h: depth + 0.01 })
+        .translate((b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, z);
+      out = out.subtract(groove);
+    }
+    return out;
+  }
+
+  private profileFlatSolid(): Shape {
+    const sol = this.solution();
+    const p = this.profileFlat();
+    const blank = new Shape({ type: "box", w: p.length, d: p.width, h: this.t }).translate(p.length / 2, 0, 0);
+    return this.patternSolid(blank, p, this.cuts.map((c) => ({ c, x: sol.flatStart[c.seg]! + (c.u - sol.setbackStart[c.seg]!), y: c.y })));
+  }
+
+  /** The tray's blank: the base and a tab per flange — the empty corners are the corner relief that lets it fold. */
+  private trayFlatSolid(): Shape {
     const { t, L, W } = this;
     const bl = L - this.inset("x+") - this.inset("x-");
     const bw = W - this.inset("y+") - this.inset("y-");
     const ox = (this.inset("x-") - this.inset("x+")) / 2;
     const oy = (this.inset("y-") - this.inset("y+")) / 2;
     let blank = new Shape({ type: "box", w: bl, d: bw, h: t }).translate(ox, oy, 0);
-
     for (const f of this.flanges) {
       const ext = this.ba(f.angle) + f.height - this.ossb(f.angle);
       if (ext <= 0) continue;
       const sign = f.edge === "x+" || f.edge === "y+" ? 1 : -1;
-      // Extensions keep the base's own width, so the corners stay empty — that
-      // gap IS the corner relief.
       const tab = f.edge === "x+" || f.edge === "x-"
         ? new Shape({ type: "box", w: ext, d: bw, h: t }).translate(ox + sign * (bl + ext) / 2, oy, 0)
         : new Shape({ type: "box", w: bl, d: ext, h: t }).translate(ox, oy + sign * (bw + ext) / 2, 0);
       blank = blank.union(tab);
-
-      // Score the bend line so the blank reads as a fold pattern, not a plate.
-      const groove = f.edge === "x+" || f.edge === "x-"
-        ? new Shape({ type: "box", w: 1.2, d: bw, h: t }).translate(ox + sign * bl / 2, oy, t * 0.7)
-        : new Shape({ type: "box", w: bl, d: 1.2, h: t }).translate(ox, oy + sign * bw / 2, t * 0.7);
-      blank = blank.subtract(groove);
     }
+    return this.patternSolid(blank, this.trayFlat(), this.cuts.map((c) => ({ c, x: c.u, y: c.y })));
+  }
 
-    return this.punch(blank, 0);
+  /** What the app needs to know about this part (collectSheetParts). */
+  info(index: number): SheetInfo {
+    const why = this.formedReason();
+    const name = this.label ?? `Sheet part ${index + 1}`;
+    if (why) {
+      return { name, kind: "formed", thickness: this.t, radius: this.r, kFactor: this.k, unfoldable: false, reason: why, flat: null, flatNode: null };
+    }
+    const flat = this.prof ? this.profileFlat() : this.trayFlat();
+    flat.name = name;
+    return {
+      name, kind: this.prof ? "profile" : "tray", thickness: this.t, radius: this.r, kFactor: this.k,
+      unfoldable: true, reason: null, flat, flatNode: this.flat().node,
+    };
+  }
+}
+
+/**
+ * formedSheet(shape, thickness, name?) — a sheet-metal part made by FORMING (drawn, stamped, stretched: a
+ * cup, a dome, a car panel): constant thickness, no fillets, and no flat pattern — it cannot be unfolded.
+ */
+class FormedSheet implements SheetSource {
+  constructor(private readonly t: number, private readonly label: string | null) {}
+  info(index: number): SheetInfo {
+    return {
+      name: this.label ?? `Formed sheet part ${index + 1}`, kind: "formed", thickness: this.t, radius: null, kFactor: null,
+      unfoldable: false, reason: "it is a formed (drawn or stamped) sheet-metal part: its metal is stretched, so it has no flat pattern",
+      flat: null, flatNode: null,
+    };
   }
 }
 
@@ -882,6 +1273,7 @@ export function createDslScope(): DslScope {
       new Shape({ type: "sweep", profile: asSketch(profile).toDef(), path: asSketch(path).toDef() }),
 
     fillet:  (s, radius, within, ...more) => {
+      refuseSheetMetal(asShape(s), "fillet()");
       // fillet(part, r, "break"): NO SHARP EDGES — every sharp edge at the minimum radius r, less where
       // it does not fit, none where a third of it does not (kernel breakEdges). It is a form of fillet,
       // not a function of its own, so that a script using it still runs where only fillet(s, r) is known.
@@ -902,19 +1294,21 @@ export function createDslScope(): DslScope {
         child: asShape(s).node,
       });
     },
-    chamfer: (s, distance, within) => new Shape({
+    chamfer: (s, distance, within) => (refuseSheetMetal(asShape(s), "chamfer()"), new Shape({
       type: "chamfer", distance: num(distance, "distance"),
       ...(within !== undefined && within !== null ? { within: asShape(within).node } : {}),
       child: asShape(s).node,
-    }),
+    })),
 
     filletEdges: (s, refs, radius) => {
+      refuseSheetMetal(asShape(s), "filletEdges()");
       if (!Array.isArray(refs) || refs.length === 0)
         throw new Error("filletEdges() requires a non-empty refs array (use EntityRef.name values).");
       return new Shape({ type: "fillet", radius: num(radius, "radius"), refs, child: asShape(s).node });
     },
 
     chamferEdges: (s, refs, distance) => {
+      refuseSheetMetal(asShape(s), "chamferEdges()");
       if (!Array.isArray(refs) || refs.length === 0)
         throw new Error("chamferEdges() requires a non-empty refs array (use EntityRef.name values).");
       return new Shape({ type: "chamfer", distance: num(distance, "distance"), refs, child: asShape(s).node });
@@ -949,6 +1343,10 @@ export function createDslScope(): DslScope {
     intersect: (a, b) => new Shape({ type: "intersect", a: asShape(a).node, b: asShape(b).node }),
 
     sheet: (thickness, bendRadius, kFactor) => new SheetPart(thickness, bendRadius, kFactor),
+    formedSheet: (s, thickness, name) =>
+      // (a node of its own, so that marking it as sheet metal marks nothing else built from the same shape)
+      registerSheet(new FormedSheet(num(thickness, "thickness"), name === undefined ? null : String(name)),
+        new Shape({ type: "translate", x: 0, y: 0, z: 0, child: asShape(s).node })),
 
     hole: (s, opts) => {
       const { x = 0, y = 0, z = 0, diameter, depth, type: holeType = "blind" } = opts as HoleOpts;

@@ -1,0 +1,46 @@
+DRAFT = Param.number("Draft angle 1", 1, 0, 3, 0.25)
+RMIN = Param.number("Minimum edge radius 0.3", 0.3, 0.2, 1, 0.05)
+DSP = Param.number("Spigot dia 12 (M12x1.5)", 12, 10, 14, 0.1)
+LSP = Param.number("Spigot length 5.0", 5, 3, 8, 0.1)
+DST = Param.number("Seal step dia 13.5", 13.5, 12, 16, 0.1)
+HST = Param.number("Seal step height 1.0", 1, 0.5, 2, 0.1)
+DCO = Param.number("Collar dia 17.1", 17.1, 14, 18, 0.1)
+HCO = Param.number("Collar height 3.0", 3, 2, 5, 0.1)
+AF = Param.number("Hex across flats 18", 18, 16, 22, 0.1)
+HHX = Param.number("Hex height 5.6", 5.6, 4, 8, 0.1)
+RHX = Param.number("Hex corner radius 1.4", 1.4, 0.5, 2, 0.1)
+DBO = Param.number("Vent bore dia 8.5", 8.5, 6, 10, 0.1)
+LBO = Param.number("Vent bore depth 4.0", 4, 2, 4.5, 0.1)
+CBO = Param.number("Vent bore mouth chamfer 0.5", 0.5, 0.2, 1, 0.05)
+z1 = LSP
+z2 = LSP + HST
+z3 = LSP + HST + HCO
+z4 = z3 + HHX
+RC = AF / 2 / 0.8660254
+hxA = sketch("xy", z3)
+hxA.roundedPoly([[AF / 2, RC / 2, RHX], [0, RC, RHX], [0 - AF / 2, RC / 2, RHX], [0 - AF / 2, 0 - RC / 2, RHX], [0, 0 - RC, RHX], [AF / 2, 0 - RC / 2, RHX]])
+DD = HHX * Math.tan(DRAFT * Math.PI / 180)
+AFT = AF - 2 * DD
+RCT = AFT / 2 / 0.8660254
+RHT = RHX - DD
+hxB = sketch("xy", z4)
+hxB.roundedPoly([[AFT / 2, RCT / 2, RHT], [0, RCT, RHT], [0 - AFT / 2, RCT / 2, RHT], [0 - AFT / 2, 0 - RCT / 2, RHT], [0, 0 - RCT, RHT], [AFT / 2, 0 - RCT / 2, RHT]])
+hex = loft(hxA, hxB)
+hex = fillet(hex, RMIN, "break")
+collar = translate(cylinder(HCO, DCO / 2), 0, 0, z2)
+collar = draft(collar, { angle: 0 - DRAFT, direction: "z", neutral: z3 })
+step = translate(cylinder(HST + 0.5, DST / 2), 0, 0, z1)
+step = draft(step, { angle: 0 - DRAFT, direction: "z", neutral: z2 })
+spigot = cylinder(LSP + 0.5, DSP / 2)
+spigot = draft(spigot, { angle: 0 - DRAFT, direction: "z", neutral: z1 })
+lower = union(spigot, step)
+lower = union(lower, collar)
+plug = union(lower, hex)
+plug = fillet(plug, RMIN, "break")
+bore = translate(cylinder(LBO + 1, DBO / 2), 0, 0, -1)
+bore = draft(bore, { angle: DRAFT, direction: "z", neutral: 0 })
+mouth = translate(cylinder(1.3 + CBO, DBO / 2 + CBO + 1, DBO / 2 - 0.3), 0, 0, -1)
+plug = subtract(plug, bore)
+plug = subtract(plug, mouth)
+plug = fillet(plug, RMIN, "break")
+assembly(body("Breathing plug", plug, "#2b2b2b"))

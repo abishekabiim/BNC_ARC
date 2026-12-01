@@ -1,0 +1,78 @@
+# 2a040611b002.pdf p.1
+1 2 3 4 5 6 7 8 Nominal Tolerance
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+A
+⏥ 0.1
+A R4
+9
+24 26.3
+B °
+MACHINING
+16.5
+R2
+PICTORIAL VIEW
+R1.4
+TYP
+C
+-0.018
+⌀28 P6(-0.031)
+B
+X X
+○ 0.1
+B
+⏊ 0.1 A
+0.1
+15
+48.6
+⌯
+D
+R25
+NOTE:-
+R15
+3 25.3 1. Unspecified radius 2.5mm
+TYP
+2. Parts should be free from dent,damage and sharp corners.
+3. Avoid cracks and tears.
+Material Description,Size,Spec.Std.No
++0.50
+SPFH 590
+10
+E THK : 2.5mm
+Classification of characteristics:
+22 Critical, Key Instruction
+R1 Major, (None) Minor
+Applies to upper limit
+24/11 NR NEW RELEASE
+Applies to lower limit NANTHA VIJAY VINOTH
+Safety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+R10 2021 SIGN DATE Surface protection as per Std.
+THIS DRAWING IS THE SOLE Fin.mass
+⌀27.5±0.1
+PROPERTYOF BITS (P) LTD in kg
+DRN NANTHA 20/11
+IT SHOULD NOT BE COPIED OR
+0.084
+COMMUNICATED TO ANY
+CHKD VIJAY 22/11 Tol. as per Std.
+62.8 PERSON WITHOUT THE WRITTEN
+APPROVAL OF BITS (P) LTD
+APPD VINOTH 24/11 Replaces Drg.
+Product/Group No.
+SECTION X-X Reference Drg. No.
+Scale: 1.200
+F BITS.21.004
+Opp. Hand Drg./ Pt. No.
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+Drg./Part Designation
+Over - 6 30 120 400 1000 2000
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A040611B002
+SHAFT GUIDE FLANGE
+Transport Solutions (P) Ltd
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4
+Sheet No....1.... of ....1.... Sheets
+A3

@@ -1,0 +1,496 @@
+{
+  "changed": false,
+  "summary": "One machined Ti-6Al-4V BODY (H10668621 rev 3, process sheets OP-01..OP-04), built as one part even though the app's Type is Assembly. The model is the Milling-2 envelope plus the Milling-1 base holes and the Milling-3 ports. Overall size and every base hole pass the checks. Many inner contour lines are approximated from the views; those rows are marked mismatch.",
+  "callouts": [
+    {
+      "callout": "162.4 + 14.5 (657/668) overall length",
+      "what": "main body 162.4 plus the Ø36.4 left boss 14.5",
+      "parameter": "Body length 162.4",
+      "model": 176.9,
+      "drawing": 176.9,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "162.4 (657/667)",
+      "what": "main body length, left face to right boss face (datum CC)",
+      "parameter": "Body length 162.4",
+      "model": 162.4,
+      "drawing": 162.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 162.4
+      }
+    },
+    {
+      "callout": "14.5 (656/668)",
+      "what": "left boss length",
+      "parameter": "Left boss length 14.5",
+      "model": 14.5,
+      "drawing": 14.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -14.5,
+        "to": 0
+      }
+    },
+    {
+      "callout": "110.9 (607/611)",
+      "what": "overall depth",
+      "parameter": "Body depth 110.9",
+      "model": 110.95,
+      "drawing": 110.9,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "86.1 (634)",
+      "what": "overall height to the top boss",
+      "parameter": "Height to top boss 86.1",
+      "model": 86.1,
+      "drawing": 86.1,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø60.4 (642) / 30.2 (643)",
+      "what": "right end boss on the main bore axis",
+      "parameter": "Right boss dia 60.4",
+      "model": 60.4,
+      "drawing": 60.4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø36.4 (635)",
+      "what": "left end boss",
+      "parameter": "Left boss dia 36.4",
+      "model": 36.4,
+      "drawing": 36.4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø44.9 (600)",
+      "what": "top boss (vertical axis)",
+      "parameter": "Top boss dia 44.9",
+      "model": 44.9,
+      "drawing": 44.9,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø44.4 (618)",
+      "what": "angled front port boss",
+      "parameter": "Angled port boss dia 44.4",
+      "model": 44.4,
+      "drawing": 44.4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "15° (640)",
+      "what": "angled port boss axis tilt, up toward the front",
+      "parameter": null,
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "46.4 (630/652) / 39.7 (636)",
+      "what": "height of the main bore axis (86.1 - 39.7)",
+      "parameter": "Main bore axis height 46.4",
+      "model": 46.4,
+      "drawing": 46.4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "57.35 (637/641)",
+      "what": "main bore axis from the back face",
+      "parameter": "Main bore axis from back 57.35",
+      "model": 57.35,
+      "drawing": 57.35,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "43.1 (610) / 23.2 (617)",
+      "what": "top boss centre from the left face / from the back",
+      "parameter": null,
+      "model": 43.1,
+      "drawing": 43.1,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "62.28 (619) / 22.2 (621)",
+      "what": "angled port centre from the right face; 82.1 - 22.2 = 59.9 high",
+      "parameter": null,
+      "model": 62.28,
+      "drawing": 62.28,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "121.52 (669)",
+      "what": "front port (Detail X) boss centre from the right face",
+      "parameter": null,
+      "model": 121.52,
+      "drawing": 121.52,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "67.1 (631)",
+      "what": "top of the front port boss: Ø41.4 on the 46.4 axis (the boss diameter is not dimensioned)",
+      "parameter": null,
+      "model": 67.1,
+      "drawing": 67.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "82.1 (633)",
+      "what": "top of the front ledge and of the back block",
+      "parameter": null,
+      "model": 82.1,
+      "drawing": 82.1,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 82.1
+      }
+    },
+    {
+      "callout": "71.1 (632) / 15.0 (639)",
+      "what": "underside of the front ledge",
+      "parameter": null,
+      "model": 71.1,
+      "drawing": 71.1,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 71.1
+      }
+    },
+    {
+      "callout": "2X 10.7 (626/645/651)",
+      "what": "base pad thickness",
+      "parameter": "Foot thickness 10.7",
+      "model": 10.7,
+      "drawing": 10.7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 10.7
+      }
+    },
+    {
+      "callout": "2X 21.6 (627)",
+      "what": "top of the mounting lugs",
+      "parameter": null,
+      "model": 21.6,
+      "drawing": 21.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 21.6
+      }
+    },
+    {
+      "callout": "36.366 (623)",
+      "what": "underside of the right block",
+      "parameter": null,
+      "model": 36.37,
+      "drawing": 36.366,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 36.37
+      }
+    },
+    {
+      "callout": "39.25 (620)",
+      "what": "right block, face to the right face",
+      "parameter": null,
+      "model": 39.25,
+      "drawing": 39.25,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "8.0 (624/650/664)",
+      "what": "base pad and lug end set back from the right face",
+      "parameter": null,
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 154.4,
+        "to": 162.4
+      }
+    },
+    {
+      "callout": "15.4 (665)",
+      "what": "front-right lug width",
+      "parameter": null,
+      "model": 15.4,
+      "drawing": 15.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 139,
+        "to": 154.4
+      }
+    },
+    {
+      "callout": "35.0 (646)",
+      "what": "front of the base pad from the front face",
+      "parameter": null,
+      "model": 35,
+      "drawing": 35,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 35
+      }
+    },
+    {
+      "callout": "37.7 (638)",
+      "what": "underside of the upper block at the back",
+      "parameter": null,
+      "model": 37.7,
+      "drawing": 37.7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 37.7
+      }
+    },
+    {
+      "callout": "R25.6 (608)",
+      "what": "barrel under the main bore, concentric with the axis",
+      "parameter": null,
+      "model": 25.6,
+      "drawing": 25.6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "29.0 (609) / 81.9 (614)",
+      "what": "front face of the core at the left end",
+      "parameter": null,
+      "model": 29,
+      "drawing": 29,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 29
+      }
+    },
+    {
+      "callout": "100.9 (612)",
+      "what": "front ledge face, 10 from the front",
+      "parameter": null,
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 10
+      }
+    },
+    {
+      "callout": "92.915 (613) / 17.985 (603)",
+      "what": "right block front face 17.985 from the front",
+      "parameter": null,
+      "model": 17.99,
+      "drawing": 17.985,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 17.99
+      }
+    },
+    {
+      "callout": "22.0 (604) / 27.0 (662) / 53.7 (660)",
+      "what": "back step 22 deep from the right end to 53.7 from the right face",
+      "parameter": null,
+      "model": 22,
+      "drawing": 22,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 88.9,
+        "to": 110.9
+      }
+    },
+    {
+      "callout": "38.0 (601) / 2X R10.3 (602)",
+      "what": "back-top pocket beside the top boss, R10.3 corners",
+      "parameter": null,
+      "model": 10.3,
+      "drawing": 10.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "14° (625)",
+      "what": "sloped lower front face toward the right foot",
+      "parameter": null,
+      "model": 14.88,
+      "drawing": 14,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "28.4, 74.05, 81.0, 92.9, 147.9, 139.9, 91.9, 71.75, 67.9, 47.9, 23.1, 35.537, 54",
+      "what": "inner contour and step lines in the Milling-2 views. The model places the main masses (pad, core, barrel, ledge, ports, lugs) from the readable callouts, but these lines are not each tied to a modelled face",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "6X M8x1.25-6H depth 13 'A' (222/223)",
+      "what": "bottom face grid 3X 32.9 x 23.4 / 48.5 from the dowel; drawn plain at the major diameter",
+      "parameter": null,
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "2X Ø8.00 H7 depth 8.00/12.00 (213/214)",
+      "what": "datum dowel holes at (0,0) and (65.8,48.5)",
+      "parameter": null,
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "2X M5x0.8-6H depth 13 'B' (204/205)",
+      "what": "at 84.0/53.65 and 114.0/55.6 from the dowel; plain at the major diameter",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "3X 32.90 / 65.80 / 84.00 / 114.00 / 2X 48.50 / 3X 23.40 / 53.65 / 55.60 (209-212",
+      "what": "hole pattern positions from dowel D1",
+      "parameter": null,
+      "model": 32.9,
+      "drawing": 32.9,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "1.0625-12 UNJ-3B (236) Detail X",
+      "what": "front port bore at the major diameter Ø26.987, into the main bore",
+      "parameter": null,
+      "model": 26.987,
+      "drawing": 26.987,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "1.1250-18 UNJEF-3B (362) Detail AA",
+      "what": "angled port bore at the major diameter Ø28.575",
+      "parameter": null,
+      "model": 28.575,
+      "drawing": 28.575,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "0.8125-20 UNJEF-3B (305) Detail Y",
+      "what": "back port bore at the major diameter Ø20.637",
+      "parameter": null,
+      "model": 20.637,
+      "drawing": 20.637,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Main bore / 10-32 UNJF / M5 tapped holes (OP-04)",
+      "what": "OP-04 says to refer to the customer drawing, which is not attached. Main bore Ø24.5/Ø39/Ø47 and the top port Ø28/Ø11 are fitted from section A-A at about 1.9 px/mm. The 4X and 1X 10-32 holes on the left end and the M5 on the right boss are ",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 15: external profile radii R8.00/9.00",
+      "what": "not applied: the corners are boolean junctions of several solids, so only the minimum edge radius is used",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 8,
+      "status": "mismatch",
+      "basis": "parameter"
+    },
+    {
+      "callout": "MIN R0.5 - no sharp edges (standing rule; note 13 asks R0.50/0.75 at hole breaks",
+      "what": "one fillet(body, 0.5, 'break') pass on the finished body. The kernel rounded only the bore mouths and a few edges: build-cli reports 348 of 494 edges still sharp, so the gate FAILED. Rounding each piece before joining made a union drop a so",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "mismatch",
+      "basis": "parameter"
+    }
+  ],
+  "part": {
+    "w": 176.9,
+    "d": 110.9,
+    "h": 86.1,
+    "name": "BODY H10668621 titanium manifold",
+    "material": "Titanium AMS4911 (Ti-6Al-4V) or AMS-T-9046 AB-1"
+  }
+}

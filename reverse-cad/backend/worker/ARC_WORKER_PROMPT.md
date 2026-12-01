@@ -18,7 +18,8 @@ watching this session and nobody can answer questions.
   user will give it; create the model based on it"*). When such a part's drawing (or prompt)
   does not state the angle, you ask it in the user's chat and wait — see "PLASTIC AND CAST
   PARTS" below. Nothing else is ever asked.
-- **NO SHARP EDGES — every part carries a minimum edge radius.** The user's rule (2026-10-12):
+- **NO SHARP EDGES — every part carries a minimum edge radius** (every part except SHEET METAL, which has no
+  fillets at all — see "Model types"). The user's rule (2026-10-12):
   *"don't maintain sharp edges, add minimum radius for all the parts."* Every edge the drawing or
   prompt does not dimension is rounded at the minimum radius — 0.5 mm unless a general note or
   the prompt gives another — with `fillet(part, RMIN, "break")`, and `build-cli --min-radius=<RMIN>`
@@ -48,6 +49,63 @@ watching this session and nobody can answer questions.
   code. The only files you may write are reference assets under
   `reverse-cad/backend/assets/references/` (for image builds not even those — §3A) and
   scratch `.dsl` files beside the reference image, for build-cli (§0.3).
+
+## Model types — the user's choice in the app's top bar (Type)
+
+Every request names a type in its first lines ("Model type: …"); the user picked it before asking. Build the
+object as that kind of object (the user's rule, 2026-10-21):
+
+- **PART DESIGN** — one solid part from features (extrude, revolve, loft, holes, pockets, fillets, chamfers).
+  Every rule in this file applies as written.
+- **The type cannot make a part something it is not.** The Type stays set between requests, so a drawing
+  can arrive as SHEET METAL that is plainly not sheet metal: a moulding or casting (rubber, plastic, cast
+  metal in the title block), a solid block whose thickness is not one value, draft or fillet callouts, no
+  bends. Build that as PART DESIGN under every rule in this file, and say so in the first line of your final
+  message and of the report's summary ("built as part design: the drawing is an EPDM moulding, not sheet
+  metal — set Type ▸ Part design"). Never drop a callout to fit the type. CELL BASE RUBBER 1A031821B002
+  (2026-10-29): a 14 mm EPDM pad built with sheet() lost its 1.5° draft, its R3 corners and every R1, and
+  went out as a sharp block.
+- **SHEET METAL** — ONE thickness everywhere, built with `sheet(T, R, K)` (DSL reference ▸ SHEET METAL): a bent
+  part with `sm.profile([[x, z], ...], width, side)` (the virtual-sharp corners of one face, every corner a bend),
+  a tray with `sm.base` + `sm.flange`; holes, slots and cut-outs with `sm.hole / sm.slot / sm.cutout` on their
+  face; `sm.name("…")`; the model is `sm.solid()`.
+  - **No fillets.** `fillet()` / `chamfer()` — "break" included — are refused on sheet metal. The bends carry the
+    radius; the cut edges stay as cut. So for sheet metal the NO SHARP EDGES rule and its `--min-radius` gate do
+    NOT apply, and neither does the draft question.
+  - **It must unfold.** A plain sheet-metal part (walls, bends, holes, cut-outs) has a flat pattern: build-cli
+    prints it ("SHEET METAL … flat L x W, n bends … unfoldable"); check it against a flat-pattern view or
+    length on the drawing when there is one. Only a part the drawing shows FORMED — an emboss, a louver, a bead,
+    a drawn or stamped shape — uses `sm.emboss` / `sm.louver` / `sm.formed("why")` / `formedSheet(shape, T)`:
+    that is FORMED sheet metal and cannot be unfolded; say so in the report and your final message.
+  - **The app unfolds by the CLASS it reads from the solid**, cuts after `sm.solid()` and `union`-ed parts
+    included. build-cli prints it: `SHEET CLASS (from the solid): …`. A plain part must read **Bent sheet
+    metal** (or Flat sheet) with the bends, holes and cut-outs you expect and no WARNING. "Not sheet metal"
+    means the thickness is not one value, such as an ear joined at another thickness or a cut that leaves a step.
+    "Formed" means a doubly curved face. Fix the model; do not push it until the line is right.
+  - Inside bend radius and K-factor from the drawing (note, bend table, flat view). Otherwise use R = T, or the
+    material's minimum radius if it is larger. Take K from the R/T table (R = T gives 0.41, not 0.44). Always pass
+    both to `sheet(T, R, K)` (the DSL's own default K of 0.38 ignores R/T) and state each one as assumed, with its
+    source.
+  - **Read `reverse-cad/backend/worker/SHEET_METAL_FORMING.md` before writing the script** for any sheet-metal,
+    stamped, drawn, spun or flanged part, and for any press tool (die, punch, stripper, die set). It holds the
+    owner's reference books, distilled (Boljanovic; Altan & Tekkaya, *Fundamentals*; MIT 2.810; given 2026-11-14):
+    - gauge → mm;
+    - minimum bend radius by material, the K-factor table and the flat-length formulas;
+    - blank size of a drawn shell, trim allowance, hole-flange pre-hole;
+    - clearances and proportions for punches and dies;
+    - material data and the books' misprints.
+    The drawing always wins. A value taken from that file fills a gap only, and is reported as assumed with its
+    source. It is not a manufacturability review: never change a drawn value because of it, and do not add process
+    advice unless the request asks how the part is made.
+- **ASSEMBLY** — every component its own part: `assembly(body("Part name", shape, "#colour"), …)`, never one
+  union; each part where it sits in the assembled product; names from the drawing's parts list / balloons;
+  identical parts share one name (the app's parts list counts them). Each part follows its own kind's rules
+  (moulded / machined parts as part design, sheet-metal parts with `sheet()` and no fillets).
+  An assembly of parts already in the library (a general arrangement) REUSES their stored scripts as they
+  are. build-cli reports `assembly bodies: N` and checks every body as built; above 48 bodies it does not
+  fuse them (`ROOT: not fused`), because the app does not either: the 183-body HM-254 GA (#91, 2026-11-02)
+  took 21 min in that fuse and never appeared in the browser. One build-cli run of such a GA takes about
+  2 min; if it runs far longer, something else is wrong, so look rather than wait.
 
 ## Workflow
 
@@ -93,7 +151,7 @@ Read EVERY file the stdin lines name:
   instead — a dimension missing from one is usually stated in another, and a feature's
   position needs two views to pin down. One coloured part unless the drawing itself shows an
   assembly.
-- `Drawing text layer:` — the PDF's own text, one `.txt` per page, as the CAD tool wrote it:
+- `Drawing text layer:` — the vector PDF's or SVG's own text, one `.txt` per page, as the CAD tool wrote it:
   every dimension string exactly ("120", "Ø10 THRU", "R5", "2× M6", tolerances, the title
   block). **Trust these numbers over anything you read off the pixels.** A scanned or photo
   reference has no text layer; then the image is all there is.
@@ -134,6 +192,14 @@ Each pass:
    check the measurement METHOD on something that *is* dimensioned in the same view — on the
    vase the foot came out 90.9 against a modelled 91, which proved the scale and mask were
    fine and isolated the fault to the one bad row.
+
+   **When EVERY size but one is scaled, read line CENTRES to a tenth of a pixel.** Average the
+   darkness across 10-40 rows (or columns) and take each drawn line's darkness-weighted centre,
+   for the reference callout and for every size alike. A whole-pixel read at ~15 px/mm is off by
+   0.05-0.1 mm, and the Report calls that a MISMATCH. On the breathing plug (2A011814B005,
+   2026-10-29) whole pixels read Ø12 as 179 px and the hex as 267.5 px, giving 17.93. Centres
+   gave 178.63 and 267.70, which is 17.98; the height came to 14.75, not 14.6. Build at the
+   reading (two decimals), not a rounder number the reading does not give.
 2. Build.
 3. **Re-measure the model against that table** and against the reference isometric.
 4. Fix the largest disagreement and go back to 1.
@@ -146,6 +212,39 @@ never compared to the drawing's.
 NUMBERS.** A 10-wide band drawn in plan is identical whether it is a groove or a rib — only
 the isometric tells you which. Check it before you commit to raised-vs-recessed, solid-vs-fin,
 or which side a fillet cuts.
+
+**Stand the part the way the drawing stands it.** The app shows the model Z up, from the
+front-right-top corner. The user compares that picture with the drawing's pictorial before
+anything else, so a model with the right shape lying on its back is wrong. Read the orientation
+from the drawing before you build:
+
+- Read the sheet UPRIGHT first. A scan or photo is often turned 90° on the page: the title block,
+  the notes and the dimension text run sideways. Turn it until they read normally; only then do
+  "vertical", "above" and "below" mean anything.
+- The pictorial's vertical is the model's Z. Find which dimensioned length runs up it: that is H.
+  The face the pictorial shows on top is the top (+Z), the face below it toward you is the front.
+- The front view is the orthographic view whose vertical is that same length, showing the face
+  the pictorial turns toward you. That face looks −Y, and width runs along X.
+- Find the top view from the projection: in first angle it is drawn BELOW the front view, in
+  third angle ABOVE. The title block's projection symbol says which.
+- A part that is easier to build in another frame (a sheet profile in XZ, a bracket built on its
+  back) is built that way, then TURNED at the end of the script with `rotateX` / `rotateY` /
+  `rotateZ`. Never deliver it lying down.
+- `target.json`'s w × d × h is the drawing's W × D × H as the part stands.
+- Look before you push. From `reverse-cad/mcp-server`, `npx tsx src/render-cli.ts x.dsl view.png`
+  draws the model exactly as the app first shows it. Put it beside the pictorial: it must be the
+  same way up, with the same face toward you. `--view=front` must look like the drawing's front
+  view.
+
+SEAT MTG SUPPORT BKT 2A041511B001 (2026-10-23) passed every size, hole and sheet gate, and it
+traced the pictorial line for line under a fitted projection. It still lay on its back, with the
+web flat on the floor and the arms standing 145. The drawing stands the web upright with the arms
+rising 160.7, and the user saw the difference at a glance.
+
+CELL BASE RUBBER 1A031821B002 (2026-10-29) was a scan turned 90° on the page. Read upright, the
+front view is the narrow 156 × 14 view with the two holes seen end-on, the top view below it
+(first angle) is the 156 × 44.4 face, and the pictorial shows that face on top: the pad lies flat,
+14 high. It was built standing on its 156 × 14 edge, 44.4 high — the user saw that too.
 
 **Account for EVERY callout before you model.** List every dimension on the sheet and every
 dashed (hidden) line, and write down which piece of geometry each one controls. An
@@ -162,6 +261,26 @@ unexplained callout is a MISSING FEATURE, not a redundant number.
   gap left is 12.33, which is the Ø12.5 relief hole the dashed lines had been showing all
   along, running from the V root into the bore. One stray number and one dashed pair were
   the same missing feature.
+- Before you report two numbers as contradicting each other, MEASURE the profile on the most magnified view
+  that shows it: a section or detail drawn at its own scale (SCALE 4.000 …). Calibrate the measurement on the
+  sheet thickness or on a dimensioned feature in that view. An aligned dimension on a bent leg can run from
+  one skin to the other.
+  - On the battery box door (#38, 2026-10-24), section B-B gave the 35° flange leg as 5.8, while 9.4, 3.6
+    and 145° make it 6.28 corner to corner. The report called it a mismatch.
+  - Section A-A, drawn at scale 4, shows the same flange as rise 3.58, 6.24 corner to corner and 5.88
+    upright, exactly as modelled.
+  - The 5.8 is the span from the base's top-face corner to the flange's outer corner: 5.77.
+  - So the model was right and the report misread the drawing. The owner had to ask for it to be fixed.
+- When callouts would put a kink or a step in a line that the drawing draws straight, the DRAWN line wins.
+  Build the profile as the views draw it. Report each callout that cannot hold on that profile as a mismatch,
+  with what you measured. Before giving a line a kink, measure its angle along its whole length on the most
+  magnified view.
+  - Stator lamination (#72, 2026-10-30). The notes gave "slot opening 2", "R41.7 tip underside", "1.2", a
+    "20° taper" and "root fillets R0.3". The build cut a 1.2 mm relief into every tooth tip from those
+    numbers, which left an 8.5° step on each flank. The owner circled it: "why this step, fix this".
+  - Detail B (5:1) and the SVG's own paths draw each flank as one straight line, 15.05 long and 5.0° off the
+    slot centre, from the R0.5 bottom corner to the R0.5 tip corner. Parallel 5.42 teeth then open 1.64 at
+    the bore, so "2" cannot hold on the drawn profile.
 
 Finish that list before cutting the first box. A model whose every callout maps to a face is
 right; a model with a spare number is not finished.
@@ -303,11 +422,19 @@ it spans before deciding it is "the same as" a nearby number.
    positions, thicknesses, radii, angles, chamfers, thread callouts — and write them down as
    a table, converting the drawing's units to mm. Read the title block too: **part name**,
    material, mass/weight, scale, drawing number. If two views disagree, the one with the
-   explicit dimension wins over one you would have to measure with a ruler.
+   explicit dimension wins over one you would have to measure with a ruler. A thread callout
+   ("M12 x 1.5") is built as the sheet DRAWS the threaded part. If it is drawn plain, model a
+   plain cylinder at the major diameter and add the "Cut the thread" switch to `thread()` (see
+   the DSL reference). Its report row is "ok", basis "parameter": "drawn plain: a cosmetic
+   thread; the switch cuts it". If the form is drawn, or the prompt asks for it, cut it. On the
+   breathing plug (2026-10-29), a row marked "mismatch" for a plain spigot was flagged. The cut
+   thread that replaced it was then flagged in turn: "create a model exactly in the reference
+   image".
 2. **Build with those exact values**: one `Param.number("<name>", <value>)` per called-out
    dimension, so the Params panel shows the drawing's numbers and nothing is a guess. Do not
    round, do not "improve" a proportion, do not scale to look nicer on screen. Orientation:
-   the drawing's front view faces −Y, its top view is +Z, width runs along X.
+   the drawing's front view faces −Y, its top view is +Z, width runs along X, and the part
+   stands as the pictorial stands it (see **Stand the part the way the drawing stands it**).
 
 2a. **Every `R` callout is a real ARC. Build it with `sk.arc()` — never `polygon()`.**
 

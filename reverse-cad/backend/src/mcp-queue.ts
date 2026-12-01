@@ -71,6 +71,8 @@ export type McpRequest = {
   reportOnly?: boolean;
   /** Where a 2D → 3D build writes its dimension report — every callout against the model it pushes (JSON). */
   reportPath?: string;
+  /** What kind of object to make — the app's top bar ▸ Type: part design, sheet metal or assembly. */
+  modelType?: McpModelType;
   /** What the engine asked the user (the draft angle of a plastic or cast part), and the answer once given. */
   question?: McpQuestion;
   /** How many times this request has been claimed. A requeue after a stale or
@@ -114,6 +116,13 @@ export type McpQueueOptions = {
   now?: () => number;
   log?: (msg: string) => void;
 };
+
+export type McpModelType = "part" | "sheet" | "assembly";
+
+/** The model type a request names, or undefined for none / an unknown word (the run then makes a part). */
+export function normalizeModelType(t: unknown): McpModelType | undefined {
+  return t === "part" || t === "sheet" || t === "assembly" ? t : undefined;
+}
 
 export function normalizeEffort(effort: unknown): McpEffort {
   return effort === "medium" || effort === "high" || effort === "xhigh" ? effort : "high";
@@ -177,6 +186,7 @@ export class McpQueue {
   enqueue(input: {
     prompt: string; effort?: unknown; imagePath?: string; imageHash?: string; imagePaths?: string[]; textPaths?: string[];
     kind?: "drawing-check"; modelPath?: string; checkPath?: string; reportOnly?: boolean; reportPath?: string;
+    modelType?: unknown;
   }): McpRequest {
     const req: McpRequest = {
       id: String(++this.counter),
@@ -195,6 +205,8 @@ export class McpQueue {
     if (input.checkPath) req.checkPath = input.checkPath;
     if (input.reportOnly) req.reportOnly = true;
     if (input.reportPath) req.reportPath = input.reportPath;
+    const modelType = normalizeModelType(input.modelType);
+    if (modelType) req.modelType = modelType;
     this.items.push(req);
     this.trim();
     this.save();

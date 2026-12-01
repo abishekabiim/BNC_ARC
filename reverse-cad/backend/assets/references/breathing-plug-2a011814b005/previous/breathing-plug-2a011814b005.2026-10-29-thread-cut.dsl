@@ -1,0 +1,63 @@
+DRAFT = Param.number("Draft angle 1 (hex and collar)", 1, 0, 3, 0.25)
+RMIN = Param.number("Minimum edge radius 0.3", 0.3, 0.2, 1, 0.05)
+DSP = Param.number("Thread M12 major dia", 12, 10, 14, 0.1)
+PSP = Param.number("Thread pitch 1.5", 1.5, 1, 2, 0.25)
+LSP = Param.number("Threaded spigot length 5.09", 5.09, 3, 8, 0.01)
+CSP = Param.number("Spigot end chamfer 0.3 (R0.15 into the end face)", 0.3, 0.1, 0.8, 0.05)
+DOR = Param.number("O-ring outside dia 13.48", 13.48, 12, 16, 0.01)
+WOR = Param.number("O-ring cord 1.01", 1.01, 0.5, 2, 0.01)
+DCO = Param.number("Collar dia 17.15", 17.15, 14, 18, 0.01)
+HCO = Param.number("Collar height 3.03", 3.03, 2, 5, 0.01)
+AF = Param.number("Hex across flats 18", 18, 16, 22, 0.01)
+HHX = Param.number("Hex height 5.62", 5.62, 4, 8, 0.01)
+RHX = Param.number("Hex corner radius 1.45", 1.45, 0.5, 2, 0.05)
+DBO = Param.number("Vent bore dia 7.6", 7.6, 5, 9, 0.1)
+LBO = Param.number("Vent bore depth (14.75 = through)", 14.75, 6, 14.75, 0.05)
+CBO = Param.number("Vent bore mouth chamfer 0.3", 0.3, 0.1, 0.8, 0.05)
+z1 = LSP
+z2 = LSP + WOR
+z3 = z2 + HCO
+z4 = z3 + HHX
+DREL = DOR - 2 * WOR
+RC = AF / 2 / 0.8660254
+hxA = sketch("xy", z3)
+hxA.roundedPoly([[AF / 2, RC / 2, RHX], [0, RC, RHX], [0 - AF / 2, RC / 2, RHX], [0 - AF / 2, 0 - RC / 2, RHX], [0, 0 - RC, RHX], [AF / 2, 0 - RC / 2, RHX]])
+DD = HHX * Math.tan(DRAFT * Math.PI / 180)
+AFT = AF - 2 * DD
+RCT = AFT / 2 / 0.8660254
+RHT = RHX - DD
+hxB = sketch("xy", z4)
+hxB.roundedPoly([[AFT / 2, RCT / 2, RHT], [0, RCT, RHT], [0 - AFT / 2, RCT / 2, RHT], [0 - AFT / 2, 0 - RCT / 2, RHT], [0, 0 - RCT, RHT], [AFT / 2, 0 - RCT / 2, RHT]])
+hex = loft(hxA, hxB)
+collar = translate(cylinder(HCO, DCO / 2), 0, 0, z2)
+collar = draft(collar, { angle: 0 - DRAFT, direction: "z", neutral: z3 })
+relief = translate(cylinder(WOR + 0.1, DREL / 2), 0, 0, z1)
+head = union(hex, collar)
+junction = translate(cylinder(0.2, DCO / 2 + 0.1), 0, 0, z3 - 0.1)
+head = fillet(head, RMIN, junction)
+head = union(head, relief)
+head = fillet(head, RMIN, "break")
+rod = thread({ majorDiameter: DSP, pitch: PSP, length: LSP })
+RE = RMIN / 2
+TE = RE * Math.tan(Math.PI / 8)
+RA = DSP / 2 - CSP
+end = sketch("xz", 0)
+end.arc(RA - TE, RE, RE, -90, -45)
+end.line(RA + TE * 0.7071068, TE * 0.7071068, DSP / 2 + 0.5, CSP + 0.5)
+end.line(DSP / 2 + 0.5, CSP + 0.5, DSP / 2 + 1, CSP + 0.5)
+end.line(DSP / 2 + 1, CSP + 0.5, DSP / 2 + 1, -0.5)
+end.line(DSP / 2 + 1, -0.5, RA - TE, -0.5)
+end.line(RA - TE, -0.5, RA - TE, 0)
+endRing = revolve(end)
+rod = subtract(rod, endRing)
+plug = union(head, rod)
+bore = translate(cylinder(LBO + 1, DBO / 2), 0, 0, -1)
+bore = draft(bore, { angle: DRAFT, direction: "z", neutral: 0 })
+mouth = translate(cylinder(1.3 + CBO, DBO / 2 + CBO + 1, DBO / 2 - 0.3), 0, 0, -1)
+plug = subtract(plug, bore)
+plug = subtract(plug, mouth)
+plug = fillet(plug, RMIN, "break")
+ring = sketch("xz", 0)
+ring.circle(DOR / 2 - WOR / 2, z1 + WOR / 2, WOR / 2)
+oring = revolve(ring)
+assembly(body("Breathing plug", plug, "#2b2b2b"), body("O-ring", oring, "#141414"))

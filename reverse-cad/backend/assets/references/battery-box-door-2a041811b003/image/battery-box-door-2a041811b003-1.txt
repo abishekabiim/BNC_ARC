@@ -1,0 +1,98 @@
+# 2a041811b003.pdf p.1
+1 2 3 4 5 7 8 Nominal Tolerance
+6
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+92.5 92.5
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+= 160 =
+= 109 =
+A
+110 45 9.4
+104°
+2 ⌀6 TYP 3.6
+TYP 2PLACES
+⌀7
+TYP
+4 2
+20
+20.8TYP
+B 54 3
+= = R4.5
+6.3 SECTION A-A
+TYP
+SCALE 4.000
+R3
+7.5 A A
+TYP
+139.7
+55 35
+TYP TYP
+75
+TYP 120.2
+17.5
+C
+35.2
+331.6
+23
+TYP
+124.3
+R10
+TYP
+PICTORIAL VIEW
+45 30
+B B
+TYP TYP
+D
+TYP
+139.8 100
+TYP
+13 15.4
+E
+NOTE:
+R2
+DEBURR ALL SHARP EDGES AND CORNERS AS NEEDED.
+TYP
+⌀4.8 °
+Material Description,Size,Spec.Std.No
+7.5 20
+TYP
+IS 513 CR3
+33 = 50 = = 50 = 33
+14.8 THK: 1.6 mm
+Classification of characteristics:
+64.6 47.4 Critical, Key Instruction
+Major, (None) Minor
+Applies to upper limit
+04/06 NR NEW RELEASE
+Applies to lower limit NANTHA VIJAY VINOTH
+224
+Safety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+236 THIS DRAWING IS THE SOLE 2022 SIGN DATE Fin.mass Surface protection as per Std.
+PROPERTYOF BITS (P) LTD in kg
+DRN NANTHA 04/06
+IT SHOULD NOT BE COPIED OR
+0.846
+COMMUNICATED TO ANY
+CHKD VIJAY 04/06 Tol. as per Std.
+F 145 90° PERSON WITHOUT THE WRITTEN
+° APPROVAL OF BITS (P) LTD
+APPD VINOTH 04/06 Replaces Drg.
+° Product/Group No.
+5.8
+91 Reference Drg. No.
+Scale: 0.800
+30 BITS.21.004
+Opp. Hand Drg./ Pt. No.
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+Drg./Part Designation
+Over - 6 30 120 400 1000 2000
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A041811B003
+3 SECTION B-B BATTERY BOX DOOR
+Transport Solutions (P) Ltd
+5.8
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4 Sheet No....1.... of ....2.... Sheets
+A2

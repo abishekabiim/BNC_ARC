@@ -1,0 +1,175 @@
+{
+  "changed": false,
+  "summary": "Assembly model of the NEMA17 / 28BYJ-48 parallel-link robot arm in its endstop pose: every dimension on the sheet (122, 60.5, 50, 36, 19.5, 134, both 120 links, 43° and 69°) is built from parameters, and the pin positions the sheet does not dimension were measured off the drawing at 2.56 px/mm and overlay its pins; the sheet has no overall size, material or mass.",
+  "callouts": [
+    {
+      "callout": "122mm",
+      "what": "floor to shoulder (gear) axis",
+      "parameter": "Shoulder axis height 122",
+      "model": 122,
+      "drawing": 122,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "134mm",
+      "what": "shoulder axis to wrist pin, vertical",
+      "parameter": "Wrist height above shoulder axis 134",
+      "model": 134,
+      "drawing": 134,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "19,5mm",
+      "what": "shoulder axis to wrist pin, horizontal",
+      "parameter": "Wrist offset from shoulder axis 19.5",
+      "model": 19.5,
+      "drawing": 19.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "120mm (along the main arm)",
+      "what": "main arm, shoulder pin to elbow pin; elbow solved from 120/120/19.5/134",
+      "parameter": "Main arm pin to pin 120",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "120mm (along the forearm)",
+      "what": "forearm, elbow pin to wrist pin",
+      "parameter": "Forearm pin to pin 120",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "43°",
+      "what": "main arm elevation from horizontal; the build measures its faces at 42.63° from X (the sheet rounds to whole degrees; 120/120/19.5/134 fix it at 42.63)",
+      "parameter": null,
+      "model": 42.63,
+      "drawing": 43,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "69°",
+      "what": "angle between main arm and forearm = 42.63 + 26.07 (forearm faces measured 26.07° from X); the sheet rounds to whole degrees",
+      "parameter": null,
+      "model": 68.7,
+      "drawing": 69,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "60,5mm",
+      "what": "turntable gear top (z 61.5, a measured flat face) to shoulder axis (z 122)",
+      "parameter": "Turntable top to shoulder axis 60.5",
+      "model": 60.5,
+      "drawing": 60.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "50mm",
+      "what": "floor to top of the base plate",
+      "parameter": "Base height 50",
+      "model": 50,
+      "drawing": 50,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 50
+      }
+    },
+    {
+      "callout": "36mm",
+      "what": "floor to top of the lower base body (underside of the base plate)",
+      "parameter": "Base lower body height 36",
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 36
+      }
+    },
+    {
+      "callout": "9:32 Gear (shoulder, x2)",
+      "what": "9-tooth pinions on the two NEMA17 shafts driving 32-tooth gears on the shoulder axis, module 1.7, centre distance 34.85 (4 lightening holes R5 per gear, assumed)",
+      "parameter": null,
+      "model": 32,
+      "drawing": 32,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "9:32 Gear (base)",
+      "what": "9-tooth pinion on the base NEMA17 driving the 32-tooth turntable ring, module 1.7",
+      "parameter": null,
+      "model": 32,
+      "drawing": 32,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "NEMA17 Stepper (2x)",
+      "what": "two 42.3 square motors back to back in the shoulder housing, shafts along Y",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "NEMA17 Stepper (base)",
+      "what": "42.3 square motor, axis vertical, under the base pinion",
+      "parameter": null,
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "28byj-48 Stepper",
+      "what": "Ø28 x 16 body with its cable box, on the gripper plate (size measured off the drawing)",
+      "parameter": null,
+      "model": 28,
+      "drawing": 28,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "RobotArm in Endstop Position",
+      "what": "the pose is the sheet's: every pin lands on the drawing's pin when overlaid",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "MIN R0.5 — no sharp edges (standing rule, not on the sheet)",
+      "what": "fillet(part, 0.5, \"break\") on every printed part, the housings, motors, gears and stepper; left sharp: purchased steel pins, axle, motor shafts, M3 bolt and screw heads. build-cli could not count the edges of the whole assembly (over 6000),",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "parameter"
+    }
+  ],
+  "part": {
+    "w": 222.92,
+    "d": 133,
+    "h": 286,
+    "name": "robot arm nema17 9-32 gear endstop pose"
+  }
+}

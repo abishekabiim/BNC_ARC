@@ -1,0 +1,63 @@
+{
+  "changed": false,
+  "summary": "Die-cut EVA foam sheet 190 x 140 x 1.5 lying flat as the pictorial shows; every size from the drawing, all edges broken R0.5 by the standing rule.",
+  "callouts": [
+    {
+      "callout": "190",
+      "what": "sheet length, front view",
+      "parameter": "Length 190",
+      "model": 190,
+      "drawing": 190,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "140",
+      "what": "sheet width, front view",
+      "parameter": "Width 140",
+      "model": 140,
+      "drawing": 140,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "1.5",
+      "what": "sheet thickness, side view (note 2: thickness allowed up to 1.5 mm)",
+      "parameter": "Thickness 1.5",
+      "model": 1.5,
+      "drawing": 1.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 1.5
+      }
+    },
+    {
+      "callout": "MIN R0.5 — no sharp edges (standing rule, not on the sheet)",
+      "what": "every edge of the sheet; nothing left sharp",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 190,
+    "d": 140,
+    "h": 1.5,
+    "massG": 6,
+    "name": "Compression Foam 2A041821B005",
+    "material": "EVA foam, FR grade UL94, Shore A 40"
+  }
+}

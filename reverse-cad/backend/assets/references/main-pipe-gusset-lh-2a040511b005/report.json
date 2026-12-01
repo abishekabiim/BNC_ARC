@@ -1,0 +1,166 @@
+{
+  "changed": false,
+  "summary": "Formed sheet metal (2 mm, IS 513): a flat gusset plate whose outline is an R76.5 arc tangent to the left edge at 33.4 that runs into a straight edge up to the apex. It carries a teardrop pad pressed 2 mm toward +Y, so the front face (drawing's front view) shows the recess and the overall depth is 4. The pad stretches the metal, so the part has no flat pattern. Every drawn size is held. The pad's form is not dimensioned (note 2 refers to the 3D model), so it was scaled off the drawing as offset loops about the dimensioned centre (18, 18). Mass is 46.0 g at 7.85 g/cm3 against 0.046 kg on the she",
+  "callouts": [
+    {
+      "callout": "36",
+      "what": "overall width of the plate (front view)",
+      "parameter": "Width 36",
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "102.4",
+      "what": "overall height, bottom edge to apex",
+      "parameter": "Height 102.4",
+      "model": 102.4,
+      "drawing": 102.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "4",
+      "what": "side view: front face to the top of the pressed pad",
+      "parameter": "Pad height (overall 4 - thk 2)",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "2",
+      "what": "sheet thickness (side view, and THK:2mm in the title block)",
+      "parameter": "Thickness 2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -2,
+        "to": 0
+      }
+    },
+    {
+      "callout": "R76.5",
+      "what": "curved left edge, tangent to the vertical left edge at 33.4; a straight edge carries on from its tangent point (20.17, 85.15) up to the apex (36, 102.4), as traced on the drawing",
+      "parameter": "Outline radius R76.5",
+      "model": 76.5,
+      "drawing": 76.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "33.4",
+      "what": "height of the straight left edge, where R76.5 begins (tangent)",
+      "parameter": "Straight left edge 33.4",
+      "model": 33.4,
+      "drawing": 33.4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "18 (horizontal)",
+      "what": "pad's lower arc centre from the left edge",
+      "parameter": "Pad centre from left 18",
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "18 (vertical)",
+      "what": "pad's lower arc centre from the bottom edge",
+      "parameter": "Pad centre from bottom 18",
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "DEVELOPMENT VIEW 102.4",
+      "what": "blank height. The pad is pressed (stretched) into the blank, so the blank is the plate outline itself, and the model's outline is 102.4",
+      "parameter": "Height 102.4",
+      "model": 102.4,
+      "drawing": 102.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "DEVELOPMENT VIEW 36",
+      "what": "blank width, the same as the part outline",
+      "parameter": "Width 36",
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "THK:2mm IS 513",
+      "what": "material and thickness; one thickness throughout, the pad pressed at a near-constant wall",
+      "parameter": "Thickness 2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Fin. mass 0.046 kg",
+      "what": "built volume 5863.2 mm3 x 7.85 g/cm3 (steel) = 46.0 g",
+      "parameter": null,
+      "model": 46,
+      "drawing": 46,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 2: forming shapes per 3D model",
+      "what": "pad form not dimensioned, so it was scaled off the front and side views (3.806 px/mm, line centres). The front-face recess has foot loop R9.75, wall line R6.75 and floor R5.3 about (18, 18). Its right side is straight to z 64, its top arc i",
+      "parameter": "Pad recess foot radius 9.75 (scaled)",
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Note 1: deburr all sharp edges",
+      "what": "sheet metal: the cut edges stay as cut (no fillets on sheet metal)",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "LH DRAWN RH MIRROR",
+      "what": "this is the LH part as drawn; RH 2A040511B006 is its mirror and is not built here",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 36,
+    "d": 4,
+    "h": 102.4,
+    "massG": 46,
+    "name": "Main Pipe Gusset LH 2A040511B005",
+    "material": "IS 513, THK 2 mm"
+  }
+}

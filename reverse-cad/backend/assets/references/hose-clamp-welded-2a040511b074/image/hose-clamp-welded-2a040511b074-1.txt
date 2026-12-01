@@ -1,0 +1,69 @@
+# 2a040511b074.pdf p.1
+Do not scale the drg. Nominal Tolerance
+Unless otherwise stated, 1 All dim in mm.
+Dim in μm
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+PICTORIAL VIEW
+93
+75
+°
+85
+°
+R3.5
+TYP
+R11 35
+7
+4
+20004000
+⌀3
+3
+10002000 27.5 33
+2.0 88
+4001000 10
+1.2
+120400
+0.8
+30120
+6 0.5
+30
+- 6 0.3
+L4 APPROVED FOR
+PRDN MASS PRODUCTION
+NOTE :
+Permissible Deviations as per ISO 2768-1
+Over
+1) DEVELOPMENT LENGTH : 230mm approx.
+Upto & incl.
+2) DEBURR ALL SHARP EDGES.
+Tolerance
+Dim
+Material Description,Size,Spec.Std.No
+AISI 1018
+ROD 3.0mm
+Classification of characteristics:
+Critical, Key Instruction
+Major, (None) Minor
+Applies to upper limit 23/04
+NR NEW RELEASE
+Applies to lower limit /2024 SUKESH VIJAY VINOTH
+Satety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+THIS DRAWING IS THE SOLE 2024 SIGN DATE Fin.mass Surface protection as per Std.
+PROPERTYOF BITS (P) LTD NEXT ASSEMBLY: in kg
+IT SHOULD NOT BE COPIED OR DRN SUKESH 23/04
+2A04050A001 0.012
+COMMUNICATED TO ANY
+PERSON WITHOUT THE WRITTEN CHKD VIJAY 23/04 Tol. as per Std.
+APPROVAL OF BITS (P) LTD
+APPD VINOTH 23/04 Replaces Drg.
+Product/Group No.
+Reference Drg. No.
+Scale: 1.000
+BITS.21.004
+Opp. Hand Drg./ Pt. No.
+Drg./Part Designation Drg./Part No.
+Booma Innovative 2A040511B074
+Transport Solutions (P) Ltd HOSE CLAMP WELDED
+Sheet No....1.... of ....1.... Sheets
+A4

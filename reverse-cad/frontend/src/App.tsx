@@ -10,6 +10,11 @@ import { ParametricMenu, type ParametricStage } from "./components/ParametricMen
 import { ReportPanel } from "./components/ReportPanel";
 import { ReportMenu } from "./components/ReportMenu";
 import { DisplayMenu } from "./components/DisplayMenu";
+import { TypeMenu } from "./components/TypeMenu";
+import { EXPORTS_BY_TYPE, loadModelType, saveModelType, typeOfModel, typeInstruction, type ModelType } from "./lib/modelType";
+import { flatPatternsToDxf, boundsOf } from "./cad/sheetmetal";
+import { readSheetMetal, sheetInfoFromReading, placedFlatSolid, reasonOnly, SHEET_CLASS_NAME, type SheetReading } from "./cad/sheet-unfold";
+import { partsList } from "./lib/partsList";
 import { loadDisplayStyle, saveDisplayStyle, type RenderMode } from "./components/viewer-constants";
 import { buildDimensionReport, attentionCount } from "./cad/dimension-report";
 import { planDirectFix, applyDirectFixChecked, comparisonAfterFix, geometryEditBlock, summariseFix } from "./cad/direct-fix";
@@ -29,7 +34,6 @@ import { createKernel } from "./cad/kernel";
 import { OpenCascadeKernel } from "./cad/kernel/opencascade-kernel";
 import { parseStl } from "./cad/kernel/occt/mesh-to-brep";
 import { Viewer, type CaptureDrawingFn } from "./components/Viewer";
-import { captureSixAnglesOffscreen } from "./lib/offscreenAngleCapture";
 import { captureThumbOffscreen } from "./lib/thumbCapture";
 import { nameFromFile } from "./lib/recentProjects";
 import { exportDrawingPdf, exportVectorDrawingPdf, hasVectorGeometry } from "./cad/export/drawingExport";
@@ -41,7 +45,6 @@ import { LeftPanel } from "./components/LeftPanel";
 import type { ChatMessage, SentImage } from "./components/ChatPanel";
 import { buildReply } from "./lib/chatReply";
 import { RightTabs, type WorkspacePage } from "./components/RightTabs";
-import { TrainingPage } from "./components/TrainingPage";
 import { RecentProjectsPage } from "./components/RecentProjectsPage";
 import { ExportMenu, type ExportFormat } from "./components/ExportMenu";
 import { loadSettings, type Settings } from "./lib/settings";
@@ -51,7 +54,6 @@ import { SelectionProvider } from "./store/SelectionContext";
 import { InspectorPanel } from "./components/inspector/InspectorPanel";
 import type { CadNode } from "./cad/dsl";
 import type { ParamDef, ParamValues } from "./cad/params";
-import { analyzeDfm, type DfmResult, type DfmMaterial } from "./cad/dfm";
 import type { StepRecord } from "./cad/regen/types";
 import type { GenerateResponse } from "./types";
 import type { ReconstructResult } from "./reconstruct";
@@ -66,34 +68,12 @@ import { PartPropertyPanel } from "./components/PartPropertyPanel";
 import { extractPartParams, applyParamEdit, type PartParam } from "./cad/dslPartParams";
 import { exportFcstdParametric, exportFcstdParametricMultiBody } from "./cad/export/fcstdParametric";
 
-const SAMPLES = ["coffee mug", "car", "table", "laptop", "gear", "chair", "bottle", "wrench"];
+const SAMPLES = [
+  "coffee mug", "car", "table", "laptop", "gear", "chair", "bottle", "wrench",
+  "flange", "L bracket", "hex bolt", "pulley", "bearing housing", "sheet metal bracket", "pipe elbow", "knob",
+];
 let historyIdCounter = 0;
 let _evalIdCounter   = 0;
-
-/* ─── Image Generate tab: first-pass generation prompt ──────────────────────
-   Only ONE photo is available at this stage (the 6 rendered angles used for
-   the later verify pass don't exist yet — they're captured from whatever
-   model this prompt produces). So instead of asking for hidden sides the
-   photo can't show, this makes the model exhaustively mine every detail that
-   IS visible in that single shot before writing code, the same way a human
-   machinist would study a part photo before modeling it. */
-const GENERATE_FROM_PHOTO_PROMPT =
-  `Study the reference photo closely before writing any code — this is the ONLY source of truth for what ` +
-  `to build. Work through it point by point:\n` +
-  `1. PART COUNT: identify every distinct part/feature visible — hubs, bosses, flanges, mounting holes, ribs, ` +
-  `recesses, steps, chamfers. Don't collapse separate features into one, and don't invent features you can't ` +
-  `actually see.\n` +
-  `2. PROPORTIONS: estimate each major dimension relative to the others (overall diameter/length, each ` +
-  `section's width/thickness, hole sizes) directly from what's visible in the photo — don't default to generic ` +
-  `round numbers if the photo shows something thicker/thinner/wider/narrower.\n` +
-  `3. FEATURE COUNT: for any repeating pattern (teeth, bolt holes, ribs, spokes), count them as precisely as ` +
-  `the photo allows and match the spacing shown — don't approximate with a "typical" count.\n` +
-  `4. POSITION: place every feature on the correct face/side and at the correct end relative to the others, ` +
-  `exactly as shown — don't swap, merge, or mirror anything.\n` +
-  `5. HIDDEN GEOMETRY: for faces the photo angle doesn't show, infer them from visible symmetry/context (e.g. ` +
-  `a round part is very likely symmetric about its axis) rather than guessing arbitrarily, and don't add detail ` +
-  `you have no evidence for.\n\n` +
-  `Then generate the CAD code for the exact model described by that analysis.`;
 
 // Reconstruct Three.js Mesh / Group from serialized geometry sent by the worker.
 // Runs on the main thread (fast — just wires typed-array buffers into BufferGeometry).
@@ -268,7 +248,7 @@ export function safeDownloadName(filename: string): string {
   const stamp =
     `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}` +
     `-${p2(d.getHours())}${p2(d.getMinutes())}`;
-  return `${stem || "bnc-arc-model"}-${stamp}.${ext}`;
+  return `${stem || "anvil-draw-3d-model"}-${stamp}.${ext}`;
 }
 
 function duplicateOffsetFor(source: THREE.Object3D): THREE.Vector3 {
@@ -287,6 +267,12 @@ export default function App() {
   // How the model is drawn (top bar ▸ Display): shaded with edges, shaded, wireframe. Kept between visits.
   const [displayStyle, setDisplayStyle] = useState<RenderMode>(loadDisplayStyle);
   const onDisplayStyle = useCallback((mode: RenderMode) => { setDisplayStyle(mode); saveDisplayStyle(mode); }, []);
+  // What kind of object is made (top bar ▸ Type): part design, sheet metal or assembly. It goes with every
+  // request to the engines and decides the Export menu. Kept between visits.
+  const [modelType, setModelType] = useState<ModelType>(loadModelType);
+  const onModelType = useCallback((t: ModelType) => { setModelType(t); saveModelType(t); }, []);
+  const modelTypeRef = useRef(modelType);
+  modelTypeRef.current = modelType;
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [busy, setBusy] = useState(false);
   const [genFailed, setGenFailed] = useState(false);
@@ -320,7 +306,7 @@ export default function App() {
   // (not a plain ref) so Viewer re-renders once RightTabs mounts the target div.
   const [editPanelEl, setEditPanelEl] = useState<HTMLDivElement | null>(null);
   // The full-page workspace that fills the content area, opened from its sidebar tab
-  // (Training, Recent Projects).
+  // (Recent Projects).
   const [page, setPage] = useState<WorkspacePage | null>(null);
   // The name of the object on screen where the app was told it by a FILE: a STEP that was
   // imported, a project opened from Recent Projects. null = not told (the typed request stands
@@ -399,8 +385,6 @@ export default function App() {
   // Reference size / mass for the model on screen — the engine sends it after
   // its push from the dimensioned drawing or its research; the next push clears it.
   const [dimsTarget, setDimsTarget] = useState<DimsTarget | null>(null);
-  const [dfmResult, setDfmResult] = useState<DfmResult | null>(null);
-  const [dfmMaterial, setDfmMaterial] = useState<DfmMaterial>("plastic");
 
   const stepUploadRef = useRef<HTMLInputElement>(null);
   const codeRef = useRef<HTMLTextAreaElement>(null);
@@ -607,6 +591,117 @@ export default function App() {
     () => applyModelEdits(lastNode, lastMultiBody, edits),
     [lastNode, lastMultiBody, edits],
   );
+
+  // The model on screen run once more as a script: its sheet-metal parts (each one's flat pattern, or why
+  // it has none) and whether it is an assembly — the type it plainly is (lib/modelType.ts).
+  const modelRun = useMemo(() => {
+    if (codeLanguage !== "dsl" || (!lastNode && !lastMultiBody) || !lastBuiltCodeRef.current.trim()) return null;
+    try { return runScript(lastBuiltCodeRef.current, paramValues); } catch { return null; }
+  }, [lastNode, lastMultiBody, paramValues, codeLanguage]); // eslint-disable-line react-hooks/exhaustive-deps
+  const sheets = useMemo(() => modelRun?.sheets ?? [], [modelRun]);
+  const typeOnScreen = typeOfModel(modelRun);
+  // A model that plainly is sheet metal or an assembly sets the type, so that the Export menu offers its formats.
+  useEffect(() => {
+    if (typeOnScreen) { setModelType(typeOnScreen); saveModelType(typeOnScreen); }
+  }, [typeOnScreen, lastNode, lastMultiBody]);
+
+  // Sheet metal ▸ Unfold: the flat blanks take the folded parts' place in the viewport until Fold. Exports
+  // keep exporting the folded part (DXF is the flat one).
+  const [unfolded, setUnfolded] = useState(false);
+  // Unfold first asks for the face to unfold from, as a sheet-metal CAD program does: while picking, a click on
+  // the model names the face. That face stays where it is, the rest lies flat beside it, and the flat pattern
+  // (DXF, drawing) is read from its side. Until one is picked, the largest wall is the fixed face.
+  const [pickingFace, setPickingFace] = useState(false);
+  const [fixedFace, setFixedFace] = useState<number | null>(null);
+  const [pickNote, setPickNote] = useState<string | null>(null);
+  useEffect(() => { setUnfolded(false); setPickingFace(false); setFixedFace(null); setPickNote(null); }, [lastNode, lastMultiBody]);
+  // The part read as sheet metal from its SOLID (sheet-unfold.ts) — whether it unfolds is decided by its CLASS:
+  //   bent (normal sheet metal) and flat unfold; formed (sheet metal forming) does not; "none" is not sheet metal.
+  // The solid has every cut the script made after bending and every part it joined, so its flat pattern is the
+  // part as made. Read for a one-body model when the script made sheet parts or the type is Sheet metal; while
+  // the flat blank is on screen the folded solid's reading stands.
+  const foldedTopoRef = useRef<TopologyMap | null>(null);
+  if (!unfolded) foldedTopoRef.current = topologyMap;
+  const topoForSheet = unfolded ? foldedTopoRef.current : topologyMap;
+  const sheetHints = useMemo(() => ({
+    kFactor: sheets[0]?.kFactor ?? undefined, thickness: sheets[0]?.thickness,
+    formedReason: sheets.find((x) => !x.unfoldable)?.reason ?? null,
+  }), [sheets]);
+  const sheetReading = useMemo(() => {
+    if (lastMultiBody || (colorGroup && colorGroup.children.length > 1)) return null;
+    if (!topoForSheet || topoForSheet.faces.length === 0) return null;
+    if (!sheets.length && modelType !== "sheet") return null;
+    return readSheetMetal(topoForSheet, { ...sheetHints, baseFace: fixedFace }, sheets[0]?.name ?? "Sheet part");
+  }, [topoForSheet, sheets, sheetHints, fixedFace, modelType, lastMultiBody, colorGroup]);
+  // What the sheet-metal bar, Unfold, DXF and the 2D drawing work from: the solid's reading when it is sheet
+  // metal; else the script's own sheet parts (an assembly, a model without topology).
+  const shownSheets = useMemo(
+    () => (sheetReading && sheetReading.class !== "none" ? [sheetInfoFromReading(sheetReading, sheets[0]?.name ?? "Sheet part")] : sheets),
+    [sheetReading, sheets],
+  );
+  const sheetClass = sheetReading
+    ? sheetReading.class
+    : shownSheets.length ? (shownSheets.every((x) => x.unfoldable) ? "bent" : "formed") : null;
+  const unfoldable = useMemo(() => shownSheets.filter((x) => x.unfoldable && x.flatNode && x.flat), [shownSheets]);
+  /** Show the flat: one part read from its solid lies where the part is, its fixed face in place; the script's
+   *  own sheet parts (an assembly) lie side by side. */
+  const showFlat = useCallback((reading: SheetReading | null) => {
+    const placed = reading ? placedFlatSolid(reading) : null;
+    if (placed) {
+      setUnfolded(true);
+      void renderModel({ type: "color", hex: "#b9c0c8", label: `${reading!.flat?.name ?? "Sheet part"} - flat`, child: placed }, null);
+      return;
+    }
+    if (!unfoldable.length) return;
+    let node: CadNode | null = null;
+    let x = 0;
+    for (const s of unfoldable) {
+      const b = boundsOf(s.flat!);
+      const placed: CadNode = {
+        type: "translate", x: x - b.x0, y: -(b.y0 + b.y1) / 2, z: 0,
+        child: { type: "color", hex: "#b9c0c8", label: `${s.name} - flat`, child: s.flatNode! },
+      };
+      node = node ? { type: "union", a: node, b: placed } : placed;
+      x += b.x1 - b.x0 + Math.max(20, (b.x1 - b.x0) * 0.15);
+    }
+    setUnfolded(true);
+    void renderModel(node, null);
+  }, [unfoldable, renderModel]);
+  const onToggleUnfold = useCallback(() => {
+    if (unfolded) {
+      setUnfolded(false);
+      void renderModel(effective.finalNode, effective.multiBodies);
+      return;
+    }
+    if (pickingFace) { setPickingFace(false); setPickNote(null); return; }
+    if (!unfoldable.length) return;
+    // a part read from its solid: first the face to unfold from
+    if (sheetReading?.class === "bent") { setPickingFace(true); setPickNote(null); return; }
+    showFlat(null);
+  }, [unfolded, pickingFace, unfoldable, sheetReading, effective, renderModel, showFlat]);
+  const onFacePicked = useCallback((ordinal: number) => {
+    if (!topoForSheet) return;
+    const r = readSheetMetal(topoForSheet, { ...sheetHints, baseFace: ordinal }, sheets[0]?.name ?? "Sheet part");
+    if (r.fixedFaceRefused || !r.flat) { setPickNote(`Not that one: ${r.fixedFaceRefused ?? reasonOnly(r.reason)}`); return; }
+    setFixedFace(ordinal);
+    setPickingFace(false);
+    setPickNote(null);
+    showFlat(r);
+  }, [topoForSheet, sheetHints, sheets, showFlat]);
+  const onUnfoldFromLargest = useCallback(() => {
+    if (!topoForSheet) return;
+    setFixedFace(null);
+    setPickingFace(false);
+    setPickNote(null);
+    showFlat(readSheetMetal(topoForSheet, sheetHints, sheets[0]?.name ?? "Sheet part"));
+  }, [topoForSheet, sheetHints, sheets, showFlat]);
+  // Esc stops picking.
+  useEffect(() => {
+    if (!pickingFace) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setPickingFace(false); setPickNote(null); } };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [pickingFace]);
 
   // True for CadQuery/STEP-imported models — no parametric CadNode tree to
   // rebuild, so scale/rotate/hole/duplicate edits apply as direct Object3D/
@@ -1081,7 +1176,7 @@ export default function App() {
         try {
           previewArrivedRef.current = false;
           previewRenderedRef.current = false;
-          const { id, status: submitStatus, worker } = await submitMcpRequest(trimmed, chatEffort, refImages, opts?.check ?? null);
+          const { id, status: submitStatus, worker } = await submitMcpRequest(trimmed, chatEffort, refImages, opts?.check ?? null, modelTypeRef.current);
           // One steady line while the engine works — "ARC is creating…" and
           // nothing else. It used to report the elapsed minutes and the live
           // tool step ("reading electric-motor.dsl"); the user asked for the
@@ -1300,10 +1395,10 @@ export default function App() {
           setParamValues({});
           setSelectedPartName(null);
           engineRef.current = null;
-          res = await generateCode(genPrompt, setGenStatus, images);
+          res = await generateCode(`${typeInstruction(modelTypeRef.current)}\n\n${genPrompt}`, setGenStatus, images);
           setPrompt(genPrompt);
         } else {
-          res = await modifyCode(code, genPrompt, setGenStatus, codeLanguage);
+          res = await modifyCode(code, `${typeInstruction(modelTypeRef.current)}\n\n${genPrompt}`, setGenStatus, codeLanguage);
         }
         setGenStatus(null);
         const lang = res.codeLanguage ?? "dsl";
@@ -2239,11 +2334,6 @@ export default function App() {
     return () => clearTimeout(t);
   }, [code, codeLanguage, kernelReady, busy]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Recompute DFM whenever the model or the selected material changes.
-  useEffect(() => {
-    setDfmResult(mesh ? analyzeDfm(mesh, dfmMaterial) : null);
-  }, [mesh, dfmMaterial]);
-
   /* ─── CAD export ──────────────────────────────────────────────────────── */
 
   // Recent Projects: what the app hands over is also kept there (assigned below, once this
@@ -2279,6 +2369,9 @@ export default function App() {
   // values it was exported at, so that it opens again as the model and not as an imported file.
   rememberDownloadRef.current = (bytes, fileName) => {
     if (!/\.(step|stp|stl|fcstd|igs|iges|brep)$/i.test(fileName)) return;   // (a standards file is not an object)
+    // Nothing downloaded while a sheet-metal part is unfolded is kept: the list is of objects as made, and
+    // its picture would be the flat blank on screen (the user, 2026-10-22).
+    if (unfolded) return;
     if (bytes.byteLength > 26 * 1024 * 1024) return;                          // (more than one request carries)
     const root = colorGroup ?? mesh;
     const built = codeLanguage === "dsl" && !!(effective.finalNode || effective.multiBodies) ? lastBuiltCodeRef.current : null;
@@ -2424,7 +2517,7 @@ export default function App() {
         if (kernel instanceof OpenCascadeKernel && effective.finalNode) {
           const bytes = kernel.exportFcstd(effective.finalNode);
           triggerDownload(bytes, `${slug}.FCStd`, "application/zip");
-          setError("Exported as read-only geometry (model uses complex features). Edit in BNC Arc AI.");
+          setError("Exported as read-only geometry (model uses complex features). Edit in ANVIL DRAW 3D.");
         } else {
           setError("This model cannot be exported to FCStd.");
         }
@@ -2496,10 +2589,18 @@ export default function App() {
 
   const onDownloadDrawing = useCallback(() => {
     setError(null);
+    // The model's size in model space (Z up, mm), as the Dimensions check measures it.
+    const size = computeModelMetrics(mesh) ?? computeModelMetrics(colorGroup);
     const meta = {
       name: prompt || "part",
-      bbox: dfmResult?.stats.bbox ?? null,
-      triangleCount: dfmResult?.stats.triangleCount,
+      bbox: size ? { w: size.w, d: size.d, h: size.h } : null,
+      triangleCount: size?.triangleCount,
+      // the pages the model's type adds: flat patterns of its sheet-metal parts, the parts list of an assembly
+      pages: {
+        flats: unfoldable.map((s) => s.flat!),
+        formed: shownSheets.filter((s) => !s.unfoldable).map((s) => ({ name: s.name, reason: s.reason ?? "it is formed" })),
+        bom: modelType === "assembly" || typeOnScreen === "assembly" ? partsList(colorGroup) : undefined,
+      },
     };
     try {
       // Prefer a true vector engineering drawing via OCCT hidden-line removal.
@@ -2524,7 +2625,22 @@ export default function App() {
     } catch (e) {
       setError(`Drawing export failed: ${(e as Error).message}`);
     }
-  }, [prompt, dfmResult, effective, kernel]);
+  }, [prompt, mesh, colorGroup, effective, kernel, unfoldable, shownSheets, modelType, typeOnScreen]);
+
+  /** Sheet metal: the flat pattern(s) as a DXF (sheetmetal.ts) — outline, cut-outs, bend lines with their notes. */
+  const onDownloadDxf = useCallback(() => {
+    setError(null);
+    if (!unfoldable.length) {
+      setError(shownSheets.length
+        ? `DXF: ${shownSheets[0]!.name} cannot be unfolded — ${reasonOnly(shownSheets[0]!.reason) || "it is formed"}.`
+        : sheetReading?.class === "none"
+          ? `DXF: the part on screen is not sheet metal — ${sheetReading.reason}.`
+          : "DXF: there is no sheet-metal part on screen. Make one with Type ▸ Sheet metal.");
+      return;
+    }
+    const dxf = flatPatternsToDxf(unfoldable.map((s) => s.flat!));
+    triggerDownload(new TextEncoder().encode(dxf), `${slug || "flat-pattern"}-flat.dxf`, "application/dxf");
+  }, [unfoldable, shownSheets, sheetReading, slug, triggerDownload]);
 
   const onExport = useCallback((format: ExportFormat) => {
     if (format === "step")  void onDownloadStep();
@@ -2535,19 +2651,14 @@ export default function App() {
     else if (format === "fcstd") void onDownloadFcstd();
     else if (format === "parametric") void onDownloadParametric();
     else if (format === "drawing") onDownloadDrawing();
-  }, [onDownloadStep, onDownloadStp, onDownloadStl, onDownloadBrep, onDownloadIges, onDownloadFcstd, onDownloadParametric, onDownloadDrawing]);
+    else if (format === "dxf") onDownloadDxf();
+  }, [onDownloadStep, onDownloadStp, onDownloadStl, onDownloadBrep, onDownloadIges, onDownloadFcstd, onDownloadParametric, onDownloadDrawing, onDownloadDxf]);
 
   /**
-   * Evaluate DSL code into a mesh using the SAME shared OCCT worker the main
+   * Evaluate DSL code into geometry using the SAME shared OCCT worker the main
    * viewport uses, but WITHOUT touching any App-level mesh/colorGroup/viewport
-   * state. Fallback for the Image Generate tab when the backend couldn't
-   * produce stepData — deterministic generators (e.g. the timing-pulley
-   * generator) are pre-validated and geometrically correct, but some use ops
-   * (circularPattern's sketch-chain) the backend's own DSL compiler doesn't
-   * fully implement yet, so no stepData comes back even though the code is
-   * fine. This is exactly the fallback the normal chat flow already uses in
-   * that situation (RegenEngine in the browser fully supports these ops) —
-   * just without the setMesh/setColorGroup side effects that flow has.
+   * state — a trial build (the direct fix proves each edit with one, and asks
+   * it for the exact box).
    */
   const buildIsolated = useCallback(async (dslCode: string, opts?: { exactBox?: boolean }): Promise<GeomData> => {
     const w = evaluateWorkerRef.current;
@@ -2575,78 +2686,6 @@ export default function App() {
     if (!geomData) throw new Error("No geometry produced.");
     return geomData;
   }, []);
-  const evalDslIsolated = useCallback(
-    async (dslCode: string): Promise<THREE.Mesh> => reconstructGeom(await buildIsolated(dslCode)).mainMesh,
-    [buildIsolated],
-  );
-
-  /* ─── Image Generate tab: build a first-pass model purely to screenshot it
-     from 6 real angles (front/back/top/bottom/left/right) — real renders of
-     the generated geometry, not AI-invented images, so they're guaranteed to
-     match whatever was actually built. This step is intentionally isolated
-     from the main viewport/chat: it renders into a throwaway offscreen WebGL
-     context (captureSixAnglesOffscreen), never calling setMesh/setColorGroup,
-     so nothing here touches what's currently on screen or in chat history.
-     The "real", visible generation only happens later, when the user clicks
-     "Use in AI Chat" (that goes through the normal onSend flow instead). ── */
-  const onGenerateAndCapture = useCallback(
-    async (image: { base64: string; mimeType: string }, name: string, signal?: AbortSignal): Promise<{ label: string; dataUrl: string }[]> => {
-      if (!(kernel instanceof OpenCascadeKernel)) throw new Error("3D kernel not ready.");
-      // Naming the object up front (e.g. "spur gear") lets the backend's
-      // reference-folder keyword match (matchReferenceImages/findReferenceStepMatch
-      // in reference-library.ts) key off it directly, on top of Anthropic's own
-      // vision-based auto-identification — belt and suspenders across providers.
-      const prompt = name.trim() ? `This is a ${name.trim()}. ${GENERATE_FROM_PHOTO_PROMPT}` : GENERATE_FROM_PHOTO_PROMPT;
-      const res = await fetch("/api/generate", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          prompt,
-          images: [{ base64: image.base64, mimeType: image.mimeType, label: "reference" }],
-        }),
-        signal,
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Generation failed.");
-
-      let mesh: THREE.Mesh;
-      if (data.stepData) {
-        await kernel.init();
-        const bytes = Uint8Array.from(atob(data.stepData), (c) => c.charCodeAt(0));
-        mesh = kernel.importStepMesh(bytes).mesh;
-      } else if (data.code && (data.codeLanguage === "dsl" || !data.codeLanguage)) {
-        mesh = await evalDslIsolated(data.code);
-      } else {
-        throw new Error(data.warning ?? "No geometry produced.");
-      }
-      try {
-        return captureSixAnglesOffscreen(mesh);
-      } finally {
-        mesh.geometry.dispose();
-      }
-    },
-    [kernel, evalDslIsolated],
-  );
-
-  /** Image Generate tab, "Generate Image" mode: AI-generate a reference photo
-   *  from a text description (OpenAI Images API), so it can flow into the same
-   *  photo-to-3D pipeline as an upload. Uses the OpenAI key from Settings
-   *  regardless of which provider is currently active for CAD generation. */
-  const onGenerateImageFromText = useCallback(
-    async (name: string, signal?: AbortSignal): Promise<{ base64: string; mimeType: string }> => {
-      const res = await fetch("/api/generate-image", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ prompt: name, apiKey: settings.openai.apiKey.trim() || undefined }),
-        signal,
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Image generation failed.");
-      return { base64: data.base64, mimeType: data.mimeType };
-    },
-    [settings.openai.apiKey],
-  );
-
   /* ─── STEP import + reconstruction ──────────────────────────────────── */
 
   const onReconstructStep = useCallback(
@@ -2705,48 +2744,6 @@ export default function App() {
       } finally { setReconstructing(false); }
     },
     [kernel, makeStepEditable],
-  );
-
-  /**
-   * Display an imported STEP as its ACTUAL geometry (faithful tessellation),
-   * not the reverse-engineered DSL approximation. Used by the DFM panel so the
-   * workbench shows the real part (shells, pockets, walls) — matching FreeCAD.
-   */
-  const onViewStep = useCallback(
-    async (file: File) => {
-      if (!(kernel instanceof OpenCascadeKernel)) return;
-      await kernel.init();
-      setReconstructing(true); setError(null);
-      setReconstructResult(null); setParamDefs([]); setParamValues({});
-      engineRef.current = null;
-      setModelTitle(nameFromFile(file.name));
-      try {
-        const bytes = new Uint8Array(await file.arrayBuffer());
-        const r = kernel.importStepMesh(bytes);
-        if (prevMesh.current) prevMesh.current.geometry.dispose();
-        prevMesh.current = r.mesh;
-        setMesh(r.mesh);
-        setColorGroup(null);
-        setTopologyMap(r.topologyMap);
-        setLastNode(null);
-        setLastMultiBody(null);
-        setEdits(IDENTITY_EDITS);
-        setModelKey((k) => k + 1);
-        skipEditRenderRef.current = true;
-        setFeatureSteps([]);
-        setFallbackInfo(null);
-        suppressPreviewRef.current = true;
-        setCode(
-          "// Imported STEP — shown as actual geometry (display only).\n" +
-          "// Use \"Import STEP\" in the top bar to reverse-engineer into editable DSL.",
-        );
-      } catch (e) {
-        setError(`STEP import failed: ${(e as Error).message}`);
-      } finally {
-        setReconstructing(false);
-      }
-    },
-    [kernel],
   );
 
   /**
@@ -2921,7 +2918,7 @@ export default function App() {
         return;
       }
       if (refs.images.length === 0) {
-        setError("Choose the drawing as an image (PNG, JPG, WebP) or a PDF.");
+        setError("Choose the drawing as an image (PNG, JPG, WebP), a PDF or an SVG.");
         return;
       }
       setDrawingToParametric("building");
@@ -2999,7 +2996,7 @@ export default function App() {
         return;
       }
       if (refs.images.length === 0) {
-        setError("Choose the drawing as an image (PNG, JPG, WebP) or a PDF.");
+        setError("Choose the drawing as an image (PNG, JPG, WebP), a PDF or an SVG.");
         return;
       }
       const images: SentImage[] = refs.images.map((r) => ({ base64: r.base64, mimeType: r.mime, label: r.name, text: r.text }));
@@ -3219,17 +3216,26 @@ export default function App() {
       {/* ── Topbar ─────────────────────────────────────────────── */}
       <header className="topbar">
         <div className="brand">
-          <img src={logo} alt="BNC ARC" className="brand-logo" />
-          <span className="brand-name">BNC ARC</span>
+          <img src={logo} alt="ANVIL DRAW 3D" className="brand-logo" />
+          <span className="brand-name">ANVIL DRAW 3D</span>
         </div>
         <div className="topbar-right">
           <UndoButton />
           <McpStatusBadge />
           <EngineStatusBadge />
+          <TypeMenu type={modelType} onType={onModelType} onScreen={typeOnScreen} />
           <ExportMenu
             disabled={!hasModel || !kernelReady}
             exporting={anyExporting}
             onExport={onExport}
+            formats={EXPORTS_BY_TYPE[modelType]}
+            unavailable={unfoldable.length ? undefined : {
+              dxf: shownSheets.length
+                ? `${shownSheets[0]!.name} is formed sheet metal and cannot be unfolded: ${reasonOnly(shownSheets[0]!.reason)}`
+                : sheetReading?.class === "none"
+                ? `Not sheet metal: ${sheetReading.reason}`
+                : "No sheet-metal part on screen — make one with Type ▸ Sheet metal",
+            }}
           />
           {kernel instanceof OpenCascadeKernel && (
             <>
@@ -3322,13 +3328,7 @@ export default function App() {
           paramDefs={paramDefs}
           paramValues={paramValues}
           onParamChange={onParamChange}
-          dfmResult={dfmResult}
-          dfmMaterial={dfmMaterial}
-          onDfmMaterialChange={setDfmMaterial}
           editPanelRef={setEditPanelEl}
-          onUseAnglesInChat={onSend}
-          onGenerateAndCapture={onGenerateAndCapture}
-          onGenerateImage={onGenerateImageFromText}
           onOpenPage={setPage}
           onClosePage={() => setPage(null)}
           page={page}
@@ -3336,7 +3336,6 @@ export default function App() {
 
         {/* A workspace fills the content area (left nav stays visible) instead of
             taking over the whole screen. */}
-        {page === "training" && <TrainingPage onClose={() => setPage(null)} />}
         {page === "recent" && (
           <RecentProjectsPage
             onClose={() => setPage(null)}
@@ -3430,6 +3429,49 @@ export default function App() {
             </div>
           )}
 
+          {/* Sheet metal on screen: unfold it to its flat pattern, take the flat pattern as DXF — or why not. */}
+          {sheetClass && (sheetClass === "bent" || sheetClass === "formed" || modelType === "sheet") && (mesh || colorGroup) && (
+            <div className="sheet-bar" data-role="sheet-bar" title={sheetReading?.reason ?? shownSheets[0]?.reason ?? undefined}>
+              <span className="sheet-bar-label" data-role="sheet-class">{SHEET_CLASS_NAME[sheetClass]}</span>
+              <span className="sheet-bar-info" data-role="sheet-bar-info">
+                {pickingFace
+                  ? (pickNote ?? "Click the face to unfold from — it stays in place")
+                  : sheetClass === "none"
+                  ? "It does not unfold: its thickness is not constant"
+                  : sheetClass === "formed"
+                    ? "Sheet metal forming — it does not unfold"
+                    : unfoldable.length === 1
+                      ? `Flat ${unfoldable[0]!.flat!.length.toFixed(1)} × ${unfoldable[0]!.flat!.width.toFixed(1)} · T${Math.round(unfoldable[0]!.thickness * 100) / 100} · ${unfoldable[0]!.flat!.bends.length} bend${unfoldable[0]!.flat!.bends.length === 1 ? "" : "s"}${unfolded && sheetReading ? (fixedFace !== null ? " · from the face picked" : " · from the largest face") : ""}`
+                      : `${unfoldable.length} flat patterns`}
+              </span>
+              {pickingFace && (
+                <button className="sheet-bar-btn" data-role="unfold-largest" title="Unfold from the part's largest flat face" onClick={onUnfoldFromLargest}>
+                  Largest face
+                </button>
+              )}
+              {sheetClass !== "none" && (
+                <>
+                  <button
+                    className={`sheet-bar-btn${unfolded || pickingFace ? " sheet-bar-btn-on" : ""}`}
+                    data-role="unfold"
+                    disabled={sheetClass !== "bent" || !unfoldable.length || building}
+                    title={sheetClass === "bent"
+                      ? (unfolded ? "Fold it back" : pickingFace ? "Stop picking" : "Unfold it: then click the face to unfold from")
+                      : sheetClass === "flat"
+                        ? "It is already flat"
+                        : `Formed sheet metal does not unfold: ${reasonOnly(shownSheets[0]?.reason ?? sheetReading?.reason) || "it is formed"}`}
+                    onClick={onToggleUnfold}
+                  >
+                    {unfolded ? "Fold" : pickingFace ? "Cancel" : "Unfold"}
+                  </button>
+                  <button className="sheet-bar-btn" data-role="sheet-dxf" disabled={!unfoldable.length} title={unfoldable.length ? "Download the flat pattern as DXF" : "Formed sheet metal has no flat pattern"} onClick={onDownloadDxf}>
+                    DXF
+                  </button>
+                </>
+              )}
+            </div>
+          )}
+
           {/* Empty state — hide when either a single mesh or a colorGroup is loaded */}
           {!mesh && !colorGroup && !busy && !building && !arcPhase && !engineActivity && (
             <div className="viewport-empty" aria-hidden="true">
@@ -3470,6 +3512,7 @@ export default function App() {
             dimsTarget={dimsTarget}
             renderMode={displayStyle}
             onRenderMode={onDisplayStyle}
+            facePick={pickingFace ? onFacePicked : null}
           />
           <InspectorPanel />
 
@@ -3485,7 +3528,7 @@ export default function App() {
           )}
         </section>
 
-        {/* Right — Chat / Converter / DFM tools */}
+        {/* Right — Chat / Converter */}
         <LeftPanel
           messages={messages}
           onSend={onSend}
@@ -3497,7 +3540,6 @@ export default function App() {
           genFailed={genFailed}
           samples={SAMPLES}
           kernel={kernel}
-          onImportStep={onViewStep}
           onViewMesh={onViewMesh}
           engine={chatEngine}
           onEngineChange={setChatEngine}

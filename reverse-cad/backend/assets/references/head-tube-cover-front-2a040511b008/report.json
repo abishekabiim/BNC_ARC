@@ -1,0 +1,322 @@
+{
+  "changed": false,
+  "summary": "Formed sheet metal (2.5 SPFH 590), cannot be unfolded. It has curved flanges along the R75 wing edges, an R21 head-tube arch and embossed rims round the four openings. Every dimensioned callout is built at its drawn value; the emboss depth and the end-tab flare are not dimensioned (note 2: per 3D model) and were taken from the views.",
+  "callouts": [
+    {
+      "callout": "= 295 =",
+      "what": "overall width, end tab to end tab (front view)",
+      "parameter": "Overall width 295",
+      "model": 295,
+      "drawing": 295,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "106.5",
+      "what": "overall height, top flange face to bottom of the arch strip",
+      "parameter": "Overall height 106.5",
+      "model": 106.5,
+      "drawing": 106.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "48 (0/-0.2)",
+      "what": "band height over the top and bottom flange faces",
+      "parameter": null,
+      "model": 48,
+      "drawing": 48,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 58.5,
+        "to": 106.5
+      }
+    },
+    {
+      "callout": "38 TYP",
+      "what": "height of the flared end tabs",
+      "parameter": null,
+      "model": 38,
+      "drawing": 38,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 63.5,
+        "to": 101.5
+      }
+    },
+    {
+      "callout": "5 TYP",
+      "what": "flange face to end-tab edge (top and bottom)",
+      "parameter": null,
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 101.5,
+        "to": 106.5
+      }
+    },
+    {
+      "callout": "22 ±0.2",
+      "what": "flange depth, plate back face to flange tip (top view)",
+      "parameter": "Flange depth 22",
+      "model": 22,
+      "drawing": 22,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -22,
+        "to": 0
+      }
+    },
+    {
+      "callout": "2.5 THK (title block)",
+      "what": "sheet thickness everywhere",
+      "parameter": "Sheet thickness 2.5 (SPFH 590)",
+      "model": 2.5,
+      "drawing": 2.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -2.5,
+        "to": 0
+      }
+    },
+    {
+      "callout": "2 (side view)",
+      "what": "inside bend radius of the flanges, read from the side view (plate face to the start of the flange's flat). The same R2 is used for the arch knuckles and the tab flare (assumed)",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "= 277 =",
+      "what": "top and bottom flange length at the bend line (flanges start at X ±138.5)",
+      "parameter": null,
+      "model": 277,
+      "drawing": 277,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "= 298 =",
+      "what": "between the centres of the R18 flange-end arcs (the dash-dot centrelines at X ±149 in the top view)",
+      "parameter": null,
+      "model": 298,
+      "drawing": 298,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R18 TYP",
+      "what": "concave end of every flange in plan (4 places)",
+      "parameter": null,
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "(4.5) TYP",
+      "what": "R18 centre lies 4.5 inboard of the flange tip (Y -17.5); also equals the bend zone R2 + 2.5",
+      "parameter": null,
+      "model": 4.5,
+      "drawing": 4.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R75 (0/-0.5)",
+      "what": "curved lower edge of each wing: outer face of the curved flange, tangent to the band bottom, running 45 deg into a straight 45 deg edge",
+      "parameter": null,
+      "model": 75,
+      "drawing": 75,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R21 (critical)",
+      "what": "head-tube arch, inside radius (revision A: R19 changed to R21, 4 to 6, 107.5 to 106.5)",
+      "parameter": null,
+      "model": 21,
+      "drawing": 21,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "6 (A)",
+      "what": "arch crest stands 6 behind the plate back face (bounding box y max 6)",
+      "parameter": null,
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø8.5 +0.2/0",
+      "what": "round hole in the left wing (1 place)",
+      "parameter": "Hole dia 8.5",
+      "model": 8.5,
+      "drawing": 8.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "33.5",
+      "what": "Ø8.5 hole from the centreline",
+      "parameter": "Hole from centre 33.5",
+      "model": 33.5,
+      "drawing": 33.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "73.2",
+      "what": "Ø8.5 hole centre below the top flange face",
+      "parameter": "Hole below top 73.2",
+      "model": 73.2,
+      "drawing": 73.2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R4",
+      "what": "slot on the arch crest, end radius (slot 8 wide)",
+      "parameter": "Slot radius R4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -4,
+        "to": 4
+      }
+    },
+    {
+      "callout": "25",
+      "what": "arch strip top edge (Z 102) to the slot's upper centre",
+      "parameter": "Slot top centre below top edge 25",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "40",
+      "what": "slot centre to centre",
+      "parameter": "Slot centres 40",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "= 234 =",
+      "what": "outer end centres of the two obround openings (X ±117)",
+      "parameter": null,
+      "model": 234,
+      "drawing": 234,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "18 TYP",
+      "what": "obround opening centre distance (2 openings; 9.5 wide, measured off the drawing)",
+      "parameter": null,
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "27.6",
+      "what": "triangular opening width at the top (2 openings, inner corners R4 assumed)",
+      "parameter": null,
+      "model": 27.58,
+      "drawing": 27.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "34.8",
+      "what": "triangular opening height",
+      "parameter": null,
+      "model": 34.83,
+      "drawing": 34.8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Openings count",
+      "what": "2 obround + 2 triangular embossed openings, 1 slot, 1 Ø8.5 hole",
+      "parameter": null,
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Embossed rims round the 4 openings (note 2: per 3D model)",
+      "what": "not dimensioned. Built 2 deep toward the flange side, 45 deg walls, rim 6 wide, as the double outlines and the side view show",
+      "parameter": null,
+      "model": 2,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "End tab flare (not dimensioned)",
+      "what": "tabs bent back 15 deg at X ±138.5, read from the top view (tip about 2.3 behind the plate)",
+      "parameter": null,
+      "model": 15,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fin. mass 0.560 kg",
+      "what": "title block mass",
+      "parameter": null,
+      "model": null,
+      "drawing": 560,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 1: deburr all sharp edges",
+      "what": "process note; sheet metal keeps its cut edges, no rounds modelled",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 295,
+    "d": 28,
+    "h": 106.5,
+    "massG": 560,
+    "name": "Head Tube Cover Front 2A040511B008",
+    "material": "SPFH 590, 2.5 thk"
+  }
+}

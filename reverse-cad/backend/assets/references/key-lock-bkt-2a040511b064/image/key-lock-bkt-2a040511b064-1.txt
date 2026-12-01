@@ -1,0 +1,70 @@
+# 2a040511b064.pdf p.1
+1 2 3 4 5 6 7 8 Nominal Tolerance
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+35.4
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+A R6 24.4
+R16
+B
+40
+24 68.2
+26.8
+40
+37.4
+30
+164.5
+43
+121.5
+C
+∠↑128.00°
+40 164.5
+40
+DEVELOPMENT VIEW
+D 13.5
+11.5
+37.5
+L3 FOR PILOT PRODUCTION
+QP ONLY
+18.5 SLOT 12x36
+TYP
+14.4
+Material Description,Size,Spec.Std.No
+E34
+E THK: 3.0mm
+Classification of characteristics:
+Critical, Key Instruction
+Major, (None) Minor
+Applies to upper limit 21/12
+NR NEW RELEASE
+Applies to lower limit /2023 SUKESH ANAND VINOTH
+Safety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+°
+52 THIS DRAWING IS THE SOLE 2023 SIGN DATE Fin.mass Surface protection as per Std.
+PROPERTYOF BITS (P) LTD NEXT ASSEMBLY: in kg
+DRN SUKESH 21/12
+IT SHOULD NOT BE COPIED OR
+2A0405A004 0.190
+COMMUNICATED TO ANY
+CHKD ANAND 21/12 Tol. as per Std.
+R3 PERSON WITHOUT THE WRITTEN
+APPROVAL OF BITS (P) LTD
+APPD VINOTH 21/12 Replaces Drg.
+Product/Group No.
+PICTORIAL VIEW
+Reference Drg. No.
+Scale: 1.000
+F BITS.21.004
+Opp. Hand Drg./ Pt. No.
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+Drg./Part Designation
+Over - 6 30 120 400 1000 2000
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A040511B064
+KEY LOCK BKT
+Transport Solutions (P) Ltd
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4
+Sheet No....1.... of ....1.... Sheets
+A3

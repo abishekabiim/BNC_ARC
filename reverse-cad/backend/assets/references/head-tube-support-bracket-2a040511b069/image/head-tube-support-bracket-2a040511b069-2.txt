@@ -1,0 +1,65 @@
+# 2a040511b069.pdf p.2
+1 2 3 4 5 7 8 Nominal Tolerance
+6
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+A
+397.13
+B
+∠↓90.00°
+∠↓73.50°
+∠↓90.00°
+∠↓73.50°
+C
+73.14
+R21
+V notch
+SCALE 1:1
+V notch
+DEVELOPMENT VIEW
+D
+L4 APPROVED FOR
+E PRDN MASS PRODUCTION
+Material Description,Size,Spec.Std.No
+TOL.FOR PRESSING
+INSIDE Ø E 34
+NOM
+LENGTH
+DIMN t≤ 2.3 t>2.3 2.5mm THK
+≤4 ± 0.3 +0.2 +0.4 Classification of characteristics:
+05/09/24 A DIMENSION CHANGED FROM 38.7 TO 42.7
+Critical, Key Instruction ANAND VINOTH
+4-16 ± 0.5 +0.4 +0.8 ANTONY
+Major, (None) Minor
+16-63 ± 0.7 +0.6 +1.2 Applies to upper limit 04/11
+NR NEW RELEASE
+Applies to lower limit /2023 NANTHA ANAND VINOTH
+63-250 ± 1.2 +1.0 +2.0
+Safety / Regulation
+250-1000 ± 2.0 +1.6 +3.2 A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+THIS DRAWING IS THE SOLE 2023 SIGN DATE Fin.mass Surface protection as per Std.
+PROPERTYOF BITS (P) LTD NEXT ASSEMBLY in kg
+DRN NANTHA 06/10
+IT SHOULD NOT BE COPIED OR
+2A040501 0.292
+COMMUNICATED TO ANY
+CHKD ANAND 06/10 Tol. as per Std.
+F PERSON WITHOUT THE WRITTEN
+APPROVAL OF BITS (P) LTD
+APPD VINOTH 04/11 Replaces Drg.
+Product/Group No.
+Reference Drg. No.
+Scale: 1:1
+BITS.21.004
+Opp. Hand Drg./ Pt. No.
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+Drg./Part Designation
+Over - 6 30 120 400 1000 2000
+HEAD TUBE SUPPORT
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A040511B069
+Transport Solutions (P) Ltd
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4 BRACKET Sheet No....2.... of ....2.... Sheets
+A2

@@ -1,0 +1,95 @@
+# 2a040511b028.pdf p.1
+1 2 3 4 5 6 7 8 9 10 11 12 Nominal Tolerance
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+2 Drg. drawn to first angle projection
+If in doubt, Ask
++1
+262 0
+125
+A
+90
+2 °
+R11
+°
+TYP 81
+135 67.1
+°
+48
+B R4
+18.9
+3.9
+3.9
+(13.5)
+SECTION A-A
+162±0.5
+= =
+4x Slot - 8.5x18.5
+C
+2xSLOT 12x16
++0.2
+A
+⌀8.5 0
+23.5
+PICTORIAL VIEW
+D
+0.5
+134
+± 108
+126.5
+80
+0.3
+±
+40.3
+10
+23.3
+E
+°
+A 8.8
+22.5 75±0.3
+= =
+120±0.5
+= =
+F
+∠↑45.00°
+∠↑45.14°
+132
+G
+∠↑45.14°
+Material Description,Size,Spec.Std.No
+∠↑45.00°
+E-34
+THK:2.0mm
+Classification of characteristics:
+Critical, Key Instruction
+Major, (None) Minor
+Applies to upper limit
+05/12 NR NEW RELEASE
+Applies to lower limit PRABHU VIJAY VINOTH
+Safety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+THIS DRAWING IS THE SOLE 2022 SIGN DATE Fin.mass Surface protection as per Std.
+PROPERTYOF BITS (P) LTD NEXT ASSEMBLY: in kg
+NOTE: DRN PRABHU 18/11
+IT SHOULD NOT BE COPIED OR
+2A0405A001 0.682
+359 COMMUNICATED TO ANY
+CHKD VIJAY 19/11 Tol. as per Std.
+H 1.DEBURR ALL SHARP EDGES AND CORNERS AS NEEDED. PERSON WITHOUT THE WRITTEN
+APPROVAL OF BITS (P) LTD
+APPD VINOTH 05/12 Replaces Drg.
+Product/Group No.
+2.FORMING SHAPE AND DIMENSION MAINTAIN AS PER 3D MODEL
+Reference Drg. No.
+Scale: 1.000
+BITS.21.004
+DEVELOPMENT VIEW Opp. Hand Drg./ Pt. No.
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+Drg./Part Designation
+Over - 6 30 120 400 1000 2000
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A040511B028
+B PART REAR MTG BKT
+Transport Solutions (P) Ltd
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4 Sheet No....1.... of ....1.... Sheets
+A1

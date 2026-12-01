@@ -1,0 +1,245 @@
+{
+  "changed": false,
+  "summary": "1 mm AISI 1020 sheet-metal bracket: 35 x 60 base with R4.5 corners and a Ø15 hole, two 30-long walls 20 high with outward flanges ending in open hems, 2 x Ø4 flange holes, R2 bends and 1 x 1 rectangular reliefs; size and holes measured on the built solid.",
+  "callouts": [
+    {
+      "callout": "57",
+      "what": "overall width over both hems (top view)",
+      "parameter": "Overall width over hems 57",
+      "model": 57,
+      "drawing": 57,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "60mm",
+      "what": "base length (left view)",
+      "parameter": "Base length 60",
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "20",
+      "what": "overall height, base underside to flange top (front view)",
+      "parameter": "Overall height 20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "33 (front view, top)",
+      "what": "width between the two walls' inside faces; the top view's bend lines (32.7 measured) and the plate edge (35.3 measured) show 33 is the inside width, so the base is 35 over the outside",
+      "parameter": "Width between walls 33",
+      "model": 33,
+      "drawing": 33,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -16.5,
+        "to": 16.5
+      }
+    },
+    {
+      "callout": "33 (front view, bottom)",
+      "what": "same inside width between walls, repeated under the base",
+      "parameter": "Width between walls 33",
+      "model": 33,
+      "drawing": 33,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -16.5,
+        "to": 16.5
+      }
+    },
+    {
+      "callout": "30",
+      "what": "length of each wall / flange along Y (left view)",
+      "parameter": "Wall length 30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -15,
+        "to": 15
+      }
+    },
+    {
+      "callout": "15",
+      "what": "base plate beyond the wall at each end (left view), 15 + 30 + 15 = 60",
+      "parameter": "Wall length 30",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -30,
+        "to": -15
+      }
+    },
+    {
+      "callout": "Ø15",
+      "what": "centre hole through the base",
+      "parameter": "Centre hole dia 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "2x Ø4",
+      "what": "one hole in each flange, centred on the flange length; HOLE CHECK found the two R2 holes plus the four R2 inside-bend faces (the bends share the hole radius, hence its 'extra' count)",
+      "parameter": "Flange hole dia 4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "5",
+      "what": "flange hole centre from the flange's outer end (hole at X = ±23.5)",
+      "parameter": "Flange hole from flange end 5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R4.5",
+      "what": "four plan corners of the base plate (label read off a low-resolution image)",
+      "parameter": "Base corner radius 4.5",
+      "model": 4.5,
+      "drawing": 4.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "1 (front view, at the hem)",
+      "what": "hem gap between flange and return (open hem, inside radius 0.5)",
+      "parameter": "Hem gap 1",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 18,
+        "to": 19
+      }
+    },
+    {
+      "callout": "3.5 (front view, at the hem)",
+      "what": "hem length from the outer edge of the fold to the return's end (X 28.5 to 25); label read as 3.5 on a low-resolution image",
+      "parameter": "Hem length 3.5",
+      "model": 3.5,
+      "drawing": 3.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "2 (left view, top band)",
+      "what": "the band the hem shows in the left view; the model's hem stack is 3 (t + gap 1 + t, from the front-view 1); the label is barely legible and the band measures ~2.7 mm on the image",
+      "parameter": "Hem gap 1",
+      "model": 3,
+      "drawing": 2,
+      "status": "unclear",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 17,
+        "to": 20
+      }
+    },
+    {
+      "callout": "NOTE 2: MATERIAL THICKNESS = 1mm",
+      "what": "sheet thickness everywhere",
+      "parameter": "Material thickness 1",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 1
+      }
+    },
+    {
+      "callout": "NOTE 3: BENDING RADIUS = 2mm",
+      "what": "inside radius of all four 90° bends (outside R3)",
+      "parameter": "Bending radius 2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "NOTE 4: RELIEF RECTANGULAR W = 1mm",
+      "what": "relief slot width at each end of both wall bends",
+      "parameter": "Relief width 1",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 15,
+        "to": 16
+      }
+    },
+    {
+      "callout": "NOTE 4: D = 1mm",
+      "what": "relief depth past the bend tangent (slot inner end at X = ±13.5)",
+      "parameter": "Relief depth 1",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "NOTE 5: MATERIAL STEEL AISI 1020",
+      "what": "material; sheet metal, so no draft",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "MIN R0.5 — no sharp edges (standing rule, not on the sheet)",
+      "what": "every undimensioned edge; the 1 mm sheet edges take R0.25 (half the radius, faces too narrow for R0.5); nothing left sharp",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 57,
+    "d": 60,
+    "h": 20,
+    "name": "Sheet metal steel bracket exercise 216",
+    "material": "Steel AISI 1020"
+  }
+}

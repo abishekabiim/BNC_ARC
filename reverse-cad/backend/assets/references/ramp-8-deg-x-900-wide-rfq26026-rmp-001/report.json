@@ -1,0 +1,268 @@
+{
+  "changed": false,
+  "summary": "Welded ramp assembly built as 9 parts: one 6 mm deck plate (8 deg slope rising 433, then a 200 level platform), two 8 x 50 side kerbs on the deck edges and six 10 mm transverse ribs at 300/900/1500/2100/2700/3060. Size, all positions and the 8 deg slope match the drawing; the model weighs 262.26 kg at 7.85 g/cm3 against the sheet's 262.33 kg. The kerb (8) and rib (10) thicknesses are not dimensioned: rib 10 follows from 895 vs rib_x2 900, and kerb 8 from the sheet's mass.",
+  "callouts": [
+    {
+      "callout": "3281",
+      "what": "overall length, toe to platform end",
+      "parameter": "Rise to deck top ramp_h 433",
+      "model": 3280.96,
+      "drawing": 3281,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "900 (ramp_w)",
+      "what": "overall width = slat length",
+      "parameter": "Ramp width ramp_w 900",
+      "model": 900,
+      "drawing": 900,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "483",
+      "what": "overall height: kerb top at the platform (433 + 50)",
+      "parameter": null,
+      "model": 483,
+      "drawing": 483,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "ramp_h 433",
+      "what": "rise to deck top at the level platform",
+      "parameter": "Rise to deck top ramp_h 433",
+      "model": 433,
+      "drawing": 433,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 433
+      }
+    },
+    {
+      "callout": "kerb_h 50",
+      "what": "side kerb height above the deck",
+      "parameter": "Side kerb height above deck kerb_h 50",
+      "model": 50,
+      "drawing": 50,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 433,
+        "to": 483
+      }
+    },
+    {
+      "callout": "plat_l 200",
+      "what": "level platform length, from the 8 deg bend line at x 3080.96 to the end at 3280.96",
+      "parameter": "Level platform length plat_l 200",
+      "model": 200,
+      "drawing": 200,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "8 deg (title)",
+      "what": "ramp slope: 433 / tan 8 = 3080.96 of slope",
+      "parameter": "Ramp angle 8 deg",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "6 mm deck (title)",
+      "what": "deck plate thickness, platform underside at 427",
+      "parameter": "Deck plate thickness 6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 427,
+        "to": 433
+      }
+    },
+    {
+      "callout": "895",
+      "what": "toe to rib 2 left face",
+      "parameter": "Rib 2 position rib_x2 900",
+      "model": 895,
+      "drawing": 895,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 895
+      }
+    },
+    {
+      "callout": "2095",
+      "what": "toe to rib 4 left face",
+      "parameter": "Rib 4 position rib_x4 2100",
+      "model": 2095,
+      "drawing": 2095,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 2095
+      }
+    },
+    {
+      "callout": "2695",
+      "what": "toe to rib 5 left face",
+      "parameter": "Rib 5 position rib_x5 2700",
+      "model": 2695,
+      "drawing": 2695,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 2695
+      }
+    },
+    {
+      "callout": "119.7",
+      "what": "deck underside height at rib 2 left face (x 895): 895 tan8 - 6/cos8 = 119.73; the rib stops 0.05 below it (contact gap)",
+      "parameter": null,
+      "model": 119.73,
+      "drawing": 119.7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "288.4",
+      "what": "deck underside height at rib 4 left face (x 2095): 2095 tan8 - 6/cos8 = 288.37",
+      "parameter": null,
+      "model": 288.37,
+      "drawing": 288.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "rib_x1 300",
+      "what": "rib 1 centre (faces at 295 / 305)",
+      "parameter": "Rib 1 position rib_x1 300",
+      "model": 300,
+      "drawing": 300,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "rib_x2 900",
+      "what": "rib 2 centre (faces at 895 / 905)",
+      "parameter": "Rib 2 position rib_x2 900",
+      "model": 900,
+      "drawing": 900,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "rib_x3 1500",
+      "what": "rib 3 centre (faces at 1495 / 1505)",
+      "parameter": "Rib 3 position rib_x3 1500",
+      "model": 1500,
+      "drawing": 1500,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "rib_x4 2100",
+      "what": "rib 4 centre (faces at 2095 / 2105)",
+      "parameter": "Rib 4 position rib_x4 2100",
+      "model": 2100,
+      "drawing": 2100,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "rib_x5 2700",
+      "what": "rib 5 centre (faces at 2695 / 2705)",
+      "parameter": "Rib 5 position rib_x5 2700",
+      "model": 2700,
+      "drawing": 2700,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "rib_x6 3060",
+      "what": "rib 6 centre (faces at 3055 / 3065)",
+      "parameter": "Rib 6 position rib_x6 3060",
+      "model": 3060,
+      "drawing": 3060,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "rib thickness (895 vs rib_x2 900)",
+      "what": "transverse rib plate thickness, 2 x (900 - 895)",
+      "parameter": "Rib plate thickness 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 895,
+        "to": 905
+      }
+    },
+    {
+      "callout": "6 ribs (plan, side view hidden lines)",
+      "what": "count of transverse ribs",
+      "parameter": null,
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "MASS 262.33 kg",
+      "what": "model volume 33 408 367 mm3 x 7.85 g/cm3 (steel) = 262.26 kg; kerb thickness 8 (not dimensioned) taken from this mass",
+      "parameter": "Kerb plate thickness 8",
+      "model": 262.26,
+      "drawing": 262.33,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "MIN R0.5 — no sharp edges (standing rule, not on the sheet; note 6: grind sharp ",
+      "what": "every edge of every part rounded with fillet(part, 0.5, \"break\"); left sharp: only the lines where two parts meet (kerb on deck, the a4 weld seams), which are not edges of any one part. The deck's 8 deg toe tip is rounded, so the deck start",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 3281,
+    "d": 900,
+    "h": 483,
+    "massG": 262330,
+    "name": "Ramp 8 deg x 900 wide RFQ26026-RMP-001",
+    "material": "IS 2062 E250 plate, welded, painted"
+  }
+}

@@ -1,0 +1,72 @@
+# 2a040511b023.pdf p.1
+1 2 3 4 5 6 7 8 Nominal Tolerance
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+A THIS PROFILE SHOULD
+R90 136
+MAINTAIN AS PER 3D MODEL
+27.5
+B
+R17.5
+122.1 Typ
+0
++0.3
+B
+22
+4
+62
+104
+90.00
+17.6
+R2
+2
+37.7 36
+C
+90.00
+57.7 SECTION B-B
++0.2
+10.5 0
+B
+DEVELOPMENT VIEW
+LH - 2A040511B023
+D
+Material Description,Size,Spec.Std.No
+SPFH 590
+E THK:2mm
+Classification of characteristics:
+Critical, Key Instruction
+LH - 2A040511B023 Major, (None) Minor
+RH-2A040511B024
+Applies to upper limit
+05/12 NR NEW RELEASE
+Applies to lower limit PRABHU VIJAY VINOTH
+Safety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+THIS DRAWING IS THE SOLE 2022 SIGN DATE Fin.mass Surface protection as per Std.
+PICTORIAL VIEW PROPERTYOF BITS (P) LTD NEXT ASSEMBLY: in kg
+DRN PRABHU 18/11
+IT SHOULD NOT BE COPIED OR
+2A0405A008 0.082
+COMMUNICATED TO ANY
+CHKD VIJAY 19/11 Tol. as per Std.
+PERSON WITHOUT THE WRITTEN
+NOTE: APPROVAL OF BITS (P) LTD
+APPD VINOTH 05/12 Replaces Drg.
+Product/Group No.
+1.DEBURR ALL SHARP EDGES AND CORNERS AS NEEDED.
+Reference Drg. No.
+Scale: 1.000
+F 2. LH DRAWN - RH MIRROR PART (2A040511B024) BITS.21.004
+Opp. Hand Drg./ Pt. No. 2A040511B024
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+Drg./Part Designation
+Over - 6 30 120 400 1000 2000
+REAR SUSPENSION MTG
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A040511B023
+Transport Solutions (P) Ltd
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4 BKT OUTER
+Sheet No....1.... of ....1.... Sheets
+A3

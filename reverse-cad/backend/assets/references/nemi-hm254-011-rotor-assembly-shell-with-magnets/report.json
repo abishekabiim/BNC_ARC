@@ -1,0 +1,232 @@
+{
+  "changed": false,
+  "summary": "Built as an assembly (the sheet is a rotor assembly: shell 002, 40 magnets 007, centre disc 008), axis along Y, standing on the disc rim; every dimensioned size taken from the sheet, shell OD and disc thickness scaled from section A-A (cross-checked by the 4.3 kg mass: model ≈ 4.26 kg).",
+  "callouts": [
+    {
+      "callout": "Ø316 disc",
+      "what": "centre disc outside diameter = overall X and Z",
+      "parameter": "Centre disc diameter 316",
+      "model": 316,
+      "drawing": 316,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "72",
+      "what": "shell overall width (axial, Y)",
+      "parameter": "Shell width 72",
+      "model": 72,
+      "drawing": 72,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -36,
+        "to": 36
+      }
+    },
+    {
+      "callout": "Ø258 H8",
+      "what": "end land bore, both ends (cylindrical faces R129 x2)",
+      "parameter": "End land bore diameter 258 H8",
+      "model": 258,
+      "drawing": 258,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø262 seat (note 1)",
+      "what": "magnet seat diameter (cylindrical face R131)",
+      "parameter": "Magnet seat diameter 262",
+      "model": 262,
+      "drawing": 262,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "seat 46 (note 1)",
+      "what": "magnet seat width between the end lands",
+      "parameter": "Seat width 46",
+      "model": 46,
+      "drawing": 46,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -23,
+        "to": 23
+      }
+    },
+    {
+      "callout": "38 (magnets)",
+      "what": "magnet axial length, centred",
+      "parameter": "Magnet length 38",
+      "model": 38,
+      "drawing": 38,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -19,
+        "to": 19
+      }
+    },
+    {
+      "callout": "4 (Detail F)",
+      "what": "seat step to magnet end, each side (46 - 38)/2",
+      "parameter": "Seat width 46",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 19,
+        "to": 23
+      }
+    },
+    {
+      "callout": "Ø255.76 ±0.10",
+      "what": "magnet bore (cylindrical faces R127.88 x40)",
+      "parameter": "Magnet bore diameter 255.76",
+      "model": 255.76,
+      "drawing": 255.76,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "3 (Detail F)",
+      "what": "magnet radial thickness (R127.88 to R130.88)",
+      "parameter": "Magnet thickness 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "bondline 0.05-0.10",
+      "what": "radial gap magnet OD R130.88 to seat R131 = 0.12, set by Ø255.76 and t3 (within the ±0.10 bore tolerance)",
+      "parameter": null,
+      "model": 0.12,
+      "drawing": 0.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Magnet x 40 (007)",
+      "what": "40 magnet bodies, one name",
+      "parameter": null,
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "pitch 9°",
+      "what": "magnet pitch, 360/40",
+      "parameter": null,
+      "model": 9,
+      "drawing": 9,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "arc 7.92°",
+      "what": "magnet angular span (revolve angle)",
+      "parameter": "Magnet arc 7.92 deg",
+      "model": 7.92,
+      "drawing": 7.92,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "gap 2.41 (gap 1.08° at the ID)",
+      "what": "gap between magnets at the bore: 1.08° x R127.88",
+      "parameter": "Magnet arc 7.92 deg",
+      "model": 2.41,
+      "drawing": 2.41,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "18.08 (Detail G)",
+      "what": "magnet chord at its OD: 2 x 130.88 x sin(3.96°)",
+      "parameter": "Magnet arc 7.92 deg",
+      "model": 18.08,
+      "drawing": 18.08,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "shell OD (not dimensioned)",
+      "what": "scaled from section A-A at 1.611 px/mm (r 136.9) and Detail F (6.0 wall over Ø262); the 4.3 kg mass agrees",
+      "parameter": "Shell outside diameter 274 (scaled)",
+      "model": 274,
+      "drawing": 274,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "disc thickness (not dimensioned)",
+      "what": "scaled from section A-A: 5.0 px = 3.1 mm, centred on the shell",
+      "parameter": "Centre disc thickness 3 (scaled)",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -1.5,
+        "to": 1.5
+      }
+    },
+    {
+      "callout": "stator Ø254 - gap 0.88",
+      "what": "stator not part of this assembly; air gap (255.76 - 254)/2 = 0.88",
+      "parameter": "Magnet bore diameter 255.76",
+      "model": 0.88,
+      "drawing": 0.88,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "end-land outline boxes in section A-A",
+      "what": "section A-A draws an unhatched rectangle in each 13 mm end land (about Ø261-Ø270, 12.4 deep); Detail F (4:1) draws the land solid, so the lands are modelled solid",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "edges broken 0.3 (general note)",
+      "what": "every edge of shell, disc and magnets rounded R0.3; nothing left sharp. Disc bore given a 0.05 radial weld fit-up gap to the shell OD",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "mass ≈ 4.3 kg",
+      "what": "model volume 545689 mm3: steel shell+disc ≈ 3.65 kg + NdFeB magnets ≈ 0.61 kg",
+      "parameter": null,
+      "model": 4260,
+      "drawing": 4300,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 316,
+    "d": 72,
+    "h": 316,
+    "massG": 4300,
+    "name": "NEMI-HM254-011 rotor assembly shell with magnets",
+    "material": "see items (shell 002, magnets 007, disc 008)"
+  }
+}

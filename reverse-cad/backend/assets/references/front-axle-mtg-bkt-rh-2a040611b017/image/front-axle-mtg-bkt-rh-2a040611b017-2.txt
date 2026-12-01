@@ -1,0 +1,103 @@
+# 2a040611b017_2.pdf p.1
+1 2 3 4 5 7 8 Nominal Tolerance
+6
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+A
+A
+60
+33.5±0.2
+38.5±0.2
+⫽ 0.2 A PICTORIAL VIEW
+13.7±0.2
+B
+)
+°
+108.1
+0.2
+± ° (155
+(34)
+38.1 62.6
++0.2
+⌀8.5
++0.2 0
+(13)
+⌀18.2
+0 4 PLACES
+∠↓90.00°
+0.2
+±
+138
+37.5
+C
+30.8
+7.5
+15 ∠↑90.00°
+(77)
+161
+°
+(65) 164.6
+48
+∠↓90.00°
+R4
+A
+A
+4
+30.3 28.5
+D
+43.99
+58.5
+78.8
+96.5
+18.16
+24 20.1
++0.2
+0
+23.2
+Rx4
+(25)
+L4 APPROVED FOR 118.3
+(18)
+E
+PRDN MASS PRODUCTION
+DEVELOPMENT VIEW
+(19) Material Description,Size,Spec.Std.No
+IS 1079 -HR 5
+THK-6mm
+Classification of characteristics: 09/02/
+A Thickness 4mm was 6mm changed
+Critical, Key Instruction 2024 SUKESH ANAND VINOTH
+Major, (None) Minor
+Applies to upper limit 01/06
+NR NEW RELEASE
+Applies to lower limit /2022 PRABHU ANAND VINOTH
+Safety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+NOTE: 2022 SIGN DATE Fin.mass Surface protection as per Std.
+VIEW-A THIS DRAWING IS THE SOLE
+PROPERTYOF BITS (P) LTD Next Assembly. in kg
+DRN PRABHU 01/06
+IT SHOULD NOT BE COPIED OR
+2A0406A012 0.474
+1. YEILD STRENGTH : 380 mpa (MIN) COMMUNICATED TO ANY
+CHKD ANAND 01/06 Tol. as per Std.
+F PERSON WITHOUT THE WRITTEN
+2. TENSILE STRENGTH : 450 (MIN) APPROVAL OF BITS (P) LTD
+APPD VINOTH 01/06 Replaces Drg.
+Product/Group No.
+3. ELONGATION : 24%
+Reference Drg. No.
+Scale: 1:1
+4.DEBURR ALL EDGES AND CORNERS AS NEEDED. BITS.21.004
+Opp. Hand Drg./ Pt. No.
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+Drg./Part Designation
+Over - 6 30 120 400 1000 2000
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A040611B017
+FRONT AXLE MTG BKT RH
+Transport Solutions (P) Ltd
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4 Sheet No....1.... of ....1.... Sheets
+A2

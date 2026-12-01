@@ -3,72 +3,6 @@ import { loadSettings, getActiveConfig } from "./lib/settings";
 import type { ParametricPayload, ParametricReport } from "./cad/export/parametricPayload";
 import { ensureImportedSolids } from "./cad/imported-solids";
 
-/** A trained object as reported by GET /api/training/objects. */
-export interface TrainingObject {
-  slug: string;
-  name: string;
-  createdAt: number;
-  imageCount: number;
-  validateCount: number;
-}
-
-/**
- * Upload reference photos of an object under a name — the Training tab's
- * "train" action. The backend stores them as a new reference-image category
- * and folds the name into categories.json, so a later prompt containing this
- * name is matched by the existing reference-grounding pipeline (same
- * mechanism the curated categories like "royal enfield" already use).
- */
-export async function uploadTrainingImages(
-  name: string,
-  images: { base64: string; mimeType: string }[],
-): Promise<{ slug: string; name: string; imageCount: number }> {
-  const res = await fetch("/api/training/upload", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ name, images }),
-  });
-  const data = (await res.json().catch(() => ({}))) as { error?: string; slug?: string; name?: string; imageCount?: number };
-  if (!res.ok) throw new Error(data.error || "Failed to upload training photos.");
-  return { slug: data.slug!, name: data.name!, imageCount: data.imageCount! };
-}
-
-/** List every object trained so far (name + live photo count), newest last. */
-export async function listTrainingObjects(): Promise<TrainingObject[]> {
-  const res = await fetch("/api/training/objects");
-  if (!res.ok) throw new Error("Failed to load trained objects.");
-  const data = (await res.json()) as { objects: TrainingObject[] };
-  return data.objects;
-}
-
-/**
- * Upload validation photos for a trained object — ground-truth images the
- * worker checks the generated model against to make it exact. Stored separately
- * from the training photos so they don't affect reference matching.
- */
-export async function uploadValidationImages(
-  slug: string,
-  images: { base64: string; mimeType: string }[],
-): Promise<{ validateCount: number }> {
-  const res = await fetch(`/api/training/${encodeURIComponent(slug)}/validate`, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ images }),
-  });
-  const data = (await res.json().catch(() => ({}))) as { error?: string; validateCount?: number };
-  if (!res.ok) throw new Error(data.error || "Failed to upload validation photos.");
-  return { validateCount: data.validateCount ?? 0 };
-}
-
-/** Remove a trained object's photos and registry entries. */
-export async function deleteTrainingObject(slug: string): Promise<void> {
-  const res = await fetch(`/api/training/${encodeURIComponent(slug)}`, { method: "DELETE" });
-  if (!res.ok) {
-    const data = (await res.json().catch(() => ({}))) as { error?: string };
-    throw new Error(data.error || "Failed to delete trained object.");
-  }
-}
-
 /**
  * The engine mode the badge last reported. In "local" mode the client does NOT
  * attach the saved API key to generate/modify requests — so Local mode
@@ -119,8 +53,11 @@ export async function submitMcpRequest(
    * and corrected. `reportOnly`: compared only — what differs is reported, nothing is changed.
    */
   check?: { modelDsl: string; reportOnly?: boolean } | null,
+  /** What kind of object to make (top bar ▸ Type): "part", "sheet" or "assembly". */
+  modelType?: string,
 ): Promise<{ id: string; status?: string; duplicateOf?: string; worker?: ArcWorkerStatus }> {
   const body: Record<string, unknown> = { prompt, effort };
+  if (modelType) body.modelType = modelType;
   if (check) { body.kind = "drawing-check"; body.modelDsl = check.modelDsl; if (check.reportOnly) body.reportOnly = true; }
   const valid = (images ?? []).filter((i) => i.base64);
   if (valid.length) body.images = valid;
@@ -746,6 +683,8 @@ export interface RecentProject {
   thumbAt: number | null;
   /** The script it was built from is kept with it. */
   script: boolean;
+  /** How many downloads of this object there are: the list shows each object once, its newest download. */
+  copies: number;
 }
 export interface RecentFolder { path: string; ok: boolean; count: number; error?: string }
 export interface RecentList { projects: RecentProject[]; folders: RecentFolder[]; hidden: number }

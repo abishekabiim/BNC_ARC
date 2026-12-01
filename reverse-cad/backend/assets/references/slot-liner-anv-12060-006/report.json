@@ -1,0 +1,109 @@
+{
+  "changed": false,
+  "summary": "Nomex 410 slot liner folded into a U from the 64 x 32.9 developed blank (fold lines measured at 13.2 and 17.7): slot bottom 4.5 wide, sides 13.2 and 15.2 as the blank draws them, 64 long including the 2 mm cuff zones; it is sheet metal, so no fillets; the fold radius R0.25 and K 0.44 are assumed.",
+  "callouts": [
+    {
+      "callout": "64 (stack + 2 x 2 cuff)",
+      "what": "liner length along X, blank width",
+      "parameter": "Liner length 64 (stack 60 + 2 x 2 cuff)",
+      "model": 64,
+      "drawing": 64,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "32.9 developed",
+      "what": "blank height = 13.2 + 4.5 + 15.2 summed with no bend allowance; the folded part's flat pattern from the bend table (R0.25, K0.44, two 90 deg folds) is 32.03, which build-cli printed. Holding 32.9 would make the U either wider than the 4.5 s",
+      "parameter": null,
+      "model": 32.03,
+      "drawing": 32.9,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "slot bottom 4.5 wide (note 1)",
+      "what": "outside width of the U across the slot bottom, between the outer faces of the two sides",
+      "parameter": "Slot bottom width 4.5",
+      "model": 4.5,
+      "drawing": 4.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "sides 13.2 deep (note 1) - first side",
+      "what": "first side, from the outside of the bottom to its edge; the blank's first fold line sits 13.2 from the edge",
+      "parameter": "Side depth 13.2",
+      "model": 13.2,
+      "drawing": 13.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 13.2
+      }
+    },
+    {
+      "callout": "sides 13.2 deep (note 1) - second side",
+      "what": "the blank draws the second fold line 4.5 below the first, leaving 15.2 to the far edge (measured 76.5 px at 5.04 px/mm), and 13.2 + 4.5 + 15.2 = the 32.9 developed. The drawn line and the 32.9 win over the note, so the second side is 15.2 a",
+      "parameter": "Second side 15.2 (as drawn: 32.9 - 13.2 - 4.5)",
+      "model": 15.2,
+      "drawing": 13.2,
+      "status": "mismatch",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 15.2
+      }
+    },
+    {
+      "callout": "Nomex 410 0.25",
+      "what": "sheet thickness (outer to inner face of a side)",
+      "parameter": "Nomex 410 thickness 0.25",
+      "model": 0.25,
+      "drawing": 0.25,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -2.25,
+        "to": -2
+      }
+    },
+    {
+      "callout": "2 mm cuffs both ends",
+      "what": "the cuff zones are the 2 mm at each end of the 64 (dashed lines 2 from each end). The sheet gives only the developed blank, with no folded view, so the cuff's fold angle and direction are not stated; they are left unfolded, in line with the",
+      "parameter": "Liner length 64 (stack 60 + 2 x 2 cuff)",
+      "model": 2,
+      "drawing": 2,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "edges broken 0.3 (general note)",
+      "what": "a 0.3 break cannot be made on a 0.25 sheet, and sheet metal takes no fillets; the cut edges stay as cut",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0.3,
+      "status": "unclear",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 64,
+    "d": 4.5,
+    "h": 15.2,
+    "massG": 1,
+    "name": "Slot liner ANV-12060-006",
+    "material": "Nomex 410, 0.25 mm"
+  }
+}

@@ -55,8 +55,8 @@ function fmtReal(n: number): string {
 const HEADER =
   "ISO-10303-21;\n" +
   "HEADER;\n" +
-  "FILE_DESCRIPTION(('BNC ARC faceted mesh'),'2;1');\n" +
-  "FILE_NAME('mesh.step','',('BNC ARC'),(''),'BNC ARC STL Converter','BNC ARC','');\n" +
+  "FILE_DESCRIPTION(('ANVIL DRAW 3D faceted mesh'),'2;1');\n" +
+  "FILE_NAME('mesh.step','',('ANVIL DRAW 3D'),(''),'ANVIL DRAW 3D STL Converter','ANVIL DRAW 3D','');\n" +
   "FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));\n" +
   "ENDSEC;\n" +
   "DATA;\n";

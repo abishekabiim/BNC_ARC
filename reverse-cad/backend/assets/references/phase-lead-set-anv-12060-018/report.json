@@ -1,0 +1,162 @@
+{
+  "changed": false,
+  "summary": "Assembly of 3 phase leads U/V/W (18 AWG silicone, yellow/green/blue), each with copper conductor stripped 10, inner heat-shrink + marker sleeve at the motor end and an M6 ring terminal 18 mm from the sleeve end to the terminal centre; 15 bodies, edges broken 0.3. The drawing gives no overall size, so the envelope 38 x 60 x 5 is the model's own (sleeve, ring and lead pitch sizes assumed from standard parts and the drawn proportions).",
+  "callouts": [
+    {
+      "callout": "Overall length (not on the sheet)",
+      "what": "marker sleeve end x -14 to ring terminal outer edge x 24; assumed envelope, the sheet states no overall size",
+      "parameter": null,
+      "model": 38,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Overall width (not on the sheet)",
+      "what": "three leads at an assumed 24 mm pitch (drawn spacing), ring OD 12",
+      "parameter": "Lead pitch 24",
+      "model": 60,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "18 ±10 (to the terminal centre)",
+      "what": "marker sleeve end (x 0) to ring terminal hole centre (x 18), each of U/V/W",
+      "parameter": "Lead length to terminal centre 18",
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "3 x 18 AWG silicone (note 1)",
+      "what": "3 lead wires; insulation OD 2.0 (18 AWG silicone, standard), conductor Ø1.02",
+      "parameter": null,
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "18 AWG conductor Ø1.02",
+      "what": "copper conductor, standard 18 AWG diameter (R0.51 x6 faces measured)",
+      "parameter": "18 AWG conductor dia 1.02",
+      "model": 1.02,
+      "drawing": 1.02,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "18 long (note 1)",
+      "what": "same length as the 18 ±10 dimension",
+      "parameter": "Lead length to terminal centre 18",
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "strip 10 (note 1)",
+      "what": "bare conductor x -12 to -2 inside the inner heat-shrink at the motor end",
+      "parameter": "Strip length 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -12,
+        "to": -2
+      }
+    },
+    {
+      "callout": "double heat-shrink (note 1)",
+      "what": "two layers: inner heat-shrink OD 2.8 x 12 long + marker sleeve OD 5 x 14 long over it (lengths/ODs assumed, drawn sleeve ~2:1)",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Sleeve marked U / V / W (note 2)",
+      "what": "3 marker sleeves named U, V, W; the printed letters are not modelled (surface marking)",
+      "parameter": null,
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ring terminal M6 (note 2)",
+      "what": "3 ring terminals, stud hole Ø6.4 (M6 clearance), ring OD 12, 0.8 thick, crimp barrel OD 3.4 — standard M6 ring for 16-22 AWG",
+      "parameter": "Ring terminal hole M6 6.4",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "M6 hole Ø6.4",
+      "what": "R3.2 x3 from HOLE CHECK",
+      "parameter": "Ring terminal hole M6 6.4",
+      "model": 6.4,
+      "drawing": 6.4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "U yellow / V green / W blue",
+      "what": "lead insulation colours",
+      "parameter": null,
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Edges broken 0.3 (general note) — no sharp edges",
+      "what": "every edge fillet(part, 0.3, \"break\"); left sharp: 24 tube-end edges of the 0.4 / 0.49 thin walls of the inner heat-shrink and insulation (0.21 mm of face, too small for a round)",
+      "parameter": "Minimum edge radius 0.3",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Mass ≈ 30 g",
+      "what": "the model's volume is 1129.9 mm3 (a few grams); 30 g implies leads far longer than 18 mm — the 18 / 18 ±10 length contradicts the stated mass",
+      "parameter": null,
+      "model": null,
+      "drawing": 30,
+      "status": "unclear",
+      "basis": "measured"
+    },
+    {
+      "callout": "Hipot 1500 V AC 1 s (note 3)",
+      "what": "test requirement, no geometry",
+      "parameter": null,
+      "model": null,
+      "drawing": 1500,
+      "status": "unclear",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 38,
+    "d": 60,
+    "h": 5,
+    "massG": 30,
+    "name": "Phase lead set ANV-12060-018",
+    "material": "Cu / silicone 200 °C"
+  }
+}

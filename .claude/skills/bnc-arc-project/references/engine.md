@@ -16,7 +16,7 @@ Read this before changing anything in the engine (`reverse-cad/backend/src/mcp-w
 
 ## 1. The life of a request
 
-1. The user types a prompt (and may attach a drawing image / PDF) with the chat's engine toggle on **ARC**.
+1. The user types a prompt (and may attach a drawing image / PDF / SVG; since 2026-10-30 an SVG is drawn as one page and its <text> is sent as the text layer, like a vector PDF's: lib/svgText.ts) with the chat's engine toggle on **ARC**.
    The page sends `POST /api/mcp-request`. The queue persists in ONE fixed file,
    `%TEMP%/bnc-arc-mcp-queue.json`.
 2. The backend's auto worker claims it and spawns Claude Code headlessly: `claude -p`, working folder =

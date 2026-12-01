@@ -1,0 +1,126 @@
+{
+  "changed": false,
+  "summary": "Turned Al 6061-T6 motor housing tube, Ø134.4 x Ø120 bore x 81.6 long, 6 tapped M4 holes (Ø3.3 tap drill) on PCD Ø126 in each end face; axis along X as section A-A draws it; all edges broken R0.3. The drawing's mass (445.3 g) does not agree with its own geometry (about 631 g in 6061).",
+  "callouts": [
+    {
+      "callout": "81.6",
+      "what": "overall length, end face to end face (axis along X)",
+      "parameter": "Housing length 81.6",
+      "model": 81.6,
+      "drawing": 81.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø134.4",
+      "what": "outside diameter",
+      "parameter": "Outside diameter 134.4",
+      "model": 134.4,
+      "drawing": 134.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø120 (stator seat Ø120 H7, note 1)",
+      "what": "through bore, measured as cylindrical face R60",
+      "parameter": "Stator seat bore 120 H7",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "6 × M4 … both ends (count)",
+      "what": "6 tapped holes per end face, 12 in all, at 30°, 90°, 150°, 210°, 270°, 330° as View B places them (one at top and one at bottom); HOLE CHECK found R1.65 x12",
+      "parameter": "Tapped holes per end",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "M4 (tap drill Ø3.3)",
+      "what": "tapped holes are drawn plain at the tap-drill size (the section draws them 3.3 wide), so they are built as plain Ø3.3 holes. The switch 'Cut the M4 x 0.7 thread' cuts the ISO thread to the callout's depth",
+      "parameter": "M4 tap drill diameter 3.3",
+      "model": 3.3,
+      "drawing": 3.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "M4 ↧8 (thread depth)",
+      "what": "thread depth as the callout reads ('M4 I8': the depth symbol and 8). The thread is cosmetic and only cut when the switch is on; the text is blurred, but 18 cannot be the depth because the drawn hole is 11 deep",
+      "parameter": "M4 thread depth 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "tap drill depth (scaled, section A-A)",
+      "what": "not dimensioned: scaled from section A-A at 0.595 mm/px, 18.4-18.6 px at both ends = 11.0; hole bottoms measured at X ±29.8 (40.8 − 29.8 = 11.0)",
+      "parameter": "Tap drill depth 11 (scaled)",
+      "model": 11,
+      "drawing": 11,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 29.8,
+        "to": 40.8
+      }
+    },
+    {
+      "callout": "PCD Ø128 / Ø126",
+      "what": "the callout text is too blurred to tell 126 from 128 (its 6 and 8 glyphs are the same at this resolution). The drawn geometry gives 125.9 in View B (hole centre to hole centre) and 126.2 in section A-A, with the hole 2.4 from the OD and 1.4",
+      "parameter": "Tapped hole PCD 126",
+      "model": 126,
+      "drawing": 126,
+      "status": "unclear",
+      "basis": "parameter"
+    },
+    {
+      "callout": "edges broken 0.3 (general note)",
+      "what": "every edge: OD and bore edges at both ends R0.3, hole mouths R0.3 / R0.15 where the ligament is narrow; nothing left sharp (SHARP EDGE CHECK passed, 0 of 98 sharp)",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "MASS ≈ 445.3 g (title block)",
+      "what": "the model's volume is about 233,650 mm³, which is about 631 g at 2.70 g/cm³ (6061). Ø134.4 / Ø120 x 81.6 cannot weigh 445.3 g, so the title-block mass does not fit the drawing's own dimensions. The geometry follows the dimensions",
+      "parameter": null,
+      "model": 631,
+      "drawing": 445.3,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Material Al 6061-T6",
+      "what": "machined (turned) aluminium, not cast or moulded, so no draft",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "parameter"
+    }
+  ],
+  "part": {
+    "w": 81.6,
+    "d": 134.4,
+    "h": 134.4,
+    "massG": 445.3,
+    "name": "Housing ANV-12060-001",
+    "material": "Al 6061-T6"
+  }
+}

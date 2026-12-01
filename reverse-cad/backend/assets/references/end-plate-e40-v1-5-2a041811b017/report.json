@@ -1,0 +1,307 @@
+{
+  "changed": false,
+  "summary": "Single 2 mm IS 513 sheet-metal end plate (U channel, two 90° R2 flanges 8.5 high) built with sheet() as a one-body assembly; size, holes, flat length 168.29 and mass (613 g vs 0.612 kg) agree with the drawing.",
+  "callouts": [
+    {
+      "callout": "159 (0/-0.5)",
+      "what": "overall width over the flanges (X)",
+      "parameter": "Overall width 159 (0/-0.5)",
+      "model": 159,
+      "drawing": 159,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "261",
+      "what": "overall length (Y)",
+      "parameter": "Overall length 261",
+      "model": 261,
+      "drawing": 261,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "8.5±0.5 TYP",
+      "what": "flange height to the outside face (Z)",
+      "parameter": "Flange height 8.5 (outside)",
+      "model": 8.5,
+      "drawing": 8.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "THK : 2.0mm",
+      "what": "sheet thickness (base plate)",
+      "parameter": "Sheet thickness THK 2.0",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 2
+      }
+    },
+    {
+      "callout": "R2 TYP (end view)",
+      "what": "inside bend radius of both flanges (outside R4)",
+      "parameter": "Inside bend radius R2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "90.00° (x2, development view)",
+      "what": "both flange bends",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "168.3 (development view)",
+      "what": "flat blank width; K-factor 0.32 chosen so that 2 x 4.5 + 151 + 2 BA = 168.3",
+      "parameter": "K-factor (from 168.3 flat)",
+      "model": 168.29,
+      "drawing": 168.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "261 (development view)",
+      "what": "flat blank length",
+      "parameter": "Overall length 261",
+      "model": 261,
+      "drawing": 261,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "6.6 TYP (development view)",
+      "what": "bend line from blank edge = 4.5 flat leg + BA/2 (BA 4.147)",
+      "parameter": "K-factor (from 168.3 flat)",
+      "model": 6.57,
+      "drawing": 6.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R2 TYP (side view)",
+      "what": "flange free-edge corners at both ends, 4 places",
+      "parameter": "Unspecified fillet radius R2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "37",
+      "what": "notch depth between the ears, from the top edge",
+      "parameter": "Notch depth 37",
+      "model": 37,
+      "drawing": 37,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -130.5,
+        "to": -93.5
+      }
+    },
+    {
+      "callout": "R6",
+      "what": "notch bottom corners, 2 places",
+      "parameter": "Notch corner R6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "144",
+      "what": "ear hole centres (7.5 from each outside face)",
+      "parameter": "Ear hole from outside (144 centres)",
+      "model": 144,
+      "drawing": 144,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "142",
+      "what": "slot centres (8.5 from each outside face; slot sides at X ±73.1 / ±68.9)",
+      "parameter": "Slot from outside (142 centres)",
+      "model": 142,
+      "drawing": 142,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "SLOT 4.2x6.2 TYP (width)",
+      "what": "slot width, 2 slots running along Y",
+      "parameter": "Slot width 4.2",
+      "model": 4.2,
+      "drawing": 4.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -73.1,
+        "to": -68.9
+      }
+    },
+    {
+      "callout": "SLOT 4.2x6.2 TYP (length)",
+      "what": "slot length end to end (end radii R2.1 measured x4)",
+      "parameter": "Slot length 6.2",
+      "model": 6.2,
+      "drawing": 6.2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "11",
+      "what": "slot's lower end-arc centre to ear hole centre",
+      "parameter": "Slot lower arc centre above hole 11",
+      "model": 11,
+      "drawing": 11,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Ø4.2 TYP",
+      "what": "ear holes as punched in the flat; superseded by the note AFTER BENDING HOLES REWORK AT Ø8.2, so the finished part (the model) has Ø8.2 there",
+      "parameter": "Hole dia 8.2 (after-bending rework)",
+      "model": 8.2,
+      "drawing": 4.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "AFTER BENDING HOLES REWORK AT Ø8.2mm",
+      "what": "2 ear holes, drilled after bending (they run 0.6 into the bend zone, as drawn)",
+      "parameter": "Hole dia 8.2 (after-bending rework)",
+      "model": 8.2,
+      "drawing": 8.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø8.2 TYP",
+      "what": "2 far-end holes (HOLE CHECK R4.1 x4 in total)",
+      "parameter": "Hole dia 8.2 (after-bending rework)",
+      "model": 8.2,
+      "drawing": 8.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "237.6",
+      "what": "ear hole centre to far hole centre (Y -112.5 to 125.1)",
+      "parameter": "Ear hole from top edge (261-237.6-5.4)",
+      "model": 237.6,
+      "drawing": 237.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "5.4",
+      "what": "far hole centre from the far edge",
+      "parameter": "Far hole from far edge 5.4",
+      "model": 5.4,
+      "drawing": 5.4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "140",
+      "what": "far hole centres = 159 - 2 x 9.5",
+      "parameter": "Far hole from outside 9.5",
+      "model": 140,
+      "drawing": 140,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "9.5",
+      "what": "far hole centre from the outside face",
+      "parameter": "Far hole from outside 9.5",
+      "model": 9.5,
+      "drawing": 9.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "NOTE 1: UNSPECIFIED FILLET RADIUS 2mm",
+      "what": "ear top-inner corners and the blends between the ear edge and the boss round the hole (cut-outline radii; sheet metal gets no edge fillets)",
+      "parameter": "Unspecified fillet radius R2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "(not dimensioned) ear inner edge",
+      "what": "measured off the front view at 20.7 px/mm: straight ear edge 12.7 from the outside face",
+      "parameter": "Ear inner edge from outside (measured)",
+      "model": 12.7,
+      "drawing": 12.7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -79.5,
+        "to": -66.8
+      }
+    },
+    {
+      "callout": "(not dimensioned) ear boss round the hole",
+      "what": "measured off the front view: arc concentric with the ear hole",
+      "parameter": "Ear boss radius round the hole (measured)",
+      "model": 6.5,
+      "drawing": 6.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Fin. mass 0.612 kg",
+      "what": "volume 78090 mm3 x 7.85 g/cm3 steel",
+      "parameter": null,
+      "model": 613,
+      "drawing": 612,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "NOTE 4: ALL EDGES TO BE DEBURRED",
+      "what": "finishing operation, no geometry; sheet metal keeps cut edges as cut (no fillets), so the min-radius rule does not apply",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 159,
+    "d": 261,
+    "h": 8.5,
+    "massG": 612,
+    "name": "END PLATE E40 V1.5 2A041811B017",
+    "material": "IS 513 steel, THK 2.0"
+  }
+}

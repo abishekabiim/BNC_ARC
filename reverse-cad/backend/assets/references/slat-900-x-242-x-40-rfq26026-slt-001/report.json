@@ -1,0 +1,252 @@
+{
+  "changed": false,
+  "summary": "Assembly of the 3 mm cold-formed C slat (sheet(), 2 x 90deg R3 bends, K 0.33, unfolds to 310.53 x 900 exactly as the flat blank) with the 4 PEM CLS-M8-2 self-clinching nuts pressed into its Ø10.5 holes; web on top (Z 37-40), flanges down, as the front, side and hole-table views show.",
+  "callouts": [
+    {
+      "callout": "900 (length)",
+      "what": "overall length along X",
+      "parameter": "Length 900",
+      "model": 900,
+      "drawing": 900,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "242 (outside width)",
+      "what": "outside width across the flanges, along Y",
+      "parameter": "Outside width 242",
+      "model": 242,
+      "drawing": 242,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "40 (outside depth)",
+      "what": "outside depth of the C, along Z",
+      "parameter": "Outside depth 40",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "t 3",
+      "what": "sheet thickness (web Z 37-40)",
+      "parameter": "Sheet thickness 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 37,
+        "to": 40
+      }
+    },
+    {
+      "callout": "t 3 (flanges)",
+      "what": "flange thickness, front flange Y 0-3",
+      "parameter": "Sheet thickness 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 3
+      }
+    },
+    {
+      "callout": "B1 / B2 90° UP, inside R3 (bend_r 3)",
+      "what": "both bends, 90°, inside radius R3 (R3 cylindrical faces x2, outside R6 x2)",
+      "parameter": "Inside bend radius R3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "K 0.33",
+      "what": "K-factor of the flat pattern",
+      "parameter": "K-factor 0.33",
+      "model": 0.33,
+      "drawing": 0.33,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "FLAT BLANK 310.53",
+      "what": "flat blank width, from the build's unfold (34 + 230 + 34 + 2 x 6.267)",
+      "parameter": null,
+      "model": 310.53,
+      "drawing": 310.53,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "FLAT BLANK 900",
+      "what": "flat blank length",
+      "parameter": "Length 900",
+      "model": 900,
+      "drawing": 900,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "B1 37.13 (flat)",
+      "what": "bend line B1 from the left edge of the blank = 34 straight + 6.267/2",
+      "parameter": null,
+      "model": 37.13,
+      "drawing": 37.13,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "B2 273.4 (flat)",
+      "what": "bend line B2 = 310.53 - 37.13",
+      "parameter": null,
+      "model": 273.4,
+      "drawing": 273.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "4 x Ø10.5 (+0.080/+0.000) THRU for PEM CLS-M8-2",
+      "what": "A1-A4 through the web; hole check R5.25 x 4 passed on the slat",
+      "parameter": "Hole dia 10.5 (PEM CLS-M8-2)",
+      "model": 10.5,
+      "drawing": 10.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "A2 / A4 X 148",
+      "what": "hole X from the left end (148 dimension in the front view)",
+      "parameter": "Hole X from left end 148",
+      "model": 148,
+      "drawing": 148,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "A1 / A3 X 752",
+      "what": "hole X from the left end = 900 - 148 (752 dimension in the front view)",
+      "parameter": "Hole X from left end 148",
+      "model": 752,
+      "drawing": 752,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "A1 / A2 Y 81",
+      "what": "hole Y from the front outside face (hole table); the flat blank's holes sit at 115.27 = 81 + 34.27",
+      "parameter": "Hole Y 81",
+      "model": 81,
+      "drawing": 81,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "A3 / A4 Y 161",
+      "what": "hole Y from the front outside face (hole table)",
+      "parameter": "Hole Y 161",
+      "model": 161,
+      "drawing": 161,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Hole Z 40",
+      "what": "holes start at the web's top face, Z 40",
+      "parameter": "Outside depth 40",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "hole_y 302 (params table)",
+      "what": "hole line from the centre of the length: 450 - 148",
+      "parameter": "Hole X from left end 148",
+      "model": 302,
+      "drawing": 302,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "hole_x 40 (params table)",
+      "what": "hole offset from the web centre: 121 - 81 = 161 - 121",
+      "parameter": "Hole Y 81",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "75.8 (plan)",
+      "what": "plan-view dimension to A1/A2; the hole table, the flat blank (holes at 115.27 = 81 + 34.27, symmetric about the web centre) and the params table (hole_x 40 from the centre) all give 81 from the front face - the model follows them; 75.8 is 5",
+      "parameter": "Hole Y 81",
+      "model": 81,
+      "drawing": 75.8,
+      "status": "unclear",
+      "basis": "parameter"
+    },
+    {
+      "callout": "155.8 (plan)",
+      "what": "plan-view dimension to A3/A4; same 5.2 offset as 75.8 against the hole table's 161 (spacing 80 agrees)",
+      "parameter": "Hole Y 161",
+      "model": 161,
+      "drawing": 155.8,
+      "status": "unclear",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Mass 6.61 kg",
+      "what": "slat alone: volume 841731 mm3 x 7.85 g/cm3 = 6.608 kg",
+      "parameter": null,
+      "model": 6608,
+      "drawing": 6610,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "4 x PEM CLS-M8-2",
+      "what": "four self-clinching nuts, one per hole, head inside the channel, shank in the web (head Ø12.7, height 5.47, shank Ø10.47 x 2.27 from the PEM catalogue, not on the sheet)",
+      "parameter": null,
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Note 5: deburr all edges, no sharp edges",
+      "what": "the slat is sheet metal: no fillets by rule, its cut edges stay as cut (the bends carry R3); the PEM nuts carry R0.2 edge breaks. The --min-radius gate on the fused assembly lists the slat's cut edges and the nut-to-web contact edges",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 900,
+    "d": 242,
+    "h": 40,
+    "massG": 6610,
+    "name": "Slat 900 x 242 x 40 RFQ26026-SLT-001",
+    "material": "IS 2062 E250 / CRCA 3 mm, powder coated"
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "changed": false,
+  "summary": "1.6 mm bent bracket (hat band with V trough, two holed plates, two ears and a double-bent holed tab) built with sheet(1.6, 1.6, 0.32); every size and the three Ø8.2 holes measure as drawn; the stiffening dart in the tab bend makes it formed sheet metal, so the app cannot unfold it (the same part without the dart unfolds to 141.4 x 63.44 against the drawing's 141.4 x 63.5).",
+  "callouts": [
+    {
+      "callout": "103.6",
+      "what": "overall over the ear tips",
+      "parameter": "Overall over ears 103.6",
+      "model": 103.6,
+      "drawing": 103.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "31",
+      "what": "overall height, top plates to the underside of the holed tab (rev A: changed to 31)",
+      "parameter": "Overall height 31",
+      "model": 31,
+      "drawing": 31,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "30",
+      "what": "overall depth, plate front edge to the tab's back face (side view)",
+      "parameter": "Overall depth 30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "85.2",
+      "what": "wall pitch, inner face of the left wall to outer face of the right wall (as the extension lines sit)",
+      "parameter": "Wall pitch 85.2",
+      "model": 85.2,
+      "drawing": 85.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -41.8,
+        "to": 43.4
+      }
+    },
+    {
+      "callout": "16.2",
+      "what": "top face of the plates to the underside of the ears",
+      "parameter": "Top to ear underside 16.2",
+      "model": 16.2,
+      "drawing": 16.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -0.7,
+        "to": 15.5
+      }
+    },
+    {
+      "callout": "11.4",
+      "what": "top face of the plates to the V bottom's inner face",
+      "parameter": "V depth 11.4",
+      "model": 11.4,
+      "drawing": 11.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 4.1,
+        "to": 15.5
+      }
+    },
+    {
+      "callout": "30° (front view)",
+      "what": "V included angle; each flank 15° off the plates' normal (--measure: tilted flat faces 15deg x4), bends 75°",
+      "parameter": "V included angle 30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "26",
+      "what": "plate (band) width",
+      "parameter": "Band width 26",
+      "model": 26,
+      "drawing": 26,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 4,
+        "to": 30
+      }
+    },
+    {
+      "callout": "10 TYP",
+      "what": "plate front edge to the ears' front edge (both ears)",
+      "parameter": "Ear offset from front 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 20,
+        "to": 30
+      }
+    },
+    {
+      "callout": "9.6 (side view)",
+      "what": "front edge to the walls' notch edge: the model uses one notch line at 10 (the bottom view's 10 TYP) for ears, walls, V and tab tip; the sheet draws both 9.6 and 10 at the same place (~9.65 px-measured), so the two numbers cannot both hold o",
+      "parameter": "Ear offset from front 10",
+      "model": 10,
+      "drawing": 9.6,
+      "status": "mismatch",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 20,
+        "to": 30
+      }
+    },
+    {
+      "callout": "7.2",
+      "what": "ear underside to the bottom of the wall notch (side view)",
+      "parameter": "Notch to ear underside 7.2",
+      "model": 7.2,
+      "drawing": 7.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -0.7,
+        "to": 6.5
+      }
+    },
+    {
+      "callout": "Ø8.2 +0.2/0 TYP",
+      "what": "three holes: one in each plate, one in the bottom tab",
+      "parameter": "Hole dia 8.2",
+      "model": 8.2,
+      "drawing": 8.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "58 ±0.5",
+      "what": "plate hole pitch",
+      "parameter": "Hole pitch 58",
+      "model": 58,
+      "drawing": 58,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "14.4 TYP",
+      "what": "wall outer face to plate hole centre (85.2/2 + 0.8 - 29)",
+      "parameter": "Hole pitch 58",
+      "model": 14.4,
+      "drawing": 14.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "15",
+      "what": "plate front edge to plate hole centre",
+      "parameter": "Hole from front edge 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "11",
+      "what": "tab hole centre to the tab's back end",
+      "parameter": "Tab hole from back 11",
+      "model": 11,
+      "drawing": 11,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "19",
+      "what": "tab width",
+      "parameter": "Tab width 19",
+      "model": 19,
+      "drawing": 19,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -9.5,
+        "to": 9.5
+      }
+    },
+    {
+      "callout": "R1.6 TYP",
+      "what": "inside radius of the wall, V and tab bends (8 bends)",
+      "parameter": "Inside bend radius R1.6",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R0.75 TYP",
+      "what": "inside radius of the two ear bends",
+      "parameter": "Ear bend radius R0.75",
+      "model": 0.75,
+      "drawing": 0.75,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "THK = 1.6mm",
+      "what": "sheet thickness (IS 513)",
+      "parameter": "Sheet thickness 1.6",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 13.9,
+        "to": 15.5
+      }
+    },
+    {
+      "callout": "30° (side view)",
+      "what": "stiffening dart crest, 30° from the tab face",
+      "parameter": "Dart crest angle 30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "81.8°",
+      "what": "stiffening dart included angle seen from below",
+      "parameter": "Dart included angle 81.8",
+      "model": 81.8,
+      "drawing": 81.8,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "∠90.00° (x6)",
+      "what": "bends: 2 ear, 2 wall-to-plate, 2 tab",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "∠75.00° (x4)",
+      "what": "V bends, from the 30° V angle",
+      "parameter": "V included angle 30",
+      "model": 75,
+      "drawing": 75,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "141.4 (development)",
+      "what": "flat length; K-factor 0.32 fitted to the development view (none stated); no-dart build printed 141.6 at K 0.33, so 141.42 at K 0.32 (ΔK x T x total bend angle)",
+      "parameter": "K-factor (from development view)",
+      "model": 141.42,
+      "drawing": 141.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "63.5 (development)",
+      "what": "flat height: band 26 + tab flat 37.44 (build printed the tab's flat 37.44)",
+      "parameter": "Overall height 31",
+      "model": 63.44,
+      "drawing": 63.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "38 (development)",
+      "what": "tab flat from the band edge: 37.44 with the 31 height of rev A; 38 matches the pre-revision 31.5 the sheet still draws (63.5 - 26 = 37.5 agrees with the model)",
+      "parameter": "Overall height 31",
+      "model": 37.44,
+      "drawing": 38,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "18.5 (development)",
+      "what": "tab end to its second bend line (16.8 straight + half the 90° allowance)",
+      "parameter": "Tab hole from back 11",
+      "model": 18.46,
+      "drawing": 18.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "8.6 TYP (development)",
+      "what": "ear end to ear bend line (7.65 + 0.99)",
+      "parameter": "Ear bend radius R0.75",
+      "model": 8.64,
+      "drawing": 8.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "21.9 TYP (development)",
+      "what": "end to the wall-to-plate bend line",
+      "parameter": "Wall pitch 85.2",
+      "model": 21.94,
+      "drawing": 21.9,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "48.9 TYP (development)",
+      "what": "end to the V rim bend line (fixes the V rim half width 13.8)",
+      "parameter": "V rim half width 13.8",
+      "model": 48.93,
+      "drawing": 48.9,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "59.8 TYP (development)",
+      "what": "end to the V bottom bend line",
+      "parameter": "V depth 11.4",
+      "model": 59.81,
+      "drawing": 59.8,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 103.6,
+    "d": 31,
+    "h": 30,
+    "massG": 46,
+    "name": "Seat Lock Mtg Inner Bkt 2A042211B002",
+    "material": "IS 513 steel sheet, THK 1.6"
+  }
+}

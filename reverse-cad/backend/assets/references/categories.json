@@ -634,5 +634,920 @@
     "bottom",
     "box",
     "2a040114b005"
+  ],
+  "xometry-lathe-sample-flanged-spool": [
+    "xometry lathe sample flanged spool",
+    "xometry",
+    "lathe",
+    "sample",
+    "flanged",
+    "spool"
+  ],
+  "slotted-tube-od25-id15-x-100": [
+    "slotted tube od25 id15 x 100",
+    "slotted",
+    "tube",
+    "od25",
+    "id15",
+    "100"
+  ],
+  "rectangular-window-block-30x15x20": [
+    "rectangular window block 30x15x20",
+    "rectangular",
+    "window",
+    "block",
+    "30x15x20"
+  ],
+  "robot-arm-nema17-9-32-gear-endstop-pose": [
+    "robot arm nema17 9-32 gear endstop pose",
+    "robot",
+    "arm",
+    "nema17",
+    "gear",
+    "endstop",
+    "pose"
+  ],
+  "sheet-metal-bracket-twin-upright-u-back-52x48x50": [
+    "sheet metal bracket twin upright u-back 52x48x50",
+    "sheet",
+    "metal",
+    "bracket",
+    "twin",
+    "upright",
+    "back",
+    "52x48x50"
+  ],
+  "sheet-metal-steel-bracket-exercise-216": [
+    "sheet metal steel bracket exercise 216",
+    "sheet",
+    "metal",
+    "steel",
+    "bracket",
+    "exercise",
+    "216"
+  ],
+  "steel-omega-clamp-bracket-r30-71x53x102": [
+    "steel omega clamp bracket r30 71x53x102",
+    "steel",
+    "omega",
+    "clamp",
+    "bracket",
+    "r30",
+    "71x53x102"
+  ],
+  "steel-hinge": [
+    "steel hinge",
+    "steel",
+    "hinge"
+  ],
+  "front-axle-mtg-bkt-lh-2a040611b020": [
+    "front axle mtg bkt lh 2a040611b020",
+    "front",
+    "axle",
+    "mtg",
+    "bkt",
+    "2a040611b020"
+  ],
+  "front-axle-bkt-rh-2a040611b021": [
+    "front axle bkt rh 2a040611b021",
+    "front",
+    "axle",
+    "bkt",
+    "2a040611b021"
+  ],
+  "rear-suspension-support-bkt-lh-2a040711b004": [
+    "rear suspension support bkt lh 2a040711b004",
+    "rear",
+    "suspension",
+    "support",
+    "bkt",
+    "2a040711b004"
+  ],
+  "inner-mudguard-front-mtg-bkt-2a040711b007": [
+    "inner mudguard front mtg bkt 2a040711b007",
+    "inner",
+    "mudguard",
+    "front",
+    "mtg",
+    "bkt",
+    "2a040711b007"
+  ],
+  "seat-mtg-support-bkt-2a041511b001": [
+    "seat mtg support bkt 2a041511b001",
+    "seat",
+    "mtg",
+    "support",
+    "bkt",
+    "2a041511b001"
+  ],
+  "rear-mudguard-mtg-bkt-2a041511b003": [
+    "rear mudguard mtg bkt 2a041511b003",
+    "rear",
+    "mudguard",
+    "mtg",
+    "bkt",
+    "2a041511b003"
+  ],
+  "seat-mtg-bkt-2a041511b004": [
+    "seat mtg bkt 2a041511b004",
+    "seat",
+    "mtg",
+    "bkt",
+    "2a041511b004"
+  ],
+  "power-cable-holding-clamp-2a041511b005": [
+    "power cable holding clamp 2a041511b005",
+    "power",
+    "cable",
+    "holding",
+    "clamp",
+    "2a041511b005"
+  ],
+  "battery-box-door-2a041811b003": [
+    "battery box door 2a041811b003",
+    "battery",
+    "box",
+    "door",
+    "2a041811b003"
+  ],
+  "battery-lock-bracket-2a041811b007": [
+    "battery lock bracket 2a041811b007",
+    "battery",
+    "lock",
+    "bracket",
+    "2a041811b007"
+  ],
+  "primary-battery-z-lock-plate-2a041811b008": [
+    "primary battery z-lock plate 2a041811b008",
+    "primary",
+    "battery",
+    "lock",
+    "plate",
+    "2a041811b008"
+  ],
+  "mounting-plate-secondary-box-2a041811b010": [
+    "mounting plate secondary box 2a041811b010",
+    "mounting",
+    "plate",
+    "secondary",
+    "box",
+    "2a041811b010"
+  ],
+  "side-cover-secondary-box-2a041811b011": [
+    "side cover secondary box 2a041811b011",
+    "side",
+    "cover",
+    "secondary",
+    "box",
+    "2a041811b011"
+  ],
+  "side-wall-2a041811b016": [
+    "side wall 2a041811b016",
+    "side",
+    "wall",
+    "2a041811b016"
+  ],
+  "seat-lock-mtg-bkt-2a042211b001": [
+    "seat lock mtg bkt 2a042211b001",
+    "seat",
+    "lock",
+    "mtg",
+    "bkt",
+    "2a042211b001"
+  ],
+  "seat-lock-mtg-inner-bkt-2a042211b002": [
+    "seat lock mtg inner bkt 2a042211b002",
+    "seat",
+    "lock",
+    "mtg",
+    "inner",
+    "bkt",
+    "2a042211b002"
+  ],
+  "seat-hinge-bkt-2a042211b003": [
+    "seat hinge bkt 2a042211b003",
+    "seat",
+    "hinge",
+    "bkt",
+    "2a042211b003"
+  ],
+  "crash-guard-mtg-clamp-2a042511b002": [
+    "crash guard mtg clamp 2a042511b002",
+    "crash",
+    "guard",
+    "mtg",
+    "clamp",
+    "2a042511b002"
+  ],
+  "front-license-plate-mtg-bkt-2a042511b010": [
+    "front license plate mtg bkt 2a042511b010",
+    "front",
+    "license",
+    "plate",
+    "mtg",
+    "bkt",
+    "2a042511b010"
+  ],
+  "terminal-busbar-gf-1a031811b004": [
+    "terminal busbar gf 1a031811b004",
+    "terminal",
+    "busbar",
+    "1a031811b004"
+  ],
+  "tie-rod-gf-1a034815b001": [
+    "tie rod gf 1a034815b001",
+    "tie",
+    "rod",
+    "1a034815b001"
+  ],
+  "etrol-40-topcover-gasket-1a031821b001": [
+    "etrol 40 topcover gasket 1a031821b001",
+    "etrol",
+    "topcover",
+    "gasket",
+    "1a031821b001"
+  ],
+  "cell-base-rubber-1a031821b002": [
+    "cell base rubber 1a031821b002",
+    "cell",
+    "base",
+    "rubber",
+    "1a031821b002"
+  ],
+  "battery-box-enclosure-bottom-weldment-2a0418a023": [
+    "battery box enclosure bottom weldment 2a0418a023",
+    "battery",
+    "box",
+    "enclosure",
+    "bottom",
+    "weldment",
+    "2a0418a023"
+  ],
+  "variable-pitch-screw-conveyor-1050": [
+    "variable pitch screw conveyor 1050",
+    "variable",
+    "pitch",
+    "screw",
+    "conveyor",
+    "1050"
+  ],
+  "breathing-plug-2a011814b005": [
+    "breathing plug 2a011814b005",
+    "breathing",
+    "plug",
+    "2a011814b005"
+  ],
+  "end-plate-e40-v1-5-2a041811b017": [
+    "end plate e40 v1.5 2a041811b017",
+    "end",
+    "plate",
+    "e40",
+    "2a041811b017"
+  ],
+  "step-washer-m4-x-2mm-2a041814b022": [
+    "step washer m4 x 2mm 2a041814b022",
+    "step",
+    "washer",
+    "2mm",
+    "2a041814b022"
+  ],
+  "m4-shoulder-washer-2a041814b014": [
+    "m4 shoulder washer 2a041814b014",
+    "shoulder",
+    "washer",
+    "2a041814b014"
+  ],
+  "barley-sheet-2a041819b025": [
+    "barley sheet 2a041819b025",
+    "barley",
+    "sheet",
+    "2a041819b025"
+  ],
+  "compression-foam-2a041821b005": [
+    "compression foam 2a041821b005",
+    "compression",
+    "foam",
+    "2a041821b005"
+  ],
+  "stator-lamination-mid-drive-36n24p-anv-12080-lam": [
+    "stator lamination mid-drive 36n24p anv-12080-lam",
+    "stator",
+    "lamination",
+    "mid",
+    "drive",
+    "36n24p",
+    "anv",
+    "12080",
+    "lam"
+  ],
+  "side-cover-drive-side-nemi-hm254-003": [
+    "side cover drive side nemi-hm254-003",
+    "side",
+    "cover",
+    "drive",
+    "nemi",
+    "hm254",
+    "003"
+  ],
+  "side-cover-cable-side-nemi-hm254-004": [
+    "side cover cable side nemi-hm254-004",
+    "side",
+    "cover",
+    "cable",
+    "nemi",
+    "hm254",
+    "004",
+    "side cover - cable side nemi-hm254-004"
+  ],
+  "nemi-hm254-006-axle-stationary-hollow-cable-end": [
+    "nemi-hm254-006 axle stationary hollow cable end",
+    "nemi",
+    "hm254",
+    "006",
+    "axle",
+    "stationary",
+    "hollow",
+    "cable",
+    "end"
+  ],
+  "nemi-hm254-011-rotor-assembly-shell-with-magnets": [
+    "nemi-hm254-011 rotor assembly shell with magnets",
+    "nemi",
+    "hm254",
+    "011",
+    "rotor",
+    "assembly",
+    "shell",
+    "with",
+    "magnets"
+  ],
+  "nemi-hm254-002-rotor-shell": [
+    "nemi-hm254-002 rotor shell",
+    "nemi",
+    "hm254",
+    "002",
+    "rotor",
+    "shell"
+  ],
+  "nemi-hm254-007-magnet-arc-segment": [
+    "nemi-hm254-007 magnet arc segment",
+    "nemi",
+    "hm254",
+    "007",
+    "magnet",
+    "arc",
+    "segment"
+  ],
+  "stator-lamination-hm-254-nemi-hm254-lam-001": [
+    "stator lamination hm-254 nemi-hm254-lam-001",
+    "stator",
+    "lamination",
+    "254",
+    "nemi",
+    "hm254",
+    "lam",
+    "001"
+  ],
+  "rotor-shell-nemi-hm254-002": [
+    "rotor shell nemi-hm254-002",
+    "rotor",
+    "shell",
+    "nemi",
+    "hm254",
+    "002"
+  ],
+  "nemi-hm254-003-side-cover-drive-side-brake-disc": [
+    "nemi-hm254-003 side cover drive side (brake disc)",
+    "nemi",
+    "hm254",
+    "003",
+    "side",
+    "cover",
+    "drive",
+    "brake",
+    "disc"
+  ],
+  "stator-carrier-spider-nemi-hm254-005": [
+    "stator carrier (spider) nemi-hm254-005",
+    "stator",
+    "carrier",
+    "spider",
+    "nemi",
+    "hm254",
+    "005"
+  ],
+  "magnet-arc-segment-nemi-hm254-007": [
+    "magnet arc segment nemi-hm254-007",
+    "magnet",
+    "arc",
+    "segment",
+    "nemi",
+    "hm254",
+    "007"
+  ],
+  "rim-centre-disc-welded-wheel-assembly-nemi-hm254-008": [
+    "rim centre disc welded wheel assembly nemi-hm254-008",
+    "rim",
+    "centre",
+    "disc",
+    "welded",
+    "wheel",
+    "assembly",
+    "nemi",
+    "hm254",
+    "008"
+  ],
+  "wound-stator-assembly-nemi-hm254-009": [
+    "wound stator assembly nemi-hm254-009",
+    "wound",
+    "stator",
+    "assembly",
+    "nemi",
+    "hm254",
+    "009"
+  ],
+  "hall-sensor-pcb-arc-nemi-hm254-010": [
+    "hall sensor pcb arc nemi-hm254-010",
+    "hall",
+    "sensor",
+    "pcb",
+    "arc",
+    "nemi",
+    "hm254",
+    "010"
+  ],
+  "hub-motor-hm-254-general-arrangement-nemi-hm254-000": [
+    "hub motor hm-254 general arrangement nemi-hm254-000",
+    "hub",
+    "motor",
+    "254",
+    "general",
+    "arrangement",
+    "nemi",
+    "hm254",
+    "000"
+  ],
+  "clevis-pin-300-x-dia10-head-dia15-cross-hole-dia5": [
+    "clevis pin 300 x dia10 head dia15 cross hole dia5",
+    "clevis",
+    "pin",
+    "300",
+    "dia10",
+    "head",
+    "dia15",
+    "cross",
+    "hole",
+    "dia5"
+  ],
+  "u-channel-mounting-bracket-50x60-slotted": [
+    "u channel mounting bracket 50x60 slotted",
+    "channel",
+    "mounting",
+    "bracket",
+    "50x60",
+    "slotted"
+  ],
+  "cable-tray-150-x-60-rfq26026-ctr-001": [
+    "cable tray 150 x 60 rfq26026-ctr-001",
+    "cable",
+    "tray",
+    "150",
+    "rfq26026",
+    "ctr",
+    "001"
+  ],
+  "drive-bearing-pedestal-shs-60x60x4-rfq26026-drf-001": [
+    "drive bearing pedestal shs 60x60x4 rfq26026-drf-001",
+    "drive",
+    "bearing",
+    "pedestal",
+    "shs",
+    "60x60x4",
+    "rfq26026",
+    "drf",
+    "001"
+  ],
+  "ramp-8-deg-x-900-wide-rfq26026-rmp-001": [
+    "ramp 8 deg x 900 wide rfq26026-rmp-001",
+    "ramp",
+    "deg",
+    "900",
+    "wide",
+    "rfq26026",
+    "rmp",
+    "001"
+  ],
+  "mounting-flange-ptp001": [
+    "mounting flange ptp001",
+    "mounting",
+    "flange",
+    "ptp001"
+  ],
+  "slat-900-x-242-x-40-rfq26026-slt-001": [
+    "slat 900 x 242 x 40 rfq26026-slt-001",
+    "slat",
+    "900",
+    "242",
+    "rfq26026",
+    "slt",
+    "001"
+  ],
+  "take-up-frame-rfq26026-tuf-001": [
+    "take-up frame rfq26026-tuf-001",
+    "take",
+    "frame",
+    "rfq26026",
+    "tuf",
+    "001"
+  ],
+  "reduction-gearbox-helical-1-stage-2-35-1-anv-12060-gb": [
+    "reduction gearbox helical 1 stage 2.35-1 anv-12060-gb",
+    "reduction",
+    "gearbox",
+    "helical",
+    "stage",
+    "anv",
+    "12060"
+  ],
+  "housing-anv-12060-001": [
+    "housing anv-12060-001",
+    "housing",
+    "anv",
+    "12060",
+    "001"
+  ],
+  "end-bell-front-drive-anv-12060-002": [
+    "end bell front drive anv-12060-002",
+    "end",
+    "bell",
+    "front",
+    "drive",
+    "anv",
+    "12060",
+    "002"
+  ],
+  "end-bell-rear-anv-12060-003": [
+    "end bell rear anv-12060-003",
+    "end",
+    "bell",
+    "rear",
+    "anv",
+    "12060",
+    "003"
+  ],
+  "stator-lamination-anv-12060-004": [
+    "stator lamination anv-12060-004",
+    "stator",
+    "lamination",
+    "anv",
+    "12060",
+    "004"
+  ],
+  "wound-stator-phase-winding-anv-12060-005": [
+    "wound stator phase winding anv-12060-005",
+    "wound",
+    "stator",
+    "phase",
+    "winding",
+    "anv",
+    "12060",
+    "005"
+  ],
+  "slot-liner-anv-12060-006": [
+    "slot liner anv-12060-006",
+    "slot",
+    "liner",
+    "anv",
+    "12060",
+    "006"
+  ],
+  "rotor-core-can-anv-12060-007": [
+    "rotor core can anv-12060-007",
+    "rotor",
+    "core",
+    "can",
+    "anv",
+    "12060",
+    "007"
+  ],
+  "magnet-arc-segment-anv-12060-008": [
+    "magnet arc segment anv-12060-008",
+    "magnet",
+    "arc",
+    "segment",
+    "anv",
+    "12060",
+    "008"
+  ],
+  "shaft-single-side-spindle-anv-12060-009": [
+    "shaft, single-side spindle anv-12060-009",
+    "shaft",
+    "single",
+    "side",
+    "spindle",
+    "anv",
+    "12060",
+    "009"
+  ],
+  "hall-sensor-pcb-anv-12060-016": [
+    "hall sensor pcb anv-12060-016",
+    "hall",
+    "sensor",
+    "pcb",
+    "anv",
+    "12060",
+    "016"
+  ],
+  "phase-lead-set-anv-12060-018": [
+    "phase lead set anv-12060-018",
+    "phase",
+    "lead",
+    "set",
+    "anv",
+    "12060",
+    "018"
+  ],
+  "nameplate-anv-12060-020": [
+    "nameplate anv-12060-020",
+    "nameplate",
+    "anv",
+    "12060",
+    "020"
+  ],
+  "gearbox-housing-anv-12060-021": [
+    "gearbox housing anv-12060-021",
+    "gearbox",
+    "housing",
+    "anv",
+    "12060",
+    "021"
+  ],
+  "gearbox-cover-anv-12060-022": [
+    "gearbox cover anv-12060-022",
+    "gearbox",
+    "cover",
+    "anv",
+    "12060",
+    "022"
+  ],
+  "gearbox-pinion-anv-12060-023": [
+    "gearbox - pinion anv-12060-023",
+    "gearbox",
+    "pinion",
+    "anv",
+    "12060",
+    "023"
+  ],
+  "gearbox-gear-wheel-anv-12060-024": [
+    "gearbox gear wheel anv-12060-024",
+    "gearbox",
+    "gear",
+    "wheel",
+    "anv",
+    "12060",
+    "024"
+  ],
+  "gearbox-output-shaft-anv-12060-025": [
+    "gearbox output shaft anv-12060-025",
+    "gearbox",
+    "output",
+    "shaft",
+    "anv",
+    "12060",
+    "025"
+  ],
+  "gearbox-output-sprocket-15t-415-anv-12060-029": [
+    "gearbox output sprocket 15t 415 anv-12060-029",
+    "gearbox",
+    "output",
+    "sprocket",
+    "15t",
+    "415",
+    "anv",
+    "12060",
+    "029"
+  ],
+  "motor-with-internal-gear-20-47-anv-12060-as": [
+    "motor with internal gear 20-47 anv-12060-as",
+    "motor",
+    "with",
+    "internal",
+    "gear",
+    "anv",
+    "12060"
+  ],
+  "casing-0702-03-01-01-01-001": [
+    "casing 0702-03-01-01-01-001",
+    "casing",
+    "0702",
+    "001"
+  ],
+  "casing-0702-03-01-01-01-001-22pb": [
+    "casing 0702-03-01-01-01-001-22pb",
+    "casing",
+    "0702",
+    "001",
+    "22pb"
+  ],
+  "body-h10668621-titanium-manifold": [
+    "body h10668621 titanium manifold",
+    "body",
+    "h10668621",
+    "titanium",
+    "manifold"
+  ],
+  "sheet-metal-cross-bracket-with-slotted-up-tab-200x90x50": [
+    "sheet metal cross bracket with slotted up tab 200x90x50",
+    "sheet",
+    "metal",
+    "cross",
+    "bracket",
+    "with",
+    "slotted",
+    "tab",
+    "200x90x50"
+  ],
+  "dc-dc-convertor-mtg-base-plate-2a040111b001": [
+    "dc-dc convertor mtg base plate 2a040111b001",
+    "convertor",
+    "mtg",
+    "base",
+    "plate",
+    "2a040111b001"
+  ],
+  "speedometer-mtg-bracket-2a040111b006": [
+    "speedometer mtg bracket 2a040111b006",
+    "speedometer",
+    "mtg",
+    "bracket",
+    "2a040111b006"
+  ],
+  "main-pipe-gusset-lh-2a040511b005": [
+    "main pipe gusset lh 2a040511b005",
+    "main",
+    "pipe",
+    "gusset",
+    "2a040511b005"
+  ],
+  "head-tube-cover-front-2a040511b008": [
+    "head tube cover front 2a040511b008",
+    "head",
+    "tube",
+    "cover",
+    "front",
+    "2a040511b008"
+  ],
+  "steering-lock-mtg-bkt-2a040511b013": [
+    "steering lock mtg bkt 2a040511b013",
+    "steering",
+    "lock",
+    "mtg",
+    "bkt",
+    "2a040511b013"
+  ],
+  "b-part-front-mtg-bkt-2a040511b016": [
+    "b part front mtg bkt 2a040511b016",
+    "part",
+    "front",
+    "mtg",
+    "bkt",
+    "2a040511b016"
+  ],
+  "secondary-battery-mtg-bkt-2a040511b020": [
+    "secondary battery mtg bkt 2a040511b020",
+    "secondary",
+    "battery",
+    "mtg",
+    "bkt",
+    "2a040511b020"
+  ],
+  "rear-suspension-mtg-bkt-outer-2a040511b023": [
+    "rear suspension mtg bkt outer 2a040511b023",
+    "rear",
+    "suspension",
+    "mtg",
+    "bkt",
+    "outer",
+    "2a040511b023"
+  ],
+  "b-part-rear-mtg-bkt-2a040511b028": [
+    "b part rear mtg bkt 2a040511b028",
+    "part",
+    "rear",
+    "mtg",
+    "bkt",
+    "2a040511b028"
+  ],
+  "front-foot-rest-rh-2a040511b054": [
+    "front foot rest rh 2a040511b054",
+    "front",
+    "foot",
+    "rest",
+    "2a040511b054"
+  ],
+  "support-bkt-lh-front-foot-rest-2a040511b058": [
+    "support bkt lh front foot rest 2a040511b058",
+    "support",
+    "bkt",
+    "front",
+    "foot",
+    "rest",
+    "2a040511b058"
+  ],
+  "key-lock-bkt-2a040511b064": [
+    "key lock bkt 2a040511b064",
+    "key",
+    "lock",
+    "bkt",
+    "2a040511b064"
+  ],
+  "b-part-center-mtg-bkt-2a040511b067": [
+    "b part center mtg bkt 2a040511b067",
+    "part",
+    "center",
+    "mtg",
+    "bkt",
+    "2a040511b067"
+  ],
+  "head-tube-support-bracket-2a040511b069": [
+    "head tube support bracket 2a040511b069",
+    "head",
+    "tube",
+    "support",
+    "bracket",
+    "2a040511b069"
+  ],
+  "head-tube-lock-plate-2a040511b071": [
+    "head tube lock plate 2a040511b071",
+    "head",
+    "tube",
+    "lock",
+    "plate",
+    "2a040511b071"
+  ],
+  "brake-hose-clamp-2a040511b072": [
+    "brake hose clamp 2a040511b072",
+    "brake",
+    "hose",
+    "clamp",
+    "2a040511b072"
+  ],
+  "hose-clamp-welded-2a040511b074": [
+    "hose clamp welded 2a040511b074",
+    "hose",
+    "clamp",
+    "welded",
+    "2a040511b074"
+  ],
+  "front-brake-hose-clamp-2a040511b075": [
+    "front brake hose clamp 2a040511b075",
+    "front",
+    "brake",
+    "hose",
+    "clamp",
+    "2a040511b075"
+  ],
+  "reinforcement-bkt-lh-2a040511b077": [
+    "reinforcement bkt lh 2a040511b077",
+    "reinforcement",
+    "bkt",
+    "2a040511b077"
+  ],
+  "shaft-guide-flange-2a040611b002": [
+    "shaft guide flange 2a040611b002",
+    "shaft",
+    "guide",
+    "flange",
+    "2a040611b002"
+  ],
+  "support-bracket-fork-assembly-2a040611b003": [
+    "support bracket - fork assembly 2a040611b003",
+    "support",
+    "bracket",
+    "fork",
+    "assembly",
+    "2a040611b003"
+  ],
+  "stopper-rh-steering-swing-2a040611b004": [
+    "stopper rh - steering swing 2a040611b004",
+    "stopper",
+    "steering",
+    "swing",
+    "2a040611b004"
+  ],
+  "front-axle-mtg-bkt-rh-2a040611b017": [
+    "front axle mtg bkt rh 2a040611b017",
+    "front",
+    "axle",
+    "mtg",
+    "bkt",
+    "2a040611b017"
+  ],
+  "housing-anv-custom-001": [
+    "housing anv-custom-001",
+    "housing",
+    "anv",
+    "custom",
+    "001"
   ]
 }

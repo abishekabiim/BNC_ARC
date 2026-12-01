@@ -1,0 +1,194 @@
+{
+  "changed": false,
+  "summary": "One-piece HPDC gearbox cover (single-body assembly). Its outline is the tangent hull of R40 on the output bore and R33.42 on the pinion bore. Wall 4.5, 1 deg draft (given by the user) on every wall, inside and out; bosses for both bearing bores, 7 full-depth bolt columns, M10 fill and M12 drain bosses. Overall 80 x 43 x 118 (134 with the plug bosses).",
+  "callouts": [
+    {
+      "callout": "118",
+      "what": "overall height of the body (plug bosses excluded): R33.42 top lobe + 44.58 + R40 bottom lobe; no flat faces bound it",
+      "parameter": "Overall height 118",
+      "model": 118,
+      "drawing": 118,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "80",
+      "what": "overall width (R40 lobe, at the joint face; the 1 deg draft makes it smaller toward the outer face)",
+      "parameter": "Lower lobe R40 (overall width 80)",
+      "model": 79.99,
+      "drawing": 80,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "43",
+      "what": "overall depth, joint face to outer face",
+      "parameter": "Overall depth 43",
+      "model": 43,
+      "drawing": 43,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "wall 4.5 (note 1)",
+      "what": "end wall (flat faces Y 38.5 and 43) and side walls (cavity outline = outline offset 4.5, drafted with the same angle and neutral plane)",
+      "parameter": "Wall 4.5",
+      "model": 4.5,
+      "drawing": 4.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 38.5,
+        "to": 43
+      }
+    },
+    {
+      "callout": "~44.58 +/-0.02",
+      "what": "centre distance of the pinion and output bores",
+      "parameter": "Bore centre distance 44.58",
+      "model": 44.58,
+      "drawing": 44.58,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Ø35 H7 blind, depth 12 (6202-2RS pinion journal)",
+      "what": "upper bore Ø35 in an internal boss (wall 4.5 assumed: the sheet does not dimension the boss); measured R17.5",
+      "parameter": null,
+      "model": 35,
+      "drawing": 35,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "depth 12",
+      "what": "pinion bore depth: boss face Y 26.5 to bore floor Y 38.5 (floor = the 4.5 end wall). The section scales the boss face at ~15.4 from the outer face; built at 16.5 = 4.5 + 12",
+      "parameter": "Bearing bore depth 12",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 26.5,
+        "to": 38.5
+      }
+    },
+    {
+      "callout": "Ø42 H7 (6004-2RS)",
+      "what": "output bearing seat in the lower boss, 12 deep (6004 width), boss face Y 26.5 (the section scales 16.6 from the outer face)",
+      "parameter": null,
+      "model": 42,
+      "drawing": 42,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "seal bore Ø35 H8",
+      "what": "through the 4.5 end wall under the Ø42 seat; measured R17.5",
+      "parameter": null,
+      "model": 35,
+      "drawing": 35,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "7 x Ø6.6 thru",
+      "what": "5 clearance holes Ø6.6 through full-depth drafted bolt columns (Ø12.6 at the joint face: assumed, the sheet draws no bosses); positions scaled off the plan view (~9 mm in from the outline)",
+      "parameter": null,
+      "model": 6.6,
+      "drawing": 6.6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "2 of them Ø6 H7 dowel",
+      "what": "the hole the leader touches (lower left) and the diagonally opposite one (upper right): which second hole is assumed",
+      "parameter": null,
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "7 holes (count)",
+      "what": "HOLE CHECK: R3.3 x5 + R3 x2",
+      "parameter": null,
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "boss, M10 x 1.25 fill / level + breather",
+      "what": "top boss Ø16 x 8 proud (scaled 15.8 / 7.9), hole drawn plain: built Ø10 at the major diameter into the cavity; the 'Cut the M10 / M12 threads' switch cuts the form",
+      "parameter": "Cut the M10 / M12 threads (0 = plain as drawn, 1 = cut)",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "boss, M12 x 1.5 magnetic drain",
+      "what": "bottom boss Ø16 x 8 proud, hole drawn plain: built Ø12 at the major diameter into the cavity (thread switch as above)",
+      "parameter": "Cut the M10 / M12 threads (0 = plain as drawn, 1 = cut)",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "DRAFT 1° (given by the user)",
+      "what": "every wall along the pull (Y), outside and cavity, neutral plane = joint face; bosses and columns drafted 1 deg too. Measured: conical faces half-angle 1deg, flat faces 1deg from Y",
+      "parameter": "Draft angle 1 deg (given by the user)",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "edges broken 0.3 (general note) = MIN R0.3, no sharp edges",
+      "what": "every undimensioned edge rounded R0.3 (R0.15 where narrow). 10 short sliver edges stay sharp (largest face beside them 0.65 mm), where the shallow-overlapping bolt columns meet the bearing-boss face rims and where the drain exit grazes bolt",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "mass ~296 g",
+      "what": "volume 118204 mm3 x 2.74 g/cm3 (ADC12) = 324 g. The sheet draws no bolt or bearing bosses, so their sizes are assumed, and those assumptions add the difference",
+      "parameter": null,
+      "model": 324,
+      "drawing": 296,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "7 x M8 x 25 12.9; output oil seal 20 x 35 x 7 (note 2)",
+      "what": "mating-part notes: the 7 mm seal is longer than the 4.5 seal land the sheet allows, and Ø6.6 is not an M8 clearance; built as dimensioned",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 80,
+    "d": 43,
+    "h": 134,
+    "massG": 296,
+    "name": "Gearbox cover ANV-12060-022",
+    "material": "Al ADC12 / A380 (HPDC)"
+  }
+}

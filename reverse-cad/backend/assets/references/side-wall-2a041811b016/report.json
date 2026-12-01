@@ -1,0 +1,231 @@
+{
+  "changed": false,
+  "summary": "Open 1 mm sheet tube, octagonal in plan (four 45 deg corner facets, eight 45 deg bends), outward 180 deg closed hem 6 high on the four straight sides with relief over the facets; built with sheet(), one body, reads as Bent sheet metal and unfolds to 746.52 x 264.44 against the drawing's 745.7 x 264 (within the sheet's +/-2.0 for 250-1000).",
+  "callouts": [
+    {
+      "callout": "228.5±0.6",
+      "what": "overall length over the hems (X)",
+      "parameter": "Inner length 224.5",
+      "model": 228.7,
+      "drawing": 228.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "164±0.6",
+      "what": "overall width over the hems (Y)",
+      "parameter": "Inner width 160",
+      "model": 164.2,
+      "drawing": 164,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "259±1",
+      "what": "overall height, base to top of the hem bend",
+      "parameter": "Overall height 259",
+      "model": 259,
+      "drawing": 259,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "224.5±0.6 INNER",
+      "what": "inside length between the long-side walls",
+      "parameter": "Inner length 224.5",
+      "model": 224.5,
+      "drawing": 224.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -112.25,
+        "to": 112.25
+      }
+    },
+    {
+      "callout": "160±0.6 INNER",
+      "what": "inside width between the short-side walls",
+      "parameter": "Inner width 160",
+      "model": 160,
+      "drawing": 160,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -80,
+        "to": 80
+      }
+    },
+    {
+      "callout": "6 (a) — hemming height (rev A: 6 instead of 7)",
+      "what": "outward 180 deg closed hem, top of bend at 259 to hem edge at Z 253",
+      "parameter": "Hemming height 6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "THK 1 mm (IS 513 CR2)",
+      "what": "sheet thickness, one value everywhere",
+      "parameter": "Sheet thickness 1",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 112.25,
+        "to": 113.25
+      }
+    },
+    {
+      "callout": "12",
+      "what": "top view: from the hem's outer face (Y -82.1) to where the side's flat outer wall ends at the corner bend (outer virtual sharp at 70.91 less the bend set-back 0.83) = 12.0",
+      "parameter": "Corner chamfer leg (inner) 10.5",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "8 x ∠↓45.00° (flat pattern)",
+      "what": "eight 45 deg bends at the four corner facets, R1",
+      "parameter": "Corner chamfer leg (inner) 10.5",
+      "model": 45,
+      "drawing": 45,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "∠↑180.00° (hem bend, flat pattern)",
+      "what": "180 deg hem, bending the opposite way to the 45 deg bends (outward); five hem pieces read by the solid",
+      "parameter": "Hem inside radius 0.05 (closed hem)",
+      "model": 180,
+      "drawing": 180,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "745.7 (flat length)",
+      "what": "blank length; build-cli unfolds the solid to 746.52 with the assumed R1 / K0.44 (sheet tolerance ±2.0 for 250-1000)",
+      "parameter": "K-factor 0.44 (assumed)",
+      "model": 746.52,
+      "drawing": 745.7,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "264 (flat height)",
+      "what": "blank height incl. the hem; unfolds to 264.44 (±2.0)",
+      "parameter": "Hemming height 6",
+      "model": 264.44,
+      "drawing": 264,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "69.5 / 84.53 / 288.2 / 303.2 (bend lines, both ends)",
+      "what": "bend-line chain from the seam: inner face lengths 69.35 / 14.85 / 203.5 + 2 x half-bend (-0.414 set-back +0.565 half BA) give 69.50 / 84.50 / 288.15 / 303.15; these fix the inner chamfer leg at 10.5",
+      "parameter": "Corner chamfer leg (inner) 10.5",
+      "model": 69.5,
+      "drawing": 69.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "68.8 / 85.2 / 287.5 / 304 / 441.7 / 458.2 / 660.4 / 676.9 (hem relief notches)",
+      "what": "the hem is left off over the corner facets: hem lengths 68.8 (seam halves), 202.3 (long sides, X -101.15..101.15), 137.7 (full short side)",
+      "parameter": "Hem length, long side 202.3",
+      "model": 202.3,
+      "drawing": 202.3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -101.15,
+        "to": 101.15
+      }
+    },
+    {
+      "callout": "5.5 (hem bend line from blank edge)",
+      "what": "hem flange in the flat; follows from hem height 6 with the closed hem (leg 4.95 + half BA 0.77 = 5.72)",
+      "parameter": "Hemming height 6",
+      "model": 5.72,
+      "drawing": 5.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "seam: 69.5 + 69.5 vs short side 139.3",
+      "what": "butt seam at the middle of the -X short side, gap 0.3",
+      "parameter": "Seam gap 0.3",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -0.15,
+        "to": 0.15
+      }
+    },
+    {
+      "callout": "Fin. mass 1.546 kg",
+      "what": "blank 746.5 x 264.4 x 1 mm steel ≈ 1.55 kg",
+      "parameter": null,
+      "model": 1549,
+      "drawing": 1546,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "1 ▷ 6.00(6.00) 258.0 / 6.00 45.00°",
+      "what": "flag symbol on the seam corner, read as a seam weld note (6 leg, 258 long, 45°); a weld is not sheet geometry and is not modelled — the seam is left as a 0.3 butt gap",
+      "parameter": null,
+      "model": null,
+      "drawing": 258,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Inside bend radius / K-factor (not on the drawing)",
+      "what": "assumed R = T = 1 and K = 0.44",
+      "parameter": "Inside bend radius 1 (assumed)",
+      "model": 1,
+      "drawing": null,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "NOTE 1: all edges to be deburred",
+      "what": "sheet metal: cut edges stay as cut, no fillets (standing rule)",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 228.5,
+    "d": 164,
+    "h": 259,
+    "massG": 1546,
+    "name": "Side Wall 2A041811B016",
+    "material": "IS 513 CR2, 1 mm"
+  }
+}

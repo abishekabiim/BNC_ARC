@@ -23,3 +23,10 @@ if (what === "how" || what === "all") {
   const pdf = path.join(out, "BNC-ARC-How-It-Works.pdf");
   console.log(pdf, await htmlToPdf(html, pdf), "bytes");
 }
+if (what === "webinar") {
+  const { webinarHtml } = await import("./webinar.mjs");
+  const html = path.join(here, "webinar.html");
+  fs.writeFileSync(html, webinarHtml({ date: "12 November 2026" }));
+  const pdf = path.join(out, "ANVIL-DRAW-3D-Webinar-Guide.pdf");
+  console.log(pdf, await htmlToPdf(html, pdf, { port: 9348 }), "bytes");
+}

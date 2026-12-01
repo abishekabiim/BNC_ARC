@@ -1,0 +1,101 @@
+# 2a040711b004.pdf p.1
+1 2 3 4 5 7 8 Nominal Tolerance
+6
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+39
+182.3
+2 70.1 70.1
+A
+∠↑90.00°
+∠↑90.00°
+10
+10
+1.2
+±
+46
+∠↓90.00°
+R2
+B 121.2
+∠↑45.00°
+∠↓67.20°
+11
+° 9.8
+∠↑45.00°
+112.8
+58.5 75.4
+48.4
+45
+°
+R2
+90
+°
+° LH - 2A040711B004
+135
+C
+182.3
+2
+1.2 70.1 70.1
+R3 ±
+71
+70
+54
+51
+61
+31 °
+27
+∠↑90.00° ∠↑90.00°
+12 42±1.2
+10
+27.5 39
+65.8
+D
+∠↓90.00°
+123.2
+11
+∠↓67.20°
+∠↑45.00°
+77.4
+∠↑45.00°
+50.4
+E
+RH - 2A040711B011
+Material Description,Size,Spec.Std.No
+IS 513 CR2
+THK:2mm
+Classification of characteristics:
+Critical, Key Instruction
+Major, (None) Minor
+Applies to upper limit
+09/07 NR NEW RELEASE
+Applies to lower limit PRABHU VIJAY VINOTH
+Safety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+THIS DRAWING IS THE SOLE 2022 SIGN DATE Fin.mass Surface protection as per Std.
+PROPERTYOF BITS (P) LTD in kg
+DRN PRABHU 09/07
+IT SHOULD NOT BE COPIED OR
+0.201
+COMMUNICATED TO ANY
+RH - 2A040711B011 CHKD VIJAY 09/07 Tol. as per Std.
+F LH - 2A040711B004 PERSON WITHOUT THE WRITTEN
+L3- PILOT PRODUCTION APPROVAL OF BITS (P) LTD
+APPD VINOTH 09/07 Replaces Drg.
+Product/Group No.
+Reference Drg. No.
+Scale: 1:1
+BITS.21.004
+Opp. Hand Drg./ Pt. No.
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+Drg./Part Designation
+NOTE: Over - 6 30 120 400 1000 2000
+REAR SUSPENSION SUPPORT BKT 2A040711B004
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative
+DEBURR ALL SHARP EDGES AND CORNERS AS NEEDED.
+Transport Solutions (P) Ltd
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4 - LH
+Sheet No....1.... of ....1.... Sheets
+A2

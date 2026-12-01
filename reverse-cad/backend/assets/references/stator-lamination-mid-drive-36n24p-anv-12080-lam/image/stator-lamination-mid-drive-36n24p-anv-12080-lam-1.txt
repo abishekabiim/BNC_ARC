@@ -1,0 +1,33 @@
+# ANV-12080-LAM.svg
+LAMINATION (1:1) DETAIL A (2:1)
+A
+3.41
+14.89
+5.42
+Ø120
+Ø81
+R40.5 tooth tip (air gap) Slot area 46.8 mm² (below the tips)
+R41.7 tip underside at the opening
+R56.59 slot bottom (deepest point)
+R60 outside
+Teeth parallel-sided 5.42 wide
+NOTES
+1. Material: M250-35A, 0.35 mm, insulation coating suitable for interlocking (C5 / EC-5).
+2. Stack 80 mm, ≈ 217 laminations, interlocked; stacking factor ≥ 0.95.
+3. Tip corners R0.5; tip underside 20° taper; root fillets R0.3; slot bottom corners R0.5.
+4. Burr ≤ 0.03 mm, no burr into the slots. Slots and openings free of flash and distortion.
+5. General tolerances ISO 2768-m. Air-gap diameter and bore ±0.05 unless agreed.
+36 slots equally spaced, slot pitch 10° · 3 × R1.25 anti-rotation notches
+6. Exact profile: DXF of the same drawing number (layer LAMINATION). 3 notches R1.25 fit the carrier's anti-rotation ribs.
+7. Mass ≈ 11.73 g per lamination.
+DETAIL B – TOOTH TIP AND SLOT OPENING (5:1)
+R0.5 (4 corners) NEMI
+1.2
+STATOR LAMINATION – Mid-Drive 36N24P
+DRAWING NO. REV SCALE
+2 ANV-12080-LAM A 1:1 · A 2:1 · B 5:1
+MATERIAL UNITS / PROJECTION SHEET
+M250-35A 0.35 mm mm · first angle A3 · 1 of 1
+Open slots: no tip overhang
+DRAWN DATE STATUS
+Anvil Motor 2026-10-30 PRELIMINARY – FOR QUOTATION

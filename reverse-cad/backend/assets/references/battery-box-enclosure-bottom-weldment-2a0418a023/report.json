@@ -1,0 +1,282 @@
+{
+  "changed": false,
+  "summary": "Built as an ASSEMBLY (the drawing is a 3-item weldment, not one sheet-metal part): 1 mm side wall as bent sheet metal (8 x 45deg bends, butt seam, unfolds 746.64 x 258), a 1.2 mm drawn bottom cap (formed sheet metal, no flat pattern) and 8 M5 mounting studs; overall 242.5 x 178 x 277.2 measured, every pitch and inner size from the sheet.",
+  "callouts": [
+    {
+      "callout": "277.2±0.8",
+      "what": "overall height, cap bottom to wall rim",
+      "parameter": "Overall height 277.2",
+      "model": 277.2,
+      "drawing": 277.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "(178)",
+      "what": "overall depth across the two mid studs (170 pitch + stud Ø8)",
+      "parameter": null,
+      "model": 178,
+      "drawing": 178,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "165",
+      "what": "bottom cap outer width (section BD-BD)",
+      "parameter": "Bottom cap outer width 165",
+      "model": 165,
+      "drawing": 165,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -82.5,
+        "to": 82.5
+      }
+    },
+    {
+      "callout": "27",
+      "what": "bottom cap height",
+      "parameter": "Bottom cap height 27",
+      "model": 27,
+      "drawing": 27,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 27
+      }
+    },
+    {
+      "callout": "224.5±0.6 INNER",
+      "what": "side wall inside length",
+      "parameter": "Side wall inner length 224.5",
+      "model": 224.5,
+      "drawing": 224.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -112.25,
+        "to": 112.25
+      }
+    },
+    {
+      "callout": "160±0.6 INNER",
+      "what": "side wall inside width",
+      "parameter": "Side wall inner width 160",
+      "model": 160,
+      "drawing": 160,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -80,
+        "to": 80
+      }
+    },
+    {
+      "callout": "(1.00) — item 1 weld symbol",
+      "what": "side wall sheet thickness",
+      "parameter": "Side wall thickness 1.00",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 112.25,
+        "to": 113.25
+      }
+    },
+    {
+      "callout": "258.0 — item 1",
+      "what": "side wall height = length of its vertical butt seam weld; wall runs z 19.2 to 277.2",
+      "parameter": "Side wall height 258",
+      "model": 258,
+      "drawing": 258,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 19.2,
+        "to": 277.2
+      }
+    },
+    {
+      "callout": "0.25 — item 1",
+      "what": "root gap of the square butt seam (centre of the +X end wall, as section BD-BD shows); the weld bead itself is not modelled",
+      "parameter": "Seam weld root gap 0.25",
+      "model": 0.25,
+      "drawing": 0.25,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -0.12,
+        "to": 0.13
+      }
+    },
+    {
+      "callout": "1.20 — item 2",
+      "what": "bottom cap sheet thickness (base z 0 to 1.2)",
+      "parameter": "Bottom cap thickness 1.20",
+      "model": 1.2,
+      "drawing": 1.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 1.2
+      }
+    },
+    {
+      "callout": "fillet weld 1.20 x 208.5 (item 2 to item 1)",
+      "what": "weld bead between cap rim and side wall not modelled: a welding instruction, the parts are placed in their welded position",
+      "parameter": null,
+      "model": null,
+      "drawing": 208.5,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "234.5±0.5",
+      "what": "pitch of the two end-wall studs (centre to centre)",
+      "parameter": "Side stud pitch 234.5",
+      "model": 234.5,
+      "drawing": 234.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "221.1±0.5 TYP",
+      "what": "corner stud pitch along X",
+      "parameter": "Corner stud pitch X 221.1",
+      "model": 221.1,
+      "drawing": 221.1,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "156.6±0.3 TYP",
+      "what": "corner stud pitch along Y",
+      "parameter": "Corner stud pitch Y 156.6",
+      "model": 156.6,
+      "drawing": 156.6,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "170±0.3",
+      "what": "pitch of the two long-side mid studs",
+      "parameter": "Mid stud pitch 170",
+      "model": 170,
+      "drawing": 170,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "110.5±0.3 TYP",
+      "what": "corner stud to mid stud along X = 221.1 / 2",
+      "parameter": "Corner stud pitch X 221.1",
+      "model": 110.55,
+      "drawing": 110.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "78.3±0.3 TYP",
+      "what": "end-wall stud to corner stud along Y = 156.6 / 2",
+      "parameter": "Corner stud pitch Y 156.6",
+      "model": 78.3,
+      "drawing": 78.3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "7±0.2 TYP",
+      "what": "stud top face below the wall rim",
+      "parameter": "Stud top below rim 7",
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 270.2,
+        "to": 277.2
+      }
+    },
+    {
+      "callout": "MOUNTING STUD M5 x 8 (parts list item 3)",
+      "what": "8 studs, M5 thread shown as Ø5 bore; Ø8 x 10 high (Ø from (178) - 170, height measured off the views), tangent to the wall outside",
+      "parameter": "Stud thread M5",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "fillet weld 2.00 TYP (item 3)",
+      "what": "stud weld beads not modelled: a welding instruction",
+      "parameter": null,
+      "model": null,
+      "drawing": 2,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "flatness 0.5 ALL VERTICAL SURFACE",
+      "what": "form tolerance; the model's walls are exactly flat",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "45deg corners (no size callout)",
+      "what": "corner chamfer leg 11.06 derived from the corner studs (110.55, 78.3) sitting tangent to the 45deg face; 8 bends inside R1, K 0.44 ASSUMED (no bend note)",
+      "parameter": null,
+      "model": 11.06,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "D-shaped outline at the lower front of section BD-BD; line 7 below the rim acros",
+      "what": "not dimensioned and not explained by any callout; not modelled (the 7 line is taken as the stud-top level)",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fin. mass 1.760 kg",
+      "what": "title-block mass; material not stated on the sheet",
+      "parameter": null,
+      "model": null,
+      "drawing": 1760,
+      "status": "unclear",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 242.5,
+    "d": 178,
+    "h": 277.2,
+    "massG": 1760,
+    "name": "BATTERY BOX ENCLOSURE BOTTOM WELDMENT 2A0418A023"
+  }
+}

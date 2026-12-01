@@ -1,0 +1,105 @@
+# 2a041511b003.pdf p.1
+1 2 3 4 5 7 8 Nominal Tolerance
+6
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+60
+a
+0
+129
+-0.5
+20
+A
+a (11)
+R18.4
+20
+R82.7
+±0.5
+36
+B +0.2
+⌀8
+0
+Typ
+PICTORIAL VIEW
+a
+3
+R4
+°
+Typ
+1
+±
+257.2 4
+210
+(4-Places) 0.5
+±
+(12)
+C
+(5)
+(64) 123.2
+178.3
+R1.6
+a
+°
+TYP
+150
+144
+131.6
+72 °
+1.6
++0.2 40
+D ⌀8
+0
+b
+Typ
++1
+=197.5 =
+0
+NOTE:
+1.DEBURR ALL SHARP EDGES AND CORNERS AS NEEDED.
+2.ALL OTHER DIMENSION AS PER 3D MODEL
+E 618.5 a
+3.PART FREE FROM DENT, BEND, WRINKLES ,DAMAGES
+AND SHARP CORNERS
+↓71.81°
+∠↑28.47°
+Material Description,Size,Spec.Std.No
+∠↑28.47° E 34
+DESIGN MODIFIED HOLES REMOVED AND HOLE
+14/02/25 B 5-D
+THK : 1.6mm SIZE CHANGED FROM ⌀8.5 mm TO ⌀8 mm ANAND
+SUKESH VINOTH
+Classification of characteristics:
+22/04 A a DIMENSION AND NOTE ADDED
+↓46.23° Critical, Key Instruction PRABHU VIJAY VINOTH
+96.7 ∠↓28.47° Major, (None) Minor
+Applies to upper limit
+↓46.23° 01/02 NR NEW RELEASE
+Applies to lower limit PRABHU VIJAY VINOTH
+∠↓28.47° Safety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+THIS DRAWING IS THE SOLE 2022 SIGN DATE Fin.mass Surface protection as per Std.
+PROPERTYOF BITS (P) LTD NEXT ASSEMBLY: in kg
+DRN PRABHU 31/01
+IT SHOULD NOT BE COPIED OR
+DEVELOPMENT VIEW 2A0415A003 0.188
+COMMUNICATED TO ANY
+CHKD VIJAY 31/01 Tol. as per Std.
+F PERSON WITHOUT THE WRITTEN
+APPROVAL OF BITS (P) LTD
+APPD VINOTH 01/02 Replaces Drg.
+Product/Group No.
+Reference Drg. No.
+Scale: 0.800
+BITS.21.004
+Opp. Hand Drg./ Pt. No.
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+Drg./Part Designation
+Over - 6 30 120 400 1000 2000
+REAR MUDGUARD MTG BKT
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A041511B003
+Transport Solutions (P) Ltd
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4 Sheet No....1.... of ....2.... Sheets
+A2

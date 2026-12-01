@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Download, ChevronDown, LoaderCircle,
-  FileBox, Grid3x3, Layers, FileText, Ruler, PencilRuler,
+  FileBox, Grid3x3, Layers, FileText, Ruler, PencilRuler, Scissors,
 } from "lucide-react";
 
-export type ExportFormat = "step" | "stp" | "stl" | "brep" | "iges" | "fcstd" | "parametric" | "drawing";
+export type ExportFormat = "step" | "stp" | "stl" | "brep" | "iges" | "fcstd" | "parametric" | "drawing" | "dxf";
 
 const FORMATS: {
   format: ExportFormat;
@@ -20,6 +20,7 @@ const FORMATS: {
   { format: "fcstd",   name: "FCStd",      desc: "FreeCAD native format",          icon: Layers   },
   { format: "parametric", name: "Parametric", desc: "FCStd · Part Design · constrained", icon: PencilRuler },
   { format: "drawing", name: "2D Drawing", desc: "Multi-view engineering PDF",     icon: Ruler    },
+  { format: "dxf",     name: "DXF",        desc: "Flat pattern · laser / punch",   icon: Scissors },
 ];
 
 interface Props {
@@ -28,9 +29,13 @@ interface Props {
   /** An export is currently running. */
   exporting: boolean;
   onExport: (format: ExportFormat) => void;
+  /** The formats offered, in this order (top bar ▸ Type decides them — lib/modelType.ts). All when left out. */
+  formats?: ReadonlyArray<ExportFormat>;
+  /** Formats offered but not possible for the model on screen, and why (shown on the item). */
+  unavailable?: Partial<Record<ExportFormat, string>>;
 }
 
-export function ExportMenu({ disabled, exporting, onExport }: Props) {
+export function ExportMenu({ disabled, exporting, onExport, formats, unavailable = {} }: Props) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
 
@@ -70,11 +75,14 @@ export function ExportMenu({ disabled, exporting, onExport }: Props) {
       </button>
       {open && (
         <div className="export-menu" role="menu">
-          {FORMATS.map(({ format, name, desc, icon: Icon }) => (
+          {(formats ? formats.map((f) => FORMATS.find((x) => x.format === f)!) : FORMATS).map(({ format, name, desc, icon: Icon }) => (
             <button
               key={format}
               className="export-item"
               role="menuitem"
+              data-role={`export-${format}`}
+              disabled={!!unavailable[format]}
+              title={unavailable[format] ?? undefined}
               onClick={() => {
                 setOpen(false);
                 onExport(format);
@@ -83,7 +91,7 @@ export function ExportMenu({ disabled, exporting, onExport }: Props) {
               <span className="export-item-icon"><Icon size={15} /></span>
               <span className="export-item-body">
                 <span className="export-item-name">{name}</span>
-                <span className="export-item-desc">{desc}</span>
+                <span className="export-item-desc">{unavailable[format] ? "Not for this model" : desc}</span>
               </span>
             </button>
           ))}

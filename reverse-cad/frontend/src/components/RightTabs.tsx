@@ -1,19 +1,16 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import type { MutableRefObject } from "react";
-import { ListTree, Code2, SlidersHorizontal, Play, ShieldCheck, Edit3, ImagePlus, GraduationCap, History } from "lucide-react";
+import { ListTree, Code2, SlidersHorizontal, Play, Edit3, History } from "lucide-react";
 import { FeatureTree } from "./FeatureTree";
 import { ParamPanel } from "./ParamPanel";
-import { DfmPanel } from "./DfmPanel";
-import { ImageAnglesPanel } from "./ImageAnglesPanel";
 import type { StepRecord } from "../cad/regen/types";
 import type { ParamDef, ParamValues } from "../cad/params";
 import type { ReconstructResult } from "../reconstruct";
-import type { DfmResult, DfmMaterial } from "../cad/dfm";
 
 /** Modules that fill the content area beside the nav instead of opening a panel in it. */
-export type WorkspacePage = "training" | "recent";
-type TabName = "tree" | "code" | "params" | "dfm" | "edit" | "angles" | WorkspacePage;
-const isPage = (name: TabName): name is WorkspacePage => name === "training" || name === "recent";
+export type WorkspacePage = "recent";
+type TabName = "tree" | "code" | "params" | "edit" | WorkspacePage;
+const isPage = (name: TabName): name is WorkspacePage => name === "recent";
 
 interface Props {
   steps: StepRecord[];
@@ -28,22 +25,11 @@ interface Props {
   paramDefs: ParamDef[];
   paramValues: ParamValues;
   onParamChange: (label: string, value: number) => void;
-  dfmResult: DfmResult | null;
-  dfmMaterial: DfmMaterial;
-  onDfmMaterialChange: (m: DfmMaterial) => void;
   /** Mount point for the viewport's edit controls (view/render/resize/parts),
    *  portaled here from Viewer.tsx so they render inside this tab instead of
    *  floating over the 3D viewport. Callback ref — Viewer re-renders once set. */
   editPanelRef: (el: HTMLDivElement | null) => void;
-  /** "Use in AI Chat" from the Image Generate tab — sends the photo + the
-   *  6 rendered-angle screenshots as a prompt to kick off/refine CAD generation. */
-  onUseAnglesInChat?: (text: string, images: { base64: string; mimeType: string; label: string }[], previewUrls: string[]) => void;
-  /** Image Generate tab: generate a first-pass model from the uploaded photo,
-   *  then return real screenshots of it from 6 standard angles. */
-  onGenerateAndCapture: (image: { base64: string; mimeType: string }, name: string) => Promise<{ label: string; dataUrl: string }[]>;
-  /** Image Generate tab, "Generate Image" mode: AI-generate a reference photo from a text description. */
-  onGenerateImage?: (name: string) => Promise<{ base64: string; mimeType: string }>;
-  /** Open a full-screen workspace — Training, Recent Projects (fills the content
+  /** Open a full-screen workspace — Recent Projects (fills the content
    *  area; the left nav stays visible so it isn't a separate page). */
   onOpenPage?: (page: WorkspacePage) => void;
   /** Close the workspace — called when another tab is picked while it's open. */
@@ -56,8 +42,7 @@ export function RightTabs({
   steps, onSelectLine, reconstructResult,
   code, codeLanguage = "dsl", onCodeChange, onRun, kernelReady, codeRef,
   paramDefs, paramValues, onParamChange,
-  dfmResult, dfmMaterial, onDfmMaterialChange,
-  editPanelRef, onUseAnglesInChat, onGenerateAndCapture, onGenerateImage, onOpenPage,
+  editPanelRef, onOpenPage,
   onClosePage, page = null,
 }: Props) {
   // null = collapsed — sidebar alone is shown, no content pane reserved.
@@ -110,26 +95,15 @@ export function RightTabs({
     };
   }, [dragging]);
 
-  const dfmBadge = dfmResult
-    ? dfmResult.errorCount + dfmResult.warningCount || undefined
-    : undefined;
-
   const tabs: { name: TabName; label: string; icon: typeof Code2; badge?: number; badgeSev?: "error" | "warn" }[] = [
     { name: "tree",   label: "Tree",   icon: ListTree },
     { name: "code",   label: "Code",   icon: Code2 },
     { name: "params", label: "Params", icon: SlidersHorizontal, badge: paramDefs.length || undefined },
-    {
-      name: "dfm", label: "DFM", icon: ShieldCheck,
-      badge: dfmBadge,
-      badgeSev: dfmResult?.errorCount ? "error" : dfmResult?.warningCount ? "warn" : undefined,
-    },
     { name: "edit", label: "Edit", icon: Edit3 },
-    { name: "angles", label: "Image Generate", icon: ImagePlus },
-    { name: "training", label: "Training", icon: GraduationCap },
     { name: "recent", label: "Recent Projects", icon: History },
   ];
 
-  // While a workspace (Training, Recent Projects) is open we show only the
+  // While a workspace (Recent Projects) is open we show only the
   // vertical nav (no content panel) so it doesn't sit beside the full-screen page.
   const activeTab = page ? null : tab;
 
@@ -258,10 +232,6 @@ export function RightTabs({
         </p>
       </div>
 
-      <div className={`rtab-panel${activeTab === "dfm" ? "" : " rtab-panel-hidden"}`}>
-        <DfmPanel result={dfmResult} material={dfmMaterial} onMaterialChange={onDfmMaterialChange} />
-      </div>
-
       <div className={`rtab-panel${activeTab === "params" ? "" : " rtab-panel-hidden"}`}>
         {paramDefs.length === 0 ? (
           <div className="rtab-empty">
@@ -283,10 +253,6 @@ R = Param.number("Fillet", 4, 0, 20)`}</pre>
       {/* Portal target — Viewer.tsx renders the view/render/resize/parts controls
           here instead of floating them over the 3D viewport. */}
       <div className={`rtab-panel edit-tab-content${activeTab === "edit" ? "" : " rtab-panel-hidden"}`} ref={editPanelRef} />
-
-      <div className={`rtab-panel${activeTab === "angles" ? "" : " rtab-panel-hidden"}`}>
-        <ImageAnglesPanel onUseInChat={onUseAnglesInChat} onGenerateAndCapture={onGenerateAndCapture} onGenerateImage={onGenerateImage} />
-      </div>
 
       {activeTab !== null && (
         <div

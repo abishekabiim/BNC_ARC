@@ -2,6 +2,7 @@ import { CQ_SPEC } from "../cadquery-spec";
 import { validateDsl } from "../dsl-validator";
 import { extractPythonCode, type GenerateResult, type LlmProvider, type ReferenceImage } from "./provider";
 import { sanitizeAiError } from "./ai-error";
+import { callClaudeCli, type CliMessage } from "./claude-cli";
 import { isSpecificRequest } from "../cad/generators/dispatch";
 import { matchReferenceImages, findReferenceStepMatch } from "../reference-library";
 import { analyzeReferenceGeometry, formatGeometrySummary } from "../step-geometry-analyzer";
@@ -59,14 +60,102 @@ interface Message {
   content: string | ContentPart[];
 }
 
+/**
+ * How the model is reached.
+ *   "api" — POST api.anthropic.com on an ANTHROPIC_API_KEY (per-token billing)
+ *   "cli" — spawn the Claude Code binary on the signed-in subscription
+ * The model is the same either way; only what pays for it differs.
+ */
+export type Transport = "api" | "cli";
+
+/** Shape both transports answer with. Only what the call sites below read. */
+type ApiResponse = {
+  content?: Array<{
+    type: string;
+    text?: string;
+    content?: Array<{ type?: string; url?: string }>;
+  }>;
+};
+
 export class AnthropicProvider implements LlmProvider {
   readonly name = "anthropic" as const;
   private readonly apiKey: string;
   private readonly model: string;
+  private readonly transport: Transport;
 
-  constructor(apiKey: string, model = process.env.LLM_MODEL || "claude-sonnet-4-6") {
+  constructor(apiKey: string, model?: string, transport: Transport = "api") {
     this.apiKey = apiKey;
-    this.model = model;
+    this.transport = transport;
+    // The two transports do NOT share a model catalogue. The CLI resolves its
+    // own, and an API-style id the subscription doesn't carry kills the whole
+    // call ("It may not exist or you may not have access to it") — which is
+    // what `claude-sonnet-4-5` does there today. So the CLI gets an alias,
+    // which tracks whatever that tier currently is, and the API gets an id.
+    this.model =
+      model ||
+      (transport === "cli"
+        ? process.env.CLAUDE_CLI_MODEL || "sonnet"
+        : process.env.LLM_MODEL || "claude-sonnet-4-6");
+  }
+
+  /**
+   * One auxiliary model call, by whichever transport is active.
+   *
+   * Never throws: all four callers treat a failure as "skip this enrichment"
+   * and carry on, so the failure is logged and reported as null rather than
+   * taking down a generation that can still succeed without it.
+   */
+  private async post(
+    body: Record<string, unknown>,
+    opts: { beta?: string; webSearch?: boolean; maxTurns?: number } = {},
+  ): Promise<ApiResponse | null> {
+    if (this.transport === "cli") {
+      try {
+        return await callClaudeCli({
+          system: typeof body.system === "string" ? body.system : undefined,
+          messages: body.messages as CliMessage[],
+          model: this.model,
+          webSearch: opts.webSearch,
+          maxTurns: opts.maxTurns,
+        });
+      } catch (err) {
+        console.error(`[llm] CLI auxiliary call failed: ${(err as Error).message}`);
+        return null;
+      }
+    }
+
+    const headers: Record<string, string> = {
+      "content-type": "application/json",
+      "x-api-key": this.apiKey,
+      "anthropic-version": "2023-06-01",
+    };
+    if (opts.beta) headers["anthropic-beta"] = opts.beta;
+
+    try {
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers,
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) {
+        const detail = await res.text().catch(() => "");
+        console.error(`[llm] ${res.status} from the model API: ${detail.slice(0, 500)}`);
+        return null;
+      }
+      return (await res.json()) as ApiResponse;
+    } catch (err) {
+      console.error(`[llm] model API call failed: ${(err as Error).message}`);
+      return null;
+    }
+  }
+
+  /** Text of every text block in a response. */
+  private static textOf(data: ApiResponse | null): string {
+    return (data?.content ?? [])
+      .filter((b) => b.type === "text")
+      .map((b) => b.text ?? "")
+      .join("\n")
+      .trim();
   }
 
   /**
@@ -79,15 +168,8 @@ export class AnthropicProvider implements LlmProvider {
    */
   private async visualResearch(prompt: string): Promise<{ description: string; sources: string[] }> {
     try {
-      const res = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-          "x-api-key": this.apiKey,
-          "anthropic-version": "2023-06-01",
-          "anthropic-beta": "web-search-2025-03-05",
-        },
-        body: JSON.stringify({
+      const data = await this.post(
+        {
           model: this.model,
           max_tokens: 500,
           temperature: 0,
@@ -110,24 +192,15 @@ export class AnthropicProvider implements LlmProvider {
                 "and any distinctive geometric features. Concise plain text.",
             },
           ],
-        }),
-      });
+        },
+        // The beta header is API-only; the CLI reaches search through its own
+        // WebSearch tool, which `webSearch` turns on.
+        { beta: "web-search-2025-03-05", webSearch: true, maxTurns: 6 },
+      );
 
-      if (!res.ok) return { description: "", sources: [] };
+      if (!data) return { description: "", sources: [] };
 
-      const data = (await res.json()) as {
-        content?: Array<{
-          type: string;
-          text?: string;
-          content?: Array<{ type?: string; url?: string }>;
-        }>;
-      };
-
-      const description = (data.content ?? [])
-        .filter((b) => b.type === "text")
-        .map((b) => b.text ?? "")
-        .join("\n")
-        .trim();
+      const description = AnthropicProvider.textOf(data);
 
       // web_search_tool_result blocks carry the actual pages the search visited
       // (see https://docs.anthropic.com/en/docs/build-with-claude/tool-use/web-search-tool)
@@ -210,27 +283,19 @@ export class AnthropicProvider implements LlmProvider {
         })),
       ];
 
-      const res = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-          "x-api-key": this.apiKey,
-          "anthropic-version": "2023-06-01",
-        },
-        body: JSON.stringify({
+      const data = await this.post(
+        {
           model: this.model,
           max_tokens: 1200,
           temperature: 0,
           messages: [{ role: "user", content }],
-        }),
-      });
-      if (!res.ok) return { description: "", objectName: hint };
-      const data = (await res.json()) as { content?: Array<{ type: string; text?: string }> };
-      const text = (data.content ?? [])
-        .filter((b) => b.type === "text")
-        .map((b) => b.text ?? "")
-        .join("\n")
-        .trim();
+        },
+        // Each image is a file the CLI has to Read before it can answer, so
+        // allow a turn per image plus one to write the breakdown.
+        { maxTurns: images.length + 3 },
+      );
+      if (!data) return { description: "", objectName: hint };
+      const text = AnthropicProvider.textOf(data);
       // First line is typically "1. Object name: ..."
       const nameLine = text.split("\n")[0] ?? "";
       const objectName = nameLine.replace(/^1\.\s*(object\s*name\s*:?\s*)?/i, "").trim() || hint;
@@ -291,23 +356,17 @@ export class AnthropicProvider implements LlmProvider {
         })),
       ];
 
-      const res = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-          "x-api-key": this.apiKey,
-          "anthropic-version": "2023-06-01",
-        },
-        body: JSON.stringify({
+      const data = await this.post(
+        {
           model: this.model,
           max_tokens: 400,
           temperature: 0,
           messages: [{ role: "user", content }],
-        }),
-      });
-      if (!res.ok) return null;
-      const data = (await res.json()) as { content?: Array<{ type: string; text?: string }> };
-      const text = (data.content ?? []).filter((b) => b.type === "text").map((b) => b.text ?? "").join("").trim();
+        },
+        { maxTurns: images.length + 3 },
+      );
+      if (!data) return null;
+      const text = AnthropicProvider.textOf(data);
       const jsonMatch = text.match(/\{[\s\S]*\}/);
       if (!jsonMatch) return null;
       const parsed = JSON.parse(jsonMatch[0]) as {
@@ -897,26 +956,17 @@ export class AnthropicProvider implements LlmProvider {
         `Do NOT nitpick colors, exact dimensions, or stylistic choices. If the model is reasonable, approve it.\n` +
         `Respond with ONLY a JSON object: {"needsWork": boolean, "issues": "short bullet list of concrete fixes, or empty string"}`;
     try {
-      const res = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-          "x-api-key": this.apiKey,
-          "anthropic-version": "2023-06-01",
-        },
-        body: JSON.stringify({
-          model: this.model,
-          max_tokens: 1024,
-          temperature: 0,
-          system,
-          messages: [
-            { role: "user", content: `User request: "${prompt}"\n\nGenerated CadQuery code:\n${code}` },
-          ],
-        }),
+      const data = await this.post({
+        model: this.model,
+        max_tokens: 1024,
+        temperature: 0,
+        system,
+        messages: [
+          { role: "user", content: `User request: "${prompt}"\n\nGenerated CadQuery code:\n${code}` },
+        ],
       });
-      if (!res.ok) return { needsWork: false, issues: "" };
-      const data = (await res.json()) as { content?: Array<{ type: string; text?: string }> };
-      const text = (data.content ?? []).filter((b) => b.type === "text").map((b) => b.text ?? "").join("").trim();
+      if (!data) return { needsWork: false, issues: "" };
+      const text = AnthropicProvider.textOf(data);
       const jsonMatch = text.match(/\{[\s\S]*\}/);
       if (!jsonMatch) return { needsWork: false, issues: "" };
       const parsed = JSON.parse(jsonMatch[0]) as { needsWork?: boolean; issues?: string };
@@ -927,11 +977,42 @@ export class AnthropicProvider implements LlmProvider {
   }
 
   private async callApi(messages: Message[], useThinking = supportsThinking(this.model)): Promise<string> {
+    // The CLI path: no streaming to reassemble (the binary buffers the run and
+    // prints one JSON document) and no thinking budget to set — the CLI owns
+    // its own reasoning via --effort. Failures THROW here, unlike post(),
+    // because this is the generation itself: there is nothing to degrade to.
+    if (this.transport === "cli") {
+      const res = await callClaudeCli({
+        system: CQ_SPEC,
+        messages: messages as CliMessage[],
+        model: this.model,
+        // Geometry is the long call. Generous, and still bounded.
+        timeoutMs: Number(process.env.CLAUDE_CLI_TIMEOUT_MS) || 15 * 60_000,
+      });
+      const text = (res.content ?? [])
+        .filter((b) => b.type === "text")
+        .map((b) => b.text ?? "")
+        .join("\n")
+        .trim();
+      if (!text) throw sanitizeAiError(502, "the model returned nothing");
+      return text;
+    }
+
     const body: Record<string, unknown> = {
       model: this.model,
       max_tokens: MAX_TOKENS,
       system: CQ_SPEC,
       messages,
+      // Streamed, and not optional at this size. A MAX_TOKENS-sized reply can
+      // hold one socket silent for many minutes; Anthropic warns against a
+      // large max_tokens without streaming, and because this is a plain fetch
+      // rather than the SDK there is no client-side 10-minute guard to catch
+      // it. Deployed, any proxy or load balancer in front cuts that silent
+      // connection long before the model finishes, so the request fails with
+      // nothing to show for the tokens already spent. Streaming keeps bytes
+      // moving; the deltas are reassembled below and the caller still gets one
+      // finished string.
+      stream: true,
     };
     if (useThinking) {
       body.thinking = { type: "enabled", budget_tokens: THINKING_BUDGET };
@@ -949,22 +1030,74 @@ export class AnthropicProvider implements LlmProvider {
 
     if (!res.ok) {
       const detail = await res.text().catch(() => "");
-      // Thinking not supported by this model/tier — retry without it
-      if (useThinking && (detail.includes("thinking") || res.status === 400)) {
+      // What the user is shown is deliberately generic (sanitizeAiError keeps
+      // provider names out of the UI), so without this line the real cause is
+      // lost — a deployment then shows "check your settings" for every fault.
+      console.error(`[llm] ${res.status} from the model API: ${detail.slice(0, 500)}`);
+      // Thinking not supported by this model/tier — retry without it. Only when
+      // the error says so: retrying on any 400 at all hid genuine request
+      // faults behind a second, identical failure.
+      if (useThinking && detail.toLowerCase().includes("thinking")) {
         return this.callApi(messages, false);
       }
       throw sanitizeAiError(res.status, detail);
     }
 
-    const data = (await res.json()) as {
-      content?: Array<{ type: string; text?: string }>;
-    };
+    return this.readStream(res);
+  }
 
-    // Filter out thinking blocks — only keep text output.
-    return (data.content ?? [])
-      .filter((b) => b.type === "text")
-      .map((b) => b.text ?? "")
-      .join("\n")
-      .trim();
+  /**
+   * Reassembles a streamed Messages response into the finished text.
+   *
+   * Only text deltas are kept, which is what the non-streaming path did when it
+   * filtered the response's content blocks down to `type: "text"` — thinking
+   * deltas are dropped the same way.
+   */
+  private async readStream(res: Response): Promise<string> {
+    const reader = res.body?.getReader();
+    if (!reader) throw new Error("BNC AI returned an empty response. Please try again.");
+
+    const decoder = new TextDecoder();
+    let buffer = "";
+    let out = "";
+
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+
+      // Frames arrive line by line; whatever follows the last newline is a
+      // partial frame and has to wait for the next chunk.
+      let nl: number;
+      while ((nl = buffer.indexOf("\n")) !== -1) {
+        const line = buffer.slice(0, nl).trim();
+        buffer = buffer.slice(nl + 1);
+        if (!line.startsWith("data:")) continue;          // event:/comment/blank
+        const payload = line.slice(5).trim();
+        if (!payload) continue;
+
+        let evt: {
+          type?: string;
+          delta?: { type?: string; text?: string };
+          error?: { message?: string };
+        };
+        try {
+          evt = JSON.parse(payload);
+        } catch {
+          continue;                                        // not a frame we need
+        }
+
+        if (evt.type === "content_block_delta" && evt.delta?.type === "text_delta") {
+          out += evt.delta.text ?? "";
+        } else if (evt.type === "error") {
+          // An error AFTER the 200 — the HTTP status can no longer report it.
+          const detail = evt.error?.message ?? "the model stopped mid-response";
+          console.error(`[llm] error mid-stream: ${detail}`);
+          throw sanitizeAiError(503, detail);
+        }
+      }
+    }
+
+    return out.trim();
   }
 }

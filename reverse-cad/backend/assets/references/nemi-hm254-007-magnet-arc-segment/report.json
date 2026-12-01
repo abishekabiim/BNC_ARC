@@ -1,0 +1,145 @@
+{
+  "changed": false,
+  "summary": "Single sintered NdFeB arc segment: R130.88 OD / R127.88 ID annular sector of 7.92 deg, 38 long, every edge chamfered C0.2 per note 4 and the chamfer boundaries blended R0.2; one body in the assembly.",
+  "callouts": [
+    {
+      "callout": "38 ±0.1",
+      "what": "length along the arc axis (Y)",
+      "parameter": "Length 38",
+      "model": 38,
+      "drawing": 38,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -19,
+        "to": 19
+      }
+    },
+    {
+      "callout": "18.08 (OD chord)",
+      "what": "chord between the sharp OD corners = 2 x 130.88 x sin(3.96 deg) = 18.078; the built X extent reads 18.04 because the C0.2 chamfer trims those corners",
+      "parameter": "OD radius R130.88",
+      "model": 18.08,
+      "drawing": 18.08,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "17.66 (ID chord)",
+      "what": "chord between the sharp ID corners = 2 x 127.88 x sin(3.96 deg) = 17.664",
+      "parameter": "Thickness 3",
+      "model": 17.66,
+      "drawing": 17.66,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "3 ±0.05 (end view) / 3 (side view)",
+      "what": "radial thickness OD - ID = 130.88 - 127.88; the overall Z extent is 3.28 because the arc rises 0.30 over the chord",
+      "parameter": "Thickness 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R130.88 -0.05 (OD)",
+      "what": "outer cylindrical face",
+      "parameter": "OD radius R130.88",
+      "model": 130.88,
+      "drawing": 130.88,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R127.88 (ID)",
+      "what": "inner cylindrical face",
+      "parameter": "Thickness 3",
+      "model": 127.88,
+      "drawing": 127.88,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "arc 7.92 deg",
+      "what": "sector angle between the two radial side faces (revolve angle); the side faces lean 3.96 deg each from Z, as --measure prints",
+      "parameter": "Arc angle 7.92",
+      "model": 7.92,
+      "drawing": 7.92,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Chamfer C0.2 all edges (note 4)",
+      "what": "all 12 edges of the segment, 45 deg cones/planes 0.2 x 0.2",
+      "parameter": "Chamfer C0.2 all edges",
+      "model": 0.2,
+      "drawing": 0.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Edges broken 0.3 (general note)",
+      "what": "superseded by note 4's specific C0.2 chamfer on all edges",
+      "parameter": "Chamfer C0.2 all edges",
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "MIN R0.2 - no sharp edges (standing rule, not on the sheet)",
+      "what": "the 24 boundary edges of the C0.2 chamfers blended R0.2 (R0.1 where narrow); nothing left sharp - build reports 0 of 192 edges sharp",
+      "parameter": "Minimum edge radius 0.2",
+      "model": 0.2,
+      "drawing": 0.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Mass 15.1 g",
+      "what": "built volume 2034.0 mm3 x NdFeB 7.4-7.5 g/cm3 = 15.1-15.3 g (coating not modelled)",
+      "parameter": null,
+      "model": 15.2,
+      "drawing": 15.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Coating Ni-Cu-Ni 10-20 um",
+      "what": "surface finish, not geometry",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Shell seat dia 262, adhesive gap 0.05-0.10",
+      "what": "mating rotor shell, not part of this segment (OD R130.88 sits 0.12 inside R131)",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "40 per motor",
+      "what": "quantity per motor (0.6 kg); this drawing is the single segment",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 18.08,
+    "d": 38,
+    "h": 3.3,
+    "massG": 15.1,
+    "name": "NEMI-HM254-007 magnet arc segment",
+    "material": "Sintered NdFeB N42SH, Ni-Cu-Ni 10-20 um"
+  }
+}

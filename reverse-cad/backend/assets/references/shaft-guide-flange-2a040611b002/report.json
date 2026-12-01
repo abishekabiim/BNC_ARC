@@ -1,0 +1,275 @@
+{
+  "changed": false,
+  "summary": "Formed (drawn) sheet metal, 2.5 mm SPFH 590, so it has no flat pattern: a drawn collar (Ø27.5 formed, machined to Ø28 P6), an R25/R15 wall bent down off the flat datum-A face and trimmed at 24°, and an R10 hook with a 15-wide slot. Every callout is built; overall 62.80 x 48.60 x 26.40, and the volume of 10814 mm3 gives 84.9 g of steel against 0.084 kg on the sheet.",
+  "callouts": [
+    {
+      "callout": "62.8",
+      "what": "overall length, hook outside to R25 wall outside (section X-X)",
+      "parameter": null,
+      "model": 62.8,
+      "drawing": 62.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "● 48.6 (symmetry 0.1 to B)",
+      "what": "overall width across the side walls (critical characteristic)",
+      "parameter": "Overall width 48.6",
+      "model": 48.6,
+      "drawing": 48.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "26.3",
+      "what": "overall height, datum-A face to the R2 corner of the side wall. The model's 26.40 follows from the 9, 24°, 16.5 and R2 callouts together (R2 centre at 9 + 39.5 x tan24 - 2/cos24 = 24.40 deep, plus R2 = 26.40); that is 0.10 over and within t",
+      "parameter": null,
+      "model": 26.4,
+      "drawing": 26.3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "9",
+      "what": "wall depth below the datum-A face at the front (x = +25) where the 24° trim ends",
+      "parameter": "Wall height at front 9",
+      "model": 9,
+      "drawing": 9,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "24°",
+      "what": "slope of the wall's trimmed lower edge against the datum-A face; MEASURED prints tilted flat faces at 24deg",
+      "parameter": "Wall edge slope 24 deg",
+      "model": 24,
+      "drawing": 24,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "16.5",
+      "what": "side-wall end (lower part) to the bore axis; MEASURED prints a flat face at X -16.5 with the bore axis at X 0",
+      "parameter": "Side wall end to bore axis 16.5",
+      "model": 16.5,
+      "drawing": 16.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R4",
+      "what": "outside radius of the wall bend at the datum-A face; inside radius 1.5 = 4 - 2.5",
+      "parameter": "Wall bend outside radius R4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R2",
+      "what": "corner between the side wall's end edge and its 24° trimmed edge, both walls",
+      "parameter": "Wall end corner R2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R25",
+      "what": "outside of the round wall about the bore axis",
+      "parameter": "Outer wall radius R25",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R15 TYP",
+      "what": "2 blends between the R25 wall and the straight side walls (outside face)",
+      "parameter": "Blend radius R15 TYP",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R1.4 TYP",
+      "what": "2 relief corners where the plate tail edge meets the side-wall bend (plan view)",
+      "parameter": "Wall end relief corner R1.4 TYP",
+      "model": 1.4,
+      "drawing": 1.4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "25.3",
+      "what": "hook axis (R10 centre) to bore axis",
+      "parameter": "Hook axis to bore axis 25.3",
+      "model": 25.3,
+      "drawing": 25.3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R10",
+      "what": "inside radius of the hook. It runs 114° from the plate to a 4.83 mm straight tip leg, whose end is at 204° as read off section X-X and the front view",
+      "parameter": "Hook inside radius R10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "22",
+      "what": "hook tip height from the datum-A face; the tip leg's length is solved so that its outer corner sits exactly 22 down",
+      "parameter": "Hook tip height 22",
+      "model": 22,
+      "drawing": 22,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "15",
+      "what": "width of the slot through the hook bend",
+      "parameter": "Hook slot width 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -7.5,
+        "to": 7.5
+      }
+    },
+    {
+      "callout": "3",
+      "what": "plan view: slot end (outside face) to the hook axis; the slot starts at 103.9° on the R12.5 outside face (x = -28.3) and runs to 178°, as read off section X-X",
+      "parameter": "Hook slot end to hook axis 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R1",
+      "what": "inside radius of the collar bend; outside (hole mouth) radius 3.5 = 1 + 2.5",
+      "parameter": "Collar bend inside radius R1",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "10 +0.5/0",
+      "what": "collar height, datum-A face to the collar end",
+      "parameter": "Collar height 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 16.4,
+        "to": 26.4
+      }
+    },
+    {
+      "callout": "Ø27.5±0.1",
+      "what": "collar bore as formed, before machining. The collar wall is built on it (its outside face measures R16.25 = 13.75 + 2.5). The default model shows the finished machined bore Ø28 P6; set 'Bore machined' to 0 for the formed Ø27.5",
+      "parameter": "Collar bore as formed 27.5",
+      "model": 27.5,
+      "drawing": 27.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Ø28 P6 (-0.018/-0.031)",
+      "what": "machined bore (MACHINING view), built at the mean of the P6 band",
+      "parameter": "Machined bore 28 P6 (mean of -0.018 / -0.031)",
+      "model": 27.976,
+      "drawing": 27.9755,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "THK 2.5",
+      "what": "sheet thickness: datum-A plate (Z 23.9-26.4) and side walls (Y 21.8-24.3)",
+      "parameter": "Sheet thickness THK 2.5",
+      "model": 2.5,
+      "drawing": 2.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 23.9,
+        "to": 26.4
+      }
+    },
+    {
+      "callout": "Note 1: unspecified radius 2.5",
+      "what": "4 slot corners and 2 hook-tip corners. The slot corners are radial cylinders on the curved hook, true to within about 0.3 mm at the inside and outside faces",
+      "parameter": "Unspecified radius R2.5",
+      "model": 2.5,
+      "drawing": 2.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Flatness 0.1 on datum A",
+      "what": "the datum-A face is one flat face at Z 26.4 in the nominal model",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Perpendicularity 0.1 to A, circularity 0.1 (Ø28 bore)",
+      "what": "the bore is a true cylinder on Z, perpendicular to the datum-A face, in the nominal model",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fin. mass 0.084 kg",
+      "what": "volume 10814.4 mm3 x 7.85 g/cm3 (steel) = 84.9 g; within 1 %, which is inside the uncertainty of density and the sheet's 3-digit rounding",
+      "parameter": null,
+      "model": 84.9,
+      "drawing": 84,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Material SPFH 590, THK 2.5",
+      "what": "formed (drawn) sheet metal: the collar is a drawn hole flange and the R25/R15 wall is flanged along a curve, so the metal is stretched and the part has no flat pattern",
+      "parameter": "Sheet thickness THK 2.5",
+      "model": 2.5,
+      "drawing": 2.5,
+      "status": "ok",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 62.8,
+    "d": 48.6,
+    "h": 26.3,
+    "massG": 84,
+    "name": "Shaft Guide Flange 2A040611B002",
+    "material": "SPFH 590, THK 2.5"
+  }
+}

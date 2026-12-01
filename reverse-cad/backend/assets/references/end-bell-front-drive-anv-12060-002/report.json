@@ -1,0 +1,204 @@
+{
+  "changed": false,
+  "summary": "End bell built as Section A-A draws it (Ø134.4 x 7.2 flange, Ø126 x 4 spigot, Ø27 bore, Ø37 x 8 recess with hub and lip, 6 x Ø4.5 on PCD 129.4, edges broken 0.3); every callout agrees, but the sheet's ≈254.9 g matches no reading of the section (the model is 391 g at 2.70 g/cm³).",
+  "callouts": [
+    {
+      "callout": "Ø134.4",
+      "what": "flange OD = overall diameter (X and Z extent)",
+      "parameter": "Flange OD 134.4",
+      "model": 134.4,
+      "drawing": 134.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "7.2",
+      "what": "flange thickness, front face to spigot shoulder",
+      "parameter": "Flange thickness 7.2",
+      "model": 7.2,
+      "drawing": 7.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 7.2
+      }
+    },
+    {
+      "callout": "Ø126 f7",
+      "what": "spigot OD (cylindrical face R63)",
+      "parameter": "Spigot OD 126 f7",
+      "model": 126,
+      "drawing": 126,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Spigot Ø126 f7 × 4 (note 3)",
+      "what": "spigot length, shoulder to spigot face",
+      "parameter": "Spigot length 4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 7.2,
+        "to": 11.2
+      }
+    },
+    {
+      "callout": "Shaft clearance Ø27 (note 3)",
+      "what": "through bore (cylindrical face R13.5)",
+      "parameter": "Shaft clearance dia 27",
+      "model": 27,
+      "drawing": 27,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø37 H7",
+      "what": "inner wall of the 8-deep recess (cylindrical face R18.5). Section A-A draws it as the OD of a hub round the Ø27 bore, the recess being an annulus Ø37–Ø49 with a 2 mm lip outside it; built as drawn. Note 1 calls it a bearing pocket for a 680",
+      "parameter": "Bearing pocket dia 37 H7",
+      "model": 37,
+      "drawing": 37,
+      "status": "unclear",
+      "basis": "measured"
+    },
+    {
+      "callout": "× 8 (note 1, pocket depth)",
+      "what": "recess depth from the hub/lip face down to the flange shoulder plane",
+      "parameter": "Bearing pocket depth 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 7.2,
+        "to": 15.2
+      }
+    },
+    {
+      "callout": "recess OD Ø49 (not dimensioned, scaled off Section A-A)",
+      "what": "outer wall of the recess; read 49.1 at 2.527 px/mm (scale from Ø134.4 / Ø126)",
+      "parameter": "Pocket outer dia 49 (scaled)",
+      "model": 49,
+      "drawing": 49.1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "lip OD Ø53 (not dimensioned, scaled off Section A-A)",
+      "what": "2 mm lip round the recess, standing 4 proud of the spigot face; read 53.0",
+      "parameter": "Lip outer dia 53 (scaled)",
+      "model": 53,
+      "drawing": 53,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "hub/lip stand-off 4 (not dimensioned, scaled)",
+      "what": "hub and lip face beyond the spigot face; read 4.0 (10 px), consistent with 7.2 + 8 = 15.2 overall",
+      "parameter": null,
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "derived",
+      "at": {
+        "axis": "y",
+        "from": 11.2,
+        "to": 15.2
+      }
+    },
+    {
+      "callout": "overall length 15.2 (follows from 7.2 + 8)",
+      "what": "front face to hub face",
+      "parameter": null,
+      "model": 15.2,
+      "drawing": 15.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "6 × Ø4.5 (note 2)",
+      "what": "through holes for ISO 4762 M4 × 15; at PCD 129.4 each hole leaves 0.25 to the OD and clips the Ø126 spigot 0.55 deep, as the numbers imply",
+      "parameter": "Bolt hole dia 4.5",
+      "model": 4.5,
+      "drawing": 4.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "6 × (hole count)",
+      "what": "at 60°, one at the top and one at the bottom as View B",
+      "parameter": "Bolt hole count 6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "PCD Ø129.4 (note 2)",
+      "what": "bolt circle",
+      "parameter": "Bolt PCD 129.4",
+      "model": 129.4,
+      "drawing": 129.4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "edges broken 0.3 (general note) — no sharp edges",
+      "what": "every edge rounded R0.3 by fillet break; hole mouths and the spigot scallops at R0.15 / R0.1 where the faces are narrow (0.25 wall to the OD); 0 sharp edges of 329",
+      "parameter": "Edges broken 0.3",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "concentric to the spigot within 0.02 (note 1)",
+      "what": "the recess, bore and spigot are one revolved profile: exactly concentric",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0.02,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Al 6061-T6 machined",
+      "what": "machined part: no draft angle",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "mass ≈ 254.9 g",
+      "what": "model volume 144,927 mm³ × 2.70 g/cm³ = 391.3 g. No reading of the section gets near 254.9 g (that is about the flange alone); the sheet's mass figure disagrees with its own geometry",
+      "parameter": null,
+      "model": 391.3,
+      "drawing": 254.9,
+      "status": "mismatch",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 134.4,
+    "d": 15.2,
+    "h": 134.4,
+    "massG": 254.9,
+    "name": "End bell front drive ANV-12060-002",
+    "material": "Al 6061-T6"
+  }
+}

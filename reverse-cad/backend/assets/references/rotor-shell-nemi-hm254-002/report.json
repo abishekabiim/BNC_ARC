@@ -1,0 +1,204 @@
+{
+  "changed": false,
+  "summary": "One-piece rolled steel back-iron ring (single body in the assembly), axis along X: OD 274 x 72 long, magnet seat 262 x 46, end lands 258 x 13, C1 outside chamfers, 2 x 12 M5 x 10 (drill 4.2 x 13) on PCD 266 at 30 deg; edges broken 0.3 per the general note.",
+  "callouts": [
+    {
+      "callout": "Ø274 h9",
+      "what": "outside diameter",
+      "parameter": "OD 274 h9",
+      "model": 274,
+      "drawing": 274,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "72 ±0.1",
+      "what": "overall length along the axis",
+      "parameter": "Length 72",
+      "model": 72,
+      "drawing": 72,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø262 H8",
+      "what": "magnet seat bore (R131 cylindrical face)",
+      "parameter": "Magnet seat bore 262 H8",
+      "model": 262,
+      "drawing": 262,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "46",
+      "what": "magnet seat length, centred (flat steps at X -23 and 23)",
+      "parameter": "Magnet seat length 46",
+      "model": 46,
+      "drawing": 46,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -23,
+        "to": 23
+      }
+    },
+    {
+      "callout": "Ø258 H8",
+      "what": "end land bore, both ends (R129 x2)",
+      "parameter": "End land bore 258 H8",
+      "model": 258,
+      "drawing": 258,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "13",
+      "what": "end land length (end face X -36 to step X -23)",
+      "parameter": "End land length 13",
+      "model": 13,
+      "drawing": 13,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -36,
+        "to": -23
+      }
+    },
+    {
+      "callout": "8 (Detail C)",
+      "what": "end land wall thickness (274-258)/2",
+      "parameter": null,
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "2 (Detail C)",
+      "what": "radial step land to magnet seat (131-129)",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "6 mm back-iron (note 3)",
+      "what": "wall under the magnet seat (137-131)",
+      "parameter": null,
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "C1 x 45° (outside)",
+      "what": "OD edge chamfer at both end faces (45 deg cones)",
+      "parameter": "Outside chamfer C1",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "2 x 12 x M5-6H",
+      "what": "tapped holes, 12 per end face; built plain at the M5 major Ø5 (cosmetic thread, as drawn) with a switch that cuts the thread",
+      "parameter": "M5 holes per end 12",
+      "model": 24,
+      "drawing": 24,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "M5 ↧10",
+      "what": "thread depth (flat step at X -26 from end face X -36)",
+      "parameter": "M5 thread depth 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -36,
+        "to": -26
+      }
+    },
+    {
+      "callout": "Ø4.2 ↧13",
+      "what": "tap drill dia and depth, flat bottom as drawn in Detail C (R2.1 x24)",
+      "parameter": "Tap drill dia 4.2",
+      "model": 4.2,
+      "drawing": 4.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø4.2 ↧13 (depth)",
+      "what": "tap drill depth (bottom at X -23 from end face X -36)",
+      "parameter": "Tap drill depth 13",
+      "model": 13,
+      "drawing": 13,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -36,
+        "to": -23
+      }
+    },
+    {
+      "callout": "PCD Ø266",
+      "what": "hole pitch circle, both ends",
+      "parameter": "Screw PCD 266",
+      "model": 266,
+      "drawing": 266,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "30° pitch",
+      "what": "angular pitch, holes on the vertical and horizontal centre lines as View B, both ends in line",
+      "parameter": "M5 holes per end 12",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Edges broken 0.3 (general note)",
+      "what": "every undimensioned edge rounded R0.3 with fillet break; sharp-edge gate passed, 0 of 372 edges sharp; nothing left sharp",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Mass ≈ 3.2 kg",
+      "what": "volume 399590 mm3 x 7.85 g/cm3 = 3.14 kg",
+      "parameter": null,
+      "model": 3137,
+      "drawing": 3200,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 72,
+    "d": 274,
+    "h": 274,
+    "massG": 3200,
+    "name": "Rotor shell NEMI-HM254-002",
+    "material": "IS 2062 E250 (S275), hot-rolled strip 8 mm"
+  }
+}

@@ -1,0 +1,61 @@
+# RFQ26026-SLT-001_RevA.pdf p.1
+ISOMETRIC (not to scale)
+FLAT BLANK scale 1:10 · t 3 · K 0.33
+900
+752 273.4
+37.13
+148
+B1 B2
+40
+0,0,0
+LEFT SIDE VIEW
+HOLE TABLE (from datum 0,0,0)
+TAG SIZE X Y Z
+A4 A3
+A1 Ø10.5 (+0.080/+0.000) THRU for PEM CLS-M8-2 752 81 40
+A2 Ø10.5 (+0.080/+0.000) THRU for PEM CLS-M8-2 148 81 40
+242 A2 A1 A3 Ø10.5 (+0.080/+0.000) THRU for PEM CLS-M8-2 752 161 40
+155.8 A4 Ø10.5 (+0.080/+0.000) THRU for PEM CLS-M8-2 148 161 40
+900
+75.8
+BEND TABLE
+BEND DIRECTION ANGLE INSIDE R FROM LEFT EDGE
+PLAN (below front view, first angle)
+B1 UP 90° R3 37.13 (flat)
+B2 UP 90° R3 273.4 (flat)
+UP = toward the viewer of the flat blank view. Bend angle 90° +-1°.
+310.53
+Bend lines green dashed (B1, B2…); see the bend table. DXF of this blank in the DXF folder.
+DIMENSIONS WITH TOLERANCE (linked to Params in the FreeCAD file) NOTES REVISIONS
+1. All dimensions in mm. Do not scale the drawing. First-angle projection (IS
+Param Nominal Class Upper Lower Feature REV DESCRIPTION DATE BY
+10711 / ISO 128).
+bend_r 3 Formed +0.500 -0.500 Inside bend radius 2. General tolerances ISO 2768-m; laser-cut edges +-0.2, holes +-0.1, formed A First issue for manufacture 2026-11-11 BNC Engg.
+width 242 Formed +0.500 -0.500 Outside width along dimensions +-0.5, bend angles +-1 deg.
+depth 40 Formed +0.500 -0.500 Outside depth 3. Material: IS 2062 E250 / CRCA 3 mm, powder coated. COMPANY DRAWING / PART NO.
+length 900 Laser +0.200 -0.200 Length across the li
+4. Inside bend radius per the tolerance table; K-factor 0.33 used for the flat
+hole_y 302 Laser +0.100 -0.100 Fixing hole line fro blank (adjust to the fabricator's tooling).
+hole_x 40 Laser +0.100 -0.100 Fixing hole offset f BNC Motors RFQ26026-SLT-001
+5. Deburr all edges after cutting; no sharp edges.
+* hole_d 10.5 PEM +0.080 +0.000 Mounting hole for PE TITLE
+6. Finish: degrease and powder coat 60-120 um per face after forming; mask threads
+Slat 900 x 242 x 40, 3 mm cold-formed C, 4 x PEM CLS-M8-2
+and PEM fasteners.
+7. Press-in fasteners (PEM) fitted after powder coating, per the fastener maker's
+hole and press spec. MATERIAL MASS QTY / MACHINE
+8. Mark the part number with a tag or paint pen (no stamping on functional faces).
+IS 2062 E250 / CRCA 3 mm, powder coated 6.61 kg 221
+9. Critical characteristics (fits and geometric tolerances on this drawing) to be
+measured and reported in the first-article inspection. FINISH / TREATMENT SCALE SHEET
+Sheet-metal DFM check: 21/21 rules pass degrease and powder coat 60-120 um per face after forming 1:10 A3 · 1 / 1
+GENERAL TOLERANCES SURFACE (UNLESS STATED) UNITS / PROJECTION
+ISO 2768-mK as cut / as rolled mm · first angle
+DRAWN CHECKED (sign / date) APPROVED FOR MANUFACTURE (sign / date)
+BNC Engineering · 2026-11-11
+PROJECT / ASSEMBLY MAKE TYPE REV
+RFQ-26-026 · RFQ 25 Sheet metal A
+Do not scale. Model, drawing and Params sheet are one definition: the FreeCAD file of this part
+carries the same dimensions. Interpret dimensions and tolerances to ISO 128 / ISO 129 / ISO 1101 /
+ISO 2768. Release only when checked and approved above.
+* critical characteristic: measure and record at first-article inspection

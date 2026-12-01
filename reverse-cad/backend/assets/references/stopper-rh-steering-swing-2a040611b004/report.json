@@ -1,0 +1,215 @@
+{
+  "changed": false,
+  "summary": "Built as part design: an 8 mm E350 plate stopper with a 37.5 deg bevelled edge and machining notes, no bends, and a profile sheet() cannot express (Type was Sheet metal); every callout is built, the 35 in the top and development views contradicts the front view's 35.3 and the 4.5 + 30.8 chain, and the sheet's 0.021 kg cannot be this plate's mass.",
+  "callouts": [
+    {
+      "callout": "35.3",
+      "what": "overall width, left face to R3 nose (front view)",
+      "parameter": "Overall width 35.3",
+      "model": 35.3,
+      "drawing": 35.3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "38",
+      "what": "overall height (front view)",
+      "parameter": "Overall height 38",
+      "model": 38,
+      "drawing": 38,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "8 / 8.0mm THK",
+      "what": "plate thickness (side view, title block)",
+      "parameter": "Plate thickness 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -4,
+        "to": 4
+      }
+    },
+    {
+      "callout": "15.3",
+      "what": "top face down to the step under the upright",
+      "parameter": "Top to step 15.3",
+      "model": 15.3,
+      "drawing": 15.3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 22.7,
+        "to": 38
+      }
+    },
+    {
+      "callout": "25.6",
+      "what": "top face down to the R10.3 centre (centre at Z 12.4)",
+      "parameter": "Top to R10.3 centre 25.6",
+      "model": 25.6,
+      "drawing": 25.6,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R10.3",
+      "what": "concave arc from the step down to the vertical flank (flank at X 14.8)",
+      "parameter": "Inside arc R10.3",
+      "model": 10.3,
+      "drawing": 10.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "30.8",
+      "what": "R10.3 centre to the right extreme (centre at X 4.5); with R10.3 puts the flank at X 14.8, measured as a flat face",
+      "parameter": "R10.3 centre to right 30.8",
+      "model": 30.8,
+      "drawing": 30.8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "29",
+      "what": "top face down to the R3 nose's rightmost point (nose centre at X 32.3, Z 9)",
+      "parameter": "Top to R3 nose 29",
+      "model": 29,
+      "drawing": 29,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "47°",
+      "what": "inclined edge from the horizontal; measured as a flat face 43 deg from Z",
+      "parameter": "Incline angle 47",
+      "model": 47,
+      "drawing": 47,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R3",
+      "what": "nose radius where the incline meets the bottom edge",
+      "parameter": "Nose radius R3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "heel corner (undimensioned)",
+      "what": "bottom corner below the R10.3 flank, measured off the drawing as about R2.8-3, built R3; the bottom edge is then tangent to both R3s at 22.5 deg (drawn about 24 deg, a 0.5 mm scale drift of the nose)",
+      "parameter": "Heel radius (undimensioned, measured R3)",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "8.2",
+      "what": "bevel width on the front face of the upright (top view); the front view's bevel line",
+      "parameter": "Bevel width 8.2",
+      "model": 8.2,
+      "drawing": 8.2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "1.7",
+      "what": "land left square at the back face by the bevel (top view)",
+      "parameter": "Bevel land 1.7",
+      "model": 1.7,
+      "drawing": 1.7,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "37.5°",
+      "what": "bevel angle to the front face; measured as a flat face 37.53 deg from X (8.2 over 6.3)",
+      "parameter": null,
+      "model": 37.53,
+      "drawing": 37.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "35 (top view)",
+      "what": "overall width in the top view; contradicts the front view's 35.3 and its 4.5 + 30.8 chain, and the views are drawn 35.3 wide at the 38 scale; model kept at 35.3",
+      "parameter": "Overall width 35.3",
+      "model": 35.3,
+      "drawing": 35,
+      "status": "unclear",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "35 (development view)",
+      "what": "blank width in the development view; same contradiction as the top view's 35; model 35.3",
+      "parameter": "Overall width 35.3",
+      "model": 35.3,
+      "drawing": 35,
+      "status": "unclear",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "38 (development view)",
+      "what": "blank height",
+      "parameter": "Overall height 38",
+      "model": 38,
+      "drawing": 38,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "NOTE: DEBURR ALL SHARP EDGES AND CORNERS — MIN R0.5 (standing rule)",
+      "what": "every undimensioned edge rounded R0.5 (R0.25 where narrow); nothing left sharp: 0 sharp of 91 edges",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Fin. mass 0.021 kg",
+      "what": "model volume 4435.3 mm3 x 7.85 g/cm3 = 34.8 g; a 35.3 x 38 x 8 steel plate of this outline cannot weigh 21 g (the same 0.021 is on other sheets from this template)",
+      "parameter": null,
+      "model": 34.8,
+      "drawing": 21,
+      "status": "mismatch",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 35.3,
+    "d": 8,
+    "h": 38,
+    "massG": 21,
+    "name": "STOPPER RH - STEERING SWING 2A040611B004",
+    "material": "E350 IS 2062, 8.0 mm plate"
+  }
+}

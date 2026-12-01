@@ -1,0 +1,152 @@
+{
+  "changed": false,
+  "summary": "Wound stator: the stored ANV-12060-004 stack (60 long), 12 tooth coils placed in the drawn sequence A a b B C c a A B b c C (A at 12 o'clock, view from the cable side = +Z), 12 slot liners, 6+6 phase separators at the end turns and 3 SS41F Hall sensors in the slot openings at 75/195/315 deg. The sheet has no dimension lines: the stack sizes come from drawing ANV-12060-004 (its circles scale to this sheet's two circles in the same 1.591 ratio), the coil section from the wire/turns table and the 71.9 axial envelope.",
+  "callouts": [
+    {
+      "callout": "Stack OD Ø120 (ANV-12060-004; outer circle of this view)",
+      "what": "outer circle of the coil-sequence view = bonded stack OD",
+      "parameter": "Stack outside diameter 120 (ANV-12060-004)",
+      "model": 119.99,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Stack bore Ø75.4 (ANV-12060-004; inner circle of this view)",
+      "what": "inner circle = air-gap bore, R37.7 faces x12 (split by the 12 slot openings)",
+      "parameter": "Stack bore 75.4 (ANV-12060-004)",
+      "model": 75.4,
+      "drawing": 75.4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "End-winding envelope ≤ 71.9 axial",
+      "what": "overall axial length over both end-winding overhangs (stack 60 + 5.72 each end)",
+      "parameter": "Coil outer face radius 50",
+      "model": 71.44,
+      "drawing": 71.9,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Stack length 60 (ANV-12060-004 note 2: 163 laminations)",
+      "what": "bonded stack end faces at Z 0 and 60",
+      "parameter": "Stack length 60 (ANV-12060-004 note 2)",
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 60
+      }
+    },
+    {
+      "callout": "Slots / poles 12N10P",
+      "what": "12 slots and 12 teeth in the stack; the 10 poles belong to the rotor, which is not part of this assembly",
+      "parameter": "Slot count 12",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Coils: 12 concentrated (tooth) coils, 4 per phase",
+      "what": "12 coil bodies, one round each tooth: Coil phase A x4, B x4, C x4",
+      "parameter": null,
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Sequence A a b B C c a A B b c C (upper case CW, lower case CCW)",
+      "what": "coils on the teeth at 90, 60, 30, 0, -30, -60, -90, -120, -150, 180, 150, 120 deg seen from the cable side (+Z), exactly as the view places the letters; the winding direction (CW/CCW) is not a geometric difference and is carried by the orde",
+      "parameter": null,
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Turns 3 per coil, 1 parallel path, star; Wire 8x AWG 17 grade 2",
+      "what": "each coil side holds 3 turns x 8 strands = 24 conductors of Ø1.22 over enamel (24 x 1.22² = 35.7 mm² square-packed); the coil side is modelled as a solid build 2.13 deep at R39.9 growing to 4.84 at R50 over 10.1 radial (≈35 mm²), between th",
+      "parameter": "Coil outer face radius 50",
+      "model": 24,
+      "drawing": 24,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Hall sensors 3x SS41F, 120° mech apart, in slot openings",
+      "what": "H1 75°, H2 195°, H3 315° (120° apart), each in a slot opening at the cable-side end (Z 57.5..62.5), body 0.9 radial x 2.9 tangential to fit the 2.96 opening; the view draws the dots just inside the bore circle as markers",
+      "parameter": "Slot opening 2.96",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Note 1: wind on the bonded stack; slot liners per the BOM",
+      "what": "12 slot liners (U channels) 0.3 thick (BOM thickness not on this sheet: assumed), 0.5 beyond each stack end, 0.02 fit clearance in the slot",
+      "parameter": "Slot liner thickness 0.3",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Note 1: phase separators at the end turns",
+      "what": "one separator (0.25 thick, assumed) between each pair of neighbouring coils of DIFFERENT phases (slots at 45/105/165/225/285/345 deg), at both ends: 12",
+      "parameter": "Phase separator thickness 0.25",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Note 2: leads U/V/W + Hall 5-core + NTC routed on the cable side to the axle / c",
+      "what": "no lead size, route or length is given and the gland is on another part, so the leads are not modelled",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Edges broken 0.3 (general note) — no sharp edges",
+      "what": "every undimensioned edge of stack, coils, liners, separators and Hall bodies rounded with fillet(part, 0.3, \"break\"); left sharp: the 0.25-0.3 thick edges of liners and separators (half-radius only where they fit); build-cli SHARP EDGE CHEC",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Mass ≈ 430 g (Cu winding)",
+      "what": "the title-block mass is the copper winding only; the model shows the coils as solid build-ups (conductors + enamel + voids), not strand by strand, so no copper mass can be read off it, and the assembly also carries the ~2.4 kg stack",
+      "parameter": null,
+      "model": null,
+      "drawing": 430,
+      "status": "unclear",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 120,
+    "d": 120,
+    "h": 71.44,
+    "name": "Wound stator phase winding ANV-12060-005",
+    "material": "Cu grade 2 enamel 180 °C winding on the M250-35A bonded stack (ANV-12060-004)"
+  }
+}

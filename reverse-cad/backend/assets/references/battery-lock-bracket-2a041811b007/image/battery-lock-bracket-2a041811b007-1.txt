@@ -1,0 +1,79 @@
+# 2a041811b007.pdf p.1
+1 2 3 4 5 6 7 8 Nominal Tolerance
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+117 2 Drg. drawn to first angle projection
+If in doubt, Ask
+62
+A
+58 23.2
+13.2
+33 29
+⌀6.5 50°
+TYP
+R7 28.1
+34.3
+14.9
+B
+10
+71.23
+11
+17.4
+PICTORIAL VIEW
+⌀7.2
+TYP
+21 38.5 23 11.7
+C
+133
+164
+∠↑75.00°
+∠↑75.00°
+D
+12.5
+39.3
+39.3
+∠↑75.00°
+NOTE:
+DEBURR ALL SHARP EDGES AND CORNERS AS NEEDED.
+17.2
+17.2
+FORMING SHAPE AND DIMENSION MAINTAIN AS PER 3D MODEL
+Material Description,Size,Spec.Std.No
+86.2
+IS 513
+E Thk : 1.2mm
+24.6
+Classification of characteristics:
+Critical, Key Instruction
+Major, (None) Minor
+∠↓75.00° ∠↓75.00° Applies to upper limit
+27/07 NR NEW RELEASE
+Applies to lower limit NANTHA VIJAY VINOTH
+Safety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+THIS DRAWING IS THE SOLE 2022 SIGN DATE Fin.mass Surface protection as per Std.
+PROPERTYOF BITS (P) LTD in kg
+DRN NANTHA 27/07
+IT SHOULD NOT BE COPIED OR
+0.096
+COMMUNICATED TO ANY
+CHKD VIJAY 27/07 Tol. as per Std.
+∠↑75.00° PERSON WITHOUT THE WRITTEN
+APPROVAL OF BITS (P) LTD
+∠↓75.00° APPD VINOTH 27/07 Replaces Drg.
+Product/Group No.
+14.4
+Reference Drg. No.
+Scale: 1:1
+F DEVELOPMENT VIEW BITS.21.004
+Opp. Hand Drg./ Pt. No.
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+Drg./Part Designation
+Over - 6 30 120 400 1000 2000
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A041811B007
+Battery Lock Bracket
+Transport Solutions (P) Ltd
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4
+Sheet No....1.... of ....1.... Sheets
+A3

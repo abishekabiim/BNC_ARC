@@ -1,0 +1,41 @@
+Z = Param.number("Number of teeth 15", 15, 8, 40, 1)
+DO = Param.number("Outside diameter 67.4", 67.4, 40, 120, 0.05)
+DF = Param.number("Root diameter 53.35", 53.35, 30, 110, 0.05)
+T = Param.number("Tooth width 4.5", 4.5, 2, 12, 0.05)
+DB = Param.number("Bore DIN 5480 spline Ø18", 18, 8, 40, 0.05)
+TW = Param.number("Tooth tip width 3.05 (scaled)", 3.05, 1, 8, 0.01)
+RW = Param.number("Tooth width at root 5.75 (scaled)", 5.75, 2, 10, 0.01)
+SPL = Param.number("Cut the DIN 5480 W18x1.25x13 spline (0 = plain Ø18 as drawn, 1 = cut)", 0, 0, 1, 1)
+RMIN = Param.number("Minimum edge radius 0.3 (edges broken 0.3)", 0.3, 0.2, 1, 0.05)
+RO = DO / 2
+RR = DF / 2
+YT = Math.sqrt(RO * RO - TW * TW / 4)
+YR = Math.sqrt(RR * RR - RW * RW / 4)
+SL = (RW / 2 - TW / 2) / (YT - YR)
+Y0 = RR - 3
+Y1 = RO + 1.5
+X0 = RW / 2 + (YR - Y0) * SL
+X1 = TW / 2 - (Y1 - YT) * SL
+tA = sketch("xy", 0)
+tA.polygon([[0 - X0, Y0], [X0, Y0], [X1, Y1], [0 - X1, Y1]])
+tB = sketch("xy", T)
+tB.polygon([[0 - X0, Y0], [X0, Y0], [X1, Y1], [0 - X1, Y1]])
+tooth = loft(tA, tB)
+teeth = circularPattern(tooth, Z)
+rootDisc = cylinder(T, RR)
+blank = union(rootDisc, teeth)
+ringOut = translate(cylinder(T + 2, RO + 6), 0, 0, -1)
+ringIn = translate(cylinder(T + 4, RO), 0, 0, -2)
+ring = subtract(ringOut, ringIn)
+blank = subtract(blank, ring)
+plainBore = translate(cylinder(T + 4, DB / 2), 0, 0, -2)
+splMinor = translate(cylinder(T + 4, 7.75), 0, 0, -2)
+splSlot = translate(box(1.96, 2.4, T + 4), 0, 7.8, -2)
+splSpaces = circularPattern(splSlot, 13)
+splCut = union(splMinor, splSpaces)
+boreCut = SPL > 0 ? splCut : plainBore
+sprocket = subtract(blank, boreCut)
+sprocket = fillet(sprocket, RMIN, "break")
+sprocket = rotateX(sprocket, 90)
+sprocket = translate(sprocket, 0, T / 2, 0)
+assembly(body("Output sprocket", sprocket, "#8a929c"))

@@ -1,0 +1,345 @@
+{
+  "changed": false,
+  "summary": "Built as part design, not sheet metal: the drawing is a welded steel frame (20 mm guide plate, 60 mm square lug, 12 mm base plate), so its thickness is not one value. Set Type ▸ Part design. Every dimension and Param on the sheet is in the model; the model's volume gives 19.86 kg against the sheet's 19.87 kg.",
+  "callouts": [
+    {
+      "callout": "706",
+      "what": "overall frame length (frame_x1 - frame_x0 = 230 + 476)",
+      "parameter": "Frame length 706 (frame_x1 - frame_x0)",
+      "model": 706,
+      "drawing": 706,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "90",
+      "what": "overall depth (base plate and lug span; plan view)",
+      "parameter": "Overall depth 90 (plate centre Y 45)",
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "460.8",
+      "what": "frame top above datum 0,0,0 (base underside). The Params give 350.75 + 110 = 460.75; the sheet prints it to 1 decimal place",
+      "parameter": "Frame / shaft centre height from datum 350.75",
+      "model": 460.75,
+      "drawing": 460.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 460.75
+      }
+    },
+    {
+      "callout": "636",
+      "what": "left end to window end (win_x1 160 + 476)",
+      "parameter": "Window end from left 636",
+      "model": 636,
+      "drawing": 636,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 636
+      }
+    },
+    {
+      "callout": "536",
+      "what": "left end to leg's far face (476 + leg_x 60)",
+      "parameter": "Leg centre from left 476 (-frame_x0)",
+      "model": 536,
+      "drawing": 536,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 536
+      }
+    },
+    {
+      "callout": "70",
+      "what": "left end to window start (win_x0 -406 + 476); the screw lug's length",
+      "parameter": "Window start from left 70",
+      "model": 70,
+      "drawing": 70,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 70
+      }
+    },
+    {
+      "callout": "415.8",
+      "what": "window top above datum (350.75 + win_z 65 = 415.75)",
+      "parameter": "Window height 130 (2 x win_z 65)",
+      "model": 415.75,
+      "drawing": 415.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 415.75
+      }
+    },
+    {
+      "callout": "350.8",
+      "what": "frame and rod-hole centre above datum (hole table Z 350.75)",
+      "parameter": "Frame / shaft centre height from datum 350.75",
+      "model": 350.75,
+      "drawing": 350.8,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "240.8",
+      "what": "frame underside above datum (350.75 - frame_z 110) = top of the leg",
+      "parameter": "Frame height 220 (2 x frame_z 110)",
+      "model": 240.75,
+      "drawing": 240.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 240.75
+      }
+    },
+    {
+      "callout": "45",
+      "what": "plan view: plate, lug and hole centreline from the front face (hole table Y 45); plate faces at Y 35 and 55",
+      "parameter": "Overall depth 90 (plate centre Y 45)",
+      "model": 45,
+      "drawing": 45,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "A1 Ø26 (+0.300/+0.000) THRU, clearance M24, at X0 Y45 Z350.75",
+      "what": "rod hole along X through the 70-long screw lug, opening into the window",
+      "parameter": "Rod hole diameter 26 (M24 clearance)",
+      "model": 26,
+      "drawing": 26,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "zc 150.75",
+      "what": "shaft centre height above the floor: hole Z 350.75 - pit_d 200",
+      "parameter": "Frame / shaft centre height from datum 350.75",
+      "model": 150.75,
+      "drawing": 150.75,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "pit_d 200",
+      "what": "pit depth: the datum (base underside) is 200 below the floor. It is a site level, not a face of the part",
+      "parameter": null,
+      "model": 200,
+      "drawing": 200,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "frame_x0 -476",
+      "what": "frame screw-side end from the leg centre (x 0 vs leg centre 476)",
+      "parameter": "Leg centre from left 476 (-frame_x0)",
+      "model": -476,
+      "drawing": -476,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 476
+      }
+    },
+    {
+      "callout": "frame_x1 230",
+      "what": "frame line-side end from the leg centre (706 - 476)",
+      "parameter": "Frame length 706 (frame_x1 - frame_x0)",
+      "model": 230,
+      "drawing": 230,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "frame_z 110",
+      "what": "frame half height: frame 220 high, Z 240.75 to 460.75",
+      "parameter": "Frame height 220 (2 x frame_z 110)",
+      "model": 220,
+      "drawing": 220,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 240.75,
+        "to": 460.75
+      }
+    },
+    {
+      "callout": "win_x0 -406 / win_x1 160",
+      "what": "window length 566, X 70 to 636",
+      "parameter": "Window end from left 636",
+      "model": 566,
+      "drawing": 566,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 70,
+        "to": 636
+      }
+    },
+    {
+      "callout": "win_z 65",
+      "what": "window half height: window 130, Z 285.75 to 415.75 (the UCT 211 grooves ride on its edges)",
+      "parameter": "Window height 130 (2 x win_z 65)",
+      "model": 130,
+      "drawing": 130,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 285.75,
+        "to": 415.75
+      }
+    },
+    {
+      "callout": "leg_x 60",
+      "what": "leg half width: leg 120 wide, X 416 to 536",
+      "parameter": "Leg width 120 (2 x leg_x 60)",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 416,
+        "to": 536
+      }
+    },
+    {
+      "callout": "lug_w 60",
+      "what": "screw lug, 60 square in Y (15 to 75)",
+      "parameter": "Screw lug square 60 (lug_w)",
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 15,
+        "to": 75
+      }
+    },
+    {
+      "callout": "lug_w 60 (height)",
+      "what": "screw lug, 60 square in Z (320.75 to 380.75), centred on the hole",
+      "parameter": "Screw lug square 60 (lug_w)",
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 320.75,
+        "to": 380.75
+      }
+    },
+    {
+      "callout": "20 mm guide plate (title)",
+      "what": "frame plate and leg plate thickness, Y 35 to 55",
+      "parameter": "Guide plate thickness 20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 35,
+        "to": 55
+      }
+    },
+    {
+      "callout": "base plate length (not dimensioned)",
+      "what": "measured off the front and plan views at 0.381 px/mm (202 ± 3) and taken as 200; X 376 to 576, centred under the leg",
+      "parameter": "Base plate length 200",
+      "model": 200,
+      "drawing": 200,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 376,
+        "to": 576
+      }
+    },
+    {
+      "callout": "base plate thickness (not dimensioned)",
+      "what": "measured as about 4 px (10-13 mm); 12 is the value at which the model's mass equals the sheet's 19.87 kg (10 would give 19.62 kg)",
+      "parameter": "Base plate thickness 12",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 12
+      }
+    },
+    {
+      "callout": "MASS 19.87 kg",
+      "what": "model volume 2,530,186 mm3 x 7.85 g/cm3 (IS 2062 steel) = 19.86 kg",
+      "parameter": null,
+      "model": 19.86,
+      "drawing": 19.87,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 4: fillet welds a4 all round at member joints",
+      "what": "weld beads not modelled, because the sheet's own definition excludes them: its 19.87 kg is the plates alone, and beads would add weight. The joints are rounded at R0.5",
+      "parameter": null,
+      "model": 0,
+      "drawing": 4,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 6: grind sharp edges / MIN R0.5 (standing rule)",
+      "what": "every edge rounded R0.5; none left sharp (0 of 319)",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 706,
+    "d": 90,
+    "h": 460.75,
+    "massG": 19870,
+    "name": "Take-up frame RFQ26026-TUF-001",
+    "material": "IS 2062 E250 plate, welded"
+  }
+}

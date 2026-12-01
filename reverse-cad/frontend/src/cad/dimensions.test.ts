@@ -61,6 +61,13 @@ describe("mass + target comparison", () => {
     expect(densityKeyFor("Mild Steel EN8")).toBe("steel");
     expect(densityKeyFor("PLA")).toBe("pla");
     expect(densityKeyFor("unobtainium")).toBeNull();
+    // sheet and structural steels named by standard or grade only (the battery box door's "IS 513 CR3" was
+    // weighed as aluminium: 309 g for an 898 g part)
+    for (const m of ["IS 513 CR3, THK 1.6 mm", "IS 2062 E250", "CRCA 1.2 mm", "HRPO 3 mm", "GI sheet 0.8", "MS plate",
+      "DC01", "S355JR", "SPCC", "ST37", "IS 1079 HR2"]) expect(densityKeyFor(m), m).toBe("steel");
+    expect(densityKeyFor("SS 202")).toBe("stainless");
+    expect(densityKeyFor("SUS304")).toBe("stainless");
+    for (const m of ["6061-T6", "AA5052", "5052-H32"]) expect(densityKeyFor(m), m).toBe("aluminium");
     expect(densityKeyFor(undefined)).toBeNull();
   });
 

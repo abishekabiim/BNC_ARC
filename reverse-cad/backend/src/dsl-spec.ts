@@ -21,6 +21,18 @@ box(w, d, h, "imported:<key>")  — NOT a block: a piece kept exactly from an im
 cylinder(height, radius)        — solid cylinder, axis +Z, base on z=0
 cylinder(height, rBottom, rTop) — cone frustum (rTop=0 for pointed cone)
 sphere(radius)                  — sphere centred at origin
+thread({ majorDiameter, pitch, length, type?, leadChamfer?, runout? })
+                                — a REAL ISO metric thread (60° flanks, crest flat P/8, root R = H/6, minor d − 1.227P) on a
+                                  rod of the MAJOR diameter, axis +Z, z = 0..length; nothing stands outside the major
+                                  diameter. type "internal" = a sleeve (outer radius R + 1.5P) with the thread in its bore.
+                                  To thread a HOLE in a part, subtract(part, translate(thread({...external, hole's size}), ...)).
+                                  leadChamfer: 45° to the minor diameter at z = 0; runout: the crest fades over the last 2P.
+                                  A thread callout ("M12 x 1.5") is built as the sheet DRAWS it. Drawn plain (no thread form,
+                                  no thread lines): a plain cylinder at the major diameter, plus a switch that cuts it —
+                                  CUT = Param.number("Cut the M12 x 1.5 thread (0 = plain as drawn, 1 = cut)", 0, 0, 1, 1)
+                                  rod = CUT > 0 ? thread({...}) : cylinder(length, majorDiameter / 2)
+                                  Drawn with its form, or the prompt asks for it: thread() alone. A thread is not drafted (a
+                                  drafted thread is a taper thread). The sharp-edge gate leaves a thread's form out.
 
 ━━━ SKETCH API ━━━
 sketch("xy"|"xz"|"yz")            — create a 2D sketch on the given plane
@@ -50,21 +62,52 @@ sweep(profileSk, pathSk)                        — sweep profileSk profile alon
                                                   derive arc centres — that is what produces bulges,
                                                   wrong-way sweeps and wires that will not close.
 
-━━━ SHEET METAL (use for ANY enclosure, chassis, bracket, panel or tray) ━━━
-sheet(thickness, bendRadius?, kFactor?)   — start a sheet-metal part
-                                            bendRadius defaults to 1.5 × thickness, kFactor to 0.38
-  sm.base(length, width)                  — the base panel
-  sm.flange("x+"|"x-"|"y+"|"y-", height)  — bent edge flange, 90°, height measured to the outside face
-  sm.hole(x, y, dia)                      — punched hole through the base
-  sm.holeGrid(cx, cy, cols, rows, pitch, dia) — punched vent array
-  sm.solid()                              — the FOLDED part (Shape)
-  sm.flat()                               — the FLAT BLANK with scored bend lines (Shape)
-Both come from one bend table, so the blank is exact:
-  BA = rad(angle) × (R + K×T)      OSSB = (R + T) × tan(rad(angle)/2)
-A part made this way is manufacturable: it can be laser-cut flat and folded.
-Prefer sheet() over stacked boxes for any folded-metal object. Do NOT use it for
-stamped or sculpted bodies (car panels, helmets) — those are doubly curved and
-have no flat pattern.
+━━━ SHEET METAL (the app's Type ▸ Sheet metal; any bracket, clip, channel, enclosure, chassis, panel or tray) ━━━
+sm = sheet(thickness, bendRadius?, kFactor?)  — start a sheet-metal part (bendRadius = INSIDE radius,
+                                            default 1.5 × thickness; kFactor default 0.38)
+                                            ALWAYS pass R and K: from the drawing, else R = T and K from
+                                            R/T (0.5 → 0.37, 1 → 0.41, 1.5 → 0.44, 2 → 0.45, 3 → 0.46,
+                                            5 → 0.48, ≥10 → 0.50), stated as assumed. Gauge sizes, the
+                                            minimum radius by material, blanks of drawn parts and die sizes:
+                                            backend/worker/SHEET_METAL_FORMING.md
+sm.name("Mounting bracket")               — its name (DXF, parts list)
+A BENT PART (press brake: L, U, Z, hat / omega, channel, clip — any angle):
+  sm.profile([[x, z], ...], width, side?) — the virtual-sharp corners of ONE face of the sheet, in the XZ plane;
+                                            every corner is a bend of inside radius R; the part is "width"
+                                            along Y, centred on y = 0. side "left" (default) / "right": which
+                                            side of that face the metal lies on as you walk the points.
+    e.g. an L bracket 50 high × 60 long OUTSIDE, 2 thick, 40 wide:
+      sm = sheet(2, 2, 0.41)
+      sm.profile([[0, 50], [0, 0], [60, 0]], 40)   ← walking down, then right: metal on the left = inside
+    Segments are numbered from 0 along the points (here 0 = the upright, 1 = the base).
+    A corner may have its OWN inside radius: [x, z, r] — e.g. an omega band with R2 ear bends and a semicircular
+    R30 loop (two 90° corners with r = 30 and no straight run between them).
+A TRAY (enclosure bottom, cover):
+  sm.base(length, width) + sm.flange("x+"|"x-"|"y+"|"y-", height)  — 90° edge flanges, height to the outside face
+CUT-OUTS (through the sheet, in the folded part AND the flat pattern):
+  sm.hole(seg, u, y, dia)                 — on a bent part: segment, distance along it from its first corner,
+                                            position across the width; on a tray: sm.hole(x, y, dia) on the base
+  sm.slot(seg, u, y, length, width, angle?) — obround slot, length end to end, angle from the segment's direction
+  sm.cutout(seg, u, y, length, width)     — rectangular cut-out
+  sm.holeGrid(seg, cu, cy, cols, rows, pitch, dia) — punched vent array (tray: no seg)
+  A cut-out cannot cross a bend: keep it on its face's flat run (outside the bend zone).
+FORMED FEATURES (stretch the metal — the part is then FORMED sheet metal and CANNOT be unfolded):
+  sm.emboss(seg, u, y, dia, depth)        — round emboss / dimple raised "depth" out of the face
+  sm.louver(seg, u, y, length, width, height) — louver (shown closed)
+  sm.formed("why")                        — mark a part formed that is modelled some other way
+  formedSheet(shape, thickness, name?)    — a drawn / stamped part (cup, dome, panel) as formed sheet metal
+sm.solid()                                — the FOLDED part (Shape): this is the model
+sm.flat()                                 — the FLAT BLANK (Shape), bend lines scored (refused for a formed part)
+The flat pattern is exact, from the bend table: per bend of angle A, BA = rad(A) × (R + K × T); the blank is
+the straight runs plus every BA. The app unfolds the part, writes the flat pattern as DXF, and draws it.
+NO fillet() / chamfer() on sheet metal — it is refused: the bends carry the radius, the edges stay as cut.
+Do NOT build sheet metal from stacked boxes. Use formedSheet() for stamped or sculpted bodies (car panels,
+helmets) — doubly curved, no flat pattern.
+
+━━━ ASSEMBLY (the app's Type ▸ Assembly) ━━━
+assembly(body("Base plate", plate, "#7a8a9a"), body("M8 bolt", bolt1, "#9aa0aa"), body("M8 bolt", bolt2, "#9aa0aa"))
+  — every component its OWN body: never union parts; each placed where it sits in the assembled product;
+    a part's name is its real name (identical parts share a name — the parts list counts them).
 
 ━━━ OPERATIONS ━━━
 union(a, b)                               — merge two solids

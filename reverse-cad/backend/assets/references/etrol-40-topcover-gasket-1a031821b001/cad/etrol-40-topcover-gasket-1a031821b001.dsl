@@ -1,0 +1,36 @@
+W = Param.number("Overall length 230.8", 230.8, 150, 300, 0.1)
+D = Param.number("Overall width 166", 166, 100, 250, 0.1)
+H = Param.number("Gasket thickness 3", 3, 1, 6, 0.1)
+B = Param.number("Band width 4", 4, 2, 8, 0.1)
+S = Param.number("Corner step 3", 3, 1, 5, 0.1)
+A = Param.number("Corner notch length 10 (measured)", 10, 6, 16, 0.1)
+W2 = W / 2
+D2 = D / 2
+X0 = W2 - B
+Y0 = D2 - B
+C = A + S + B * Math.sqrt(2)
+LW = C - B
+sm = sheet(H, H, 0.44)
+sm.name("ETROL 40 TOPCOVER GASKET 1A031821B001")
+sm.base(W, D)
+plate = sm.solid()
+skN1 = sketch("xy", -5)
+skN1.polygon([[W2 - A, 0 - D2 - 1], [W2 + 1, 0 - D2 - 1], [W2 + 1, A - D2], [W2 - S, A - D2], [W2 - A, S - D2]])
+skN2 = sketch("xy", 10)
+skN2.polygon([[W2 - A, 0 - D2 - 1], [W2 + 1, 0 - D2 - 1], [W2 + 1, A - D2], [W2 - S, A - D2], [W2 - A, S - D2]])
+notch1 = loft(skN1, skN2)
+notch2 = mirror(notch1, "yz")
+notch3 = mirror(notch1, "xz")
+notch4 = mirror(notch2, "xz")
+skW1 = sketch("xy", -5)
+skW1.polygon([[X0, LW - D2], [X0, D2 - LW], [W2 - LW, Y0], [LW - W2, Y0], [0 - X0, D2 - LW], [0 - X0, LW - D2], [LW - W2, 0 - Y0], [W2 - LW, 0 - Y0]])
+skW2 = sketch("xy", 10)
+skW2.polygon([[X0, LW - D2], [X0, D2 - LW], [W2 - LW, Y0], [LW - W2, Y0], [0 - X0, D2 - LW], [0 - X0, LW - D2], [LW - W2, 0 - Y0], [W2 - LW, 0 - Y0]])
+win = loft(skW1, skW2)
+gasket = subtract(plate, win)
+gasket = subtract(gasket, notch1)
+gasket = subtract(gasket, notch2)
+gasket = subtract(gasket, notch3)
+gasket = subtract(gasket, notch4)
+gasket = color(gasket, "#2b2b2b", "topcoverGasketRubber")
+gasket

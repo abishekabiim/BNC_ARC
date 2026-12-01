@@ -1,0 +1,215 @@
+{
+  "changed": false,
+  "summary": "Bent sheet-metal U bracket, 1.6 mm thick, made from an annotated photo: 50 wide x 60 long base with a Ø25 hole slotted open to the low end and 4 x Ø10 holes, and two 90° side walls 40 high at one end tapering to 12 with an R10 corner. Unfolds to 124.44 x 60 (R1.6 and K0.44 assumed).",
+  "callouts": [
+    {
+      "callout": "50",
+      "what": "overall width over the two side walls (outside faces)",
+      "parameter": "Overall width 50",
+      "model": 50,
+      "drawing": 50,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "60",
+      "what": "overall length of base and walls",
+      "parameter": "Length 60",
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "40 (side view)",
+      "what": "side wall height at the tall (closed) end, base underside to wall top",
+      "parameter": "Side height at tall end 40",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 40
+      }
+    },
+    {
+      "callout": "Thickness 1.6mm",
+      "what": "sheet thickness everywhere (base: flat faces Z 0 and 1.6; walls: Y 23.4-25)",
+      "parameter": "Sheet thickness 1.6",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 1.6
+      }
+    },
+    {
+      "callout": "20 (side view)",
+      "what": "flat top of each side wall at the tall end, before the taper starts",
+      "parameter": "Flat top length 20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "12 (side view)",
+      "what": "side wall height at the low (slotted) end, to the virtual-sharp corner of the taper",
+      "parameter": "Side height at low end 12",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R 10",
+      "what": "corner where the taper meets the low end of each wall; cut into the wall outline, not a fillet",
+      "parameter": "Low end corner R10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "90 Degree tapper on both sides",
+      "what": "both walls carry the same straight taper from the 20 flat down to the low end (it leans 35.0° from horizontal: 28 down over 40)",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "90 Degree bend on both sides",
+      "what": "two 90° bends, base to walls, inside radius 1.6 (= T, assumed: not given)",
+      "parameter": "Inside bend radius (assumed = T)",
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Dia 25",
+      "what": "centre hole in the base, open to the low end through a slot",
+      "parameter": "Centre hole dia 25",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "25 (horizontal)",
+      "what": "centre hole centre from the side wall outside face (centred in the 50)",
+      "parameter": "Overall width 50",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "25 (vertical)",
+      "what": "centre hole centre from the slotted (low) end",
+      "parameter": "Centre hole from slotted end 25",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Dia 10, 4 holes",
+      "what": "four mounting holes in the base",
+      "parameter": "Mounting hole dia 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "4 holes (count)",
+      "what": "HOLE CHECK found R5 x4",
+      "parameter": null,
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "40 (vertical)",
+      "what": "rear pair of Ø10 holes from the slotted end",
+      "parameter": "Rear holes from slotted end 40",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "8",
+      "what": "Ø10 hole centre to the side wall, taken to the wall's INSIDE face (centres 9.6 from outside, 30.8 apart). Taken to the outside face the hole would run into the bend; the photo also puts the centres about 9-10 from the outside",
+      "parameter": "Hole centre to side wall 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "front Ø10 holes from slotted end (not dimensioned)",
+      "what": "assumed 10: symmetric with the rear pair about the Ø25 centre (15 each side); the photo reads about 7-11",
+      "parameter": "Front holes from slotted end (assumed 10)",
+      "model": 10,
+      "drawing": 10,
+      "status": "unclear",
+      "basis": "parameter"
+    },
+    {
+      "callout": "slot from low end into the Ø25 (not dimensioned)",
+      "what": "width measured off the top photo at its own row scale: 12.5 (slot faces Y -6.25 / 6.25)",
+      "parameter": "Slot width (measured 12.5)",
+      "model": 12.5,
+      "drawing": 12.5,
+      "status": "unclear",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -6.25,
+        "to": 6.25
+      }
+    },
+    {
+      "callout": "slot mouth corners (not dimensioned)",
+      "what": "rounded corners where the slot meets the low end, measured about R3 off the photo; cut into the outline",
+      "parameter": "Slot mouth corner R (measured 3)",
+      "model": 3,
+      "drawing": 3,
+      "status": "unclear",
+      "basis": "measured"
+    },
+    {
+      "callout": "flat pattern (not on the sheet)",
+      "what": "build-cli: unfolds to 124.44 x 60, 2 bends, K 0.44 assumed",
+      "parameter": "K-factor (assumed)",
+      "model": 124.44,
+      "drawing": null,
+      "status": "ok",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 60,
+    "d": 50,
+    "h": 40,
+    "name": "U channel mounting bracket 50x60 slotted"
+  }
+}

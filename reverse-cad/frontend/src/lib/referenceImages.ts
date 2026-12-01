@@ -1,13 +1,15 @@
 /**
- * A drawing, photo or PDF the user hands over → the reference images the ARC engine
+ * A drawing, photo, PDF or SVG the user hands over → the reference images the ARC engine
  * models from. Shared by the chat's attach button and the top bar's
  * "2D drawing → Parametric" entry, so both send the engine exactly the same thing.
  */
 import { downscaleImageBlob, blobToBase64, DOWNSCALE_MAX_DIM, DOWNSCALE_QUALITY } from "./imageUtils";
 import { layoutPdfText, type PdfTextItem } from "./pdfText";
+import { svgFrame, svgTextItems } from "./svgText";
 
 export const REFERENCE_IMAGE_MIME = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 export const PDF_MIME = "application/pdf";
+export const SVG_MIME = "image/svg+xml";
 // Total images/pages accepted per request — mirrors MAX_IMAGES_PER_REQUEST in
 // backend/src/index.ts (7: 1 reference photo + 6 rendered angle shots from the
 // Image Generate tab). Balances "several angles of one object" or "a few PDF
@@ -16,8 +18,8 @@ export const MAX_REFERENCE_IMAGES = 7;
 // Pages rasterized per PDF, independent of MAX_REFERENCE_IMAGES — avoids wastefully
 // rendering a huge PDF before the overall cap trims it further.
 export const MAX_PDF_PAGES = 10;
-/** `accept` for a file input that takes a drawing. */
-export const REFERENCE_ACCEPT = [...REFERENCE_IMAGE_MIME, PDF_MIME].join(",");
+/** `accept` for a file input that takes a drawing (".svg" too: Windows may not type an SVG). */
+export const REFERENCE_ACCEPT = [...REFERENCE_IMAGE_MIME, PDF_MIME, SVG_MIME, ".svg"].join(",");
 
 export interface ReferenceImage {
   base64: string;
@@ -33,6 +35,9 @@ export interface ReferenceImage {
 
 export const isPdfFile = (file: File): boolean =>
   file.type === PDF_MIME || file.name.toLowerCase().endsWith(".pdf");
+
+export const isSvgFile = (file: File): boolean =>
+  file.type === SVG_MIME || file.name.toLowerCase().endsWith(".svg");
 
 export const isReferenceImageFile = (file: File): boolean => REFERENCE_IMAGE_MIME.includes(file.type);
 
@@ -109,7 +114,58 @@ export async function pdfToReferences(
 }
 
 /**
- * Any mix of image and PDF files → reference images, at most `max` in all.
+ * An SVG drawing → one reference image, drawn as a PDF page is (its longer side
+ * DOWNSCALE_MAX_DIM px, on white), with its text the way a vector PDF's is read.
+ * It is drawn through an <img>, where an SVG's scripts and links do not run.
+ */
+export async function svgToReference(file: File): Promise<ReferenceImage> {
+  const doc = new DOMParser().parseFromString(await file.text(), SVG_MIME);
+  const svg = doc.documentElement;
+  if (doc.getElementsByTagName("parsererror").length || svg.localName !== "svg") {
+    throw new Error(`"${file.name}" is not a readable SVG`);
+  }
+  const frame = svgFrame(svg);
+  let text: string | undefined;
+  try {
+    text = layoutPdfText(svgTextItems(svg, frame)) || undefined;
+  } catch { /* text it cannot place: the picture is still the drawing */ }
+
+  const scale = DOWNSCALE_MAX_DIM / Math.max(frame.width, frame.height);
+  const w = Math.max(1, Math.round(frame.width * scale));
+  const h = Math.max(1, Math.round(frame.height * scale));
+  svg.setAttribute("width", String(w));
+  svg.setAttribute("height", String(h));
+  if (!svg.getAttribute("viewBox")) svg.setAttribute("viewBox", frame.viewBox.join(" "));
+  const svgUrl = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(doc)], { type: SVG_MIME }));
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  try {
+    const img = new Image();
+    img.src = svgUrl;
+    await img.decode();
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("2D canvas context unavailable");
+    ctx.fillStyle = "#ffffff"; // a drawing's background is usually transparent: JPEG would make it black
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+  } finally {
+    URL.revokeObjectURL(svgUrl);
+  }
+  const blob: Blob = await new Promise((resolve, reject) => {
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("canvas.toBlob failed"))), "image/jpeg", DOWNSCALE_QUALITY);
+  });
+  return {
+    base64: await blobToBase64(blob),
+    mime: "image/jpeg",
+    objectUrl: URL.createObjectURL(blob),
+    name: file.name,
+    text,
+  };
+}
+
+/**
+ * Any mix of image, PDF and SVG files → reference images, at most `max` in all.
  * Files that are neither are skipped; `skipped` names them so the caller can say so.
  */
 export async function filesToReferences(
@@ -127,6 +183,8 @@ export async function filesToReferences(
       const { pages, totalPages } = await pdfToReferences(file, Math.min(maxPdfPages, room));
       images.push(...pages);
       if (pages.length < totalPages) truncated = true;
+    } else if (isSvgFile(file)) {
+      images.push(await svgToReference(file));
     } else if (isReferenceImageFile(file)) {
       images.push(await imageFileToReference(file));
     } else {

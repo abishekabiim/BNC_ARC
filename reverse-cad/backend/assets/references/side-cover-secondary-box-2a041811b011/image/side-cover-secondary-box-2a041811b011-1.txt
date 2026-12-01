@@ -1,0 +1,70 @@
+# 2a041811b011.pdf p.1
+1 2 3 4 5 7 8 Nominal Tolerance
+6
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+A
+97.5
+⌀8 1.8
+10
+1.2
+238
+216
+B
+147.7
+119
+90
+104
+141.8
+24 PICTORIAL VIEW
+26.7 51 51
+36.45 50 50
+C
+R5
+D
+170.5Inner
+247.5
+235
+Inner
+804.6
+SCALE 3:10
+E DEVELOPMENT VIEW
+Material Description,Size,Spec.Std.No
+E 34
+THK : 1.2 mm
+Classification of characteristics:
+Critical, Key Instruction
+Major, (None) Minor
+Applies to upper limit
+12/07 NR NEW RELEASE
+Applies to lower limit PRABHU VIJAY VINOTH
+L2
+FOR PROTO PARTS ONLY Safety / Regulation
+BETA A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+THIS DRAWING IS THE SOLE 2022 SIGN DATE Fin.mass Surface protection as per Std.
+PROPERTYOF BITS (P) LTD in kg
+DRN PRABHU 12/07
+IT SHOULD NOT BE COPIED OR
+0.932
+COMMUNICATED TO ANY
+CHKD VIJAY 12/07 Tol. as per Std.
+F PERSON WITHOUT THE WRITTEN
+NOTE:
+APPROVAL OF BITS (P) LTD
+APPD VINOTH 12/07 Replaces Drg.
+DEBURR ALL SHARP EDGES AND CORNERS AS NEEDED. Product/Group No.
+Reference Drg. No.
+Scale: 3:10
+BITS.22.006
+Opp. Hand Drg./ Pt. No.
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+Drg./Part Designation
+Over - 6 30 120 400 1000 2000
+SIDE COVER SECONDARY
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A041811B011_FLAT
+Transport Solutions (P) Ltd
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4 BOX Sheet No....1.... of ....2.... Sheets
+A2

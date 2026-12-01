@@ -1,0 +1,101 @@
+{
+  "changed": false,
+  "summary": "Hand-sketched 30 x 15 x 20 block with a 25 x 10 rectangular window cut through its 15 mm depth; the window's position is not dimensioned and was centred (2.5 mm end walls, 5 mm top and bottom).",
+  "callouts": [
+    {
+      "callout": "30",
+      "what": "overall length",
+      "parameter": "Length 30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "15",
+      "what": "overall depth (top-right callout)",
+      "parameter": "Depth 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "(15)",
+      "what": "reference depth on the end face, the same 15",
+      "parameter": "Depth 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "20",
+      "what": "overall height",
+      "parameter": "Height 20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "25",
+      "what": "window length, through the full depth (hidden lines on the top and end faces); centred, so the end walls are 2.5",
+      "parameter": "Window length 25",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -12.5,
+        "to": 12.5
+      }
+    },
+    {
+      "callout": "10",
+      "what": "window height; centred, so it runs from Z 5 to Z 15",
+      "parameter": "Window height 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 5,
+        "to": 15
+      }
+    },
+    {
+      "callout": "MIN R0.5 — no sharp edges (standing rule, not on the sheet)",
+      "what": "every edge, outside and inside the window; nothing left sharp",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 30,
+    "d": 15,
+    "h": 20,
+    "name": "rectangular window block 30x15x20"
+  }
+}

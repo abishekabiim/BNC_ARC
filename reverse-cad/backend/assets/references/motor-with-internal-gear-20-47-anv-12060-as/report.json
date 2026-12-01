@@ -1,0 +1,322 @@
+{
+  "changed": false,
+  "summary": "Reused the stored ANV-12060-AS assembly (same drawing as request #121), rebuilt and re-checked: All 32 parts-list items are assembled as 69 separate bodies (plus the note-4 V-ring) on the drawn section. Only 164, 51 and 44.56 are dimensioned; the gear, bearing, seal, sprocket, oil and plug data come from the notes, and every other size is scaled from the 1:1.5 section (the three dimensions agree on one scale to 0.3 %). The overall size w x d x h includes the phase leads, the gland, the fins and the plugs.",
+  "callouts": [
+    {
+      "callout": "164",
+      "what": "rear end-bell face (X 0) to sprocket outer face (X 164)",
+      "parameter": null,
+      "model": 164,
+      "drawing": 164,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 164
+      }
+    },
+    {
+      "callout": "51 gear pocket",
+      "what": "pocket floor in the front end bell (X 96.4) to the cover's outer face (X 147.4)",
+      "parameter": "Gear pocket 51",
+      "model": 51,
+      "drawing": 51,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 96.4,
+        "to": 147.4
+      }
+    },
+    {
+      "callout": "a 44.56 (centre distance, view + note 1)",
+      "what": "motor axis to output axis; the gear data give 1.25 x 67 / (2 cos 20°) = 44.562",
+      "parameter": "Centre distance a 44.56",
+      "model": 44.56,
+      "drawing": 44.56,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Helical 20 / 47 — pinion teeth",
+      "what": "Gearbox - pinion: 20 involute teeth cut on the motor shaft extension",
+      "parameter": null,
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Helical 20 / 47 — wheel teeth",
+      "what": "Gearbox - gear wheel: 47 involute teeth, web 7 thick with 4 mm recesses each side",
+      "parameter": null,
+      "model": 47,
+      "drawing": 47,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "mn 1.25",
+      "what": "normal module: transverse module 1.3302, tip dia 29.10 / 65.02, root dia 23.48 / 59.40, 0.1 mm backlash",
+      "parameter": null,
+      "model": 1.25,
+      "drawing": 1.25,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "β 20°",
+      "what": "helix angle: pinion twisted 23.52° and wheel 10.01° (opposite hands) over the 15 face — tan β x b / r at the pitch circle; 5-section loft",
+      "parameter": null,
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "b 15",
+      "what": "face width of pinion and wheel (X 115.6 to 130.6)",
+      "parameter": null,
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 115.6,
+        "to": 130.6
+      }
+    },
+    {
+      "callout": "6202-2RS journal bearing in the cover (note 1)",
+      "what": "15 x 35 x 11, seated in the cover boss, carries the pinion journal Ø15 (straddle mounting with the motor front bearing)",
+      "parameter": null,
+      "model": 35,
+      "drawing": 35,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 132,
+        "to": 143
+      }
+    },
+    {
+      "callout": "Output shaft Ø20 (note 2)",
+      "what": "Gearbox - output shaft R10, shoulder Ø25 behind the sprocket",
+      "parameter": null,
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "2 x 6004-2RS (end bell + cover)",
+      "what": "20 x 42 x 12, one in the front end bell boss (X 100.8-112.8), one in the cover boss (X 131-143)",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "6004-2RS width 12",
+      "what": "bearing in the end-bell boss",
+      "parameter": null,
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 100.8,
+        "to": 112.8
+      }
+    },
+    {
+      "callout": "Oil seal 20 x 35 x 7",
+      "what": "Gearbox - output oil seal in the cover's seal boss, OD 35 measured R17.5",
+      "parameter": null,
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 148.4,
+        "to": 155.4
+      }
+    },
+    {
+      "callout": "15 T sprocket on the spline",
+      "what": "Gearbox - output sprocket: 15 teeth, chain pitch 12.7 assumed (OD 67.7 scaled from the view), 5 thick",
+      "parameter": null,
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "spline (sprocket seat)",
+      "what": "spline size is not given anywhere on the sheet: the sprocket sits on a plain Ø20 seat",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Retainer plate + 2 x M6 x 12",
+      "what": "plate Ø45 x 2.6 on the shaft end; two M6 socket screws, shank R3, 12 long (X 154.6-166.6) into the shaft",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Gear pocket oil bath 30 ml SAE 75W-90",
+      "what": "Gearbox - gear oil body, level at Z -55.5 (the wheel dips 21 mm); volume measured on that body alone: 29.79 ml",
+      "parameter": null,
+      "model": 29.79,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "M10 x 1.25 fill / level plug on top",
+      "what": "Gearbox - plugs: hex 12 AF head, Ø10 shank through the top wall at X 124.1",
+      "parameter": null,
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "M12 x 1.5 magnetic plug at the lowest point",
+      "what": "Gearbox - plugs: Ø12 shank through the bottom at X 125, Ø14 head with socket",
+      "parameter": null,
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Cover 7 x M6 + 2 dowels",
+      "what": "not drawn: the section shows the cover inside a 4 mm housing wall with no flange or boss that could take an M6, and the sheet gives no positions — not modelled rather than invented",
+      "parameter": null,
+      "model": null,
+      "drawing": 7,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Liquid gasket (Loctite 5699 / ThreeBond 1215), no paper gasket",
+      "what": "a liquid gasket is no solid part; nothing modelled",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "2RS motor front bearing + V-ring (note 4)",
+      "what": "front and rear motor bearings 25 x 37 x 7 sealed; V-ring body on the shaft against the pocket floor",
+      "parameter": null,
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Mounting ears on the gear-end housing (2 x M10)",
+      "what": "foot under the gearbox housing with 2 x Ø10.5 holes at Y ±48 (R5.25 x 2 measured); positions assumed — the outline sheet was not supplied",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Parts list: 32 items",
+      "what": "every item present as its own body; identical items share their parts-list name",
+      "parameter": null,
+      "model": 32,
+      "drawing": 32,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Item 6 slot liner QTY 12",
+      "what": "12 bodies 'Slot liner'",
+      "parameter": null,
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Item 8 magnet, arc segment QTY 10",
+      "what": "10 bodies, 32° arcs at 36° pitch, 3 thick",
+      "parameter": null,
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Item 13 circlip, external QTY 2",
+      "what": "2 bodies on the motor shaft beside the bearings",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Item 15 cap screw QTY 12",
+      "what": "12 x M4 x 20 socket head, 6 per end bell",
+      "parameter": null,
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Item 27 ball bearing 6004-2RS QTY 2",
+      "what": "2 bodies",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "edges broken 0.3 — MIN R0.3 no sharp edges (general note)",
+      "what": "every edge of every body rounded at R0.3 (R0.15 where narrow), helical gear teeth included; build-cli SHARP EDGE CHECK PASSED on all 33 distinct bodies; nothing left sharp",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Mass ≈ 5.4 kg",
+      "what": "materials are 'see parts list' and the parts list gives none, so the model's mass cannot be stated; the app's weight check compares",
+      "parameter": null,
+      "model": null,
+      "drawing": 5400,
+      "status": "unclear",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 215.1,
+    "d": 145.04,
+    "h": 164.62,
+    "massG": 5400,
+    "name": "Motor with internal gear 20-47 ANV-12060-AS"
+  }
+}

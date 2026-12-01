@@ -1,0 +1,763 @@
+{
+  "changed": true,
+  "summary": "CASING drg 0702 03 01 01 01 001 (sheets 1-2), stainless steel MDN-59, rebuilt from every callout read at full scan resolution (DIMENSIONS.md): eccentric flange (FC 20 off the axis), lugs u 12-23, skirt R190/R195, shoulder u 40, four Ø342 tabs on an Ø314.4 end ring, outer contour through all table points. Built 574.98 x 420.04 x 420.34; 83 rows: 69 ok, 8 unclear, 6 mismatch.",
+  "callouts": [
+    {
+      "callout": "575±0.6",
+      "what": "overall length, dome apex to the end face (X extent)",
+      "parameter": "Overall length 575",
+      "model": 574.98,
+      "drawing": 575,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "552-0.7",
+      "what": "datum Y (lug back face, u 23) to the end face",
+      "parameter": "Datum Y (lug back face) to end face 552",
+      "model": 552,
+      "drawing": 552,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "535±0.5",
+      "what": "shoulder face (u 40) to the end face",
+      "parameter": "Shoulder face to end face 535",
+      "model": 535,
+      "drawing": 535,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "(40)",
+      "what": "dome apex to the shoulder face",
+      "parameter": null,
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "11-0.27",
+      "what": "lug / skirt front plate, u 12 → 23",
+      "parameter": "Lug plate thickness 11",
+      "model": 11,
+      "drawing": 11,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "(12)",
+      "what": "dome apex to the lug / skirt front face",
+      "parameter": null,
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "17±0.1",
+      "what": "datum Y (u 23) to the shoulder face (u 40)",
+      "parameter": null,
+      "model": 17,
+      "drawing": 17,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "20±0.1",
+      "what": "flange centre FC: 20 from the body axis toward 180°; lugs, skirt and flange-face holes are placed about FC",
+      "parameter": "Flange centre offset from the body axis 20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R227-0.3",
+      "what": "lug ends, arc about FC",
+      "parameter": "Lug end radius about the flange centre R227",
+      "model": 227,
+      "drawing": 227,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R195 (A-A, view Y, J-J)",
+      "what": "skirt inside radius where it meets the shoulder (u 40), about the body axis",
+      "parameter": "Skirt inside R195 at the shoulder",
+      "model": 195,
+      "drawing": 195,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "5° (view Y)",
+      "what": "skirt underside taper, opening toward the front (r 195 at u 40 → 197.45 at u 12)",
+      "parameter": "Skirt underside taper 5 deg",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R6 (view Y)",
+      "what": "skirt underside meets the shoulder: fillet R6",
+      "parameter": null,
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R3 (view Y)",
+      "what": "lug back face (Y) meets the skirt outside: fillet R3",
+      "parameter": null,
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Ø420-0.63",
+      "what": "body outside",
+      "parameter": "Body outside dia 420",
+      "model": 420,
+      "drawing": 420,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø400+0.57",
+      "what": "body inside",
+      "parameter": "Body inside dia 400",
+      "model": 400,
+      "drawing": 400,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R280",
+      "what": "dome outside, centre at u 280",
+      "parameter": "Dome outside R280",
+      "model": 280,
+      "drawing": 280,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R262",
+      "what": "dome inside, same centre",
+      "parameter": "Dome inside R262",
+      "model": 262,
+      "drawing": 262,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "18±0.2",
+      "what": "dome wall on the axis = R280 - R262",
+      "parameter": null,
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "262 (B-B)",
+      "what": "inside apex to the arcs' centre (u 280 - 18)",
+      "parameter": null,
+      "model": 262,
+      "drawing": 262,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "31.2",
+      "what": "the dome arcs' centre is 31.2 off the axis (toroidal dome)",
+      "parameter": "Dome arc centre off the axis 31.2",
+      "model": 31.2,
+      "drawing": 31.2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R42",
+      "what": "inside knuckle, dome → Ø400 bore",
+      "parameter": "Inside knuckle R42",
+      "model": 42,
+      "drawing": 42,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R6 (B-B)",
+      "what": "outside: dome meets the shoulder face (u 40): fillet R6",
+      "parameter": null,
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "(60) (B-B)",
+      "what": "reference: apex to where the dome meets the body outside; with the shoulder at u 40 the dome reaches r 175.4 there",
+      "parameter": null,
+      "model": 40,
+      "drawing": 60,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "(309±0.2)",
+      "what": "inside dome apex (u 18, the R262 arcs' nearest point) to the start of the inner contour (u 327)",
+      "parameter": null,
+      "model": 309,
+      "drawing": 309,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "(213±0.2)",
+      "what": "inner contour table length, X 0 → 213 (u 540 → 327)",
+      "parameter": null,
+      "model": 213,
+      "drawing": 213,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "(205), ~50",
+      "what": "outer contour reference lengths (from table 2)",
+      "parameter": null,
+      "model": "table 2",
+      "drawing": "(205), ~50",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "(Ø398) [rev c (Ø396)]",
+      "what": "reference inside diameter at the knuckle - follows from R42 and R262",
+      "parameter": null,
+      "model": "from R42",
+      "drawing": "(Ø396)",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R10 (A-A)",
+      "what": "bore Ø400 contour meets the ring inner face: fillet R10",
+      "parameter": null,
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "inner contour, table 1 (8 points)",
+      "what": "cubic spline X 0/20/40/80/120/160/200/213 → d 316.9/330.7/343.4/365.4/382.8/394.3/399.6/400.0",
+      "parameter": null,
+      "model": "spline through all 8",
+      "drawing": "8 points",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "outer contour, table 2 (9 points)",
+      "what": "cubic spline X1 15/38/55/77/115/155/195/235/248 → D1 324.6/340.2/351.8/365.6/386.0/403.2/414.0/419.8/420.0, plus Ø314.4 at X1 0",
+      "parameter": null,
+      "model": "spline through all 9 + end point",
+      "drawing": "9 points",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Ø314.4 (B-B) [rev f]",
+      "what": "outer contour at the end face, between the tabs",
+      "parameter": "Outer contour at the end face 314.4",
+      "model": 314.4,
+      "drawing": 314.4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Ø342 -0.062/-0.202",
+      "what": "four end-ring tabs (built at the band mean 341.87)",
+      "parameter": "End-ring tab diameter 342 -0.062/-0.202",
+      "model": 341.87,
+      "drawing": 342,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø308.5+0.52",
+      "what": "counterbore",
+      "parameter": "Counterbore dia 308.5",
+      "model": 308.5,
+      "drawing": 308.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø272+0.52",
+      "what": "bore",
+      "parameter": "Bore dia 272",
+      "model": 272,
+      "drawing": 272,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "14.5±0.2",
+      "what": "counterbore depth (floor at u 560.5)",
+      "parameter": "Counterbore depth 14.5",
+      "model": 14.5,
+      "drawing": 14.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "35 (view X) [rev d]",
+      "what": "ring width at the bore, u 540 → 575",
+      "parameter": "End ring width 35",
+      "model": 35,
+      "drawing": 35,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "31 (view X)",
+      "what": "tab top length, back face u 544 → end face",
+      "parameter": "Tab top length 31",
+      "model": 31,
+      "drawing": 31,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "10, 30° (view X)",
+      "what": "tab lead-in 10 long at 30°",
+      "parameter": "Tab lead-in length 10",
+      "model": "10 x 30°",
+      "drawing": "10 x 30°",
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "(Ø316.9) (view X)",
+      "what": "inside diameter at the ring inner face = table 1 X 0",
+      "parameter": null,
+      "model": 316.9,
+      "drawing": 316.9,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R3 (view X)",
+      "what": "tab back face meets the outer contour: the face is only ~3 tall in a 71° corner, so R3 cannot fit; built R2",
+      "parameter": null,
+      "model": 2,
+      "drawing": 3,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "R1 (view X)",
+      "what": "counterbore inner corner: fillet R1",
+      "parameter": null,
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "CH 1x45° (view X)",
+      "what": "bore edge at the counterbore floor",
+      "parameter": null,
+      "model": "CH 1",
+      "drawing": "CH 1",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "CH 5x45° (view X)",
+      "what": "bore edge at the ring inner face",
+      "parameter": null,
+      "model": "CH 5",
+      "drawing": "CH 5",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "140°, 220° (end view)",
+      "what": "lug centre lines (41°15' each side of 180° about FC)",
+      "parameter": null,
+      "model": "138.75° / 221.25° about FC",
+      "drawing": "140° / 220°",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "37°, 323°",
+      "what": "edges of the two tabs nearest 0°; the other two tabs 90° on",
+      "parameter": "First tab edge 37 deg",
+      "model": "37° / 323°",
+      "drawing": "37° / 323°",
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "40 min",
+      "what": "tab width (flat), chord at Ø342",
+      "parameter": "Tab width 40 min",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R25 max",
+      "what": "tab sides blend into the Ø314.4 base with R25 (end view)",
+      "parameter": null,
+      "model": 25,
+      "drawing": "R25 max",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "98°, 262°",
+      "what": "end-view reference angles near the skirt ends / M4x10 holes",
+      "parameter": null,
+      "model": "~",
+      "drawing": "98° / 262°",
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Ø285, 45° (end view)",
+      "what": "8 x M10-7H PCD on the counterbore floor, 45° apart, one at 15° (section B-B lower half)",
+      "parameter": null,
+      "model": "8 at 15° + n·45°",
+      "drawing": "Ø285",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Ø295 (end view)",
+      "what": "8 x M8-7H PCD, one at 180° (section B-B upper half)",
+      "parameter": null,
+      "model": "8 at n·45°",
+      "drawing": "Ø295",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "20° (end view) / view K",
+      "what": "K cut direction: 70°",
+      "parameter": null,
+      "model": "70°",
+      "drawing": "20° below horizontal",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "8 holes M10-7H on PCD 285 (view S: 11 min, 15 max)",
+      "what": "tap drill Ø8.5 x 15 from the counterbore floor",
+      "parameter": null,
+      "model": "8 x R4.25",
+      "drawing": "8 x M10",
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "8 holes M8-7H on PCD 295 (view R: 8 min, 12 max)",
+      "what": "tap drill Ø6.8 x 12 from the counterbore floor",
+      "parameter": null,
+      "model": "8 x R3.4",
+      "drawing": "8 x M8",
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "15.5±0.2 (view R)",
+      "what": "horizontal 15.5 under the M8 hole - span not identified",
+      "parameter": null,
+      "model": null,
+      "drawing": 15.5,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "view K: 20±0.2 x 10 [rev b]",
+      "what": "1 cut, 20 wide x 10 deep from the end face at 70°",
+      "parameter": null,
+      "model": "20 x 10",
+      "drawing": "20 x 10",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "section C-C: Ø8+0.2 x 8±0.2",
+      "what": "pin hole in the 37° tab's end face",
+      "parameter": null,
+      "model": "Ø8 x 8",
+      "drawing": "Ø8 x 8",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "CH 1x45° (C-C)",
+      "what": "pin hole mouth: the hole leaves 1.45 to the counterbore, CH1 does not fit - the R0.5 break rounds it",
+      "parameter": null,
+      "model": "R0.5",
+      "drawing": "CH 1",
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "view Q: 18±0.2 x 1.5±0.1, R0.5",
+      "what": "1 cut on the end face at 90°",
+      "parameter": null,
+      "model": "18 x 1.5",
+      "drawing": "18 x 1.5",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R190±0.5",
+      "what": "skirt outside, about FC",
+      "parameter": "Skirt outside radius about the flange centre R190",
+      "model": 190,
+      "drawing": 190,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R185±0.5",
+      "what": "2 x M4x10 holes [rev c] on R185 about FC",
+      "parameter": null,
+      "model": 185,
+      "drawing": 185,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "62±0.2, 16±0.5",
+      "what": "a 62-wide band on the right of view T (46 above to 16 below the body axis) at the M4 holes - its form (pad, flat or pocket) could not be read; not built",
+      "parameter": null,
+      "model": null,
+      "drawing": "62 / 16",
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "103±0.2, 85±0.2",
+      "what": "centres of the dome-hole PCDs above the body axis",
+      "parameter": null,
+      "model": "103 / 85",
+      "drawing": "103 / 85",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Ø215, Ø179, Ø212, Ø248 (±0.2), 35° [rev b]",
+      "what": "4 x M4x7 'at shown PCDs': radii clear, angles read from the leader lines (35° each side), not from hole marks",
+      "parameter": null,
+      "model": "4 x R1.65",
+      "drawing": "4 x M4",
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "65±0.3",
+      "what": "lug width",
+      "parameter": "Lug width 65",
+      "model": 65,
+      "drawing": 65,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "50±0.3, (40°)",
+      "what": "lug: a 50-wide portion near the end (view M shows a step) - not built",
+      "parameter": null,
+      "model": null,
+      "drawing": "50 / (40°)",
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "R10 (view M)",
+      "what": "lug roots: fillet R10",
+      "parameter": null,
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "4 x M10-7H 17 deep on 420 PCD (76°, 60 typ)",
+      "what": "about FC: pairs at ±38°, 60 apart → ±29.8° / ±46.2°; drill Ø8.5 x 21 (N-N 17 min / 21 max)",
+      "parameter": null,
+      "model": "4 x R4.25",
+      "drawing": "4 x M10",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "2 x M10x17 deep on 410 PCD, 20° [rev a]",
+      "what": "about FC at ±70° (20° below horizontal)",
+      "parameter": null,
+      "model": "2 x R4.25",
+      "drawing": "2 x M10",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "60°, 60° (view T, left view)",
+      "what": "the two slots at ±60° about FC",
+      "parameter": null,
+      "model": "±60°",
+      "drawing": "±60°",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R217 / 41°15' / 45° / 37.5°",
+      "what": "lug holes on PCR 217 about FC: Ø12.5 at 45°, M10 at 37.5° each side of 180°; lug centre 41°15'",
+      "parameter": null,
+      "model": "PCR 217",
+      "drawing": "PCR 217",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "2 holes Ø12.5+0.18 on PCR 217 (J-J)",
+      "what": "through the lugs",
+      "parameter": null,
+      "model": "2 x R6.25",
+      "drawing": "2 x Ø12.5",
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "2 holes M10-7H on PCR 217 (G-G)",
+      "what": "tap drill Ø8.5 through the lugs",
+      "parameter": null,
+      "model": "2 x R4.25",
+      "drawing": "2 x M10",
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "CH 1.6x45° (G-G)",
+      "what": "lug edge chamfer: built as the R0.5 break",
+      "parameter": null,
+      "model": "R0.5",
+      "drawing": "CH 1.6",
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "1 hole M6-7H on PCD 402±0.5 (J-J: 11 min, 15 max)",
+      "what": "tap drill Ø5 x 15 into the skirt under the 139° lug",
+      "parameter": null,
+      "model": "1 x R2.5",
+      "drawing": "1 x M6",
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "2 x M4x7 deep on PCD 402±0.5, 15°",
+      "what": "at 0° and 105° (15° above horizontal) on the shoulder face",
+      "parameter": null,
+      "model": "2 x R1.65",
+      "drawing": "2 x M4",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "2 x M4x7 deep on PCD 366±0.5",
+      "what": "at 0° and 105° on the shoulder face",
+      "parameter": null,
+      "model": "2 x R1.65",
+      "drawing": "2 x M4",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "2 x M4-7H on PCD 370±0.3, 10° (H-H: 7 min, 10 max)",
+      "what": "at 259.5° and 278.7° (10° about the horizontal) on the shoulder face",
+      "parameter": null,
+      "model": "2 x R1.65",
+      "drawing": "2 x M4",
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R5 (typ.), 38°, 10° (left view); F-F 15±0.2, R2, 45°",
+      "what": "a cut-out on the right side between 242° and 280° - its depth and form could not be read; not built",
+      "parameter": null,
+      "model": null,
+      "drawing": "cut-out",
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "slots 15±0.2 (typ); D-D 20±0.2, R5, 45°; E-E R6, 12",
+      "what": "2 slots at ±60° about FC built 15 wide x 20 long x 12 deep; which of 20 / 12 is length or depth is not certain",
+      "parameter": null,
+      "model": "15 x 20 x 12",
+      "drawing": "15 / 20 / 12",
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 1: all sharp edges removed",
+      "what": "every edge broken with R0.5: the final fillet(casing, 0.5, \"break\") is left out - it runs 22 min in the kernel and still leaves 218 edges sharp; the drawn rounds and chamfers are built",
+      "parameter": null,
+      "model": "242 of 342 edges still sharp",
+      "drawing": "no sharp edges",
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "Note 2: unspecified chamfer 0.5x45°",
+      "what": "built as an R0.5 round (the edge break)",
+      "parameter": null,
+      "model": "R0.5 round",
+      "drawing": "0.5x45° chamfer",
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "tapped holes M4/M6/M8/M10 -7H",
+      "what": "built as tap-drill bores, threads not cut",
+      "parameter": null,
+      "model": "tap-drill bores",
+      "drawing": "-7H threads",
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 4: 0° and 180° punched",
+      "what": "marking, not geometry",
+      "parameter": null,
+      "model": "-",
+      "drawing": "punch",
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 575,
+    "h": 420.34,
+    "name": "Casing 0702-03-01-01-01-001",
+    "material": "Stainless steel MDN-59"
+  }
+}

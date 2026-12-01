@@ -112,13 +112,18 @@ export function RecentProjectsPage({ onClose, onOpen, renderThumb }: Props) {
     catch (e) { setError((e as Error).message); }
   }, [renaming, all, refresh]);
 
+  // A card stands for every download of its object: taking it off takes them all (the next older one
+  // would otherwise take its place), so that is asked first when it is more than one file, or a copy only
+  // the app has.
   const remove = useCallback(async (p: RecentProject) => {
-    if (!p.folder && confirming !== p.id) { setConfirming(p.id); return; }
+    if ((!p.folder || p.copies > 1) && confirming !== p.id) { setConfirming(p.id); return; }
     setConfirming(null);
     try {
       await removeRecentProject(p.id);
       await refresh();
-      say(p.folder ? `"${p.name}" is off the list. The file stays in its folder.` : `"${p.name}" was removed.`);
+      say(p.copies > 1
+        ? `"${p.name}" is off the list — all ${p.copies} downloads. Files in your folders stay where they are.`
+        : p.folder ? `"${p.name}" is off the list. The file stays in its folder.` : `"${p.name}" was removed.`);
     } catch (e) { setError((e as Error).message); }
   }, [refresh, say, confirming]);
 
@@ -187,7 +192,7 @@ export function RecentProjectsPage({ onClose, onOpen, renderThumb }: Props) {
             <div className="tpage-hero-badge">Recent Projects</div>
             <h1 className="rproj-title">Your <span className="tpage-grad">objects</span>, newest first.</h1>
             <p className="rproj-sub">
-              Every model downloaded from BNC ARC, under its own name. Open one to continue working on it, or
+              Every model downloaded from ANVIL DRAW 3D, under its own name. Open one to continue working on it, or
               download it again.
             </p>
           </div>
@@ -317,10 +322,11 @@ export function RecentProjectsPage({ onClose, onOpen, renderThumb }: Props) {
                       )}
                       <div className="rproj-meta">
                         <span>{formatDay(p.at)}</span><i /><span>{formatTime(p.at)}</span><i /><span>{formatBytes(p.bytes)}</span>
+                        {p.copies > 1 && <><i /><span className="rproj-copies" title={`Downloaded ${p.copies} times — this is the newest`}>{p.copies} downloads</span></>}
                       </div>
-                      <div className="rproj-where" title={p.folder ? `${p.folder}\\${p.fileName}` : `${p.fileName} — kept by BNC ARC`}>
+                      <div className="rproj-where" title={p.folder ? `${p.folder}\\${p.fileName}` : `${p.fileName} — kept by ANVIL DRAW 3D`}>
                         <Folder size={11} />
-                        <span>{p.folder ? shortFolder(p.folder) : "Kept by BNC ARC"}</span>
+                        <span>{p.folder ? shortFolder(p.folder) : "Kept by ANVIL DRAW 3D"}</span>
                       </div>
                       <div className="rproj-file" title={p.fileName}>{p.fileName}</div>
                     </div>
@@ -337,12 +343,16 @@ export function RecentProjectsPage({ onClose, onOpen, renderThumb }: Props) {
                       {confirming === p.id ? (
                         <button
                           className="rproj-btn rproj-btn-confirm" autoFocus onClick={() => void remove(p)} onBlur={() => setConfirming(null)}
-                          title="This copy is the only one BNC ARC has. It is deleted."
+                          title={p.copies > 1
+                            ? `Takes all ${p.copies} downloads of it off the list. Files in your folders stay; copies kept by ANVIL DRAW 3D are deleted.`
+                            : "This copy is the only one ANVIL DRAW 3D has. It is deleted."}
                         >Remove?</button>
                       ) : (
                         <button
                           className="rproj-icon rproj-icon-box" aria-label="Remove" onClick={() => void remove(p)}
-                          title={p.folder ? "Take it off this list (the file stays in its folder)" : "Remove it (the copy kept by BNC ARC is deleted)"}
+                          title={p.copies > 1
+                            ? `Take it off this list — all ${p.copies} downloads of it`
+                            : p.folder ? "Take it off this list (the file stays in its folder)" : "Remove it (the copy kept by ANVIL DRAW 3D is deleted)"}
                         ><X size={13} /></button>
                       )}
                     </div>

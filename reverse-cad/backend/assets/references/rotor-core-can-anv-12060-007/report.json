@@ -1,0 +1,94 @@
+{
+  "changed": false,
+  "summary": "Rotor core / can ANV-12060-007: a plain AISI 1010 steel ring Ø67.4 x Ø25 x 60 long, axis along X as section A-A draws it, edges broken 0.3. It is one body (the drawing shows a single part). The stated mass of 560.7 g does not fit the drawn solid ring, which weighs about 1453 g.",
+  "callouts": [
+    {
+      "callout": "60",
+      "what": "core length along the axis (section A-A)",
+      "parameter": "Core length 60",
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø67.4 (magnet seat Ø67.4 h7)",
+      "what": "outside diameter, magnet seat",
+      "parameter": "Magnet seat diameter 67.4 h7",
+      "model": 67.4,
+      "drawing": 67.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø25 (bore Ø25 H7)",
+      "what": "through bore on the shaft, 1 off",
+      "parameter": "Bore diameter 25 H7",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "edges broken 0.3 (general note)",
+      "what": "all 4 circular edges (OD and bore at both faces) rounded R0.3; nothing left sharp",
+      "parameter": "Edges broken 0.3",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "MIN R0.3 — no sharp edges (standing rule; the sheet's 'edges broken 0.3' sets th",
+      "what": "every undimensioned edge; none left sharp (sharp-edge check: 0 of 14)",
+      "parameter": "Edges broken 0.3",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "MASS ≈ 560.7 g",
+      "what": "The drawn solid ring is 184,609 mm³, which at 7.87 g/cm³ (AISI 1010) is about 1453 g. The section hatches the full wall from Ø25 to Ø67.4 and no other feature is drawn, so the model follows the drawn geometry. The stated mass does not fit t",
+      "parameter": null,
+      "model": 1452.9,
+      "drawing": 560.7,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "concentricity 0.02 to the bore (note 2)",
+      "what": "the OD and the bore come from one revolve about one axis, so they are exactly coaxial",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0.02,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "material AISI 1010 steel",
+      "what": "machined steel part: no draft, no question asked",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 60,
+    "d": 67.4,
+    "h": 67.4,
+    "massG": 560.7,
+    "name": "Rotor core can ANV-12060-007",
+    "material": "AISI 1010 steel"
+  }
+}

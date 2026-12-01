@@ -1,0 +1,276 @@
+{
+  "changed": false,
+  "summary": "Bent sheet-metal bracket 2A040511B069, built as sheet metal (T2.5, R2 from note 1, K 0.40 assumed). The upload is HEAD TUBE SUPPORT BRACKET 2A040511B069, not the key lock bracket B064 named in the prompt and not the stored B067, so it was built fresh under its own name. It reads as Bent sheet metal with 4 bends (2 x 90 deg, 2 x 73.5 deg), 2 holes and 2 slots, and it unfolds. Every callout agrees within the drawing's pressing tolerance.",
+  "callouts": [
+    {
+      "callout": "296.4±0.4 (critical)",
+      "what": "span between the two end tabs' inner faces",
+      "parameter": "Span between tab inner faces 296.4",
+      "model": 296.4,
+      "drawing": 296.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -148.2,
+        "to": 148.2
+      }
+    },
+    {
+      "callout": "Overall width (tab outer faces)",
+      "what": "296.4 + 2 x 2.5 sheet",
+      "parameter": null,
+      "model": 301.4,
+      "drawing": 301.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "81",
+      "what": "overall depth, from the arms' front edges at the notch to the back faces of the end tabs (top view)",
+      "parameter": "Overall depth 81 (to the tab backs)",
+      "model": 81,
+      "drawing": 81,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "54",
+      "what": "overall height, from the web's top face down to the tip of the tab lobe (side view)",
+      "parameter": null,
+      "model": 54,
+      "drawing": 54,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "30±0.2",
+      "what": "arm height over the web (front view), web top Z54 to arm lower edge Z24",
+      "parameter": "Arm width over web 30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 24,
+        "to": 54
+      }
+    },
+    {
+      "callout": "129 (2x)",
+      "what": "tab outer face to arm inner end, each side (front view). The model has 129.35 because the arm ends at the 42.7 notch side; that is within the ±1.2 pressing tolerance for 63-250",
+      "parameter": null,
+      "model": 129.35,
+      "drawing": 129,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 21.35,
+        "to": 150.7
+      }
+    },
+    {
+      "callout": "43",
+      "what": "gap between the arm inner ends (front view). The arms end on the 42.7 notch sides; within the ±0.7 tolerance for 16-63",
+      "parameter": "Head tube notch width 42.7",
+      "model": 42.7,
+      "drawing": 43,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -21.35,
+        "to": 21.35
+      }
+    },
+    {
+      "callout": "42.7 (critical, rev a: changed from 38.7)",
+      "what": "head-tube notch width in the web",
+      "parameter": "Head tube notch width 42.7",
+      "model": 42.7,
+      "drawing": 42.7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -21.35,
+        "to": 21.35
+      }
+    },
+    {
+      "callout": "R21",
+      "what": "head-tube notch arc in the web (centre scaled at 6.3 back from the arm front edges)",
+      "parameter": "Notch radius R21",
+      "model": 21,
+      "drawing": 21,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø10.6±0.2 TYP (2x)",
+      "what": "one hole in each arm, square to the arm face",
+      "parameter": "Arm hole dia 10.6",
+      "model": 10.6,
+      "drawing": 10.6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "16 (2x)",
+      "what": "hole centre from the arm inner end, along X (front view)",
+      "parameter": "Arm hole from notch side 16",
+      "model": 16,
+      "drawing": 16,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "16.5",
+      "what": "hole centre below the web's top face (side view), hole axis at Z 37.5",
+      "parameter": "Arm hole from web face 16.5",
+      "model": 16.5,
+      "drawing": 16.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "SLOT 9X12 TYP (2x)",
+      "what": "one obround slot per tab lobe, 12 long across the lobe and 9 wide",
+      "parameter": "Tab slot length 12",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "36",
+      "what": "slot centre below the web's top face (side view)",
+      "parameter": "Tab slot from web face 36",
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "63.2",
+      "what": "slot centre back from the arm front edges (side view)",
+      "parameter": "Tab slot depth 63.2",
+      "model": 63.2,
+      "drawing": 63.2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "106.5° (2x)",
+      "what": "end tab to arm; the bend is 73.5 deg",
+      "parameter": "Tab to arm angle 106.5 deg",
+      "model": 106.5,
+      "drawing": 106.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "16.5° (2x)",
+      "what": "each arm 16.5 deg off the X axis in plan (the arm faces measure 16.5 deg)",
+      "parameter": "Arm angle 16.5 deg",
+      "model": 16.5,
+      "drawing": 16.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "∠↓90.00° (2x, development view)",
+      "what": "web-to-arm bends along each arm, R2",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "∠↓73.50° (2x, development view)",
+      "what": "arm-to-end-tab bends, R2",
+      "parameter": "Tab to arm angle 106.5 deg",
+      "model": 73.5,
+      "drawing": 73.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "V notch (2x, development view)",
+      "what": "bend relief where the 90 deg web bend meets the 73.5 deg tab bend: the web and its bend stop at the tab bend line",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "397.13 (development view)",
+      "what": "flat blank length, lobe tip to lobe tip. Derived by hand from the model: BA90 = 4.71 and BA73.5 = 3.85 at R2, K0.40, giving 397.44 (the lobe outline is scaled). Within ±2.0 for 250-1000",
+      "parameter": "K-factor 0.40 (assumed, R/T 0.8)",
+      "model": 397.44,
+      "drawing": 397.13,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "73.14 (development view)",
+      "what": "flat blank height: web edge at 50.15 (measured face) down to the arm's R5 inner corner after unfolding. Derived as 73.69; within ±1.2 for 63-250",
+      "parameter": "K-factor 0.40 (assumed, R/T 0.8)",
+      "model": 73.69,
+      "drawing": 73.14,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "2.5mm THK (E 34)",
+      "what": "sheet thickness, one value everywhere (sheet class)",
+      "parameter": "Sheet thickness 2.5 (E34)",
+      "model": 2.5,
+      "drawing": 2.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "NOTE 1: UNSPECIFIED RADIUS 2.0",
+      "what": "inside radius of all 4 bends, and the lobe tip corners. Drawn larger and scaled: the lobe upper corner R10 and the arm inner bottom corners R5",
+      "parameter": "Inside bend radius R2 (note: unspecified radius 2.0)",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Fin. mass 0.292 kg",
+      "what": "model volume 36970.8 mm3 x 7.85 g/cm3 steel = 290.2 g, 0.6 % under",
+      "parameter": null,
+      "model": 290.2,
+      "drawing": 292,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 301.4,
+    "d": 81,
+    "h": 54,
+    "massG": 292,
+    "name": "Head Tube Support Bracket 2A040511B069",
+    "material": "E 34 steel sheet, 2.5 mm"
+  }
+}

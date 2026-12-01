@@ -1,0 +1,118 @@
+{
+  "changed": false,
+  "summary": "Sintered NdFeB arc-segment magnet (40 per motor), revolved from R127.88 to R130.88 through 7.92 deg, 38 long, C0.2 chamfer on all edges, its chamfer edges broken 0.2/0.1; one body.",
+  "callouts": [
+    {
+      "callout": "18.08 (OD chord)",
+      "what": "X extent over the virtual sharp OD corners: 2 x 130.88 x sin(3.96 deg) = 18.08; the built solid measures 18.04 because the C0.2 chamfer takes the corners off",
+      "parameter": "OD radius R130.88",
+      "model": 18.08,
+      "drawing": 18.08,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "38 +/-0.1",
+      "what": "length along Y, end faces at Y -19 and 19",
+      "parameter": "Length 38",
+      "model": 38,
+      "drawing": 38,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -19,
+        "to": 19
+      }
+    },
+    {
+      "callout": "3 +/-0.05 (end view) / 3 (side view)",
+      "what": "radial thickness, R130.88 - R127.88",
+      "parameter": "Thickness 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R130.88 -0.05 (OD)",
+      "what": "outer cylindrical face, MEASURED R130.88",
+      "parameter": "OD radius R130.88",
+      "model": 130.88,
+      "drawing": 130.88,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R127.88 (ID)",
+      "what": "inner cylindrical face, MEASURED R127.88",
+      "parameter": "Thickness 3",
+      "model": 127.88,
+      "drawing": 127.88,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "arc 7.92 deg",
+      "what": "revolve angle; radial side faces, each 3.96 deg from Z (MEASURED tilted flat faces 3.96deg from Z x2)",
+      "parameter": "Arc angle 7.92",
+      "model": 7.92,
+      "drawing": 7.92,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "17.66 (ID chord)",
+      "what": "2 x 127.88 x sin(3.96 deg) = 17.665 over the virtual sharp ID corners",
+      "parameter": "Arc angle 7.92",
+      "model": 17.665,
+      "drawing": 17.66,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Chamfer C0.2 all edges (note 4)",
+      "what": "chamfer(seg, 0.2) on all 12 edges; 45 deg conical/flat bevel faces measured",
+      "parameter": "Chamfer C0.2 all edges",
+      "model": 0.2,
+      "drawing": 0.2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "MIN R0.2 - no sharp edges (standing rule, not on the sheet)",
+      "what": "the edges the C0.2 chamfer leaves are broken with fillet(seg, 0.2, \"break\") - R0.2 / R0.1 where the 0.28 bevel face is narrow; sharp-edge check passed, 0 of 192 edges sharp; nothing left sharp",
+      "parameter": "Minimum edge radius 0.2",
+      "model": 0.2,
+      "drawing": 0.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Mass 15.1 g",
+      "what": "volume 2034.0 mm3 x NdFeB ~7.5 g/cm3 = 15.3 g",
+      "parameter": null,
+      "model": 15.3,
+      "drawing": 15.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Scale 4:1",
+      "what": "drawing scale, not geometry",
+      "parameter": null,
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 18.08,
+    "d": 38,
+    "h": 3.31,
+    "massG": 15.1,
+    "name": "Magnet arc segment NEMI-HM254-007",
+    "material": "Sintered NdFeB N42SH, Ni-Cu-Ni 10-20 um"
+  }
+}

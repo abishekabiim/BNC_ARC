@@ -1,0 +1,218 @@
+{
+  "changed": false,
+  "summary": "LH part 2A040511B023 built as 2 mm sheet metal: a plate with the R90 profile, two 90 deg flanges 27.5 high (bottom 37.7 long, inclined 62 long at 122.1 deg), R17.5 scallops at the flange ends and a 4 mm Ø22 emboss with a Ø10.5 hole. The emboss is a formed feature, so the app classes the part as FORMED sheet metal with no flat pattern. The development view's 136 x 104 is held by construction with R2 (assumed) and K 0.27 (worked back from the development view). The undimensioned outline ('profile as per 3D model') was measured off the development view, which is drawn 1:1. The stated mass of 0.08",
+  "callouts": [
+    {
+      "callout": "THK: 2mm",
+      "what": "sheet thickness (plate faces)",
+      "parameter": "Sheet thickness 2 (THK 2mm)",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -2,
+        "to": 0
+      }
+    },
+    {
+      "callout": "27.5",
+      "what": "flange height over the outside of the plate (section B-B); the same 27.5 on the bottom flange (development view)",
+      "parameter": "Flange height 27.5",
+      "model": 27.5,
+      "drawing": 27.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "57.7",
+      "what": "hole centre from the plate's left corner",
+      "parameter": "Hole from left corner 57.7",
+      "model": 57.7,
+      "drawing": 57.7,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "37.7",
+      "what": "bottom flange length, from the left corner to the relief",
+      "parameter": "Bottom flange length 37.7",
+      "model": 37.7,
+      "drawing": 37.7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 37.7
+      }
+    },
+    {
+      "callout": "17.6",
+      "what": "hole centre above the bottom flange's outside face. The inclined flange's outside face is also 17.6 from the hole centre: measured 17.6 in the front view, and it agrees with the development view",
+      "parameter": "Hole above bottom face 17.6",
+      "model": 17.6,
+      "drawing": 17.6,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "122.1°",
+      "what": "angle between the bottom edge and the inclined flange; the flange faces lean 32.1 deg = 122.1 - 90",
+      "parameter": "Flange angle to bottom edge 122.1",
+      "model": 122.1,
+      "drawing": 122.1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "62",
+      "what": "inclined flange length, from its lower end to the scallop corners. It is placed so that the development width is 136. Its lower end sits 1.8 further up the edge than the drawing draws it (the drawn length measures about 63.8 between the ext",
+      "parameter": "Inclined flange length 62",
+      "model": 62,
+      "drawing": 62,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R90",
+      "what": "top profile arc, tangent to the straight left edge (48.1 deg, measured from the 1:1 development view)",
+      "parameter": "Top profile R90",
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R17.5 Typ",
+      "what": "concave scallops at the free ends of both flanges",
+      "parameter": "Flange end scallop R17.5",
+      "model": 17.5,
+      "drawing": 17.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø36",
+      "what": "plate edge round the boss, concentric with the hole",
+      "parameter": "Boss land diameter 36",
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø10.5 +0.2/0",
+      "what": "hole through the emboss (1 off)",
+      "parameter": "Hole diameter 10.5",
+      "model": 10.5,
+      "drawing": 10.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø22 +0.3/0",
+      "what": "flat face of the emboss (circular edges R11 on both faces)",
+      "parameter": "Emboss flat diameter 22",
+      "model": 22,
+      "drawing": 22,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "4",
+      "what": "emboss: from the plate's outside face to the inside face of the emboss (raised 2, towards the flanges)",
+      "parameter": "Emboss overall 4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -2,
+        "to": 2
+      }
+    },
+    {
+      "callout": "R2",
+      "what": "inside radius of the emboss transitions (section B-B)",
+      "parameter": "Emboss radius R2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "2",
+      "what": "sheet thickness shown in section B-B",
+      "parameter": "Sheet thickness 2 (THK 2mm)",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -2,
+        "to": 0
+      }
+    },
+    {
+      "callout": "∠↓90.00° (x2)",
+      "what": "both flanges bent 90 deg, the same way (away from the front view)",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Bend inside radius (not on the drawing)",
+      "what": "ASSUMED R = T = 2, the same as the section's R2. K = 0.27 was worked back from the development view, which puts the bend lines 15.6 from the hole; R/T table value 0.41",
+      "parameter": "Inside bend radius 2 (assumed = T)",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "136 (development view)",
+      "what": "flat width from the left end of the bottom flange to the inclined flange's outer corner. Computed from the bend allowance (R2, K 0.27). The app draws no flat for a formed part",
+      "parameter": "Development width 136",
+      "model": 136,
+      "drawing": 136,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "104 (development view)",
+      "what": "flat height from the bottom flange's free edge to the top of the R90. The top of the fold is placed at 80.51 so that the flat comes to 104 (measured on the drawing: 80.5)",
+      "parameter": "Development height 104",
+      "model": 104,
+      "drawing": 104,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fin. mass 0.082 kg",
+      "what": "The model is 13511 mm3, i.e. 106 g in steel at 7.85 g/cm3. The drawn development view encloses about 6,600 mm2 of blank (pixel area at its 1:1 scale), i.e. about 104 g in 2 mm steel. So the drawn geometry and the stated mass disagree, and t",
+      "parameter": null,
+      "model": 106,
+      "drawing": 82,
+      "status": "mismatch",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 116.46,
+    "d": 27.5,
+    "h": 80.91,
+    "massG": 82,
+    "name": "Rear Suspension Mtg Bkt Outer 2A040511B023",
+    "material": "SPFH 590, THK 2 mm"
+  }
+}

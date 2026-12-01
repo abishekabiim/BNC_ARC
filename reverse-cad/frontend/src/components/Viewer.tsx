@@ -33,7 +33,7 @@ import { MODEL_UP_ROTATION } from "../cad/orientation";
 import { buildBVH } from "../cad/topology/bvh-picker";
 import { resolveFaceHit, resolveEdgeHit, resolveVertexHit } from "../cad/topology/picker";
 import { computeWallThicknessColors, materialVerdict, type WallStats } from "../cad/wallThickness";
-import { MATERIALS } from "../cad/injection-dfm";
+import { MATERIALS } from "../cad/wallThickness";
 import { computeModelMetrics, type DimsTarget } from "../cad/dimensions";
 import { DimensionsPanel } from "./DimensionsPanel";
 import { useTopoContext } from "../store/TopoContext";
@@ -715,9 +715,8 @@ function PostFx({ ao, bloom }: { ao: boolean; bloom: boolean }) {
 
 /**
  * Shared offscreen multi-view render — used by DrawingCapture (PDF export's
- * FRONT/TOP/RIGHT/ISOMETRIC set, via the live Viewer scene) and, standalone,
- * by src/lib/offscreenAngleCapture.ts (the Image Generate tab's FRONT/BACK/
- * TOP/BOTTOM/LEFT/RIGHT set, via a throwaway offscreen context). Renders the
+ * FRONT/TOP/RIGHT/ISOMETRIC set, and the report's pictures, via the live
+ * Viewer scene). Renders the
  * model alone into a white offscreen scene (no grid/gizmo/axes), captures
  * each view as a PNG, then restores the caller's live scene if there is one.
  * Requires preserveDrawingBuffer on the GL context.
@@ -812,20 +811,6 @@ function DrawingCapture({
   return null;
 }
 
-export const SIX_ANGLE_VIEWS: { label: string; v: CameraViewName }[] = [
-  { label: "FRONT",  v: "front" },
-  { label: "BACK",   v: "back" },
-  { label: "TOP",    v: "top" },
-  { label: "BOTTOM", v: "bottom" },
-  { label: "LEFT",   v: "left" },
-  { label: "RIGHT",  v: "right" },
-];
-
-// SIX_ANGLE_VIEWS + captureModelViews above are also used standalone (outside
-// any live Viewer instance) by src/lib/offscreenAngleCapture.ts — the Image
-// Generate tab renders its first-pass model into a throwaway offscreen WebGL
-// context there, deliberately never touching this component's live scene.
-
 /** Sets Line and Points raycaster thresholds so edge/vertex picking feels responsive. */
 function PickingSetup() {
   const { raycaster } = useThree();
@@ -839,7 +824,7 @@ function PickingSetup() {
 /**
  * Engineering dimension overlay — draws the model bounding box and three L/W/H
  * labels (mm) along its edges. Lives inside the model rotation group so it uses
- * the model's local geometry coordinates (matching the DFM bounding box).
+ * the model's local geometry coordinates (matching the Dimensions check).
  */
 function DimensionsOverlay({ mesh, visible }: { mesh: THREE.Mesh | null; visible: boolean }) {
   const helper = useMemo(() => {
@@ -883,7 +868,7 @@ function DimensionsOverlay({ mesh, visible }: { mesh: THREE.Mesh | null; visible
 }
 
 /**
- * Wall-thickness heatmap (Level 1 DFM) — a vertex-coloured clone of the model.
+ * Wall-thickness heatmap — a vertex-coloured clone of the model.
  * Green = wall matches the part's nominal, blue = thinner, red = thicker, so
  * inconsistency lights up directly on the part. Reports its stats to the parent.
  */
@@ -2155,6 +2140,11 @@ interface Props {
    */
   renderMode?: RenderMode;
   onRenderMode?: (mode: RenderMode) => void;
+  /**
+   * Sheet metal ▸ Unfold is waiting for the face to unfold from: a click on the model reports the face under
+   * the cursor (an ordinal of the model's topology) instead of selecting a part. Null when not picking.
+   */
+  facePick?: ((ordinal: number) => void) | null;
 }
 
 export function Viewer({
@@ -2163,7 +2153,7 @@ export function Viewer({
   modelKey = 0, scaleAppliesDirectly = false, rotation, editPanelTarget = null,
   onScalePart, partScales, onRotatePart, partRotations, onDuplicatePart, onDuplicateModel, onAddHole, onSeparateParts,
   onColorPart, partColors, dimsTarget = null,
-  renderMode: renderModeHeld, onRenderMode,
+  renderMode: renderModeHeld, onRenderMode, facePick = null,
 }: Props) {
   const [renderModeOwn, setRenderModeOwn] = useState<RenderMode>("solid");
   const renderMode = renderModeHeld ?? renderModeOwn;
@@ -2515,7 +2505,19 @@ export function Viewer({
   }, [holeMode, worldPointToModelSpace, snapNormalToAxis]);
 
   // Click a colored-part mesh to isolate / de-isolate it
+  // Picking the face to unfold from: the face under the cursor, read off the transparent whole-model mesh that
+  // carries the topology (a coloured part lying over it is the same surface).
+  const pickFace = useCallback((e: ThreeEvent<MouseEvent>): boolean => {
+    if (!facePick || !topologyMap) return false;
+    e.stopPropagation();
+    const hit = mesh ? e.intersections.find((i) => i.object === mesh) : undefined;
+    const ref = resolveFaceHit(hit ? hit.faceIndex : null, topologyMap);
+    if (ref) facePick(ref.ordinal);
+    return true;
+  }, [facePick, topologyMap, mesh]);
+
   const handlePartClick = useCallback((e: ThreeEvent<MouseEvent>) => {
+    if (pickFace(e)) return;
     e.stopPropagation(); // prevent transparent selection mesh from intercepting
     const mesh = e.object as THREE.Mesh;
     const idx = mesh.userData.partIndex;
@@ -2532,7 +2534,7 @@ export function Viewer({
     if (typeof idx === "number") {
       setSelectedPart((prev) => (prev === idx ? null : idx));
     }
-  }, [captureHoleClick]);
+  }, [captureHoleClick, pickFace]);
 
   // Double-click a part to jump straight into chat edit mode.
   const handlePartDoubleClick = useCallback((e: ThreeEvent<MouseEvent>) => {
@@ -2579,10 +2581,11 @@ export function Viewer({
   // Single-body (no colorGroup / no parts): clicking the mesh shows the edit chip.
   const singleBodyName = modelName || "model";
   const handleSingleBodyClick = useCallback((e: ThreeEvent<MouseEvent>) => {
+    if (pickFace(e)) return;
     if (captureHoleClick(e, SINGLE_BODY_PART_NAME)) return;
     handleFaceClick(e);
     onPartSelected?.(singleBodyName);
-  }, [captureHoleClick, handleFaceClick, onPartSelected, singleBodyName]);
+  }, [captureHoleClick, handleFaceClick, onPartSelected, singleBodyName, pickFace]);
 
   const handleSingleBodyDoubleClick = useCallback((_e: ThreeEvent<MouseEvent>) => {
     onEditPart?.(singleBodyName);
@@ -3447,7 +3450,7 @@ export function Viewer({
             />
           )}
 
-          {/* Wall-thickness heatmap (Level 1 DFM) — overlays while on; the solid
+          {/* Wall-thickness heatmap — overlays while on; the solid
               model below is hidden via .visible (never unmounted) so it always
               returns when the heatmap is switched off. */}
           {mesh && wallHeatmap && renderMode !== "wireframe" && (

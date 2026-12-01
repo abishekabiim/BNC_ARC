@@ -1,0 +1,117 @@
+{
+  "changed": false,
+  "summary": "One sintered NdFeB arc-segment magnet R37.2/R33.7 x 30.6 deg x 60 long, radial end faces, every edge chamfered C0.2 with the chamfer borders blended R0.2; a one-body assembly (the drawing shows a single part).",
+  "callouts": [
+    {
+      "callout": "60 ±0.1",
+      "what": "length along X (side view)",
+      "parameter": "Length 60",
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "R37.2 (OD)",
+      "what": "outside cylindrical face",
+      "parameter": "Outside radius R37.2 (OD)",
+      "model": 37.2,
+      "drawing": 37.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R33.7 (ID)",
+      "what": "inside cylindrical face",
+      "parameter": "Inside radius R33.7 (ID)",
+      "model": 33.7,
+      "drawing": 33.7,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "arc 30.6°",
+      "what": "included angle between the two radial end faces (measured: end faces 15.3 deg from Z, x2)",
+      "parameter": "Arc angle 30.6",
+      "model": 30.6,
+      "drawing": 30.6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "3.5 ±0.05",
+      "what": "radial thickness = R37.2 - R33.7",
+      "parameter": "Outside radius R37.2 (OD)",
+      "model": 3.5,
+      "drawing": 3.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "19.63 (OD chord)",
+      "what": "chord across the OD at the virtual-sharp corners: 2 x 37.2 x sin(15.3 deg) = 19.63 (the built Y extent is 19.50 because the corners carry the C0.2 chamfer)",
+      "parameter": "Arc angle 30.6",
+      "model": 19.63,
+      "drawing": 19.63,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "17.79 (ID chord)",
+      "what": "chord across the ID at the virtual-sharp corners: 2 x 33.7 x sin(15.3 deg) = 17.785",
+      "parameter": "Arc angle 30.6",
+      "model": 17.785,
+      "drawing": 17.79,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Chamfer C0.2 (note 3)",
+      "what": "every edge of the segment, 45 deg x 0.2 (conical faces R37.17>R37.03 and R33.87>R33.73, 45 deg, measured)",
+      "parameter": "Edge chamfer C0.2",
+      "model": 0.2,
+      "drawing": 0.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "edges broken 0.3 (general note)",
+      "what": "the general note says 0.3; note 3 states the edge break specifically as chamfer C0.2, which was built (specific note over general)",
+      "parameter": "Edge chamfer C0.2",
+      "model": 0.2,
+      "drawing": 0.3,
+      "status": "unclear",
+      "basis": "parameter"
+    },
+    {
+      "callout": "MIN R0.2 — no sharp edges (standing rule, not on the sheet)",
+      "what": "the borders of the C0.2 chamfer faces blended R0.2 (R0.1 where the face is narrow); nothing left sharp — gate: 0 of 192 edges sharp",
+      "parameter": "Minimum edge radius 0.2",
+      "model": 0.2,
+      "drawing": 0.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "≈ 31.3 g (mass)",
+      "what": "model volume 3969 mm3; at 7.5-7.6 g/cm3 for sintered NdFeB that is ~30 g (the sheet's 31.3 g implies 7.89 g/cm3 incl. coating)",
+      "parameter": null,
+      "model": null,
+      "drawing": 31.3,
+      "status": "unclear",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 60,
+    "d": 19.63,
+    "h": 4.69,
+    "massG": 31.3,
+    "name": "Magnet arc segment ANV-12060-008",
+    "material": "Sintered NdFeB N42 (<=80 C), Ni-Cu-Ni"
+  }
+}

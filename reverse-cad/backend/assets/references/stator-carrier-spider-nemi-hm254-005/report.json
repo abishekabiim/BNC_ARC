@@ -1,0 +1,254 @@
+{
+  "changed": false,
+  "summary": "Die-cast spider: Ø190 x 3 shoulder, Ø183.08 x 38 rim (Ø170 inside), 6 web, Ø60 x 40 hub with Ø35 H7 bore and 10 x 3.3 keyway, 6 x Ø40 lightening holes on PCD 120, 3 R1.2 anti-rotation ribs; 1° draft on every as-cast wall (given by the user), all edges broken R0.3; axis along X, cable side (View B) facing +X, keyway up.",
+  "callouts": [
+    {
+      "callout": "Ø190",
+      "what": "stack shoulder flange OD",
+      "parameter": "Shoulder dia 190",
+      "model": 190,
+      "drawing": 190,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Overall axial length (not stated: 3 shoulder + 38 rim + 1 hub overhang)",
+      "what": "shoulder face X0 to hub end X42; hub 40 and rim 38 share one centre plane as drawn",
+      "parameter": null,
+      "model": 42,
+      "drawing": 42,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø183.08 -0.02/-0.06",
+      "what": "rim OD (lamination stack seat), machined, built at nominal; tolerance band 183.02-183.06",
+      "parameter": "Rim dia 183.08",
+      "model": 183.08,
+      "drawing": 183.08,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø170",
+      "what": "rim inside dia, as cast; holds at the web faces (R85.01 measured there), opens with the 1° draft to Ø170.66 at the shoulder face and Ø170.54 at the rim end",
+      "parameter": "Rim inside dia 170",
+      "model": 170,
+      "drawing": 170,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø60",
+      "what": "hub OD, as cast; holds at the web faces, 1° draft to Ø59.42 at both hub ends (cone R30>R29.71 measured)",
+      "parameter": "Hub dia 60",
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø35 H7",
+      "what": "hub bore, machined, through",
+      "parameter": "Hub bore dia 35 H7",
+      "model": 35,
+      "drawing": 35,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "38",
+      "what": "rim length, shoulder face to rim end",
+      "parameter": "Rim length 38",
+      "model": 38,
+      "drawing": 38,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 3,
+        "to": 41
+      }
+    },
+    {
+      "callout": "3",
+      "what": "shoulder thickness",
+      "parameter": "Shoulder thickness 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 3
+      }
+    },
+    {
+      "callout": "40",
+      "what": "hub length",
+      "parameter": "Hub length 40",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 2,
+        "to": 42
+      }
+    },
+    {
+      "callout": "6",
+      "what": "web thickness, centred on rim and hub",
+      "parameter": "Web thickness 6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 19,
+        "to": 25
+      }
+    },
+    {
+      "callout": "Keyway 10 JS9",
+      "what": "keyway width, full hub length, at the top (as View B)",
+      "parameter": "Keyway width 10 JS9",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -5,
+        "to": 5
+      }
+    },
+    {
+      "callout": "Keyway x 3.3",
+      "what": "hub keyway depth t2: keyway floor flat face at Z 20.8 = bore R17.5 + 3.3",
+      "parameter": "Keyway depth 3.3",
+      "model": 3.3,
+      "drawing": 3.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "6 x Ø40",
+      "what": "lightening holes through the web, cored from the cable side: Ø40 at the mouth, 1° draft (HOLE CHECK R20 x6)",
+      "parameter": "Lightening hole dia 40",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "6 x (count)",
+      "what": "lightening hole count",
+      "parameter": "Lightening holes 6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "PCD Ø120",
+      "what": "lightening hole pitch circle",
+      "parameter": "Lightening hole PCD 120",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "0° + n·60° (note 4)",
+      "what": "hole angles: two holes on the horizontal of View B, then every 60°, checked in a render from +X",
+      "parameter": null,
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "3 ribs R1.2",
+      "what": "anti-rotation ribs on the rim OD, centred on the Ø183.08 surface, running the 38 rim length (R1.2 x3 measured)",
+      "parameter": "Rib radius R1.2",
+      "model": 1.2,
+      "drawing": 1.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "at 5° + n·120° (to slot axis)",
+      "what": "rib angles: 5° clockwise from the keyway axis as drawn in View B, then every 120°",
+      "parameter": "Rib angle 5 deg",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "DRAFT 1° (given by the user)",
+      "what": "every as-cast wall along the axial pull: rim inside, hub outside (parting at the web), lightening holes; machined rim OD, shoulder and bore left straight; measured cones half-angle 1deg",
+      "parameter": "Draft angle 1 deg (given by the user)",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "edges broken 0.3 (general note) — MIN R0.3, no sharp edges",
+      "what": "every undimensioned edge rounded R0.3 (R0.15 on the rib ends where the faces are narrow); nothing left sharp — SHARP EDGE CHECK 0 of 225",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Mass ≈ 0.80 kg",
+      "what": "model volume 298.59 cm3 x 2.70 g/cm3 (ADC12/A356) = 0.806 kg",
+      "parameter": null,
+      "model": 0.806,
+      "drawing": 0.8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Key DIN 6885 A 10 x 8 x 32 (note 3)",
+      "what": "purchased key that fits the keyway; not part of this drawing, so not modelled",
+      "parameter": null,
+      "model": null,
+      "drawing": 32,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Stack bore Ø183.12 (note 1)",
+      "what": "mating lamination bore of NEMI-HM254-LAM-001, another part; it fits over the Ø183.08 rim",
+      "parameter": null,
+      "model": null,
+      "drawing": 183.12,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 42,
+    "d": 190,
+    "h": 190,
+    "massG": 800,
+    "name": "Stator carrier (spider) NEMI-HM254-005",
+    "material": "Al ADC12 / A356 die-cast, CNC machined"
+  }
+}

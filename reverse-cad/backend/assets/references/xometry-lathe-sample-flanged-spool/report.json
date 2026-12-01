@@ -1,0 +1,414 @@
+{
+  "changed": false,
+  "summary": "Turned stainless flanged spool, axis along X: Ø10x8 stub with M4 hole, two Ø40 flanges with R19 flares into a Ø15 hub, Ø10/Ø8 right stub with DIN 509 E undercut and Ø4 hole, 4x Ø3 on PCD 30 in each flange; every size from the sheet's callouts.",
+  "callouts": [
+    {
+      "callout": "76 ±0.1 (17)",
+      "what": "overall length",
+      "parameter": "Overall length 76",
+      "model": 76,
+      "drawing": 76,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø40 (2)",
+      "what": "left flange OD",
+      "parameter": "Flange dia 40",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø40 (10)",
+      "what": "right flange OD (R20x2 measured)",
+      "parameter": "Flange dia 40",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø10 (1)",
+      "what": "left stub and right shaft diameter (R5x2 measured)",
+      "parameter": "Shaft dia 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø15 (6)",
+      "what": "hub diameter (R7.5 measured)",
+      "parameter": "Hub dia 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø8 (9)",
+      "what": "right spigot diameter (R4 measured)",
+      "parameter": "Spigot dia 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "8 +0.1 (22)",
+      "what": "left stub length, end face to flange face",
+      "parameter": "Left stub length 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 8
+      }
+    },
+    {
+      "callout": "19 +0.1 (14)",
+      "what": "right flange face to right end",
+      "parameter": "Right stub length 19",
+      "model": 19,
+      "drawing": 19,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 57,
+        "to": 76
+      }
+    },
+    {
+      "callout": "7 +0.1 (12)",
+      "what": "Ø8 spigot length",
+      "parameter": "Dia 8 spigot length 7",
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 69,
+        "to": 76
+      }
+    },
+    {
+      "callout": "21.9 (top)",
+      "what": "left flange face to R19 centre",
+      "parameter": "Flare centre from flange face 21.9",
+      "model": 21.9,
+      "drawing": 21.9,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "21.9 (bottom)",
+      "what": "right flange face to R19 centre",
+      "parameter": "Flare centre from flange face 21.9",
+      "model": 21.9,
+      "drawing": 21.9,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "21.5 (top)",
+      "what": "axis to left R19 centre",
+      "parameter": "Flare centre height 21.5",
+      "model": 21.5,
+      "drawing": 21.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "21.5 (bottom)",
+      "what": "axis to right R19 centre",
+      "parameter": "Flare centre height 21.5",
+      "model": 21.5,
+      "drawing": 21.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R19 (4)",
+      "what": "left flare, revolved arc in the profile",
+      "parameter": "Flare radius R19",
+      "model": 19,
+      "drawing": 19,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R19 (19)",
+      "what": "right flare, revolved arc in the profile",
+      "parameter": "Flare radius R19",
+      "model": 19,
+      "drawing": 19,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R3 (5)",
+      "what": "left flare-to-hub blend, tangent arc in the profile",
+      "parameter": "Hub blend R3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R3 (18)",
+      "what": "right flare-to-hub blend",
+      "parameter": "Hub blend R3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R0.3 (3)",
+      "what": "left flange rim to flare (tangent edge measured at R19.73)",
+      "parameter": "Flange rim R0.3",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R0.3 (16)",
+      "what": "right flange rim to flare",
+      "parameter": "Flange rim R0.3",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R1 (23)",
+      "what": "left stub root fillet (edges R5 / R6 measured)",
+      "parameter": "Shaft root R1",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R1 (11)",
+      "what": "right shaft root fillet",
+      "parameter": "Shaft root R1",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "1x45° (21)",
+      "what": "left flange outer edge chamfer (45deg cone R20>R19 measured, edges broken R0.3)",
+      "parameter": "Flange chamfer 1x45",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "1x45° (13)",
+      "what": "right flange outer edge chamfer",
+      "parameter": "Flange chamfer 1x45",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "3 (20)",
+      "what": "left flange rim width, face to flare/rim intersection = 21.9 - sqrt(19^2 - 1.5^2); within ISO 2768-m ±0.1",
+      "parameter": null,
+      "model": 2.96,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "3 (15)",
+      "what": "right flange rim width, same derivation",
+      "parameter": null,
+      "model": 2.96,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "C: E 0.4x0.2 DIN 509 (7)",
+      "what": "undercut at Ø10/Ø8 shoulder: R0.4, 0.2 deep (R3.8 face measured), 2 wide, 15deg run-out (cone half-angle 15 measured)",
+      "parameter": "Undercut depth 0.2",
+      "model": 0.2,
+      "drawing": 0.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R0.4 (detail C)",
+      "what": "undercut root radius",
+      "parameter": "Undercut radius 0.4",
+      "model": 0.4,
+      "drawing": 0.4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "2 (detail C)",
+      "what": "undercut width",
+      "parameter": "Undercut width 2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "15° (detail C)",
+      "what": "undercut run-out angle",
+      "parameter": null,
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø3 -0.1 x4 (30), 2 places",
+      "what": "4 axial holes through each flange, 8 total (R1.5x8 measured)",
+      "parameter": "Flange hole dia 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø30 (31)",
+      "what": "flange hole pitch circle",
+      "parameter": "Flange hole PCD 30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "M4 (36)",
+      "what": "left tapped hole: modelled as the Ø3.3 tap-drill bore (R1.65 measured); the helical thread is not modelled (cosmetic thread, standard practice)",
+      "parameter": "M4 tap drill dia 3.3",
+      "model": 3.3,
+      "drawing": 4,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "8 (34)",
+      "what": "M4 thread length: thread form not modelled, bore runs at tap-drill size over the full 12",
+      "parameter": null,
+      "model": null,
+      "drawing": 8,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "12 (33)",
+      "what": "M4 drill depth (full diameter), 118deg drill point below",
+      "parameter": "M4 hole depth 12",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Ø4 (section A-A)",
+      "what": "right end axial hole (R2 measured)",
+      "parameter": "Right hole dia 4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "12 (31)",
+      "what": "Ø4 hole depth, 118deg drill point below",
+      "parameter": "Right hole depth 12",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "0.5x45° (35)",
+      "what": "M4 hole mouth chamfer (45deg cone measured)",
+      "parameter": "Hole chamfer 0.5x45",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "0.5x45° (32)",
+      "what": "Ø4 hole mouth chamfer (45deg cone measured)",
+      "parameter": "Hole chamfer 0.5x45",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Runout 0.02 B (25, 27)",
+      "what": "geometric tolerance on both flange faces to datum B; the nominal model is exact",
+      "parameter": null,
+      "model": null,
+      "drawing": 0.02,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Ra 1.6 (24, 29) / Ra 3.2 general",
+      "what": "surface finish; not geometry",
+      "parameter": null,
+      "model": null,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "MIN R0.3 — no sharp edges (general note: deburr and break sharp edges 0.1…0.3)",
+      "what": "every undimensioned edge broken R0.3 (stub ends, shoulder, chamfer edges, hole mouths); left sharp: none (0 of 148 edges sharp)",
+      "parameter": "Minimum edge radius 0.3",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Material: Stainless Steel",
+      "what": "title block; turned part, no draft",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 76,
+    "d": 40,
+    "h": 40,
+    "name": "xometry lathe sample flanged spool",
+    "material": "Stainless Steel"
+  }
+}

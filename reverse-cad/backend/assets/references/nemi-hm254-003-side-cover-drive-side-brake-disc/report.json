@@ -1,0 +1,561 @@
+{
+  "changed": false,
+  "summary": "One-piece die-cast side cover. The profile is taken from Section A-A and Details D/E/H; fins, ribs and pockets are drafted 1°, and every edge is broken at R0.3. It comes as an assembly with its 6 wire-thread inserts and the O-ring. The model's mass works out at about 1.67 kg, against the 1.30 kg on the sheet.",
+  "callouts": [
+    {
+      "callout": "Ø276",
+      "what": "flange OD",
+      "parameter": "Flange OD 276",
+      "model": 276,
+      "drawing": 276,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "31",
+      "what": "disc pilot face to spigot face (Section A-A)",
+      "parameter": null,
+      "model": 31,
+      "drawing": 31,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 31
+      }
+    },
+    {
+      "callout": "Ø258 f7",
+      "what": "spigot OD (R129 measured)",
+      "parameter": "Spigot OD 258 f7",
+      "model": 258,
+      "drawing": 258,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Spigot Ø258 f7 x 6 (note 3, Detail E '6')",
+      "what": "spigot length, flange face to spigot end",
+      "parameter": "Spigot length 6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 25,
+        "to": 31
+      }
+    },
+    {
+      "callout": "8 (Detail E)",
+      "what": "flange thickness at Ø276. Detail E's extension lines are drawn shifted: taken literally, 8 runs from the outer face to the Ø248 bore floor and 6 is the bore depth. The drawn proportions, Section A-A and note 3 all give flange 8 / spigot 6, ",
+      "parameter": "Flange thickness 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 17,
+        "to": 25
+      }
+    },
+    {
+      "callout": "Ø248 (Detail E, note 8)",
+      "what": "spigot bore (R124 measured), 8 deep from the spigot end down to the web",
+      "parameter": "Spigot bore 248",
+      "model": 248,
+      "drawing": 248,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "groove 3.4 x Ø254",
+      "what": "O-ring groove width, centred on the 6 spigot",
+      "parameter": "O-ring groove width 3.4",
+      "model": 3.4,
+      "drawing": 3.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 26.3,
+        "to": 29.7
+      }
+    },
+    {
+      "callout": "Ø254 (O-ring groove)",
+      "what": "groove root diameter (R127 measured)",
+      "parameter": "O-ring groove dia 254",
+      "model": 254,
+      "drawing": 254,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "12 x Ø5.5, PCD Ø266",
+      "what": "flange bolt holes at n x 30°; HOLE CHECK R2.75 x12",
+      "parameter": "Flange hole count 12",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø5.5 (flange holes)",
+      "what": "hole diameter",
+      "parameter": "Flange hole dia 5.5",
+      "model": 5.5,
+      "drawing": 5.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "PCD Ø266",
+      "what": "flange hole pitch circle",
+      "parameter": "Flange hole PCD 266",
+      "model": 266,
+      "drawing": 266,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Raised disc hub Ø140",
+      "what": "hub OD (R70 measured), standing 14 proud of the web outer face",
+      "parameter": "Raised hub dia 140",
+      "model": 140,
+      "drawing": 140,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "pilot Ø84 h9",
+      "what": "disc pilot OD (R42 measured)",
+      "parameter": "Disc pilot dia 84 h9",
+      "model": 84,
+      "drawing": 84,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "pilot Ø84 h9 x 3",
+      "what": "pilot height above the hub face",
+      "parameter": "Disc pilot height 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 3
+      }
+    },
+    {
+      "callout": "25 hub (Detail H)",
+      "what": "hub face to the hub's inner face (R50-R70 ring)",
+      "parameter": "Hub length 25 (hub face to inner face)",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 3,
+        "to": 28
+      }
+    },
+    {
+      "callout": "6 x M8x1.25, 60°, PCD Ø120",
+      "what": "blind tapped holes at 30° + n x 60°, between the pockets; 6 cover bores (HOLE CHECK counts R4.15 x12, being the 6 bores plus the 6 inserts' OD)",
+      "parameter": "M8 PCD 120",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "PCD Ø120 ±0.05",
+      "what": "M8 pitch circle",
+      "parameter": "M8 PCD 120",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "drill Ø8.3",
+      "what": "tap drill (R4.15 measured); the thread is drawn conventionally, so the bore is modelled at drill size",
+      "parameter": "M8 tap drill dia 8.3",
+      "model": 8.3,
+      "drawing": 8.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "20 drill",
+      "what": "drill depth from the hub face, plus a 118° point",
+      "parameter": "M8 drill depth 20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "STI tap 18 / 18 thread",
+      "what": "STI thread form not cut: the hole is plain Ø8.3, as the drawing's conventional thread lines show. The 16-long wire-thread insert body sits from 0.6 to 16.6 below the hub face, inside the 18 thread length.",
+      "parameter": null,
+      "model": null,
+      "drawing": 18,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "C0.5 x 90°",
+      "what": "M8 mouth chamfer, 45° cone from Ø9.3 to Ø8.3, with its two edges broken R0.3 per the general note",
+      "parameter": "M8 mouth chamfer C0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "blind (floor >= 2.5)",
+      "what": "drill point tip at 25.49 from the pilot face; hub inner face at 28 leaves 2.51",
+      "parameter": null,
+      "model": 2.51,
+      "drawing": 2.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "6 triangular pockets ↧10 between the threads",
+      "what": "pocket depth from the hub face, 6 at n x 60°; walls drafted 1°",
+      "parameter": "Pocket depth 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 3,
+        "to": 13
+      }
+    },
+    {
+      "callout": "pocket outline (not dimensioned)",
+      "what": "scaled from View B: inner chord 44.7, outer chord 62.4 from the axis, sides parallel to the M8 radii at 12.8 offset",
+      "parameter": "Pocket outer chord 62.4 (scaled)",
+      "model": 62.4,
+      "drawing": 62.4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "12 external radial fins 5 x 8 high",
+      "what": "fin height above the web outer face",
+      "parameter": "Fin height 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 9,
+        "to": 17
+      }
+    },
+    {
+      "callout": "fin width 5",
+      "what": "width at the root; drafted 1° toward the tip",
+      "parameter": "Fin width 5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "fins R74-R126, 15° + n x 30°",
+      "what": "radial extent and angles, 12 fins",
+      "parameter": "Fin outer radius R126",
+      "model": 126,
+      "drawing": 126,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "fins R74",
+      "what": "fin inner end radius",
+      "parameter": "Fin inner radius R74",
+      "model": 74,
+      "drawing": 74,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "12 internal ribs 4 thick R40-R95",
+      "what": "ribs on the inside face of the web at n x 30° (angle assumed: between the fins)",
+      "parameter": "Rib thickness 4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "ribs R40-R95",
+      "what": "rib radial extent",
+      "parameter": "Rib outer radius R95",
+      "model": 95,
+      "drawing": 95,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "rib height (not on the sheet)",
+      "what": "the sheet gives no rib height. Assumed 5, flush with the hub's inner face at 28.",
+      "parameter": "Rib height 5 (assumed: to the hub inner face)",
+      "model": 5,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "parameter"
+    },
+    {
+      "callout": "draft 1° (note 7)",
+      "what": "on the cast walls of the 12 fins, 12 ribs and 6 pockets (tilted faces 1deg x120). Machined faces (spigot, bores, hub face, pilot) carry none.",
+      "parameter": "Draft 1 deg (note 7)",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø72 (Detail D)",
+      "what": "outside recess inside the pilot, and bearing boss OD (R36 measured)",
+      "parameter": "Recess / boss dia 72",
+      "model": 72,
+      "drawing": 72,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø45 H8",
+      "what": "seal bore (R22.5 measured)",
+      "parameter": "Seal bore dia 45 H8",
+      "model": 45,
+      "drawing": 45,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "7 (Detail D)",
+      "what": "seal bore length (seal 25x45x7)",
+      "parameter": "Seal bore length 7",
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 7.1,
+        "to": 14.1
+      }
+    },
+    {
+      "callout": "Ø52 M7",
+      "what": "bearing pocket for 6205-2RS (R26 measured)",
+      "parameter": "Bearing pocket dia 52 M7",
+      "model": 52,
+      "drawing": 52,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "14.85 (Detail D)",
+      "what": "bearing pocket from the seal shoulder to the circlip groove",
+      "parameter": "Bearing pocket to circlip groove 14.85",
+      "model": 14.85,
+      "drawing": 14.85,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 14.1,
+        "to": 28.95
+      }
+    },
+    {
+      "callout": "pocket 15 + 0.85 (note 2)",
+      "what": "note 2 implies a 15.85 pocket (bearing 15 plus wave spring 0.85), but Detail D dimensions 14.85 from the shoulder to the groove. 14.85 is built.",
+      "parameter": "Bearing pocket to circlip groove 14.85",
+      "model": 14.85,
+      "drawing": 15.85,
+      "status": "unclear",
+      "basis": "measured"
+    },
+    {
+      "callout": "DIN 472-52 groove Ø55.8",
+      "what": "circlip groove diameter (R27.9 measured)",
+      "parameter": "Circlip groove dia 55.8",
+      "model": 55.8,
+      "drawing": 55.8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "2.15 (circlip groove)",
+      "what": "circlip groove width",
+      "parameter": "Circlip groove width 2.15",
+      "model": 2.15,
+      "drawing": 2.15,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 28.95,
+        "to": 31.1
+      }
+    },
+    {
+      "callout": "27 (Detail D)",
+      "what": "bearing boss, lip face to boss end; it stands 2.1 past the spigot face (overall depth 33.1)",
+      "parameter": "Bearing boss length 27",
+      "model": 27,
+      "drawing": 27,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 6.1,
+        "to": 33.1
+      }
+    },
+    {
+      "callout": "lip 1 thick (derived: 27 - 7 - 14.85 - 2.15 - 2)",
+      "what": "inner lip in front of the seal; the 2 land after the groove is scaled (2.07)",
+      "parameter": "Lip thickness 1 (27 - 7 - 14.85 - 2.15 - 2)",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 6.1,
+        "to": 7.1
+      }
+    },
+    {
+      "callout": "lip bore Ø28 (not dimensioned)",
+      "what": "scaled from View B / Section A-A (R14 measured)",
+      "parameter": "Lip bore dia 28 (scaled)",
+      "model": 28,
+      "drawing": 28,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø72 recess depth (not dimensioned)",
+      "what": "scaled from Section A-A (6.2) and Detail D (6.1)",
+      "parameter": "Recess depth 6.1 (scaled)",
+      "model": 6.1,
+      "drawing": 6.1,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 6.1
+      }
+    },
+    {
+      "callout": "web 6 (not dimensioned: hub face + 20 drill = web inner face)",
+      "what": "web from 17 to 23; Section A-A scales 5.6-6.0",
+      "parameter": "Web thickness 6 (hub face + 20 drill)",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 17,
+        "to": 23
+      }
+    },
+    {
+      "callout": "hub inner bore Ø100 (not dimensioned)",
+      "what": "inner face of the R50-R70 ring behind the web, scaled from Section A-A / Detail H (R50 measured)",
+      "parameter": "Hub inner bore dia 100 (scaled)",
+      "model": 100,
+      "drawing": 100,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "edges broken 0.3 (general note) - MIN R0.3, no sharp edges",
+      "what": "every undimensioned edge; SHARP EDGE CHECK PASSED R0.3 (2527 edges); nothing left sharp",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "O-ring 251 x 2.5 NBR (note 3)",
+      "what": "separate body: torus with a 2.5 section seated on the Ø254 groove root, shown uncompressed",
+      "parameter": null,
+      "model": 2.5,
+      "drawing": 2.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "stainless wire-thread insert 2D (16)",
+      "what": "6 separate bodies, 16 long, ID 6.65 (M8 minor), OD 8.2 (0.05 clear of the Ø8.3 bore)",
+      "parameter": null,
+      "model": 16,
+      "drawing": 16,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Disc face 58.0 ±0.1 from the rim centre plane (note 5)",
+      "what": "the rim centre plane belongs to the mating motor shell, not this part: the hub face sits 3 below the pilot face and 28 in front of the spigot end",
+      "parameter": null,
+      "model": null,
+      "drawing": 58,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "6 below the disc (note 7)",
+      "what": "meaning not clear: there are 12 fins all round, and 6 of them lie under a Ø~250 disc footprint",
+      "parameter": null,
+      "model": null,
+      "drawing": 6,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "mass ≈ 1.30 kg",
+      "what": "cover volume ≈ 623,400 mm³ x 2.68 g/cm³ (LM-25) ≈ 1.67 kg. The section as drawn (6 web, solid Ø140 hub) carries more metal than the sheet's preliminary mass.",
+      "parameter": null,
+      "model": 1671,
+      "drawing": 1300,
+      "status": "mismatch",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 276,
+    "d": 33.1,
+    "h": 276,
+    "massG": 1300,
+    "name": "NEMI-HM254-003 side cover drive side (brake disc)",
+    "material": "Al LM-25 (ADC12) die-cast, CNC machined"
+  }
+}

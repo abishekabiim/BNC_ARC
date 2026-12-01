@@ -1,0 +1,58 @@
+# RFQ26026-CTR-001_RevA.pdf p.1
+ISOMETRIC (not to scale)
+FLAT BLANK scale 1:50 · t 1.5 · K 0.33
+4500
+4250 205.7
+58.57
+2250
+B1 B2
+1250
+60
+0,0,0
+LEFT SIDE VIEW
+HOLE TABLE (from datum 0,0,0)
+A1 A2 A3 A4 A5 TAG SIZE X Y Z
+150
+A1 Ø8 ±0.1 THRU 250 75 0
+PLAN (below front view, first angle) A2 Ø8 ±0.1 THRU 1250 75 0
+A3 Ø8 ±0.1 THRU 2250 75 0
+A4 Ø8 ±0.1 THRU 3250 75 0
+4500 A5 Ø8 ±0.1 THRU 4250 75 0
+BEND TABLE
+BEND DIRECTION ANGLE INSIDE R FROM LEFT EDGE
+B1 UP 90° R1.5 58.57 (flat)
+B2 UP 90° R1.5 205.7 (flat)
+UP = toward the viewer of the flat blank view. Bend angle 90° +-1°.
+264.27
+Bend lines green dashed (B1, B2…); see the bend table. DXF of this blank in the DXF folder.
+DIMENSIONS WITH TOLERANCE (linked to Params in the FreeCAD file) NOTES REVISIONS
+1. All dimensions in mm. Do not scale the drawing. First-angle projection (IS
+Param Nominal Class Upper Lower Feature REV DESCRIPTION DATE BY
+10711 / ISO 128).
+bend_r 1.5 Formed +0.500 -0.500 Inside bend radius 2. General tolerances ISO 2768-m; laser-cut edges +-0.2, holes +-0.1, formed A First issue for manufacture 2026-11-11 BNC Engg.
+length 4500 Laser +0.200 -0.200 Length = goal-post s dimensions +-0.5, bend angles +-1 deg.
+t_w 150 Formed +0.500 -0.500 Outside width 3. Material: GI sheet 1.5 mm. COMPANY DRAWING / PART NO.
+t_h 60 Formed +0.500 -0.500 Outside height
+4. Inside bend radius per the tolerance table; K-factor 0.33 used for the flat
+hole_d 8 Laser +0.100 -0.100 Cable-tie / hanger h blank (adjust to the fabricator's tooling).
+hole_p 1000 Laser +0.100 -0.100 Hole pitch BNC Motors RFQ26026-CTR-001
+5. Deburr all edges after cutting; no sharp edges.
+TITLE
+6. Finish: none (galvanised); touch up cut edges with zinc-rich paint.
+Cable tray 150 x 60, 1.5 mm, 4500 long
+7. Mark the part number with a tag or paint pen (no stamping on functional faces).
+8. Critical characteristics (fits and geometric tolerances on this drawing) to be
+measured and reported in the first-article inspection. MATERIAL MASS QTY / MACHINE
+Sheet-metal DFM check: 26/26 rules pass GI sheet 1.5 mm 14.04 kg 6
+FINISH / TREATMENT SCALE SHEET
+none 1:50 A3 · 1 / 1
+GENERAL TOLERANCES SURFACE (UNLESS STATED) UNITS / PROJECTION
+ISO 2768-mK as cut / as rolled mm · first angle
+DRAWN CHECKED (sign / date) APPROVED FOR MANUFACTURE (sign / date)
+BNC Engineering · 2026-11-11
+PROJECT / ASSEMBLY MAKE TYPE REV
+RFQ-26-026 · RFQ 25 Sheet metal A
+Do not scale. Model, drawing and Params sheet are one definition: the FreeCAD file of this part
+carries the same dimensions. Interpret dimensions and tolerances to ISO 128 / ISO 129 / ISO 1101 /
+ISO 2768. Release only when checked and approved above.
+* critical characteristic: measure and record at first-article inspection

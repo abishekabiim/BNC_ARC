@@ -8,8 +8,8 @@
  * an EntityRef (vertex / edge / face) and falls back to a raw surface point only
  * when nothing snappable was under the cursor.
  *
- * Everything is MODEL space (Z-up, mm) — the frame the topology records, the
- * DFM stats and the Dimensions check all use, so numbers agree across the app.
+ * Everything is MODEL space (Z-up, mm) — the frame the topology records and
+ * the Dimensions check use, so numbers agree across the app.
  * The viewer's Z-up→Y-up display rotation is not part of it (see orientation.ts).
  */
 import type {

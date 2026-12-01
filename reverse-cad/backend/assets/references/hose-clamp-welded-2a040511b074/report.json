@@ -1,0 +1,161 @@
+{
+  "changed": false,
+  "summary": "Built as part design, not sheet metal: the drawing is a bent Ø3 AISI 1018 rod (wire form, no sheet thickness, no flat pattern) — set Type ▸ Part design. One welded wire: top rod at 85°, R11 loop, 7 high hump 27.5 from the left and 33 long, R3.5 corner up the 88 leg, and the leg's end bent 75° back (10 deep) with its bend resting on and welded to the top rod; both cut ends deburred R0.5.",
+  "callouts": [
+    {
+      "callout": "93",
+      "what": "overall length, loop outside to the top rod's cut end; the R0.5 deburr on that end takes 0.04 off the sharp corner (ISO 2768 ±0.8)",
+      "parameter": "Overall length 93 (to top rod end)",
+      "model": 92.96,
+      "drawing": 93,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "35",
+      "what": "overall height, bottom rod underside to the top of the top rod's end; follows from R11 + 85° (34.95 sharp), the end deburr takes 0.05 more (ISO 2768 ±0.8)",
+      "parameter": "Top rod angle from vertical 85 deg",
+      "model": 34.9,
+      "drawing": 35,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "10",
+      "what": "depth, front of the rod to the end of the 75° bent end (plan view); the end deburr takes 0.11 off the sharp corner (ISO 2768 ±0.5)",
+      "parameter": "Depth to bent end 10",
+      "model": 9.89,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "88",
+      "what": "loop outside to the outside of the vertical leg (leg centreline at 86.5)",
+      "parameter": "Length to leg outside 88",
+      "model": 88,
+      "drawing": 88,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Ø3",
+      "what": "rod diameter, every run and bend (material: ROD 3.0mm)",
+      "parameter": "Rod diameter 3 (AISI 1018 rod)",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "27.5",
+      "what": "loop outside to the start of the hump (tangent line)",
+      "parameter": "Hump start from left 27.5",
+      "model": 27.5,
+      "drawing": 27.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "33",
+      "what": "hump length between its two tangent lines; the hump's bend radii are not dimensioned: scaled off the outline as R15.3 at each end and R20.7 over the top (centreline), matching the drawn outline to about 0.05 mm at 9 stations",
+      "parameter": "Hump length 33",
+      "model": 33,
+      "drawing": 33,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "7",
+      "what": "hump height, underside of the bottom rod to the top of the hump (centreline rise 4)",
+      "parameter": "Hump height 7 (outside)",
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R11",
+      "what": "loop inside radius (centreline R12.5, outside R14)",
+      "parameter": "Loop inside radius R11",
+      "model": 11,
+      "drawing": 11,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "85°",
+      "what": "top rod against the vertical through the loop centre; the top rod runs tangent off the R11 loop",
+      "parameter": "Top rod angle from vertical 85 deg",
+      "model": 85,
+      "drawing": 85,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R3.5 TYP",
+      "what": "inside radius of the bottom-right corner and of the 75° end bend (centreline R5)",
+      "parameter": "Bend inside radius R3.5 TYP",
+      "model": 3.5,
+      "drawing": 3.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "75°",
+      "what": "end bend of the leg, from the vertical, bending back (+Y); its outside rests on the top rod, where it is welded (0.1 fused overlap)",
+      "parameter": "End bend angle 75 deg",
+      "model": 75,
+      "drawing": 75,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "NOTE 1: DEVELOPMENT LENGTH 230mm approx.",
+      "what": "centreline length of the wire as every dimensioned callout fixes it (80.26 top + 38.18 loop + 13.5 + 34.28 hump + 21 + 7.85 corner + 20.27 leg + 6.55 bend + 4.56 end); the volume 1599.7 mm³ / (π·1.5²) gives 226.3 too. The note is an approxi",
+      "parameter": null,
+      "model": 226.5,
+      "drawing": 230,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "NOTE 2: DEBURR ALL SHARP EDGES — MIN R0.5 (standing rule)",
+      "what": "both cut ends rounded R0.5; left sharp: the weld line where the end bend meets the top rod (0.52 mm of face beside it, too small for a round)",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Fin. mass 0.012 kg",
+      "what": "volume 1599.7 mm³ × 7.87 g/cm³ (AISI 1018) = 12.6 g; 0.6 g over the title block's 0.012 kg (given to the gram), which the 226.5 mm wire at Ø3 cannot reach without changing a dimension",
+      "parameter": null,
+      "model": 12.6,
+      "drawing": 12,
+      "status": "mismatch",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 93,
+    "d": 10,
+    "h": 35,
+    "massG": 12,
+    "name": "HOSE CLAMP WELDED 2A040511B074",
+    "material": "AISI 1018 rod 3.0 mm"
+  }
+}

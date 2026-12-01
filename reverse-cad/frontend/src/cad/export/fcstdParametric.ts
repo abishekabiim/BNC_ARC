@@ -315,7 +315,7 @@ function emitNode(
         // underlying shape with sharp edges; geometry is still correct.
         ctx.warnings.push(
           `"fillet" on a boolean/complex shape exported with sharp edges — ` +
-          `open in BNC Arc AI to see the rounded version.`,
+          `open in ANVIL DRAW 3D to see the rounded version.`,
         );
         return emitNode(ctx, node.child, p, overrideName);
       }
@@ -344,7 +344,7 @@ function emitNode(
       if (ec <= 0) {
         ctx.warnings.push(
           `"chamfer" on a boolean/complex shape exported with sharp edges — ` +
-          `open in BNC Arc AI to see the chamfered version.`,
+          `open in ANVIL DRAW 3D to see the chamfered version.`,
         );
         return emitNode(ctx, node.child, p, overrideName);
       }
@@ -383,7 +383,7 @@ function emitNode(
       // the upstream subtract/union null-guards will drop those branches cleanly.
       ctx.warnings.push(
         `"${node.type}" shapes are omitted from FCStd (not representable as ` +
-        `Part workbench primitives). Open in BNC Arc AI to see the full model.`,
+        `Part workbench primitives). Open in ANVIL DRAW 3D to see the full model.`,
       );
       // linearPattern / circularPattern / mirror DO have a child — export it
       if ("child" in node) return emitNode(ctx, (node as { child: CadNode }).child, p, overrideName);
@@ -484,7 +484,7 @@ function buildDocumentXml(ctx: ExportCtx, modelName: string): string {
     `<Document SchemaVersion="4" ProgramVersion="0.21.2 " FileVersion="1">\n` +
     `  <Properties Count="2">\n` +
     `    <Property name="Label" type="App::PropertyString"><String value="${modelName}"/></Property>\n` +
-    `    <Property name="CreatedBy" type="App::PropertyString"><String value="BNC Arc AI"/></Property>\n` +
+    `    <Property name="CreatedBy" type="App::PropertyString"><String value="ANVIL DRAW 3D"/></Property>\n` +
     `  </Properties>\n` +
     `  <Objects Count="${count}">\n${objsXml}\n  </Objects>\n` +
     `  <ObjectData Count="${count}">\n${dataXml}\n  </ObjectData>\n` +

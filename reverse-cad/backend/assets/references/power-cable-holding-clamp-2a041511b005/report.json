@@ -1,0 +1,275 @@
+{
+  "changed": false,
+  "summary": "P-clamp in 0.8 mm sheet built with sheet(0.8, 0.8, 0.224): R9 loop on an 8 high centre, lower strap and upper tail 2 apart, a 10 x 7 slot through both at 31, R2 bend-relief notches; it unfolds to 99 x 15 as the development view states.",
+  "callouts": [
+    {
+      "callout": "40",
+      "what": "overall length, loop back face to strap ends",
+      "parameter": "Overall length 40",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "15 (plan / side view)",
+      "what": "strip width",
+      "parameter": "Width 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "17",
+      "what": "overall height, strap underside to loop top",
+      "parameter": "Loop centre height 8",
+      "model": 17,
+      "drawing": 17,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "R9",
+      "what": "loop outside radius (inside R8.2 = R9 - T)",
+      "parameter": "Loop outside radius R9",
+      "model": 9,
+      "drawing": 9,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "8",
+      "what": "loop centre above the strap underside",
+      "parameter": "Loop centre height 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "0.8 (THK:0.8mm)",
+      "what": "sheet thickness, upper tail",
+      "parameter": "Thickness 0.8",
+      "model": 0.8,
+      "drawing": 0.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 2.8,
+        "to": 3.6
+      }
+    },
+    {
+      "callout": "2",
+      "what": "gap between the lower strap and the upper tail",
+      "parameter": "Gap between straps 2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0.8,
+        "to": 2.8
+      }
+    },
+    {
+      "callout": "31",
+      "what": "slot centre from the loop back face (render of the top view reads 30.96)",
+      "parameter": "Slot centre from loop centre 22",
+      "model": 31,
+      "drawing": 31,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "22",
+      "what": "slot centre from the loop centre line",
+      "parameter": "Slot centre from loop centre 22",
+      "model": 22,
+      "drawing": 22,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R3.5 TYP",
+      "what": "slot end radii, 2 slots (strap and tail) x 2 ends",
+      "parameter": "Slot end radius R3.5",
+      "model": 3.5,
+      "drawing": 3.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R3.5 TYP (slot width 7)",
+      "what": "slot width across the strip",
+      "parameter": "Slot end radius R3.5",
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -3.5,
+        "to": 3.5
+      }
+    },
+    {
+      "callout": "10 TYP",
+      "what": "slot length end to end, along the strip",
+      "parameter": "Slot length 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "11 (side view)",
+      "what": "width left at the lower-left 90 deg bend between the two relief notches",
+      "parameter": "Bend relief notch depth 2",
+      "model": 11,
+      "drawing": 11,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "2 (side view)",
+      "what": "bend relief notch depth each edge, R2 notch centred on the bend (cut with a R2 cylinder on the bend bisector)",
+      "parameter": "Bend relief notch depth 2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "99 (development)",
+      "what": "flat blank length; build-cli: flat 99.00 x 15.00, 3 bends, unfoldable",
+      "parameter": "K-factor 0.224 (from flat 99)",
+      "model": 99,
+      "drawing": 99,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "15 (development)",
+      "what": "flat blank width",
+      "parameter": "Width 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "39 (development)",
+      "what": "tail end to the 180 deg bend line / laser mark: 21.2 tail + 1.54 BA90 + 3.6 leg + 13.16 half BA180 = 39.5; within the sheet's pressing tolerance +/-0.7 for 16-63",
+      "parameter": "K-factor 0.224 (from flat 99)",
+      "model": 39.5,
+      "drawing": 39,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "90.00 deg (down)",
+      "what": "bend tail -> loop leg, R0.8 inside",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "180.00 deg (up)",
+      "what": "the loop, inside R8.2",
+      "parameter": "Loop outside radius R9",
+      "model": 180,
+      "drawing": 180,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "90.00 deg (up)",
+      "what": "bend loop leg -> lower strap, R0.8 inside, with the relief notches",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Inside bend radius (not on the sheet)",
+      "what": "the 90 deg bends: ASSUMED R = T = 0.8, consistent with the front view",
+      "parameter": "Inside bend radius 0.8 (assumed = T)",
+      "model": 0.8,
+      "drawing": null,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "K-factor (not on the sheet)",
+      "what": "derived so the blank is the stated 99: 69.6 straight + pi x (9 + 1.6K) = 99 -> K 0.224",
+      "parameter": "K-factor 0.224 (from flat 99)",
+      "model": 0.224,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fin. mass 0.009 kg",
+      "what": "blank area ~1353 mm2 x 0.8 = 1083 mm3 x 7.85 g/cm3 = 8.5 g before coating",
+      "parameter": null,
+      "model": 8.5,
+      "drawing": 9,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 4: surface area 2717 mm2 approx",
+      "what": "both faces of the blank: 2 x (99 x 15 - 2 slots 119 - 2 notches 12.6) = 2706 mm2, cut edges not counted; the sheet says approx",
+      "parameter": null,
+      "model": 2706,
+      "drawing": 2717,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 1: free from sharp edges",
+      "what": "a deburr / finishing note; sheet metal is modelled with its edges as cut (no fillets on sheet metal, the user's rule)",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Laser mark",
+      "what": "marking at the 180 deg bend line on the development; no geometry",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 40,
+    "d": 15,
+    "h": 17,
+    "massG": 9,
+    "name": "Power cable holding clamp 2A041511B005",
+    "material": "IS-513 CRCA steel sheet, THK 0.8 mm"
+  }
+}

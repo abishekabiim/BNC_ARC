@@ -1,0 +1,360 @@
+{
+  "changed": false,
+  "summary": "1.2 mm E34 sheet wrapped into a 235 x 170.5 (inner) open box with four R5 vertical bends and a butt seam in the back wall. The sides slope from 238 at the back to 141.8 at the front, every top edge carries a 10 mm outward hem (184.24 deg), and the 12 slots and the Ø8 hole are as drawn. It unfolds to 804.6 x 247.15 at the app's single K.",
+  "callouts": [
+    {
+      "callout": "235 Inner",
+      "what": "inner width between the two side walls",
+      "parameter": "Inner width 235",
+      "model": 235,
+      "drawing": 235,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -117.5,
+        "to": 117.5
+      }
+    },
+    {
+      "callout": "170.5 Inner",
+      "what": "inner depth between front and back walls",
+      "parameter": "Inner depth 170.5",
+      "model": 170.5,
+      "drawing": 170.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -85.25,
+        "to": 85.25
+      }
+    },
+    {
+      "callout": "238",
+      "what": "overall height at the back wall, top of the hem fold",
+      "parameter": "Back height 238",
+      "model": 238,
+      "drawing": 238,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "141.8",
+      "what": "front wall height to the top of its hem fold: wall top flat at Z 140.25 + hem outside radius 1.55",
+      "parameter": "Front height 141.8",
+      "model": 141.8,
+      "drawing": 141.8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "THK 1.2 mm",
+      "what": "sheet thickness (front wall faces)",
+      "parameter": "Sheet thickness 1.2",
+      "model": 1.2,
+      "drawing": 1.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -86.45,
+        "to": -85.25
+      }
+    },
+    {
+      "callout": "1.2 (side view, front top)",
+      "what": "front wall thickness seen edge-on",
+      "parameter": "Sheet thickness 1.2",
+      "model": 1.2,
+      "drawing": 1.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 117.5,
+        "to": 118.7
+      }
+    },
+    {
+      "callout": "R5",
+      "what": "inside radius of the four vertical corner bends (R6.2 outside)",
+      "parameter": "Corner bend inside radius R5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "90.00° x4 (development)",
+      "what": "the four corner bends",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "184.24° x4 (development)",
+      "what": "outward hems on the top edges of the front, back and both sloped sides",
+      "parameter": null,
+      "model": 184.24,
+      "drawing": 184.24,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "10",
+      "what": "hem length, from the fold top down to the hem tip",
+      "parameter": "Hem length 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "1.8",
+      "what": "hem stand-off from the wall's outer face: 2 x inside radius + T. Modelled as 1.9 (R0.35) because at R0.3 a 184.24° hem 10 long runs its tip 0.02 mm into the wall. That is a self-intersecting solid. 0.1 off is within the ISO 2768 ±0.3 for th",
+      "parameter": "Hem inside radius 0.35",
+      "model": 1.9,
+      "drawing": 1.8,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "804.6 (development)",
+      "what": "flat length of the wrap; K 0.316 solved from it with R5",
+      "parameter": null,
+      "model": 804.6,
+      "drawing": 804.6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "247.5 (development)",
+      "what": "flat height at the back wall incl. hem. The sheet() hems give 247.5 at K 0.407. The app unfolds the solid with one K (0.32) for every bend, which gives 247.15. That is within the ISO 2768 ±0.8",
+      "parameter": null,
+      "model": 247.15,
+      "drawing": 247.5,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø8",
+      "what": "hole in the back wall",
+      "parameter": null,
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "97.5",
+      "what": "Ø8 hole centre from the left (-X) outer face (X -21.2)",
+      "parameter": null,
+      "model": 97.5,
+      "drawing": 97.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "216",
+      "what": "Ø8 hole centre height above the bottom edge",
+      "parameter": null,
+      "model": 216,
+      "drawing": 216,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "104",
+      "what": "front wall slots x3, length end to end",
+      "parameter": null,
+      "model": 104,
+      "drawing": 104,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "24",
+      "what": "front wall slot width (slot 1 sides)",
+      "parameter": null,
+      "model": 24,
+      "drawing": 24,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -92,
+        "to": -68
+      }
+    },
+    {
+      "callout": "26.7",
+      "what": "left outer face to the first front slot's edge",
+      "parameter": null,
+      "model": 26.7,
+      "drawing": 26.7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -118.7,
+        "to": -92
+      }
+    },
+    {
+      "callout": "51",
+      "what": "gap between front slots 1 and 2",
+      "parameter": null,
+      "model": 51,
+      "drawing": 51,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -68,
+        "to": -17
+      }
+    },
+    {
+      "callout": "51",
+      "what": "gap between front slots 2 and 3",
+      "parameter": null,
+      "model": 51,
+      "drawing": 51,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 7,
+        "to": 58
+      }
+    },
+    {
+      "callout": "147.7",
+      "what": "side slot nearest the back, centre to centre of its ends (167.7 end to end, 20 wide), both sides",
+      "parameter": null,
+      "model": 147.7,
+      "drawing": 147.7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "119",
+      "what": "middle side slot, centre to centre (139 end to end), both sides",
+      "parameter": null,
+      "model": 119,
+      "drawing": 119,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "90",
+      "what": "side slot nearest the front, centre to centre (110 end to end), both sides",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "36.45",
+      "what": "back outer face to the first side slot centre (Y 50; its sides are at Y 40 and 60)",
+      "parameter": null,
+      "model": 36.45,
+      "drawing": 36.45,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "50",
+      "what": "side slot pitch 1-2 (slots at Y 50 / 0)",
+      "parameter": null,
+      "model": 50,
+      "drawing": 50,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "50",
+      "what": "side slot pitch 2-3 (slots at Y 0 / -50)",
+      "parameter": null,
+      "model": 50,
+      "drawing": 50,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "side slot width (not dimensioned)",
+      "what": "measured off the development view as 20.0",
+      "parameter": null,
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 40,
+        "to": 60
+      }
+    },
+    {
+      "callout": "slot bottom height (not dimensioned)",
+      "what": "all 12 slots end 18 above the bottom edge (development 17.9, side and front views 17.6-18.6)",
+      "parameter": "Slot bottom height 18",
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "back wall slots x3 (development only)",
+      "what": "124 end to end x 24 wide at the front slots' X positions (-80, -5, 70). Not dimensioned; measured off the 1:1 development (front 104 + 20)",
+      "parameter": null,
+      "model": 124,
+      "drawing": 124,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "seam (development)",
+      "what": "butt seam in the back wall at X 102.5: 14.19 flat tab on the +X side, back panel 219.1 flat. Modelled with a 0.2 mm gap (assumed)",
+      "parameter": null,
+      "model": 102.5,
+      "drawing": 102.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Fin. mass 0.932 kg",
+      "what": "drawing mass, sent to the app for its own comparison",
+      "parameter": null,
+      "model": null,
+      "drawing": 932,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "DEBURR ALL SHARP EDGES (note)",
+      "what": "a sheet-metal note: no fillets on sheet metal, cut edges stay as cut",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 241.2,
+    "d": 176.7,
+    "h": 238,
+    "massG": 932,
+    "name": "Side Cover Secondary Box 2A041811B011",
+    "material": "E34, 1.2 mm sheet"
+  }
+}

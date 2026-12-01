@@ -1,0 +1,90 @@
+{
+  "changed": false,
+  "summary": "PP step washer: Ø10.9 x 2.1 disc with a Ø9.1 recess 1.1 deep on top and a Ø4.1 hole through the 1.0 web; every drawn size matches, 1° draft (given by the user) on all three walls, every edge broken R0.2.",
+  "callouts": [
+    {
+      "callout": "Ø10.9±0.1",
+      "what": "outside diameter (at the open top face; the wall drafts in 1° below it)",
+      "parameter": "Outside dia 10.9",
+      "model": 10.9,
+      "drawing": 10.9,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "2.1±0.05",
+      "what": "overall height, section A-A",
+      "parameter": "Overall height 2.1",
+      "model": 2.1,
+      "drawing": 2.1,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 2.1
+      }
+    },
+    {
+      "callout": "Ø9.1±0.1",
+      "what": "step recess diameter at its mouth (cone R4.55 > R4.53, 1° draft)",
+      "parameter": "Recess dia 9.1",
+      "model": 9.1,
+      "drawing": 9.1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "1.1±0.1",
+      "what": "recess depth, section A-A: from the recess floor at Z 1 to the top face at Z 2.1 (web below it 1.0)",
+      "parameter": "Recess depth 1.1",
+      "model": 1.1,
+      "drawing": 1.1,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 1,
+        "to": 2.1
+      }
+    },
+    {
+      "callout": "Ø4.1±0.05",
+      "what": "through hole in the web, at its mouth on the recess floor (cone R2.05 > R2.04, 1° draft)",
+      "parameter": "Hole dia 4.1",
+      "model": 4.1,
+      "drawing": 4.1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "DRAFT 1° (given by the user)",
+      "what": "PP moulding, no draft on the sheet - asked in the chat, answered 1°: outside wall, recess wall and hole all taper 1° (sizes hold at the top face / hole mouth)",
+      "parameter": "Draft angle 1 (given by the user)",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "MIN R0.2 - no sharp edges (standing rule, not on the sheet)",
+      "what": "every edge rounded; R0.2 instead of 0.5 because the part is under 15 mm overall and the rim wall is 0.9 thick; nothing left sharp",
+      "parameter": "Minimum edge radius 0.2",
+      "model": 0.2,
+      "drawing": 0.2,
+      "status": "ok",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 10.9,
+    "d": 10.9,
+    "h": 2.1,
+    "name": "Step Washer M4 x 2mm 2A041814B022",
+    "material": "PP"
+  }
+}

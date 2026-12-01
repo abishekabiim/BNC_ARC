@@ -41,7 +41,7 @@ interface Category {
 
 /**
  * Loaded once at module init, but mutable (not const) — the Training module
- * (see index.ts POST /api/training/upload) adds a new category folder +
+ * (an image build saved by the ARC engine, index.ts) adds a new category folder +
  * categories.json entry at runtime and calls refreshCategories() so a newly
  * uploaded object is matchable immediately, with no server restart.
  */

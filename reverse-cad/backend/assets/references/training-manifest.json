@@ -488,5 +488,560 @@
     "slug": "relay-enclosure-bottom-box-2a040114b005",
     "name": "Relay enclosure bottom box 2A040114B005",
     "createdAt": 1791788066384
+  },
+  {
+    "slug": "xometry-lathe-sample-flanged-spool",
+    "name": "xometry lathe sample flanged spool",
+    "createdAt": 1792043220172
+  },
+  {
+    "slug": "slotted-tube-od25-id15-x-100",
+    "name": "slotted tube OD25 ID15 x 100",
+    "createdAt": 1792049987249
+  },
+  {
+    "slug": "rectangular-window-block-30x15x20",
+    "name": "rectangular window block 30x15x20",
+    "createdAt": 1792054870175
+  },
+  {
+    "slug": "robot-arm-nema17-9-32-gear-endstop-pose",
+    "name": "robot arm nema17 9-32 gear endstop pose",
+    "createdAt": 1792569676259
+  },
+  {
+    "slug": "sheet-metal-bracket-twin-upright-u-back-52x48x50",
+    "name": "sheet metal bracket twin upright u-back 52x48x50",
+    "createdAt": 1792572964089
+  },
+  {
+    "slug": "sheet-metal-steel-bracket-exercise-216",
+    "name": "Sheet metal steel bracket exercise 216",
+    "createdAt": 1792574748507
+  },
+  {
+    "slug": "steel-omega-clamp-bracket-r30-71x53x102",
+    "name": "steel omega clamp bracket R30 71x53x102",
+    "createdAt": 1792579568620
+  },
+  {
+    "slug": "steel-hinge",
+    "name": "Steel hinge",
+    "createdAt": 1792649696556
+  },
+  {
+    "slug": "front-axle-mtg-bkt-lh-2a040611b020",
+    "name": "Front axle mtg bkt LH 2A040611B020",
+    "createdAt": 1792740696388
+  },
+  {
+    "slug": "front-axle-bkt-rh-2a040611b021",
+    "name": "front axle bkt rh 2A040611B021",
+    "createdAt": 1792745108992
+  },
+  {
+    "slug": "rear-suspension-support-bkt-lh-2a040711b004",
+    "name": "Rear suspension support bkt LH 2A040711B004",
+    "createdAt": 1792747015689
+  },
+  {
+    "slug": "inner-mudguard-front-mtg-bkt-2a040711b007",
+    "name": "Inner mudguard front mtg bkt 2A040711B007",
+    "createdAt": 1792748459675
+  },
+  {
+    "slug": "seat-mtg-support-bkt-2a041511b001",
+    "name": "SEAT MTG SUPPORT BKT 2A041511B001",
+    "createdAt": 1792749422737
+  },
+  {
+    "slug": "rear-mudguard-mtg-bkt-2a041511b003",
+    "name": "Rear mudguard mtg bkt 2A041511B003",
+    "createdAt": 1792754889565
+  },
+  {
+    "slug": "seat-mtg-bkt-2a041511b004",
+    "name": "SEAT MTG BKT 2A041511B004",
+    "createdAt": 1792756111835
+  },
+  {
+    "slug": "power-cable-holding-clamp-2a041511b005",
+    "name": "Power cable holding clamp 2A041511B005",
+    "createdAt": 1792813956745
+  },
+  {
+    "slug": "battery-box-door-2a041811b003",
+    "name": "Battery box door 2A041811B003",
+    "createdAt": 1792815638659
+  },
+  {
+    "slug": "battery-lock-bracket-2a041811b007",
+    "name": "Battery Lock Bracket 2A041811B007",
+    "createdAt": 1793077353307
+  },
+  {
+    "slug": "primary-battery-z-lock-plate-2a041811b008",
+    "name": "PRIMARY BATTERY Z-LOCK PLATE 2A041811B008",
+    "createdAt": 1793079582374
+  },
+  {
+    "slug": "mounting-plate-secondary-box-2a041811b010",
+    "name": "Mounting Plate Secondary Box 2A041811B010",
+    "createdAt": 1793080396778
+  },
+  {
+    "slug": "side-cover-secondary-box-2a041811b011",
+    "name": "Side Cover Secondary Box 2A041811B011",
+    "createdAt": 1793081289069
+  },
+  {
+    "slug": "side-wall-2a041811b016",
+    "name": "Side Wall 2A041811B016",
+    "createdAt": 1793082114870
+  },
+  {
+    "slug": "seat-lock-mtg-bkt-2a042211b001",
+    "name": "Seat lock mtg bkt 2A042211B001",
+    "createdAt": 1793170196769
+  },
+  {
+    "slug": "seat-lock-mtg-inner-bkt-2a042211b002",
+    "name": "Seat Lock Mtg Inner Bkt 2A042211B002",
+    "createdAt": 1793180091517
+  },
+  {
+    "slug": "seat-hinge-bkt-2a042211b003",
+    "name": "Seat Hinge Bkt 2A042211B003",
+    "createdAt": 1793181903727
+  },
+  {
+    "slug": "crash-guard-mtg-clamp-2a042511b002",
+    "name": "CRASH GUARD MTG CLAMP 2A042511B002",
+    "createdAt": 1793186196373
+  },
+  {
+    "slug": "front-license-plate-mtg-bkt-2a042511b010",
+    "name": "Front License Plate MTG BKT 2A042511B010",
+    "createdAt": 1793188326658
+  },
+  {
+    "slug": "terminal-busbar-gf-1a031811b004",
+    "name": "Terminal Busbar GF 1A031811B004",
+    "createdAt": 1793244967088
+  },
+  {
+    "slug": "tie-rod-gf-1a034815b001",
+    "name": "TIE ROD GF 1A034815B001",
+    "createdAt": 1793245154875
+  },
+  {
+    "slug": "etrol-40-topcover-gasket-1a031821b001",
+    "name": "ETROL 40 TOPCOVER GASKET 1A031821B001",
+    "createdAt": 1793245686401
+  },
+  {
+    "slug": "cell-base-rubber-1a031821b002",
+    "name": "Cell Base Rubber 1A031821B002",
+    "createdAt": 1793246218527
+  },
+  {
+    "slug": "battery-box-enclosure-bottom-weldment-2a0418a023",
+    "name": "BATTERY BOX ENCLOSURE BOTTOM WELDMENT 2A0418A023",
+    "createdAt": 1793249615938
+  },
+  {
+    "slug": "variable-pitch-screw-conveyor-1050",
+    "name": "Variable pitch screw conveyor 1050",
+    "createdAt": 1793251868422
+  },
+  {
+    "slug": "breathing-plug-2a011814b005",
+    "name": "Breathing plug 2A011814B005",
+    "createdAt": 1793252814586
+  },
+  {
+    "slug": "end-plate-e40-v1-5-2a041811b017",
+    "name": "END PLATE E40 V1.5 2A041811B017",
+    "createdAt": 1793257770927
+  },
+  {
+    "slug": "step-washer-m4-x-2mm-2a041814b022",
+    "name": "Step Washer M4 x 2mm 2A041814B022",
+    "createdAt": 1793258503356
+  },
+  {
+    "slug": "m4-shoulder-washer-2a041814b014",
+    "name": "M4 Shoulder Washer 2A041814B014",
+    "createdAt": 1793258733571
+  },
+  {
+    "slug": "barley-sheet-2a041819b025",
+    "name": "Barley Sheet 2A041819B025",
+    "createdAt": 1793258847497
+  },
+  {
+    "slug": "compression-foam-2a041821b005",
+    "name": "Compression Foam 2A041821B005",
+    "createdAt": 1793258989068
+  },
+  {
+    "slug": "stator-lamination-mid-drive-36n24p-anv-12080-lam",
+    "name": "Stator Lamination Mid-Drive 36N24P ANV-12080-LAM",
+    "createdAt": 1793342956652
+  },
+  {
+    "slug": "side-cover-drive-side-nemi-hm254-003",
+    "name": "Side cover drive side NEMI-HM254-003",
+    "createdAt": 1793357065190
+  },
+  {
+    "slug": "side-cover-cable-side-nemi-hm254-004",
+    "name": "Side cover cable side NEMI-HM254-004",
+    "createdAt": 1793358531066
+  },
+  {
+    "slug": "nemi-hm254-006-axle-stationary-hollow-cable-end",
+    "name": "NEMI-HM254-006 Axle stationary hollow cable end",
+    "createdAt": 1793358961464
+  },
+  {
+    "slug": "nemi-hm254-011-rotor-assembly-shell-with-magnets",
+    "name": "NEMI-HM254-011 Rotor assembly shell with magnets",
+    "createdAt": 1793359467700
+  },
+  {
+    "slug": "nemi-hm254-002-rotor-shell",
+    "name": "NEMI-HM254-002 Rotor shell",
+    "createdAt": 1793359918680
+  },
+  {
+    "slug": "nemi-hm254-007-magnet-arc-segment",
+    "name": "NEMI-HM254-007 magnet arc segment",
+    "createdAt": 1793360341608
+  },
+  {
+    "slug": "stator-lamination-hm-254-nemi-hm254-lam-001",
+    "name": "Stator lamination HM-254 NEMI-HM254-LAM-001",
+    "createdAt": 1793420976116
+  },
+  {
+    "slug": "rotor-shell-nemi-hm254-002",
+    "name": "Rotor shell NEMI-HM254-002",
+    "createdAt": 1793421372137
+  },
+  {
+    "slug": "nemi-hm254-003-side-cover-drive-side-brake-disc",
+    "name": "NEMI-HM254-003 side cover drive side (brake disc)",
+    "createdAt": 1793425839043
+  },
+  {
+    "slug": "stator-carrier-spider-nemi-hm254-005",
+    "name": "Stator carrier (spider) NEMI-HM254-005",
+    "createdAt": 1793427884449
+  },
+  {
+    "slug": "magnet-arc-segment-nemi-hm254-007",
+    "name": "Magnet arc segment NEMI-HM254-007",
+    "createdAt": 1793429104026
+  },
+  {
+    "slug": "rim-centre-disc-welded-wheel-assembly-nemi-hm254-008",
+    "name": "Rim centre disc welded wheel assembly NEMI-HM254-008",
+    "createdAt": 1793433212073
+  },
+  {
+    "slug": "wound-stator-assembly-nemi-hm254-009",
+    "name": "Wound stator assembly NEMI-HM254-009",
+    "createdAt": 1793447829986
+  },
+  {
+    "slug": "hall-sensor-pcb-arc-nemi-hm254-010",
+    "name": "Hall sensor PCB arc NEMI-HM254-010",
+    "createdAt": 1793591518457
+  },
+  {
+    "slug": "hub-motor-hm-254-general-arrangement-nemi-hm254-000",
+    "name": "Hub motor HM-254 general arrangement NEMI-HM254-000",
+    "createdAt": 1793596776566
+  },
+  {
+    "slug": "clevis-pin-300-x-dia10-head-dia15-cross-hole-dia5",
+    "name": "Clevis pin 300 x dia10 head dia15 cross hole dia5",
+    "createdAt": 1793599098665
+  },
+  {
+    "slug": "u-channel-mounting-bracket-50x60-slotted",
+    "name": "U channel mounting bracket 50x60 slotted",
+    "createdAt": 1793602295387
+  },
+  {
+    "slug": "cable-tray-150-x-60-rfq26026-ctr-001",
+    "name": "Cable tray 150 x 60 RFQ26026-CTR-001",
+    "createdAt": 1794371002937
+  },
+  {
+    "slug": "drive-bearing-pedestal-shs-60x60x4-rfq26026-drf-001",
+    "name": "Drive Bearing Pedestal SHS 60x60x4 RFQ26026-DRF-001",
+    "createdAt": 1794371426936
+  },
+  {
+    "slug": "ramp-8-deg-x-900-wide-rfq26026-rmp-001",
+    "name": "Ramp 8 deg x 900 wide RFQ26026-RMP-001",
+    "createdAt": 1794372000559
+  },
+  {
+    "slug": "mounting-flange-ptp001",
+    "name": "Mounting Flange PTP001",
+    "createdAt": 1794372316305
+  },
+  {
+    "slug": "slat-900-x-242-x-40-rfq26026-slt-001",
+    "name": "Slat 900 x 242 x 40 RFQ26026-SLT-001",
+    "createdAt": 1794372839317
+  },
+  {
+    "slug": "take-up-frame-rfq26026-tuf-001",
+    "name": "Take-up frame RFQ26026-TUF-001",
+    "createdAt": 1794373143354
+  },
+  {
+    "slug": "reduction-gearbox-helical-1-stage-2-35-1-anv-12060-gb",
+    "name": "Reduction gearbox helical 1 stage 2.35-1 ANV-12060-GB",
+    "createdAt": 1794376150625
+  },
+  {
+    "slug": "housing-anv-12060-001",
+    "name": "Housing ANV-12060-001",
+    "createdAt": 1794378064379
+  },
+  {
+    "slug": "end-bell-front-drive-anv-12060-002",
+    "name": "End bell front drive ANV-12060-002",
+    "createdAt": 1794381366508
+  },
+  {
+    "slug": "end-bell-rear-anv-12060-003",
+    "name": "End bell rear ANV-12060-003",
+    "createdAt": 1794381796392
+  },
+  {
+    "slug": "stator-lamination-anv-12060-004",
+    "name": "Stator lamination ANV-12060-004",
+    "createdAt": 1794382157024
+  },
+  {
+    "slug": "wound-stator-phase-winding-anv-12060-005",
+    "name": "Wound stator phase winding ANV-12060-005",
+    "createdAt": 1794384708851
+  },
+  {
+    "slug": "slot-liner-anv-12060-006",
+    "name": "Slot liner ANV-12060-006",
+    "createdAt": 1794387047638
+  },
+  {
+    "slug": "rotor-core-can-anv-12060-007",
+    "name": "Rotor core can ANV-12060-007",
+    "createdAt": 1794387141396
+  },
+  {
+    "slug": "magnet-arc-segment-anv-12060-008",
+    "name": "Magnet arc segment ANV-12060-008",
+    "createdAt": 1794387324984
+  },
+  {
+    "slug": "shaft-single-side-spindle-anv-12060-009",
+    "name": "Shaft, single-side spindle ANV-12060-009",
+    "createdAt": 1794387534518
+  },
+  {
+    "slug": "hall-sensor-pcb-anv-12060-016",
+    "name": "Hall sensor PCB ANV-12060-016",
+    "createdAt": 1794388250569
+  },
+  {
+    "slug": "phase-lead-set-anv-12060-018",
+    "name": "Phase lead set ANV-12060-018",
+    "createdAt": 1794388739930
+  },
+  {
+    "slug": "nameplate-anv-12060-020",
+    "name": "Nameplate ANV-12060-020",
+    "createdAt": 1794388863578
+  },
+  {
+    "slug": "gearbox-housing-anv-12060-021",
+    "name": "Gearbox housing ANV-12060-021",
+    "createdAt": 1794389569955
+  },
+  {
+    "slug": "gearbox-cover-anv-12060-022",
+    "name": "Gearbox cover ANV-12060-022",
+    "createdAt": 1794391579150
+  },
+  {
+    "slug": "gearbox-pinion-anv-12060-023",
+    "name": "Gearbox - Pinion ANV-12060-023",
+    "createdAt": 1794394977045
+  },
+  {
+    "slug": "gearbox-gear-wheel-anv-12060-024",
+    "name": "Gearbox gear wheel ANV-12060-024",
+    "createdAt": 1794457335403
+  },
+  {
+    "slug": "gearbox-output-shaft-anv-12060-025",
+    "name": "Gearbox output shaft ANV-12060-025",
+    "createdAt": 1794458107685
+  },
+  {
+    "slug": "gearbox-output-sprocket-15t-415-anv-12060-029",
+    "name": "Gearbox output sprocket 15T 415 ANV-12060-029",
+    "createdAt": 1794458520411
+  },
+  {
+    "slug": "motor-with-internal-gear-20-47-anv-12060-as",
+    "name": "Motor with internal gear 20-47 ANV-12060-AS",
+    "createdAt": 1794462898167
+  },
+  {
+    "slug": "casing-0702-03-01-01-01-001",
+    "name": "Casing 0702-03-01-01-01-001",
+    "createdAt": 1794472663141
+  },
+  {
+    "slug": "casing-0702-03-01-01-01-001-22pb",
+    "name": "Casing 0702-03-01-01-01-001-22PB",
+    "createdAt": 1794473596025
+  },
+  {
+    "slug": "body-h10668621-titanium-manifold",
+    "name": "BODY H10668621 titanium manifold",
+    "createdAt": 1794484060213
+  },
+  {
+    "slug": "sheet-metal-cross-bracket-with-slotted-up-tab-200x90x50",
+    "name": "Sheet metal cross bracket with slotted up tab 200x90x50",
+    "createdAt": 1794655957799
+  },
+  {
+    "slug": "dc-dc-convertor-mtg-base-plate-2a040111b001",
+    "name": "DC-DC Convertor Mtg Base Plate 2A040111B001",
+    "createdAt": 1794804912404
+  },
+  {
+    "slug": "speedometer-mtg-bracket-2a040111b006",
+    "name": "Speedometer MTG Bracket 2A040111B006",
+    "createdAt": 1794812622022
+  },
+  {
+    "slug": "main-pipe-gusset-lh-2a040511b005",
+    "name": "Main Pipe Gusset LH 2A040511B005",
+    "createdAt": 1794813180120
+  },
+  {
+    "slug": "head-tube-cover-front-2a040511b008",
+    "name": "Head Tube Cover Front 2A040511B008",
+    "createdAt": 1794814910506
+  },
+  {
+    "slug": "steering-lock-mtg-bkt-2a040511b013",
+    "name": "Steering Lock Mtg Bkt 2A040511B013",
+    "createdAt": 1794818530395
+  },
+  {
+    "slug": "b-part-front-mtg-bkt-2a040511b016",
+    "name": "B Part Front Mtg Bkt 2A040511B016",
+    "createdAt": 1794820781683
+  },
+  {
+    "slug": "secondary-battery-mtg-bkt-2a040511b020",
+    "name": "Secondary Battery Mtg Bkt 2A040511B020",
+    "createdAt": 1794821478285
+  },
+  {
+    "slug": "rear-suspension-mtg-bkt-outer-2a040511b023",
+    "name": "Rear Suspension Mtg Bkt Outer 2A040511B023",
+    "createdAt": 1794825893295
+  },
+  {
+    "slug": "b-part-rear-mtg-bkt-2a040511b028",
+    "name": "B part rear mtg bkt 2A040511B028",
+    "createdAt": 1794828090069
+  },
+  {
+    "slug": "front-foot-rest-rh-2a040511b054",
+    "name": "Front Foot Rest RH 2A040511B054",
+    "createdAt": 1794829463943
+  },
+  {
+    "slug": "support-bkt-lh-front-foot-rest-2a040511b058",
+    "name": "Support Bkt LH Front Foot Rest 2A040511B058",
+    "createdAt": 1794830288175
+  },
+  {
+    "slug": "key-lock-bkt-2a040511b064",
+    "name": "KEY LOCK BKT 2A040511B064",
+    "createdAt": 1794831276491
+  },
+  {
+    "slug": "b-part-center-mtg-bkt-2a040511b067",
+    "name": "B Part Center Mtg Bkt 2A040511B067",
+    "createdAt": 1794888003966
+  },
+  {
+    "slug": "head-tube-support-bracket-2a040511b069",
+    "name": "Head Tube Support Bracket 2A040511B069",
+    "createdAt": 1794889510979
+  },
+  {
+    "slug": "head-tube-lock-plate-2a040511b071",
+    "name": "Head Tube Lock Plate 2A040511B071",
+    "createdAt": 1794894538767
+  },
+  {
+    "slug": "brake-hose-clamp-2a040511b072",
+    "name": "Brake Hose Clamp 2A040511B072",
+    "createdAt": 1794895461835
+  },
+  {
+    "slug": "hose-clamp-welded-2a040511b074",
+    "name": "HOSE CLAMP WELDED 2A040511B074",
+    "createdAt": 1794896063218
+  },
+  {
+    "slug": "front-brake-hose-clamp-2a040511b075",
+    "name": "FRONT BRAKE HOSE CLAMP 2A040511B075",
+    "createdAt": 1794905005640
+  },
+  {
+    "slug": "reinforcement-bkt-lh-2a040511b077",
+    "name": "Reinforcement BKT LH 2A040511B077",
+    "createdAt": 1794906545257
+  },
+  {
+    "slug": "shaft-guide-flange-2a040611b002",
+    "name": "Shaft Guide Flange 2A040611B002",
+    "createdAt": 1794908800580
+  },
+  {
+    "slug": "support-bracket-fork-assembly-2a040611b003",
+    "name": "Support Bracket - Fork Assembly 2A040611B003",
+    "createdAt": 1795147640745
+  },
+  {
+    "slug": "stopper-rh-steering-swing-2a040611b004",
+    "name": "STOPPER RH - STEERING SWING 2A040611B004",
+    "createdAt": 1795148263115
+  },
+  {
+    "slug": "front-axle-mtg-bkt-rh-2a040611b017",
+    "name": "Front Axle Mtg Bkt RH 2A040611B017",
+    "createdAt": 1795149758126
+  },
+  {
+    "slug": "housing-anv-custom-001",
+    "name": "Housing ANV-custom-001",
+    "createdAt": 1796098894542
   }
 ]

@@ -1,0 +1,417 @@
+{
+  "changed": false,
+  "summary": "Stationary hub-motor axle built as one turned part (one body in the assembly): seven steps 40/3/25/64/28/3/52 = 215, Ø35 spider seat centred 100 from the drive end with a 10 x 5 x 32 keyway, Ø28.6 x 1.6 circlip groove at 48.2 from the centre, Ø14 x 100 cable bore with a 12 x 10 window, flats 14 x 38 and 19 x 49; threads drawn plain (cut switches provided), every undimensioned edge broken R0.3.",
+  "callouts": [
+    {
+      "callout": "215 ±0.2",
+      "what": "overall length",
+      "parameter": "Overall length 215",
+      "model": 215,
+      "drawing": 215,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø35 k6 (overall diameter)",
+      "what": "spider seat, largest diameter = Y and Z extent",
+      "parameter": "Spider seat Ø35 k6",
+      "model": 35,
+      "drawing": 35,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "40",
+      "what": "M18 drive-end thread length",
+      "parameter": "Drive thread M18 length 40",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 40
+      }
+    },
+    {
+      "callout": "3 (drive side)",
+      "what": "M18 thread undercut width",
+      "parameter": "Thread undercut width 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 40,
+        "to": 43
+      }
+    },
+    {
+      "callout": "25",
+      "what": "Ø25 seat length",
+      "parameter": "Seal journal / bearing seat Ø25 length 25",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 43,
+        "to": 68
+      }
+    },
+    {
+      "callout": "64",
+      "what": "Ø35 spider seat length",
+      "parameter": "Spider seat Ø35 length 64",
+      "model": 64,
+      "drawing": 64,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 68,
+        "to": 132
+      }
+    },
+    {
+      "callout": "28",
+      "what": "Ø30 seat length",
+      "parameter": "Bearing seat Ø30 length 28",
+      "model": 28,
+      "drawing": 28,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 132,
+        "to": 160
+      }
+    },
+    {
+      "callout": "3 (cable side)",
+      "what": "M24 thread undercut width",
+      "parameter": "Thread undercut width 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 160,
+        "to": 163
+      }
+    },
+    {
+      "callout": "52",
+      "what": "M24 cable-end thread length",
+      "parameter": "Cable thread M24 length 52",
+      "model": 52,
+      "drawing": 52,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 163,
+        "to": 215
+      }
+    },
+    {
+      "callout": "M18 x 1.5-6g",
+      "what": "drive-end thread, drawn plain: built as a plain Ø18 at the major diameter; switch 'Cut the M18 x 1.5 thread' cuts the ISO form",
+      "parameter": "Drive thread M18 major Ø18",
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø25 k5",
+      "what": "bearing seat (6205) / seal journal",
+      "parameter": "Bearing seat Ø25 k5",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø35 k6",
+      "what": "spider seat",
+      "parameter": "Spider seat Ø35 k6",
+      "model": 35,
+      "drawing": 35,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø30 k5",
+      "what": "bearing seat (6206) / seal journal",
+      "parameter": "Bearing seat Ø30 k5",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "M24 x 1.5-6g",
+      "what": "cable-end thread, drawn plain: built as a plain Ø24; switch 'Cut the M24 x 1.5 thread' cuts the ISO form",
+      "parameter": "Cable thread M24 major Ø24",
+      "model": 24,
+      "drawing": 24,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Undercut Ø (drive side, not dimensioned)",
+      "what": "drawn undercut scaled off the sheet (Ø15.5-16.2 over both halves) = DIN 76 d-2.2 for P1.5",
+      "parameter": "M18 undercut Ø15.8 (DIN 76, scaled)",
+      "model": 15.8,
+      "drawing": 15.8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Undercut Ø (cable side, not dimensioned)",
+      "what": "drawn undercut scaled off the sheet (Ø21.3-22.4 over both halves) = DIN 76 d-2.2 for P1.5",
+      "parameter": "M24 undercut Ø21.8 (DIN 76, scaled)",
+      "model": 21.8,
+      "drawing": 21.8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Flats 14 -0.1",
+      "what": "drive-end flats across (planes Y = ±7)",
+      "parameter": "Drive flats across 14",
+      "model": 14,
+      "drawing": 14,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -7,
+        "to": 7
+      }
+    },
+    {
+      "callout": "x 38 (flats)",
+      "what": "drive-end flats length from the end",
+      "parameter": "Drive flats length 38",
+      "model": 38,
+      "drawing": 38,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 38
+      }
+    },
+    {
+      "callout": "Flats 19 -0.1",
+      "what": "cable-end flats across (planes Y = ±9.5), torque-arm side",
+      "parameter": "Cable flats across 19",
+      "model": 19,
+      "drawing": 19,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -9.5,
+        "to": 9.5
+      }
+    },
+    {
+      "callout": "over 49 (flats)",
+      "what": "cable-end flats length from the end",
+      "parameter": "Cable flats length 49",
+      "model": 49,
+      "drawing": 49,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 166,
+        "to": 215
+      }
+    },
+    {
+      "callout": "32 (key 10 P9)",
+      "what": "keyway length, form A (R5 ends), centred on the spider seat at x = 100",
+      "parameter": "Keyway length 32",
+      "model": 32,
+      "drawing": 32,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Keyway 10 P9",
+      "what": "keyway width (side walls Y = ±5)",
+      "parameter": "Keyway width 10 P9",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -5,
+        "to": 5
+      }
+    },
+    {
+      "callout": "Keyway depth 5",
+      "what": "from the Ø35 crest (Z 35) to the keyway floor (flat face at Z 30)",
+      "parameter": "Keyway depth 5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Key DIN 6885 A 10 x 8 x 32",
+      "what": "the key's form A ends: keyway ends R5 (half the width)",
+      "parameter": "Keyway width 10 P9",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "48.2 (A30 groove)",
+      "what": "circlip groove inboard face 48.2 from the axle centre (x = 100, mid of the Ø35 seat) -> x = 148.2",
+      "parameter": "Circlip groove at 48.2 from centre",
+      "model": 48.2,
+      "drawing": 48.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Circlip groove Ø28.6",
+      "what": "DIN 471-30 groove diameter",
+      "parameter": "Circlip groove Ø28.6",
+      "model": 28.6,
+      "drawing": 28.6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Circlip groove x 1.6",
+      "what": "groove width",
+      "parameter": "Circlip groove width 1.6",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 148.2,
+        "to": 149.8
+      }
+    },
+    {
+      "callout": "100 (bore Ø14)",
+      "what": "cable bore depth from the cable end",
+      "parameter": "Cable bore depth 100",
+      "model": 100,
+      "drawing": 100,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 115,
+        "to": 215
+      }
+    },
+    {
+      "callout": "Ø14 cable bore",
+      "what": "through the cable end",
+      "parameter": "Cable bore Ø14",
+      "model": 14,
+      "drawing": 14,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Window 12 x 10 into the bore",
+      "what": "window width across the axle (walls Y = ±6), top side",
+      "parameter": "Window width 12",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -6,
+        "to": 6
+      }
+    },
+    {
+      "callout": "10 (window)",
+      "what": "window length along the axle, 21...31 from the centre",
+      "parameter": "Window length 10 (21...31 from centre)",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 121,
+        "to": 131
+      }
+    },
+    {
+      "callout": "window at 21 from centre",
+      "what": "window start x = 100 + 21",
+      "parameter": "Window starts 21 from centre",
+      "model": 21,
+      "drawing": 21,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "window deburred R1",
+      "what": "window corners R1 in plan; mouth edges broken R0.3",
+      "parameter": "Window corner R1",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "edges broken 0.3 — no sharp edges (note on the sheet; standing rule)",
+      "what": "every undimensioned edge rounded R0.3 (R0.15 where the faces are narrow); nothing left sharp",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Mass ≈ 0.90 kg",
+      "what": "model volume 107167 mm3 x 7.85 g/cm3 = 841 g, 6.5 % under the sheet's approximate figure (≈, threads and flats as drawn)",
+      "parameter": null,
+      "model": 841,
+      "drawing": 900,
+      "status": "mismatch",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 215,
+    "d": 35,
+    "h": 35,
+    "massG": 900,
+    "name": "NEMI-HM254-006 Axle stationary hollow cable end",
+    "material": "EN-8 (C45) bright bar Ø40, hardened & tempered"
+  }
+}

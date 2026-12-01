@@ -303,10 +303,10 @@ export function InspectorToolbar({
       {hasMesh && (
         <>
           <div className="itb-sep" />
-          {/* Wall-thickness heatmap (Level 1 DFM) */}
+          {/* Wall-thickness heatmap */}
           <div className="itb-group">
             <Btn
-              title="Wall thickness — Level 1 DFM heatmap (green = nominal, blue = thin, red = thick)"
+              title="Wall thickness heatmap (green = nominal, blue = thin, red = thick)"
               active={wallHeatmap}
               onClick={onToggleWall}
             >

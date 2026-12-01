@@ -1,0 +1,136 @@
+{
+  "changed": false,
+  "summary": "Output sprocket ANV-12060-029: 15 teeth for 415 chain (p 12.7), OD 67.4, root Ø53.35, 4.5 thick, Ø18 bore (DIN 5480 spline drawn plain, a switch cuts it), teeth drawn as straight-flank trapezoids with the root on Ø53.35, all edges broken R0.3 as the general note says; one body in the assembly.",
+  "callouts": [
+    {
+      "callout": "Ø67.4 (outside diameter)",
+      "what": "tooth tip arcs, all 15 (R33.7 faces). The X extent is 67.25 because with 15 teeth no tip lies exactly on ±X",
+      "parameter": "Outside diameter 67.4",
+      "model": 67.4,
+      "drawing": 67.4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Tooth width 4.5",
+      "what": "sprocket thickness (side view 4.5)",
+      "parameter": "Tooth width 4.5",
+      "model": 4.5,
+      "drawing": 4.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -2.25,
+        "to": 2.25
+      }
+    },
+    {
+      "callout": "Number of teeth 15",
+      "what": "teeth, counted in the front view and on the built solid (R33.7 tip faces x15)",
+      "parameter": "Number of teeth 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Root diameter 53.35",
+      "what": "root arcs between the teeth (R26.68 faces x15)",
+      "parameter": "Root diameter 53.35",
+      "model": 53.35,
+      "drawing": 53.35,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Pitch diameter 61.1",
+      "what": "pitch circle (dash-dot, not an edge): p / sin(180°/z) = 12.7 / sin 12° = 61.08",
+      "parameter": null,
+      "model": 61.08,
+      "drawing": 61.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Chain 415, pitch 12.7",
+      "what": "tooth pitch 360°/15 = 24° on the pitch circle; chord 61.08 x sin 12° = 12.7",
+      "parameter": null,
+      "model": 12.7,
+      "drawing": 12.7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Roller diameter 7.75",
+      "what": "a chain dimension: root Ø = pitch Ø − roller Ø = 61.1 − 7.75 = 53.35, which the model has",
+      "parameter": null,
+      "model": 7.75,
+      "drawing": 7.75,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Bore DIN 5480 spline Ø18",
+      "what": "drawn as a plain Ø18 circle, so built plain Ø18 (R9 face); switch 'Cut the DIN 5480 W18x1.25x13 spline' cuts 13 simplified straight-sided tooth spaces on a Ø15.5 minor bore",
+      "parameter": "Bore DIN 5480 spline Ø18",
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Note 1: tooth form ISO 606 for chain 415",
+      "what": "the front view draws a simplified form: straight flanks 10.7° off the tooth centreline, flat tip, root arc on Ø53.35. Built as drawn; tip width 3.05 and root width 5.75 scaled off the drawing (line centres, 3.787 px/mm from the pitch circle",
+      "parameter": "Tooth tip width 3.05 (scaled)",
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Edges broken 0.3 (general note)",
+      "what": "every edge of the sprocket rounded R0.3 (R0.3 faces x120 plus corner spheres); none left sharp",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "MIN R0.3: no sharp edges (standing rule; the sheet's 'edges broken 0.3' sets the",
+      "what": "every edge; nothing left sharp (SHARP EDGE CHECK PASSED, 0 of 787)",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Mass ≈ 70 g",
+      "what": "the built solid is 10985.5 mm³, which is 86.2 g of C45 at 7.85 g/cm³. Taking 70 g off would need about 2000 mm³ less metal, and that cannot be done without changing a called-out size (OD, root Ø, 4.5 thickness, Ø18 bore). The sheet's figure",
+      "parameter": null,
+      "model": 86.2,
+      "drawing": 70,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Material C45, teeth induction hardened 45-50 HRC",
+      "what": "machined steel: no draft",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 67.4,
+    "d": 4.5,
+    "h": 66.9,
+    "massG": 70,
+    "name": "Gearbox output sprocket 15T 415 ANV-12060-029",
+    "material": "C45, teeth induction hardened"
+  }
+}

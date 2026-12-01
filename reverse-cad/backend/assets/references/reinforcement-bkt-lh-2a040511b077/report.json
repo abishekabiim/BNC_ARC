@@ -1,0 +1,211 @@
+{
+  "changed": false,
+  "summary": "Pressed (formed) 2 mm sheet-metal reinforcement bracket, LH as drawn. The front view outline is 165.8 x 102 with the 40.5° left edge and the 19° top edge. An R20 valley runs along the R103 line, round the bottom and the curved edge. An R12 groove runs square to the top edge, 59 from the left end, and the valley bottom sits 63 further on. The R8 shoulders are typical. It is formed sheet metal, so it has no flat pattern. Sizes the sheet leaves to 'the 3D model' (note 3) were scaled off the views. The title-block mass of 37.5 g cannot hold for 2 mm steel over this outline: the flat blank alone is",
+  "callouts": [
+    {
+      "callout": "165.8",
+      "what": "overall width, front view",
+      "parameter": "Overall width 165.8",
+      "model": 165.8,
+      "drawing": 165.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "102",
+      "what": "overall height, front view",
+      "parameter": "Overall height 102",
+      "model": 102,
+      "drawing": 102,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "20",
+      "what": "overall depth of the pressing, from the plateau's back face to the valley's front face",
+      "parameter": "Overall depth 20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "18",
+      "what": "valley bottom (front face, Y 0) to the plateau's front face (flat face at Y 18)",
+      "parameter": "Overall depth 20",
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "2",
+      "what": "sheet thickness at the plateau (flat faces at Y 18 and 20)",
+      "parameter": "Sheet thickness THK 2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 18,
+        "to": 20
+      }
+    },
+    {
+      "callout": "THK : 2 mm (title block)",
+      "what": "one thickness everywhere: the back skin is the front skin offset by 2 (each radius is the matching front radius minus 2)",
+      "parameter": "Sheet thickness THK 2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "40.5°",
+      "what": "left edge, measured from the vertical",
+      "parameter": "Left edge angle 40.5 from vertical",
+      "model": 40.5,
+      "drawing": 40.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "19°",
+      "what": "top edge, measured from the horizontal; the groove runs square to it",
+      "parameter": "Top edge angle 19",
+      "model": 19,
+      "drawing": 19,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R103",
+      "what": "centreline of the valley bottom: straight along the bottom edge, then an R103 arc tangent to it, centred so that the valley bottom lies 59 + 63 = 122 from the left end along the top edge. The leader point (108, 17) and the dash-dot line at ",
+      "parameter": "Valley centreline R103",
+      "model": 103,
+      "drawing": 103,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R20",
+      "what": "valley bottom radius, on the front face (the back face is R18)",
+      "parameter": "Valley bottom R20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R12",
+      "what": "groove bottom radius, on the front face (the back face is R10)",
+      "parameter": "Groove bottom R12",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R8 TYP",
+      "what": "outside radius of every shoulder where the plateau turns into the groove and into the valley (inside R6): R8 x3 faces measured",
+      "parameter": "Shoulder bend R8 TYP",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "59",
+      "what": "left end to the groove centre, measured along the top edge's direction (the auxiliary view looks along the groove). The front view draws the groove about 15 mm closer to the apex; the dimension was built",
+      "parameter": "Groove centre from left end 59",
+      "model": 59,
+      "drawing": 59,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "63",
+      "what": "groove centre to the valley bottom (R20) at its farthest point along the top edge's direction",
+      "parameter": "Groove to valley centre 63",
+      "model": 63,
+      "drawing": 63,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fin. mass 0.0375 kg",
+      "what": "the model is 23750 mm3, which is 186 g of steel at 7.85 g/cm3. A 2 mm blank of the drawn 165.8 x 102 outline weighs about 158 g on its own, so the title-block mass does not fit the drawn part (probably copied from another part)",
+      "parameter": null,
+      "model": 186.4,
+      "drawing": 37.5,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "IS 2062 : E250",
+      "what": "material, from the title block",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "NOTE 2: LH drawn - RH mirror (2A040511B078)",
+      "what": "built as the LH part, as drawn in the front view",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "NOTE 3: other dimensions as per the 3D model",
+      "what": "no 3D model came with the drawing. These sizes were scaled off the views at 2.684 px/mm: groove depth 8.4; the outer curved edge R106.7 about (62.4, 95.6), which the left edge and the top edge's corners meet; the valley line 3 above the bot",
+      "parameter": "Groove depth 8.4 (scaled)",
+      "model": null,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "parameter"
+    },
+    {
+      "callout": "NOTE 1: deburr all sharp edges",
+      "what": "sheet metal: the cut edges stay as cut; the bends carry the radii (no fillets on sheet metal)",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Formed part",
+      "what": "a pressing: the valley and the groove stretch the metal, so there is no flat pattern (SHEET CLASS: Formed sheet metal)",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 165.8,
+    "d": 20,
+    "h": 102,
+    "massG": 37.5,
+    "name": "Reinforcement BKT LH 2A040511B077",
+    "material": "IS 2062 E250, THK 2 mm"
+  }
+}

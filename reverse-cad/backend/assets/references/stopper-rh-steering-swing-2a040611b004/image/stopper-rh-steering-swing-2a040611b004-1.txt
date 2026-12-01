@@ -1,0 +1,97 @@
+# 2a040611b004.pdf p.1
+Do not scale the drg. Nominal Tolerance
+Unless otherwise stated, 1 All dim in mm.
+Dim in μm
+2 Drg. drawn to first angle projection
+HRD & GRD If in doubt, Ask
+0.8
+N6
+a
+GRD 35.3
+μm Ra0.8
+N6
+N3 0.1
+a °
+0.2 15.3
+N4 47
+a
+25.6 29
+N5 0.4
+38 a
+N6 0.8
+a
+N7 1.6
+R10.3 R3 LH - 2A040611B004
+3.2
+N8
+a 8
+6.3 30.8
+N9
+N10 12.5
+1.7
+25 a
+N11
+FOR OTHER ROUGHNESS SYMBOLS & VALUES, SEE IS 10719
+SURFACE ROUGHNESS SYMBOLS / VALUES IN50
+N12
+RH - 2A040611B005
+PICTORIAL VIEW
+Value °
+Symbol
+a 8.2
+2
+37.5
+20004000
+a 35
+1.2
+10002000
+0.8
+4001000
+35
+0.5
+120400 a
+0.3
+30120
+6 0.2
+30
+38a
+- 6 0.1
+Over
+Machining Deviations as per ISO 2768 m
+Upto & incl.
+Machining Deviation as per . . . . . . . . . . . . . . . class to ISO 2768DEVELOPMENT VIEW
+Tolerance NOTE:
+Dim DEBURR ALL SHARP EDGES AND CORNERS AS NEEDED.
+Material Description,Size,Spec.Std.No
+a E350 IS :2062
+8.0mm THK
+Classification of characteristics: 04/08
+A DESIGN MODIFIED
+Critical, Key Instruction /2022 VIJAY VINOTH
+NANTHA
+Major, (None) Minor
+Applies to upper limit
+20/11 NR NEW RELEASE
+Applies to lower limit PRABHU VIJAY VINOTH
+Satety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+THIS DRAWING IS THE SOLE Surface protection as per Std.
+2021 SIGN DATE Fin.mass
+PROPERTYOF BITS (P) LTD
+IT SHOULD NOT BE COPIED OR in kg
+DRN PRABHU.V 18/11
+COMMUNICATED TO ANY 0.021
+PERSON WITHOUT THE WRITTEN CHKD VIJAY 19/11 Tol. as per Std.
+APPROVAL OF BITS (P) LTD
+APPD VINOTH 20/11 Replaces Drg.
+Product/Group No.
+Reference Drg. No.
+Scale: 1.000
+BITS.21.004
+Opp. Hand Drg./ Pt. No. 2A040611B005
+Drg./Part Designation Drg./Part No.
+Booma Innovative
+2A040611B004
+Transport Solutions (P) Ltd STOPPER RH - STEERING SWING
+Sheet No....1.... of ....1.... Sheets
+A4

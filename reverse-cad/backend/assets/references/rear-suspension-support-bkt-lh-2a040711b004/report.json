@@ -1,0 +1,356 @@
+{
+  "changed": false,
+  "summary": "2 mm CR2 sheet-metal hood bracket built with sheet(): a back wall, a 45 deg slope and a top plate bent R2, a top hood with two R2 90 deg side walls, a 90 deg foot on the -Y wall and a 67.2 deg tab on the +Y wall. All 3D callouts are built and measured, and the solid reads as Bent sheet metal with 6 bends that unfold. The drawing's own flat-pattern sizes and its 0.201 kg mass cannot both match its 3D sizes for any K-factor.",
+  "callouts": [
+    {
+      "callout": "71 (overall height, end view)",
+      "what": "back-wall bottom to top outer face",
+      "parameter": "Wall height 70",
+      "model": 71,
+      "drawing": 71,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "70 ±1.2",
+      "what": "side-wall bottom edge to top outer face",
+      "parameter": "Wall height 70",
+      "model": 70,
+      "drawing": 70,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 1,
+        "to": 71
+      }
+    },
+    {
+      "callout": "65.8",
+      "what": "overall across the feet (90 deg foot to 67.2 deg tab tip)",
+      "parameter": null,
+      "model": 65.8,
+      "drawing": 65.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "27.5",
+      "what": "back-wall outer face to the 90 deg foot's outer face",
+      "parameter": "Foot outer face from back 27.5",
+      "model": 27.5,
+      "drawing": 27.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 27.5
+      }
+    },
+    {
+      "callout": "39",
+      "what": "90 deg foot outer face to the hood's free end",
+      "parameter": "Overall length 27.5 + 39",
+      "model": 39,
+      "drawing": 39,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 27.5,
+        "to": 66.5
+      }
+    },
+    {
+      "callout": "58.5",
+      "what": "67.2 deg tab tip to the hood's free end (tip X = 8)",
+      "parameter": "Tab tip from wall end 58.5",
+      "model": 58.5,
+      "drawing": 58.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "46 ±1.2",
+      "what": "hood outside width (side-wall outer faces)",
+      "parameter": "Inside width 42",
+      "model": 46,
+      "drawing": 46,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -23,
+        "to": 23
+      }
+    },
+    {
+      "callout": "42 ±1.2",
+      "what": "hood inside width = back-wall and slope width",
+      "parameter": "Inside width 42",
+      "model": 42,
+      "drawing": 42,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -21,
+        "to": 21
+      }
+    },
+    {
+      "callout": "12",
+      "what": "90 deg foot outer edge to the -Y wall's inside face",
+      "parameter": "Foot reach 12",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -33,
+        "to": -21
+      }
+    },
+    {
+      "callout": "10 (bottom view)",
+      "what": "90 deg foot standing out beyond the wall's outer face",
+      "parameter": "Foot reach 12",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -33,
+        "to": -23
+      }
+    },
+    {
+      "callout": "9.8",
+      "what": "67.2 deg tab reach beyond the +Y wall's outer face (Y 23 to 32.8, the bbox edge)",
+      "parameter": "Tab reach 9.8",
+      "model": 9.8,
+      "drawing": 9.8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "31",
+      "what": "90 deg foot height",
+      "parameter": "Foot height 31",
+      "model": 31,
+      "drawing": 31,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 1,
+        "to": 32
+      }
+    },
+    {
+      "callout": "27",
+      "what": "67.2 deg tab height",
+      "parameter": "Tab height 27",
+      "model": 27,
+      "drawing": 27,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 1,
+        "to": 28
+      }
+    },
+    {
+      "callout": "51",
+      "what": "back wall, bottom to the 45 deg bend (outer virtual sharp)",
+      "parameter": "Back wall to slope 51",
+      "model": 51,
+      "drawing": 51,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "54",
+      "what": "side-wall free-end height where the 61 deg slant starts (Z 1 to 55)",
+      "parameter": "Wall end height 54",
+      "model": 54,
+      "drawing": 54,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "61°",
+      "what": "side-wall slant edge from horizontal (measured as faces 29 deg from Z x2)",
+      "parameter": "Wall slant angle 61",
+      "model": 61,
+      "drawing": 61,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "45° / 135°",
+      "what": "slope between back wall and top plate (two 45 deg bends, faces 45 deg from X and Z)",
+      "parameter": null,
+      "model": 45,
+      "drawing": 45,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "90° (end view)",
+      "what": "hood top-to-wall bends, both sides",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "112.8°",
+      "what": "+Y tab inside angle to its wall = 67.2 deg bend (tab faces 22.8 deg from Y)",
+      "parameter": "Tab bend angle 67.2 (112.8 inside)",
+      "model": 112.8,
+      "drawing": 112.8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R2 (x2 callouts)",
+      "what": "inside bend radius of all 6 bends (R2 x6 cylindrical faces, outer R4 x6)",
+      "parameter": "Inside bend radius R2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R3",
+      "what": "blank corner on the +Y tab; same R3 used on the foot, the back-wall bottom corners and the wall slant foot (R3 x8 faces)",
+      "parameter": "Blank corner radius R3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "2 (x3 callouts), THK 2mm",
+      "what": "sheet thickness everywhere",
+      "parameter": "Sheet thickness 2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 2
+      }
+    },
+    {
+      "callout": "10 (top view)",
+      "what": "foot flange length 10 seen from above (same as the bottom-view 10)",
+      "parameter": "Foot reach 12",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -33,
+        "to": -23
+      }
+    },
+    {
+      "callout": "Flat 182.3 (development width)",
+      "what": "unfolded width across the hood. The model unfolds to 179.05 at the drawing's R2 / 2 mm with K 0.44 (assumed). The 182.3 needs a bend allowance above the 4.71 maximum (K 0.5) for a 70 + 46 + 70 outside hood, so the flat view does not follow ",
+      "parameter": "K-factor (assumed)",
+      "model": 179.05,
+      "drawing": 182.3,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "Flat 121.2 (development length)",
+      "what": "unfolded length of the back wall + slope + top strip. The model gives 123.68 at K 0.44; even K 0 gives more than 121.2 for the 51 / 45 deg / 71 / 66.5 sizes of the side view",
+      "parameter": "K-factor (assumed)",
+      "model": 123.68,
+      "drawing": 121.2,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "Flat 70.1 / 70.1",
+      "what": "wing width from the hood bend lines in the flat; the folded walls are 70 tall to the outside (70 ±1.2 holds)",
+      "parameter": "Wall height 70",
+      "model": 70,
+      "drawing": 70.1,
+      "status": "unclear",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Flat 75.4 / 48.4",
+      "what": "bend-line positions of the two 45 deg bends in the flat; they do not follow from the side view's 51 and the 45 deg slope to 71 with any K",
+      "parameter": null,
+      "model": null,
+      "drawing": 75.4,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Flat 10 (90° tab width)",
+      "what": "foot flat length from its bend line: 8 straight + half of BA 4.52",
+      "parameter": "Foot reach 12",
+      "model": 10.26,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Flat 11 (67.20° tab width)",
+      "what": "tab flat length from its bend line: 9.30 straight + half of BA 3.38",
+      "parameter": "Tab reach 9.8",
+      "model": 10.99,
+      "drawing": 11,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Bend notes ∠↑90° x2, ∠↓90°, ∠↑45° x2, ∠↓67.2°",
+      "what": "6 bends: 2 x 90 hood, 2 x 45 slope, 90 foot, 67.2 tab; the solid reads 6 bends",
+      "parameter": null,
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Fin. mass 0.201 kg",
+      "what": "model 22250 mm3 x 7.85 g/cm3 = 174.7 g. The drawing's own flat pattern area (~10900 mm2 x 2 mm) also gives about 172 g, so the stated mass does not match the drawn geometry",
+      "parameter": null,
+      "model": 174.7,
+      "drawing": 201,
+      "status": "mismatch",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 66.5,
+    "d": 65.8,
+    "h": 71,
+    "massG": 201,
+    "name": "Rear suspension support bkt LH 2A040711B004",
+    "material": "IS 513 CR2, THK 2 mm"
+  }
+}

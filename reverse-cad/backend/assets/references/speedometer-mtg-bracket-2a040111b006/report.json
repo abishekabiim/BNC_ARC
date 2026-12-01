@@ -1,0 +1,621 @@
+{
+  "changed": false,
+  "summary": "Formed (drawn) sheet-metal bracket, 1.2 thick: a 12.7-deep pan with 60 deg walls and two raised slot pads drawn into a 186 x 84 flange, a 3.3-deep bead through the front rim, and a 60 deg leg with a dog-bone cut-out and two 90 deg tabs; the drawn pan and pads make it FORMED sheet metal, so it has no flat pattern (the leg and its two tabs are plain bends, unfoldable on their own).",
+  "callouts": [
+    {
+      "callout": "186",
+      "what": "overall width of the flange (plan and flat view)",
+      "parameter": null,
+      "model": 186,
+      "drawing": 186,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "84",
+      "what": "flange depth, top edge to bottom edge",
+      "parameter": null,
+      "model": 84,
+      "drawing": 84,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -42,
+        "to": 42
+      }
+    },
+    {
+      "callout": "32.1",
+      "what": "overall height, flange top face to the lowest point (bottom tab bend)",
+      "parameter": null,
+      "model": 32.11,
+      "drawing": 32.1,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "31.8",
+      "what": "flange top face to the leg's free edge (outside the tab); leg top face 36.03 long from the 60 deg bend's virtual sharp",
+      "parameter": null,
+      "model": 31.8,
+      "drawing": 31.8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "THK : 1.2mm",
+      "what": "sheet thickness (flange top to underside)",
+      "parameter": "Sheet thickness THK 1.2",
+      "model": 1.2,
+      "drawing": 1.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 30.9,
+        "to": 32.1
+      }
+    },
+    {
+      "callout": "172",
+      "what": "pitch of the flange holes along X",
+      "parameter": "Flange hole pitch 172",
+      "model": 172,
+      "drawing": 172,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "7",
+      "what": "flange hole centre from the side edge ((186 - 172) / 2)",
+      "parameter": null,
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "4x Ø5.5 TYP",
+      "what": "flange corner holes",
+      "parameter": "Flange hole dia 5.5 TYP",
+      "model": 5.5,
+      "drawing": 5.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "18.2",
+      "what": "top edge to the upper hole row",
+      "parameter": "Upper hole row from top edge 18.2",
+      "model": 18.2,
+      "drawing": 18.2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "47",
+      "what": "pitch of the two flange hole rows",
+      "parameter": "Hole row pitch 47",
+      "model": 47,
+      "drawing": 47,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R4.8",
+      "what": "the two arcs of each S-shaped side recess (8 arcs)",
+      "parameter": null,
+      "model": 4.8,
+      "drawing": 4.8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "28",
+      "what": "straight of the side recess between its virtual corners; recess 7.0 deep (measured off the plan and the flat view, not dimensioned)",
+      "parameter": null,
+      "model": 28,
+      "drawing": 28,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R6.4 (flat view)",
+      "what": "the four outer flange corners",
+      "parameter": null,
+      "model": 6.4,
+      "drawing": 6.4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø7",
+      "what": "centre hole in the pan floor",
+      "parameter": "Centre hole dia 7",
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "6.4",
+      "what": "Ø7 hole centre (and the slot pads' base ends) below the upper flange hole row",
+      "parameter": "Centre hole below upper hole row 6.4",
+      "model": 6.4,
+      "drawing": 6.4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "3x Ø5",
+      "what": "the two holes beside the cut-out and the one in the pan's lower-left corner",
+      "parameter": "Hole dia 5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "=60=",
+      "what": "pitch of the two Ø5 holes beside the cut-out",
+      "parameter": "Hole pitch =60=",
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "30",
+      "what": "centre line to the right Ø5 hole",
+      "parameter": "Hole pitch =60=",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "69",
+      "what": "centre line to the corner Ø5 hole",
+      "parameter": "Corner hole from centre line 69",
+      "model": 69,
+      "drawing": 69,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "15.4",
+      "what": "corner Ø5 hole above the flange's bottom edge",
+      "parameter": "Corner hole from bottom edge 15.4",
+      "model": 15.4,
+      "drawing": 15.4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "86",
+      "what": "centre line to the right flange hole (172 / 2)",
+      "parameter": "Flange hole pitch 172",
+      "model": 86,
+      "drawing": 86,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "45 TYP",
+      "what": "centre line to each raised slot pad",
+      "parameter": null,
+      "model": 45,
+      "drawing": 45,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "35",
+      "what": "slot pad length at its base (outer tangent line of the R1.6 base round)",
+      "parameter": null,
+      "model": 35,
+      "drawing": 35,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "20",
+      "what": "centre distance of the slot pad's end arcs",
+      "parameter": null,
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "40",
+      "what": "width of the six-sided cut-out in the pan floor",
+      "parameter": null,
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -20,
+        "to": 20
+      }
+    },
+    {
+      "callout": "140°",
+      "what": "cut-out chamfer to its straight side (chamfer 40 deg off the side; corners R2, measured)",
+      "parameter": null,
+      "model": 140,
+      "drawing": 140,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "36.6",
+      "what": "flange left edge to the outer face of the leg's side tab",
+      "parameter": null,
+      "model": 36.6,
+      "drawing": 36.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -93,
+        "to": -56.4
+      }
+    },
+    {
+      "callout": "24",
+      "what": "leg right edge to the flange right edge",
+      "parameter": null,
+      "model": 24,
+      "drawing": 24,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 69,
+        "to": 93
+      }
+    },
+    {
+      "callout": "12.7 (SECTION Y-Y)",
+      "what": "pan depth, flange top face to the underside of the pan floor",
+      "parameter": null,
+      "model": 12.7,
+      "drawing": 12.7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 19.4,
+        "to": 32.1
+      }
+    },
+    {
+      "callout": "12.7±0.3 (SECTION A-A)",
+      "what": "pan depth (same faces)",
+      "parameter": null,
+      "model": 12.7,
+      "drawing": 12.7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 19.4,
+        "to": 32.1
+      }
+    },
+    {
+      "callout": "10.2 (SECTION Y-Y)",
+      "what": "slot pad height, underside of the pan floor to the pad top",
+      "parameter": null,
+      "model": 10.2,
+      "drawing": 10.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 19.4,
+        "to": 29.6
+      }
+    },
+    {
+      "callout": "10.2 (SECTION A-A)",
+      "what": "slot pad height (same faces)",
+      "parameter": null,
+      "model": 10.2,
+      "drawing": 10.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 19.4,
+        "to": 29.6
+      }
+    },
+    {
+      "callout": "40° (SECTION Y-Y)",
+      "what": "included angle of the slot pad's end flanks (each 20 deg off vertical)",
+      "parameter": null,
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "40° (SECTION A-A)",
+      "what": "included angle of the slot pad's side flanks",
+      "parameter": null,
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "60° TYP",
+      "what": "pan walls to the flange plane (all four walls, 30 deg off vertical)",
+      "parameter": null,
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "120° (SECTION A-A)",
+      "what": "pan side wall to the flange (interior angle of the 60 deg wall)",
+      "parameter": null,
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R3.2 (x2, SECTION Y-Y)",
+      "what": "pan wall to floor bends, inside radius (outside R4.4); rim bends are undimensioned, measured off the plan at inside R2.4 / outside R3.6",
+      "parameter": null,
+      "model": 3.2,
+      "drawing": 3.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "7 (SECTION Y-Y)",
+      "what": "top edge to the back pan wall (virtual sharp on the top face, flange plane)",
+      "parameter": null,
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "69.1",
+      "what": "back pan wall at the flange plane to the front wall at the bead floor (top face, centre section)",
+      "parameter": null,
+      "model": 69.1,
+      "drawing": 69.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "13.7",
+      "what": "flat strip between the front pan wall and the 60 deg leg bend (virtual sharps on the top face)",
+      "parameter": null,
+      "model": 13.7,
+      "drawing": 13.7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "3.3",
+      "what": "depth of the stiffening bead through the front rim and over the leg bend, flange top face to bead floor (bead 13.4 wide at the top, walls 20 deg, measured off the plan)",
+      "parameter": null,
+      "model": 3.3,
+      "drawing": 3.3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 28.8,
+        "to": 32.1
+      }
+    },
+    {
+      "callout": "120° (SECTION Y-Y)",
+      "what": "strip to leg: a 60 deg downward bend, inside R1.2",
+      "parameter": null,
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "4.8 (SECTION Y-Y)",
+      "what": "oblique dimension on the front pan wall: its extension lines could not be resolved at this scan resolution, so it is not tied to a face",
+      "parameter": null,
+      "model": null,
+      "drawing": 4.8,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "33.6",
+      "what": "leg length in SECTION Y-Y: the leg is set by the direct depths 31.8 and 32.1; along the leg's top face it runs 37.4 from the bend's virtual sharp to the bottom tab's outer face, and the 33.6's near extension line could not be tied to a face",
+      "parameter": null,
+      "model": 37.4,
+      "drawing": 33.6,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "7 TYP",
+      "what": "height of the two 90 deg tabs (bottom tab and side tab), outside",
+      "parameter": null,
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R1.2",
+      "what": "inside radius of the leg bend and both tab bends (sheet(T, 1.2, 0.41))",
+      "parameter": null,
+      "model": 1.2,
+      "drawing": 1.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "∠↓60.00° (flat view)",
+      "what": "leg bend, down",
+      "parameter": null,
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "∠↑90.00° (flat view, x2)",
+      "what": "bottom tab and side tab, up",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Ø22",
+      "what": "the two lobes of the dog-bone cut-out in the leg",
+      "parameter": "Leg lobe dia 22",
+      "model": 22,
+      "drawing": 22,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "60 (SECTION A-A)",
+      "what": "pitch of the dog-bone lobes",
+      "parameter": null,
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "39",
+      "what": "leg right edge to the right lobe centre (SECTION A-A and VIEW-A)",
+      "parameter": null,
+      "model": 39,
+      "drawing": 39,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "15",
+      "what": "width of the dog-bone neck (neck-to-lobe blends R3, measured off the flat view)",
+      "parameter": null,
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "10.1",
+      "what": "leg free edge to the dog-bone neck",
+      "parameter": null,
+      "model": 10.1,
+      "drawing": 10.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "17.6",
+      "what": "leg free edge to the lobe centres",
+      "parameter": null,
+      "model": 17.6,
+      "drawing": 17.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Ø4",
+      "what": "hole near the leg's right end",
+      "parameter": "Leg hole dia 4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "6.7",
+      "what": "leg right edge to the Ø4 hole",
+      "parameter": null,
+      "model": 6.7,
+      "drawing": 6.7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "10 (VIEW-A)",
+      "what": "leg free edge to the Ø4 hole",
+      "parameter": null,
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "60.4",
+      "what": "leg right edge to the bottom tab's right edge",
+      "parameter": null,
+      "model": 60.4,
+      "drawing": 60.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "15.2",
+      "what": "bottom tab width",
+      "parameter": null,
+      "model": 15.2,
+      "drawing": 15.2,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "132.2 (flat view)",
+      "what": "blank height: a drawn part has no flat pattern, so the model cannot be unfolded to check it; the leg's own development from the 60 deg bend line (35.4 to the free edge, 6.2 for the tab) agrees with the flat view",
+      "parameter": null,
+      "model": null,
+      "drawing": 132.2,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fin. mass 0.198 kg",
+      "what": "title block mass, IS 513 CR3",
+      "parameter": null,
+      "model": null,
+      "drawing": 198,
+      "status": "unclear",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 186,
+    "d": 115.4,
+    "h": 32.1,
+    "massG": 198,
+    "name": "Speedometer MTG Bracket 2A040111B006",
+    "material": "IS 513 CR3, THK 1.2"
+  }
+}

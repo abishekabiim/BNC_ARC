@@ -1,0 +1,144 @@
+{
+  "changed": false,
+  "summary": "Flat 45 x 10 x 1.6 copper busbar blank with R2 corners and three Ø4.2 holes at 7.5 / 15 / 15 pitch on the centreline; flat sheet, its own flat pattern.",
+  "callouts": [
+    {
+      "callout": "45±0.5",
+      "what": "overall length",
+      "parameter": "Length 45",
+      "model": 45,
+      "drawing": 45,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "10",
+      "what": "overall width",
+      "parameter": "Width 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "1.6 (THK : 1.6 MM)",
+      "what": "sheet thickness",
+      "parameter": "Thickness 1.6",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 1.6
+      }
+    },
+    {
+      "callout": "Ø4.2 TYP",
+      "what": "three through holes",
+      "parameter": "Hole dia 4.2",
+      "model": 4.2,
+      "drawing": 4.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "3 holes (count)",
+      "what": "holes counted on the plan view",
+      "parameter": null,
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "7.5",
+      "what": "left edge to first hole centre",
+      "parameter": "First hole from edge 7.5",
+      "model": 7.5,
+      "drawing": 7.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "15±0.1",
+      "what": "hole 1 to hole 2 pitch",
+      "parameter": "Hole pitch 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "15±0.1",
+      "what": "hole 2 to hole 3 pitch",
+      "parameter": "Hole pitch 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "5",
+      "what": "hole centreline from bottom edge (holes centred across the width)",
+      "parameter": null,
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R2 TYP",
+      "what": "four plan corners, cut as R2 arcs (no fillet on sheet metal)",
+      "parameter": "Corner radius R2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Fin.mass 0.005 kg",
+      "what": "drawing mass; the model's volume x copper 8.94 g/cm3 is about 5.8 g",
+      "parameter": null,
+      "model": 5.8,
+      "drawing": 5,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "NOTE 1 ALL EDGES TO BE DEBURRED",
+      "what": "process note, no size; sheet metal edges stay as cut",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "NOTE 2 TIN COATED MIN 5 MICRONS",
+      "what": "surface treatment, not modelled geometry",
+      "parameter": null,
+      "model": null,
+      "drawing": 0.005,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 45,
+    "d": 10,
+    "h": 1.6,
+    "massG": 5,
+    "name": "Terminal Busbar GF 1A031811B004",
+    "material": "CU-EPT (copper), tin coated"
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "changed": false,
+  "summary": "Helical gear wheel z47 mn1.25 20° LH with exact involute teeth (tip R0.2 drawn into the tooth profile), a Ø32 x 23 hub and a Ø20 bore. It stands on its tip with the axis along Y, as the front view shows it. Hub and bore edges are rounded. The tooth end edges and root corners are still sharp: rounding them ran over 17 min in the kernel.",
+  "callouts": [
+    {
+      "callout": "Ø65.02 tip (da 65.02)",
+      "what": "tip diameter, the overall size across the wheel",
+      "parameter": null,
+      "model": 65.02,
+      "drawing": 65.02,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø65.02 tip (vertical)",
+      "what": "tip diameter, vertical extent (the wheel stands on a tooth tip)",
+      "parameter": null,
+      "model": 65.02,
+      "drawing": 65.02,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "15 (face width b 15)",
+      "what": "toothed rim width, flat faces at Y -7.5 / 7.5",
+      "parameter": "Face width b 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -7.5,
+        "to": 7.5
+      }
+    },
+    {
+      "callout": "bore Ø20",
+      "what": "through bore; HOLE CHECK R10 x1",
+      "parameter": "Bore diameter 20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Root diameter df 59.4",
+      "what": "root cylinder between the teeth: R29.7 x47 faces",
+      "parameter": "Root diameter df 59.4",
+      "model": 59.4,
+      "drawing": 59.4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Number of teeth z 47",
+      "what": "47 teeth, one tooth patterned 47 times (47 root faces measured)",
+      "parameter": null,
+      "model": 47,
+      "drawing": 47,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Normal module mn 1.25",
+      "what": "the involute flank is computed from mn 1.25 with transverse module mn/cos 20° = 1.3302",
+      "parameter": null,
+      "model": 1.25,
+      "drawing": 1.25,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Pressure angle αn 20°",
+      "what": "involute from base circle rb = 29.150 (transverse αt 21.17°)",
+      "parameter": null,
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Helix angle β 20° LH",
+      "what": "the tooth section turns 10.007° clockwise over the 15 face width (tan20/r = 0.667°/mm, left hand); lofted through 5 sections",
+      "parameter": null,
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Profile shift x 0",
+      "what": "tooth thickness at reference circle = π·mt/2 = 2.089 (no shift)",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Reference diameter d 62.52",
+      "what": "z·mn/cos β = 47 x 1.25 / cos 20° = 62.52; tooth thickness set there",
+      "parameter": null,
+      "model": 62.52,
+      "drawing": 62.52,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Centre distance a 44.56 ± 0.02 (mating pinion z 20)",
+      "what": "(47 + 20) x 1.25 / (2 cos 20°) = 44.56 for the unshifted pair; the pinion is not part of this drawing",
+      "parameter": null,
+      "model": 44.56,
+      "drawing": 44.56,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Hub Ø32 (section, not dimensioned)",
+      "what": "measured off the section's line centres (53.8 px at 1.678 px/mm). The front view does not draw the hub circle; the section and note 2 ('Hub') show the hub",
+      "parameter": "Hub diameter 32 (scaled off the section)",
+      "model": 32,
+      "drawing": 32,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Hub length 23 (section, not dimensioned)",
+      "what": "measured off the section: 38.6 px against 25.1 px for the 15; it stands 4 proud of each face",
+      "parameter": "Hub length 23 (scaled off the section)",
+      "model": 23,
+      "drawing": 23,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -11.5,
+        "to": 11.5
+      }
+    },
+    {
+      "callout": "Hub projection 4 each side (section, not dimensioned)",
+      "what": "hub face to rim face",
+      "parameter": null,
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 7.5,
+        "to": 11.5
+      }
+    },
+    {
+      "callout": "bore – involute spline DIN 5480 / key",
+      "what": "the callout names no spline size (no W20 x m x z) and no key size, and the bore is drawn as a plain circle. Built as a plain Ø20 bore",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 2: tip edges broken 0.2",
+      "what": "tooth tip corners rounded R0.2, drawn into the involute tooth profile (exact tangent arcs)",
+      "parameter": null,
+      "model": 0.2,
+      "drawing": 0.2,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 2: root edges broken 0.2",
+      "what": "the root corner (involute flank to root cylinder) is SHARP. A fillet over the 94 helical root edges plus the edge break did not finish in 17 min, and the browser could not rebuild it either",
+      "parameter": "Tooth tip and root edges broken 0.2",
+      "model": 0,
+      "drawing": 0.2,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "General note: edges broken 0.3 (MIN R0.3 — no sharp edges)",
+      "what": "hub ends, hub-to-face junctions and bore mouths rounded R0.3 (torus/R16.3, R15.7, R10.3 edges measured). Left SHARP: the tooth outline on both end faces (about 650 short edges), for the run-time reason given on the root-edge row",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "Mass ≈ 175.9 g",
+      "what": "model volume 44975 mm3 x 7.85 g/cm3 = 353 g. The drawn section is solid with no web lightening; 175.9 g would need about half the metal removed, and the sheet draws no such feature",
+      "parameter": null,
+      "model": 353.1,
+      "drawing": 175.9,
+      "status": "mismatch",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 65.02,
+    "d": 23,
+    "h": 65.02,
+    "massG": 175.9,
+    "name": "Gearbox gear wheel ANV-12060-024",
+    "material": "20MnCr5, case carburised 58-62 HRC, case 0.8-0.9"
+  }
+}

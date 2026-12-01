@@ -1,6 +1,6 @@
 {
   "changed": false,
-  "summary": "Same drawing as the stored model (2A040114B005 rev b, re-encoded upload); re-built and pushed unchanged: 52 x 130.91 x 20 (passes), all 11 holes (R2.75x2, R3x2, R1.75x2, R1.5x4, R5.5x1), 1 deg draft (given by the user) on 70 faces, minimum-edge-radius check passes, volume 30908.9 mm3.",
+  "summary": "Same drawing as the stored model (2A040114B005 rev b, re-encoded upload); re-built and checked unchanged: 52 x 130.91 x 20 (passes), all 11 holes (R2.75x2, R3x2, R1.75x2, R1.5x4, R5.5x1), 1 deg draft (given by the user) on 70 faces, minimum-edge-radius check passes.",
   "callouts": [
     {
       "callout": "52 (OD)",

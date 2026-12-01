@@ -1,0 +1,72 @@
+{
+  "changed": false,
+  "summary": "Flat 195 x 150 x 0.5 barley (insulation) sheet, lying flat as the pictorial shows; every callout built and measured on the solid.",
+  "callouts": [
+    {
+      "callout": "195",
+      "what": "sheet length along X (note 2: cut to length in production)",
+      "parameter": "Length 195 (cut in production)",
+      "model": 195,
+      "drawing": 195,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "150",
+      "what": "sheet width along Y",
+      "parameter": "Width 150",
+      "model": 150,
+      "drawing": 150,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "0.5 THK",
+      "what": "sheet thickness along Z (also title block: THK 0.5mm)",
+      "parameter": "Thickness 0.5 THK",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 0.5
+      }
+    },
+    {
+      "callout": "Fin. mass 0.006 kg",
+      "what": "finished mass from the title block, sent as the target mass (not computed from the model)",
+      "parameter": null,
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "MIN R0.2 — no sharp edges (standing rule, not on the sheet)",
+      "what": "every edge of the sheet; R0.2 instead of the default R0.5 because the sheet is only 0.5 thick (R0.5 cannot fit); nothing left sharp",
+      "parameter": "Minimum edge radius 0.2",
+      "model": 0.2,
+      "drawing": 0.2,
+      "status": "ok",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 195,
+    "d": 150,
+    "h": 0.5,
+    "massG": 6,
+    "name": "Barley Sheet 2A041819B025",
+    "material": "Barley sheet, THK 0.5 mm"
+  }
+}

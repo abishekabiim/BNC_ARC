@@ -1,0 +1,239 @@
+{
+  "changed": false,
+  "summary": "Built as an ASSEMBLY, not sheet metal: the drawing is a helical reduction gearbox (housing, cover, z20/47 gears, output shaft, 6004/6202 bearings, oil seal, 15T sprocket, plugs, cover screws, plus the motor it bolts to) - set Type > Assembly. Envelope 136 x 170 x 153 measured; the table's beta 30 deg cannot hold at a = 44.50 with z 20/47 and mn 1.25, so the gears are built to mesh at 44.50 (beta 19.79 deg).",
+  "callouts": [
+    {
+      "callout": "136",
+      "what": "housing width (front view), outer R68 arc on the motor axis",
+      "parameter": "Housing width 136",
+      "model": 135.97,
+      "drawing": 136,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "153",
+      "what": "housing height: R68 on the motor axis + 44.5 + R40.5 lobe on the output axis, joined by tangent lines (outline fitted to the drawing within ~0.5 mm)",
+      "parameter": "Housing height 153",
+      "model": 153,
+      "drawing": 153,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "170 overall",
+      "what": "motor rear face to output shaft end",
+      "parameter": "Overall length 170",
+      "model": 170,
+      "drawing": 170,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "51",
+      "what": "gearbox length, motor face to cover face (housing 31.5 + cover 19.5, split scaled off the side view)",
+      "parameter": "Gearbox length 51",
+      "model": 51,
+      "drawing": 51,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -62.5,
+        "to": -11.5
+      }
+    },
+    {
+      "callout": "45 output offset",
+      "what": "motor axis to output axis; the gear table gives a = 44.50 for the same distance - built at 44.50",
+      "parameter": "Centre distance a 44.50 (output offset 45)",
+      "model": 44.5,
+      "drawing": 45,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "a 44.50",
+      "what": "gear centre distance",
+      "parameter": "Centre distance a 44.50 (output offset 45)",
+      "model": 44.5,
+      "drawing": 44.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "z 20 / 47",
+      "what": "pinion / gear wheel tooth counts (20 and 47 teeth, counted in the built solid: R11.72x20 and R29.65x47 root faces)",
+      "parameter": "Pinion teeth z1 20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "m/p 1.25",
+      "what": "normal module mn",
+      "parameter": "Normal module mn 1.25",
+      "model": 1.25,
+      "drawing": 1.25,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "beta 30 deg",
+      "what": "helix angle. With z 20/47 and mn 1.25, beta 30 deg gives a = 48.36, not the stated and drawn 44.50 (and the 45 output offset). The model keeps a = 44.50 and the module, so beta = acos(1.25 x 67 / 89) = 19.79 deg (opposite hands on pinion an",
+      "parameter": null,
+      "model": 19.79,
+      "drawing": 30,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "note 4: pinion d 28.8",
+      "what": "pinion pitch diameter in note 4 follows from beta 30 deg (28.87); at a = 44.50 it is 26.57 (wheel 62.43). Tip diameters 29.07 / 64.93; the drawing's pinion and wheel measure about 30.5 / 66.6, between the two readings",
+      "parameter": null,
+      "model": 26.57,
+      "drawing": 28.8,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "b 15",
+      "what": "gear face width, both gears",
+      "parameter": "Face width b 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -43,
+        "to": -28
+      }
+    },
+    {
+      "callout": "i 2.35 / ratio 2.35 : 1",
+      "what": "47 / 20 = 2.35",
+      "parameter": "Wheel teeth z2 47",
+      "model": 2.35,
+      "drawing": 2.35,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "output member 15 T sprocket, chain 415",
+      "what": "15 roller seats R3.94 on PCD 61.08 (pitch 12.7); OD 67.4 and plate 4.4 scaled off the side view",
+      "parameter": "Sprocket teeth 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "sprocket plate thickness (scaled)",
+      "what": "side view, not dimensioned",
+      "parameter": "Sprocket plate thickness 4.4 (scaled)",
+      "model": 4.4,
+      "drawing": 4.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -79.1,
+        "to": -74.7
+      }
+    },
+    {
+      "callout": "output oil seal 20 x 35 x 7 (shaft d20)",
+      "what": "output shaft diameter 20 (seal bore); the seal body is 20.1 x 34.9 so it does not share a face with the shaft and the bore",
+      "parameter": null,
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "oil seal OD 35 (cover seal bore)",
+      "what": "cover bore for the seal, R17.5",
+      "parameter": null,
+      "model": 35,
+      "drawing": 35,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "oil seal width 7",
+      "what": "seal seated flush with the cover face",
+      "parameter": null,
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "ball bearing 6004-2RS x2 (20 x 42 x 12)",
+      "what": "two seats d42 (R21x2 measured), one in the housing boss, one in the cover; bearing bodies 12 wide",
+      "parameter": null,
+      "model": 42,
+      "drawing": 42,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "ball bearing 6202-2RS (15 x 35 x 11)",
+      "what": "cover pocket d35 on the motor axis carrying the pinion journal d15",
+      "parameter": null,
+      "model": 35,
+      "drawing": 35,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "note 3: breather on top, magnetic drain plug at the bottom",
+      "what": "two plugs (size not on the sheet; d9.9 in d10 holes) flush with the outline at the top and bottom of the housing",
+      "parameter": null,
+      "model": 9.9,
+      "drawing": null,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "edges broken 0.3",
+      "what": "housing, cover, shaft, sprocket, bearings, seal, plugs, screws and motor: every edge broken R0.3 (fillet break). Left SHARP: the two helical gears (849 sharp edges, all on the gears) - the break pass on 67 lofted helical teeth did not finis",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "gearbox mass ~1.46 kg (dry + oil)",
+      "what": "the model includes the motor (not in the parts list) and the sheet gives no housing material, so its weight cannot be compared directly",
+      "parameter": null,
+      "model": null,
+      "drawing": 1460,
+      "status": "unclear",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 136,
+    "d": 170,
+    "h": 153,
+    "massG": 1460,
+    "name": "Reduction gearbox helical 1 stage 2.35-1 ANV-12060-GB",
+    "material": "see parts list (20MnCr5 gears)"
+  }
+}

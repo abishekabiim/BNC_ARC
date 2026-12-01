@@ -1,0 +1,199 @@
+{
+  "changed": false,
+  "summary": "Front end bell of the ANV-12060-021 gearbox housing: 15 mm ADC12 die-cast plate, R67 flange on the Ø37 H7 motor bore with tangent flanks to an R40.44 arc on the Ø42 H7 output bore (44.56 centres), 6 flange holes, 7 x M6 x 12 tapped holes, 1° draft (given by the user) and edges broken 0.3. The gear-pocket outline drawn on the joint face is not modelled: the section through both axes shows a plain 15 mm slab and gives no depth (see the 'unclear' rows).",
+  "callouts": [
+    {
+      "callout": "134",
+      "what": "overall width = flange Ø134 (R67 centred on the motor bore), at the joint face",
+      "parameter": "Overall width 134 (flange R67 on the motor bore)",
+      "model": 133.99,
+      "drawing": 134,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "152",
+      "what": "overall height, top of the R67 flange to the bottom of the R40.44 arc",
+      "parameter": "Overall height 152",
+      "model": 151.97,
+      "drawing": 152,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "15 (section)",
+      "what": "plate thickness, joint face (Y 0) to motor-side face (Y 15)",
+      "parameter": "Thickness 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 15
+      }
+    },
+    {
+      "callout": "Ø37 H7 (6805-2RS, motor front) + V-ring",
+      "what": "motor bore, through all 15 (section), machined: no draft",
+      "parameter": "Motor bore dia 37 H7 (6805-2RS) through",
+      "model": 37,
+      "drawing": 37,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø42 H7 (6004-2RS, output)",
+      "what": "output bore, blind from the joint face (section), machined: no draft",
+      "parameter": "Output bore dia 42 H7 (6004-2RS)",
+      "model": 42,
+      "drawing": 42,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "≈ 44.56 ±0.02",
+      "what": "bore centre distance; the motor bore sits 67 below the top (R67 flange) and the output bore 40.44 above the bottom",
+      "parameter": "Bore centre distance 44.56",
+      "model": 44.56,
+      "drawing": 44.56,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "output bore depth (section, not dimensioned)",
+      "what": "scaled off the section: 11.8 deep from the joint face, 3.2 floor; built at the reading (the 6004 is 12 wide)",
+      "parameter": "Output bore depth 11.8 (scaled off the section)",
+      "model": 11.8,
+      "drawing": 11.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 11.8
+      }
+    },
+    {
+      "callout": "7 × M6 × 12 deep",
+      "what": "7 tapped holes from the joint face, drawn plain at the Ø5 tap drill; positions scaled off the view (±0.3); the 'Cut the 7 x M6 thread' switch cuts the M6 x 1 form",
+      "parameter": "M6 tap drill dia 5",
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "M6 × 12 deep — depth",
+      "what": "tap-drill depth, joint face to the hole floor",
+      "parameter": "M6 thread depth 12",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 12
+      }
+    },
+    {
+      "callout": "6 flange holes (no callout)",
+      "what": "6 through holes at 60° on a circle centred on the motor bore; Ø6.6 and PCD 126 scaled off the view (centres all read r 63.0-63.2)",
+      "parameter": "Flange holes dia 6.6 on PCD 126 (scaled)",
+      "model": 6.6,
+      "drawing": 6.6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "flange outline R67 (from 134, no R callout)",
+      "what": "upper arc concentric with the Ø37 bore; it alone sets the 134 width and the top of the 152",
+      "parameter": "Overall width 134 (flange R67 on the motor bore)",
+      "model": 67,
+      "drawing": 67,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "lower arc R40.44 (no R callout)",
+      "what": "bottom arc concentric with the Ø42 bore = 152 - 67 - 44.56; scaled off the view 40.3; joined to R67 by tangent flanks at 36.6°",
+      "parameter": "Overall height 152",
+      "model": 40.44,
+      "drawing": 40.44,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "DRAFT 1° (given by the user)",
+      "what": "HPDC casting, no draft on the sheet: asked in the chat, answer 1°. Outside wall drafted from the joint face (largest section, 134 x 152) towards the motor side: R67 -> R66.74, R40.44 -> R40.18, flanks 1°. Machined bores and drilled holes st",
+      "parameter": "Draft angle 1 deg (given by the user)",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "edges broken 0.3 (general note) — no sharp edges",
+      "what": "every undimensioned edge rounded R0.3 (R0.15 where narrow). Left sharp: the 12 edges where the M6 tap hole at X 30.9 / Z 35.5 breaks into the Ø6.6 flange hole at 300°. The two circles overlap by about 0.6 mm on the sheet, and the kernel can",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "gear pocket outline (title 'WITH GEAR POCKET', the black pear-shaped line round ",
+      "what": "not modelled: no depth on the sheet. The 'section through both axes' crosses this outline and shows a plain 15 slab, and the 7 M6 x 12 deep holes and the 12-wide 6004 seat lie inside it. Each of those rules out a pocket of any depth. The ma",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "wall 4.5 (note 1)",
+      "what": "the thin grey line runs about 4.7 outside the pocket outline (scaled), so this is likely a pocket wall; the section shows no wall and no pocket, so nothing in the model carries it",
+      "parameter": null,
+      "model": null,
+      "drawing": 4.5,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "mass ≈ 444 g",
+      "what": "model volume 191.2 cm3 x 2.74 g/cm3 (ADC12) = 524 g, 18 % heavy: the plain slab the section draws holds about 29 cm3 more than the stated mass. That is the volume of the unmodelled gear pocket, about 9.5 deep (see that row)",
+      "parameter": null,
+      "model": 524,
+      "drawing": 444,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "6 × M4, spigot H7/g6 (note 2, motor side)",
+      "what": "the motor side is not drawn: no spigot size and no M4 positions. The 6 flange holes the view does show are modelled as Ø6.6 through",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 134,
+    "d": 15,
+    "h": 152,
+    "massG": 444,
+    "name": "Gearbox housing ANV-12060-021",
+    "material": "Al ADC12 / A380 (HPDC)"
+  }
+}

@@ -161,10 +161,11 @@ export function validateDsl(code: string): ValidationResult {
   // the CORRECT construction — was rejected here, so generated models bolted on
   // a token `box(2, 2, 2)` purely to satisfy this regex and unioned it into the
   // part, leaving a stray cube in the geometry, the bounding box and the mass.
-  if (!/\b(box|cylinder|sphere|helix|extrude|revolve|sheet|loft|sweep)\s*\(/.test(trimmed)) {
+  // `thread` builds its own rod, so a threaded-rod script is a shape too.
+  if (!/\b(box|cylinder|sphere|helix|extrude|revolve|sheet|loft|sweep|thread)\s*\(/.test(trimmed)) {
     return {
       ok: false,
-      error: "DSL must use at least one shape: box, cylinder, sphere, helix, extrude, loft, sweep, revolve, or sheet.",
+      error: "DSL must use at least one shape: box, cylinder, sphere, helix, thread, extrude, loft, sweep, revolve, or sheet.",
     };
   }
 

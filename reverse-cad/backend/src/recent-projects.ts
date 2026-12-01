@@ -10,7 +10,9 @@
  *
  * An entry is a FILE, known by its content (SHA-1, first 16 hex digits): a download that later
  * turns up in a watched folder is one entry, not two, and its name and picture follow the file
- * when it is renamed or moved.
+ * when it is renamed or moved. The list shows each OBJECT once: the files of one object (named
+ * alike - every STEP export is a new file, its header carries the time) are one card, the newest,
+ * and taking it off the list or renaming it does that for all of them.
  *
  * Nothing in a watched folder is ever written, renamed or removed. "Remove" hides the entry in
  * this list; the object's name is kept here, beside the list, not in the file's name.
@@ -64,6 +66,8 @@ export interface RecentProject {
   thumbAt: number | null;
   /** The script it was built from is kept: it opens as the model itself, not as an imported file. */
   script: boolean;
+  /** How many downloads of this object there are (this one, the newest, included). */
+  copies: number;
 }
 
 export interface RecentFolder { path: string; ok: boolean; count: number; error?: string }
@@ -83,9 +87,14 @@ interface Index { folders: string[]; items: Record<string, Item>; seen: Record<s
 /* ── names ─────────────────────────────────────────────────────────────────── */
 
 /** What the app calls a download it has no name for, and other stems that name nothing. */
-const NO_NAME = /^(bnc arc model|model|untitled|export|download|step|part|object|file)$/i;
+const NO_NAME = /^(anvil draw 3d model|bnc arc model|model|untitled|export|download|step|part|object|file)$/i;
 /** A request typed in the chat ("create a 3D model of this image") is not the object's name. */
 const A_REQUEST = /^(please |can you |could you )?(create|make|build|generate|design|draw|convert|give|show|turn)\b.*\b(3d|model|image|drawing|picture|photo|step|object|part|this)\b/i;
+
+/** Two names are the same object when their letters and digits agree, case and punctuation aside. */
+export function sameObjectKey(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
 
 /** True when a name says what the object is (and not how it was asked for). */
 export function isObjectName(name: string): boolean {
@@ -269,10 +278,21 @@ export async function listRecentProjects(dir: string = RECENT_STORE, waitMs = 20
       origin: item.download ? "download" : "folder",
       thumbAt: item.thumbAt && fs.existsSync(thumbFileOf(dir, id)) ? item.thumbAt : null,
       script: !!item.script && fs.existsSync(scriptFileOf(dir, id)),
+      copies: 1,
     });
   }
   projects.sort((a, b) => b.at - a.at || a.name.localeCompare(b.name));
-  return { projects, folders, hidden };
+  // One card per object: the newest download of it stands for the others. A file without a name is its own.
+  const byObject = new Map<string, RecentProject>();
+  const listed: RecentProject[] = [];
+  for (const p of projects) {
+    const key = p.named ? sameObjectKey(p.name) : "";
+    const newest = key ? byObject.get(key) : undefined;
+    if (newest) { newest.copies++; continue; }
+    if (key) byObject.set(key, p);
+    listed.push(p);
+  }
+  return { projects: listed, folders, hidden };
 }
 
 /** Where an entry's file is: the copy kept here, else the file in a watched folder (as it was last seen). */
@@ -296,6 +316,29 @@ export function recentFile(id: string, dir: string = RECENT_STORE): { file: stri
 
 const knows = (index: Index, id: string): boolean =>
   !!index.items[id] || Object.values(index.seen).some((s) => s.id === id);
+
+/** The name each entry is listed under, for the entries that have one (what listRecentProjects shows). */
+function listedNames(index: Index): Map<string, string> {
+  const fileOf = new Map<string, string>();
+  for (const [file, s] of Object.entries(index.seen)) if (!fileOf.has(s.id)) fileOf.set(s.id, path.basename(file));
+  for (const [id, it] of Object.entries(index.items)) if (it.download && !fileOf.has(id)) fileOf.set(id, it.download.fileName);
+  const names = new Map<string, string>();
+  for (const [id, fileName] of fileOf) {
+    const given = index.items[id]?.name;
+    const said = objectName(fileName);
+    if (given) names.set(id, given); else if (said.named) names.set(id, said.name);
+  }
+  return names;
+}
+
+/** The entries that are the same object as this one, itself included (an entry without a name is alone). */
+function sameObject(index: Index, id: string): string[] {
+  const names = listedNames(index);
+  const own = names.get(id);
+  if (!own) return [id];
+  const key = sameObjectKey(own);
+  return [...names].filter(([, n]) => sameObjectKey(n) === key).map(([other]) => other);
+}
 
 /* ── recording a download ──────────────────────────────────────────────────── */
 
@@ -368,34 +411,42 @@ export function recentScript(id: string, dir: string = RECENT_STORE): string | n
   try { return fs.readFileSync(scriptFileOf(dir, id), "utf8"); } catch { return null; }
 }
 
-/** Give an entry its object's name. An empty name goes back to what the file name says. */
+/**
+ * Give an object its name - every download of it, so that they stay one card. An empty name goes back
+ * to what each file's name says.
+ */
 export function renameProject(id: string, name: string, dir: string = RECENT_STORE): boolean {
   if (!isProjectId(id)) return false;
   const index = loadIndex(dir);
   if (!knows(index, id)) return false;
-  const item: Item = index.items[id] ?? {};
   const clean = String(name ?? "").replace(/\s+/g, " ").trim().slice(0, 120);
-  if (clean) item.name = clean; else delete item.name;
-  index.items[id] = item;
+  for (const one of sameObject(index, id)) {
+    const item: Item = index.items[one] ?? {};
+    if (clean) item.name = clean; else delete item.name;
+    if (Object.keys(item).length) index.items[one] = item; else delete index.items[one];
+  }
   saveIndex(dir, index);
   return true;
 }
 
 /**
- * Take an entry off the list. The copy kept here goes; a file in a watched folder is the
- * user's own and stays where it is - the entry is only hidden.
+ * Take an object off the list - every download of it, or the next older one would take its place.
+ * The copies kept here go; a file in a watched folder is the user's own and stays where it is - its
+ * entry is only hidden.
  */
 export function removeProject(id: string, dir: string = RECENT_STORE): boolean {
   if (!isProjectId(id)) return false;
   const index = loadIndex(dir);
   if (!knows(index, id)) return false;
-  const item: Item = index.items[id] ?? {};
-  if (item.download) drop(storeFile(dir, id, item.download.fileName));
-  drop(scriptFileOf(dir, id));
-  drop(thumbFileOf(dir, id));
-  // (a file that is in no folder is gone with its copy: nothing is left to hide, or to show again)
-  if (Object.values(index.seen).some((s) => s.id === id)) index.items[id] = { hidden: true, ...(item.name ? { name: item.name } : {}) };
-  else delete index.items[id];
+  for (const one of sameObject(index, id)) {
+    const item: Item = index.items[one] ?? {};
+    if (item.download) drop(storeFile(dir, one, item.download.fileName));
+    drop(scriptFileOf(dir, one));
+    drop(thumbFileOf(dir, one));
+    // (a file that is in no folder is gone with its copy: nothing is left to hide, or to show again)
+    if (Object.values(index.seen).some((s) => s.id === one)) index.items[one] = { hidden: true, ...(item.name ? { name: item.name } : {}) };
+    else delete index.items[one];
+  }
   saveIndex(dir, index);
   return true;
 }

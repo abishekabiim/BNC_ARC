@@ -1,0 +1,126 @@
+{
+  "changed": false,
+  "summary": "Turned EN24 tie rod Ø6 x 178.7 with an M4x0.7 tapped hole (Ø3.3 tap drill 20 deep, 118° point) in each end and CH0.3x45° on every end edge. Built as a turned part, not sheet metal: a solid rod has no sheet thickness and nothing to unfold.",
+  "callouts": [
+    {
+      "callout": "178.7±0.4",
+      "what": "overall length",
+      "parameter": "Overall length 178.7",
+      "model": 178.7,
+      "drawing": 178.7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø6±0.1",
+      "what": "rod diameter (R3 cylindrical face)",
+      "parameter": "Rod diameter 6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø3.3",
+      "what": "tap drill bore, both ends (R1.65 x2 measured)",
+      "parameter": "Tap drill diameter 3.3",
+      "model": 3.3,
+      "drawing": 3.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "20 +2.00/-0.15 TYP",
+      "what": "tap drill depth to the full diameter, both ends",
+      "parameter": "Tap drill depth 20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "15 +2.00/-0.15 TYP",
+      "what": "M4 thread length, both ends; the Ø3.3 bore is the thread minor diameter, the helical thread form itself is not modelled (cosmetic thread)",
+      "parameter": "Thread length M4x0.7 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "M4x0.7 PITCH TYP",
+      "what": "tapped thread, both ends; modelled as the Ø3.3 tap-drill bore, the helix is not cut (cosmetic thread)",
+      "parameter": "Tap drill diameter 3.3",
+      "model": 3.3,
+      "drawing": 4,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "CH0.3X45° TYP",
+      "what": "rod end edges (R3>R2.7 45° cones x2) and tapped-hole mouths (R1.95>R1.65 45° cones x2)",
+      "parameter": "Chamfer CH0.3x45 TYP",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "drill point 118° (drawn, standard)",
+      "what": "cone at the bottom of each tap drill, half-angle 59° measured",
+      "parameter": "Drill point angle 118",
+      "model": 118,
+      "drawing": 118,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Runout 0.5 to datum A",
+      "what": "geometric tolerance; the model is coaxial (exact)",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "N7",
+      "what": "surface finish (roughness grade), not geometry",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fin. mass 0.036 kg",
+      "what": "volume 4702.5 mm3 x 7.85 g/cm3 = 36.9 g",
+      "parameter": null,
+      "model": 36.9,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "MIN R0.5 — no sharp edges (standing rule; note 1 deburr)",
+      "what": "every undimensioned edge; the drill-tip edge rounded; chamfer edges broken at half radius; 8 edges left sharp, too small for a round (0.42 mm chamfer faces)",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 178.7,
+    "d": 6,
+    "h": 6,
+    "massG": 36,
+    "name": "TIE ROD GF 1A034815B001",
+    "material": "EN24"
+  }
+}

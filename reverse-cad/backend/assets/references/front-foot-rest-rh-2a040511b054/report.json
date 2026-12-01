@@ -1,0 +1,294 @@
+{
+  "changed": false,
+  "summary": "Formed sheet-metal part: a 2 mm E34 plate with a continuous 10 mm rim turned down around the R5/R10/R20/R40 plan corners, so the corners are drawn (stretched) and the app cannot unfold it. All drawing callouts are built; the inside bend radius R1 and K 0.387 are not on the sheet and were back-worked from the 103.57 flat width.",
+  "callouts": [
+    {
+      "callout": "90",
+      "what": "overall width",
+      "parameter": "Width 90",
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "186",
+      "what": "overall length, bottom edge to the top of the R5 corner",
+      "parameter": "Length 186",
+      "model": 186,
+      "drawing": 186,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "10 (section A-A)",
+      "what": "overall depth, plate outside face to flange tip",
+      "parameter": "Overall depth 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "THK: 2mm",
+      "what": "sheet thickness (plate)",
+      "parameter": "Thickness THK 2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 8,
+        "to": 10
+      }
+    },
+    {
+      "callout": "8 (section A-A)",
+      "what": "flange tip to the plate's inside face",
+      "parameter": "Overall depth 10",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 8
+      }
+    },
+    {
+      "callout": "55.3°",
+      "what": "slanted top edge from the vertical (the solid's slant faces lie 34.7° from X)",
+      "parameter": "Slant edge from vertical 55.3",
+      "model": 55.3,
+      "drawing": 55.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R5",
+      "what": "top corner, outside",
+      "parameter": "Corner R5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R40",
+      "what": "corner between left edge and slant, outside",
+      "parameter": "Corner R40",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R20",
+      "what": "bottom-left corner, outside",
+      "parameter": "Corner R20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R10",
+      "what": "bottom-right corner, outside",
+      "parameter": "Corner R10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "4x Ø10.2 +0.1/0",
+      "what": "four through holes in the plate (HOLE CHECK R5.1 x4)",
+      "parameter": "Hole dia 10.2",
+      "model": 10.2,
+      "drawing": 10.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "(20)",
+      "what": "left hole column from the left edge",
+      "parameter": "Hole column from left (20)",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "50±0.5 TYP",
+      "what": "hole column pitch",
+      "parameter": "Hole column pitch 50",
+      "model": 50,
+      "drawing": 50,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "(22)",
+      "what": "bottom hole row from the bottom edge",
+      "parameter": "Bottom hole row (22)",
+      "model": 22,
+      "drawing": 22,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "93.2±0.5",
+      "what": "bottom row to left upper hole",
+      "parameter": "Left upper hole 93.2",
+      "model": 93.2,
+      "drawing": 93.2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "127.8±0.5",
+      "what": "bottom row to right upper hole",
+      "parameter": "Right upper hole 127.8",
+      "model": 127.8,
+      "drawing": 127.8,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "67.5",
+      "what": "bottom edge to the notch's lower side",
+      "parameter": "Notch from bottom 67.5",
+      "model": 67.5,
+      "drawing": 67.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 67.5
+      }
+    },
+    {
+      "callout": "15",
+      "what": "notch width in the right edge (at the plate)",
+      "parameter": "Notch width 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 67.5,
+        "to": 82.5
+      }
+    },
+    {
+      "callout": "3",
+      "what": "notch depth into the plate (= T + R, the whole bend)",
+      "parameter": "Notch depth 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 87,
+        "to": 90
+      }
+    },
+    {
+      "callout": "65.3° TYP",
+      "what": "flange ends at the notch, from the plate (solid's faces lean 24.7° from Z)",
+      "parameter": "Notch flange angle 65.3",
+      "model": 65.3,
+      "drawing": 65.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "103.57 (flat, sheet 2)",
+      "what": "flat blank width: 90 - 2x3 + 2x(8-1) + 2 x BA(90°, R1, K 0.387) = 103.57; R1 and K were worked back from this value (the formed part has no flat pattern in the app)",
+      "parameter": "Inside bend radius 1 (from flat 103.57)",
+      "model": 103.57,
+      "drawing": 103.57,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "199.45 / 199.44 (flat, sheet 2)",
+      "what": "flat blank length: 186 + 6.785 flange development at each end (corner flange unfolded radially) = 199.57; within ISO 2768-m ±0.8",
+      "parameter": null,
+      "model": 199.57,
+      "drawing": 199.45,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Inside bend radius (not on the sheet)",
+      "what": "assumed R1 = 0.5T (E34 low-carbon steel minimum, SHEET_METAL_FORMING.md B Table 5.2); confirmed by the plan view's bend tangent line 3 mm in from the edge and by the 3 deep notch",
+      "parameter": "Inside bend radius 1 (from flat 103.57)",
+      "model": 1,
+      "drawing": null,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Fin. mass 0.271 kg",
+      "what": "volume 34242.9 mm3 x 7.85 g/cm3 steel = 268.8 g (0.8% light)",
+      "parameter": null,
+      "model": 268.8,
+      "drawing": 271,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Material E34",
+      "what": "low-carbon structural steel, 2 mm",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note: part free from sharp edges and burr",
+      "what": "process note (deburr); sheet metal keeps its cut edges as cut (standing rule), the bends carry R1/R3",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "RH drawn, LH mirror (2A040511B055)",
+      "what": "the RH part is modelled",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 90,
+    "d": 186,
+    "h": 10,
+    "massG": 271,
+    "name": "Front Foot Rest RH 2A040511B054",
+    "material": "E34, THK 2 mm"
+  }
+}

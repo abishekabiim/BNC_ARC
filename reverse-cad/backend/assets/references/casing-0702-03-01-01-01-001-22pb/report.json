@@ -1,0 +1,479 @@
+{
+  "changed": false,
+  "summary": "One-piece machined casing built as a turned shell: domed end, Ø420/Ø400 cylinder, the ogive taken from both co-ordinate tables, and a ring end with a Ø272 bore, Ø308.5 x 14.5 counterbore and Ø342 spigot. It also has three lugs and 21 holes. Size, holes and edge gates all pass. The off-centre dome (R262/R280, offsets 31.2 and 20) and the sheet-2 tapped holes on the dome-end face could not be resolved from the scan.",
+  "callouts": [
+    {
+      "callout": "575±0.6",
+      "what": "overall length, dome apex to ring end face",
+      "parameter": "Overall length 575",
+      "model": 575,
+      "drawing": 575,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø420-0.63",
+      "what": "shell outside diameter",
+      "parameter": "Shell OD 420 (radius)",
+      "model": 420,
+      "drawing": 420,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø400±0.57",
+      "what": "shell bore",
+      "parameter": "Shell ID 400 (radius)",
+      "model": 400,
+      "drawing": 400,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "552-0.7",
+      "what": "lug back face (datum Y) to ring end face",
+      "parameter": "Lug face from apex (12)",
+      "model": 552,
+      "drawing": 552,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 23,
+        "to": 575
+      }
+    },
+    {
+      "callout": "535±0.5",
+      "what": "outer dome-to-cylinder corner to the ring end. The dome is built axisymmetric, so the corner sits at X 27.6 all round, not at X 40 as the eccentric head has it on the A-A bottom side",
+      "parameter": "Dome outer sphere radius (fitted)",
+      "model": 547.4,
+      "drawing": 535,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "(309±0.2)",
+      "what": "inner dome apex (X 18) to the start of the internal contour (X 327)",
+      "parameter": "Dome wall at apex 18",
+      "model": 309,
+      "drawing": 309,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "(213±0.2)",
+      "what": "internal contour length X 327 to the ring's inner face X 540",
+      "parameter": "Ring length 35",
+      "model": 213,
+      "drawing": 213,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "18±0.2",
+      "what": "dome wall at the apex (outer apex X 0, inner apex X 18)",
+      "parameter": "Dome wall at apex 18",
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R262 / R280 / 262 / 31.2 (section B-B)",
+      "what": "spherical head of R262 inside and R280 outside, centre 31.2 off the axis. As read, these cannot agree with section A-A, which shows a shallow, nearly symmetric dome and a 20±0.1 axis offset. Built as a concentric spherical dome R812 / R794 ",
+      "parameter": "Dome outer sphere radius (fitted)",
+      "model": 812,
+      "drawing": 280,
+      "status": "mismatch",
+      "basis": "parameter"
+    },
+    {
+      "callout": "20±0.1",
+      "what": "offset between the two axes in section A-A (eccentric head); not built, the dome is coaxial",
+      "parameter": null,
+      "model": 0,
+      "drawing": 20,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "R227-0.3",
+      "what": "lug outer radius (the 'Y' lip in section A-A is the 140° lug)",
+      "parameter": "Lug outer radius R227",
+      "model": 227,
+      "drawing": 227,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "11-0.27",
+      "what": "lug thickness",
+      "parameter": "Lug thickness 11",
+      "model": 11,
+      "drawing": 11,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 12,
+        "to": 23
+      }
+    },
+    {
+      "callout": "(12)",
+      "what": "dome apex to lug front face",
+      "parameter": "Lug face from apex (12)",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "50±0.3",
+      "what": "lug width",
+      "parameter": "Lug width 50",
+      "model": 50,
+      "drawing": 50,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "lugs at 140°, 220°, 323°",
+      "what": "three lugs at the dome end, at the plan view's angles (0° at the bottom)",
+      "parameter": null,
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R195 / (40) / 5° / R3 / R6 (enlarged view Y)",
+      "what": "lug-to-dome junction detail. The lug's back face meets the fitted dome at r 191.9, not 195; the 5° face and the hook are not readable on the scan",
+      "parameter": null,
+      "model": 191.9,
+      "drawing": 195,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "R42",
+      "what": "inner corner between the dome and the Ø400 bore",
+      "parameter": null,
+      "model": 42,
+      "drawing": 42,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R6",
+      "what": "outer corner between the dome and the Ø420 shell",
+      "parameter": null,
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "(60)",
+      "what": "dome-corner position on the B-B bottom side (eccentric head); the coaxial dome puts it at 27.6",
+      "parameter": null,
+      "model": 27.6,
+      "drawing": 60,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "(Ø396)",
+      "what": "diameter across the dome's inner edge in A-A; on the model the R42 round blends into Ø400",
+      "parameter": null,
+      "model": null,
+      "drawing": 396,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Internal contour table (X 0-213, d 316.9-400, cubic spline)",
+      "what": "inside of the ogive, a spline through all 8 points; X measured from the ring's inner face",
+      "parameter": null,
+      "model": 316.9,
+      "drawing": 316.9,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "External contour table (X1 38-248, D 340.2-420, cubic spline)",
+      "what": "outside of the ogive, a spline through the points from X1 38 to 248; X1 measured from the ring end face (wall 10 throughout)",
+      "parameter": null,
+      "model": 420,
+      "drawing": 420,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "External table point X1 15 / D 324.6",
+      "what": "lies under the Ø342 spigot (X1 10-31), so it cannot be on the outside surface; the spigot was built",
+      "parameter": null,
+      "model": 342,
+      "drawing": 324.6,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Ø316.9",
+      "what": "inside diameter where the shell meets the ring (view X)",
+      "parameter": null,
+      "model": 316.9,
+      "drawing": 316.9,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Ø272+0.52",
+      "what": "ring bore",
+      "parameter": "Bore 272 (radius)",
+      "model": 272,
+      "drawing": 272,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø308.5+0.52",
+      "what": "counterbore in the ring end",
+      "parameter": "Counterbore 308.5 (radius)",
+      "model": 308.5,
+      "drawing": 308.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "14.5±0.2",
+      "what": "counterbore depth",
+      "parameter": "Counterbore depth 14.5",
+      "model": 14.5,
+      "drawing": 14.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 560.5,
+        "to": 575
+      }
+    },
+    {
+      "callout": "(Ø342 -0.062/-0.202)",
+      "what": "spigot outside diameter, built at nominal",
+      "parameter": "Spigot 342 (radius)",
+      "model": 342,
+      "drawing": 342,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "35",
+      "what": "ring length, inner face to end face",
+      "parameter": "Ring length 35",
+      "model": 35,
+      "drawing": 35,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 540,
+        "to": 575
+      }
+    },
+    {
+      "callout": "31",
+      "what": "spigot from the end face to where it meets the shell. The R3 sits at the X1 38 table point, where the outline turns onto the spigot",
+      "parameter": "Spigot flat 31",
+      "model": 31,
+      "drawing": 31,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "10 / 30°",
+      "what": "30° lead-in on the spigot, 10 long",
+      "parameter": "Spigot 30deg lead 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 565,
+        "to": 575
+      }
+    },
+    {
+      "callout": "R3 (view X)",
+      "what": "concave round where the shell outside meets the spigot",
+      "parameter": null,
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R1 (view X)",
+      "what": "counterbore wall-to-floor corner",
+      "parameter": null,
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "CH.1X45° (view X)",
+      "what": "bore edge at the counterbore floor",
+      "parameter": null,
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "CH.5X45° (view X)",
+      "what": "bore mouth at the ring's inner face",
+      "parameter": null,
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R10 (section A-A)",
+      "what": "inner round where the ogive meets the ring",
+      "parameter": null,
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "8 HOLES M10-7H on 285 PCD, 15 max (view S)",
+      "what": "counterbore floor at 0°+45°k, drawn plain: modelled Ø10 x 15 deep (cosmetic thread)",
+      "parameter": null,
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "8 HOLES M8-7H on 295 PCD, 12 max (view R)",
+      "what": "counterbore floor at 22.5°+45°k, drawn plain: modelled Ø8 x 12 deep (cosmetic thread)",
+      "parameter": null,
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "2 HOLES Ø12.5+0.18 on PCR 217 (J-J)",
+      "what": "through the 220° lug, ±12 either side of its centreline",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "2 HOLES M10-7H on PCR 217 (G-G)",
+      "what": "through the 140° lug, Ø10 plain (cosmetic thread)",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "ONE TAPPED HOLE M6-7H on PCD 402±0.5",
+      "what": "in the root of the 323° lug, Ø6 x 15 deep plain",
+      "parameter": null,
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "4 TAPPED HOLES M10-7H 17 DEEP on 420 PCD / 2 TAPPED M10x17 on 410 PCD (view T)",
+      "what": "on the dome-end face of the eccentric head; that face and the holes' angles cannot be resolved on the scan, so they are not built",
+      "parameter": null,
+      "model": 0,
+      "drawing": 6,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "M4 tapped holes: 4 x M4x7 (Ø215/179/212/248 PCDs), 2 x M4x7 PCD 402, 2 x M4x7 PC",
+      "what": "small holes in view T and section H-H; the faces they sit on and their angles cannot be read on the scan, so they are not built",
+      "parameter": null,
+      "model": 0,
+      "drawing": 12,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "View T: R190±0.5, R165±0.5, 85±0.2, 103±0.2, 62±0.2, 16±0.5, 65±0.3, (40°), R10,",
+      "what": "dome-end face and lug-pad detail on sheet 2; too blurred on the scan to tie to faces, so not built",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "VIEW K: 1 cut 20±0.2, depth 10",
+      "what": "where the cut sits is not readable. Built as a 20 wide x 10 deep keyway in the counterbore wall at 70°, 6.75 into the wall (the radial depth is assumed)",
+      "parameter": "Cut K depth 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "unclear",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 565,
+        "to": 575
+      }
+    },
+    {
+      "callout": "Section C-C: Ø8+0.2, 8±0.2, CH1x45; view Q: 1.5±0.1, R0.5, 18±0.2; section E-E R",
+      "what": "small local features whose positions cannot be read on the scan; not built",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "17±0.1 (section B-B)",
+      "what": "not readable which faces it spans",
+      "parameter": null,
+      "model": null,
+      "drawing": 17,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "MIN R0.5 — no sharp edges (standing rule; sheet note 2: unspecified chamfer 0.5x",
+      "what": "every undimensioned edge rounded R0.5. The M10/M8 hole mouths next to the CH1 get R0.25 where the land is under 1 mm",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 575,
+    "d": 420,
+    "h": 420,
+    "name": "Casing 0702-03-01-01-01-001-22PB",
+    "material": "Stainless steel MDN-59"
+  }
+}

@@ -1,0 +1,106 @@
+# 2a040111b006.pdf p.1
+1 2 3 4 5 7 8 Nominal Tolerance
+6
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+172
+12.7
+7 45 86
+TYP 1.2
+A Y
+⌀7
+°
+60
+TYP 7
+⌀5.5
+TYP
+18.2
+6.4
+R3.2
+10.2
+R4.8
+A A
+84 47 35 20 28 40°
+69.1
+140
+B
+⌀5 °
+40
+PICTORIAL VIEW
+4.8
+R3.2
+15.4
+VIEW-A
+° 3.3
+13.7
+120
+C
+TYP
+7
+R1.2
+33.6
+Y SECTION Y-Y
+36.6 30 24
+=60= ⌀4
+17.6
+69
+6.7
+⌀22
+186
+D
+10
+39
+60 39
+40° 60.4
+15
+0.3
+± 10.1
+°
+32.1 10.2
+12.7 120
+31.8
+E
+15.2
+VIEW-A
+Material Description,Size,Spec.Std.No
+SECTION A-A
+IS 513 CR3
+THK : 1.2mm
+Classification of characteristics:
+Critical, Key Instruction
+Major, (None) Minor
+Applies to upper limit
+30/05 NR NEW RELEASE
+Applies to lower limit NANTHA VIJAY VINOTH
+Safety / Regulation
+NOTE: A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+REFERENCE COPY
+1) PARTS SHOULD BE FREE FROM DENT,DAMAGE AND SHARP CORNERS. THIS DRAWING IS THE SOLE 2022 SIGN DATE Fin.mass Surface protection as per Std.
+PROPERTYOF BITS (P) LTD in kg
+2) AVOID CRACKS AND TEARS. DRN NANTHA 28/05
+IT SHOULD NOT BE COPIED OR
+0.198
+COMMUNICATED TO ANY
+3) FORMING SHAPE AND DIMENSION MAINTAIN AS PER 3D MODEL CHKD VIJAY 28/05 Tol. as per Std.
+F PERSON WITHOUT THE WRITTEN
+APPROVAL OF BITS (P) LTD
+APPD VINOTH 30/05 Replaces Drg.
+Product/Group No.
+Reference Drg. No.
+IS 513-CR3 MECHANICAL PROPERTIES Scale: 1.250
+BITS.21.004
+Opp. Hand Drg./ Pt. No.
+YIELD STRENGTH 220 MPa
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+Drg./Part Designation
+TENSILE STRENGTH 350 MPa
+Over - 6 30 120 400 1000 2000
+SPEEDOMETER MTG
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A040111B006
+ELONGATION PERCENTAGE 34 - 35
+Transport Solutions (P) Ltd
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4 BRACKET Sheet No....1.... of ....2.... Sheets
+A2

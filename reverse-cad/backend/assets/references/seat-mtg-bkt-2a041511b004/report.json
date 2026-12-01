@@ -1,0 +1,330 @@
+{
+  "changed": false,
+  "summary": "4 mm E34 sheet-metal seat mounting bracket: a U of web + two R13 ears with Ø8.5 holes, a 22 wide tongue bent 90/60/116 into an R15 hook, and two 13.4 x 3 stiffening darts across the ear bends (formed, so the folded part cannot be unfolded by the app); size, holes, flat lengths and mass all agree with the sheet.",
+  "callouts": [
+    {
+      "callout": "68",
+      "what": "overall width over the ears",
+      "parameter": "Overall width 68",
+      "model": 68,
+      "drawing": 68,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "60",
+      "what": "inside width between the ears",
+      "parameter": "Overall width 68",
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -30,
+        "to": 30
+      }
+    },
+    {
+      "callout": "44.7",
+      "what": "overall height, web top to hook bottom",
+      "parameter": "Overall height 44.7",
+      "model": 44.7,
+      "drawing": 44.7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "55.4",
+      "what": "overall depth, web back face to hook tip",
+      "parameter": "Overall depth 55.4",
+      "model": 55.4,
+      "drawing": 55.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "29",
+      "what": "ear depth from the web back face (plan view)",
+      "parameter": "Ear depth 29",
+      "model": 29,
+      "drawing": 29,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "26",
+      "what": "web and ear height",
+      "parameter": "Web height 26",
+      "model": 26,
+      "drawing": 26,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 18.7,
+        "to": 44.7
+      }
+    },
+    {
+      "callout": "4 (THK:4mm)",
+      "what": "sheet thickness, web",
+      "parameter": "Sheet thickness THK 4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -4,
+        "to": 0
+      }
+    },
+    {
+      "callout": "Ø8.5 TYP",
+      "what": "ear holes, 2 off",
+      "parameter": "Hole dia 8.5 TYP",
+      "model": 8.5,
+      "drawing": 8.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "19",
+      "what": "hole centre from the web back face",
+      "parameter": "Hole from back face 19",
+      "model": 19,
+      "drawing": 19,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "15",
+      "what": "hole centre above the tongue top face (Z 31.7 - 16.7)",
+      "parameter": "Hole above tongue 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R13",
+      "what": "ear end rounds, 2 off, full semicircle on the 26 ear (centre 3 behind the hole, as the development shows)",
+      "parameter": "Ear end R13",
+      "model": 13,
+      "drawing": 13,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R8",
+      "what": "outside radius of the two ear bends (inside R4 = THK, note 1)",
+      "parameter": "Ear bends inside R4 (R8 outside)",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "22",
+      "what": "tongue width",
+      "parameter": "Tongue width 22",
+      "model": 22,
+      "drawing": 22,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -11,
+        "to": 11
+      }
+    },
+    {
+      "callout": "23",
+      "what": "tongue edge to outside of the right ear",
+      "parameter": "Tongue width 22",
+      "model": 23,
+      "drawing": 23,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 11,
+        "to": 34
+      }
+    },
+    {
+      "callout": "R2 (front view)",
+      "what": "relief radius where the tongue leaves the web bottom edge, both sides",
+      "parameter": "Tongue root relief R2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "12",
+      "what": "web back face to the start of the 60° bend",
+      "parameter": "Tongue to bend 12",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R2 (side view)",
+      "what": "inside radius of the 60° bend (also used for the 90° web-to-tongue bend, which measures R2 on the side view)",
+      "parameter": "Tongue bends inside R2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "120°",
+      "what": "hook leg to tongue line (60° down bend)",
+      "parameter": "Hook drop 60 (120 to tongue)",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R15",
+      "what": "inside radius of the hook bend",
+      "parameter": "Hook bend inside R15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "64°",
+      "what": "included angle between hook leg and tip (116° bend)",
+      "parameter": "Hook included angle 64",
+      "model": 64,
+      "drawing": 64,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "13.4",
+      "what": "stiffening dart width across each ear bend; depth falls to zero at ±6.7 (the loft ends at ±6.65 where 0.05 is left)",
+      "parameter": "Bend dart width 13.4",
+      "model": 13.4,
+      "drawing": 13.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "3",
+      "what": "dart depth, inner bend apex to the dart's 45° face, along the bisector",
+      "parameter": "Bend dart depth 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "12.3",
+      "what": "outside of ear to the tangent edge of the dart's R4 blend into the web: (7.31 + 3) x 1.414 + 5.66 - 8 = 12.24",
+      "parameter": "Dart blend R4 (unspecified R = THK)",
+      "model": 12.24,
+      "drawing": 12.3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "∠90.00° x2 (development)",
+      "what": "ear bends",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "∠90.00° (development, stem)",
+      "what": "web-to-tongue bend",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "∠60.00° (development)",
+      "what": "tongue down bend",
+      "parameter": "Hook drop 60 (120 to tongue)",
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "∠116.00° (development)",
+      "what": "hook bend = 180 - 64",
+      "parameter": "Hook included angle 64",
+      "model": 116,
+      "drawing": 116,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "110.6 (development)",
+      "what": "flat length of the web + ears; K 0.32 taken from this length; build-cli printed 110.59 for the U before the darts were added (formed darts are not in the development)",
+      "parameter": "K-factor 0.32 (from development 110.6)",
+      "model": 110.59,
+      "drawing": 110.6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "90.6 (development)",
+      "what": "flat length web top to tongue end: hook strip flat 90.74 printed by build-cli (ISO 2768-m ±0.8)",
+      "parameter": "K-factor 0.32 (from development 110.6)",
+      "model": 90.74,
+      "drawing": 90.6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "NOTE 1: unspecified fillet radius = sheet thickness",
+      "what": "R4 inside on the ear bends, R4 tongue-end corners, R4 dart blends",
+      "parameter": "Tongue end corners R4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Fin. mass 0.130 kg",
+      "what": "16488 mm3 x 7.85 g/cm3 steel",
+      "parameter": null,
+      "model": 129.4,
+      "drawing": 130,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 68,
+    "d": 55.4,
+    "h": 44.7,
+    "massG": 130,
+    "name": "SEAT MTG BKT 2A041511B004",
+    "material": "E34, THK 4 mm"
+  }
+}

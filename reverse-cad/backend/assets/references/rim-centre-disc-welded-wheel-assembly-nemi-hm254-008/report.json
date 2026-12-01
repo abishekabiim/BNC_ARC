@@ -1,0 +1,234 @@
+{
+  "changed": false,
+  "summary": "Assembly of the SAPH440 rim centre disc (bore 274.4, OD 316, 3 thick) at mid-length of the 72-wide rotor shell (OD 274, lands 258), welded to it and to the 14 x 2.15 MT rim well with a3 6x30 stitch welds (60 deg pitch, rim welds staggered 30 deg), with the 90/90-14 tyre for reference; wheel stands upright, axis along Y.",
+  "callouts": [
+    {
+      "callout": "Overall (tyre 90/90-14 ref.) OD",
+      "what": "tyre OD = bead seat 355.6 + 2 x 81 (90/90 section height); the drawn tyre top measures r 259.1",
+      "parameter": "Tyre OD 517.6 (90/90-14)",
+      "model": 517.56,
+      "drawing": 517.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Overall width (tyre section as drawn)",
+      "what": "the dashed tyre in the half section measures 84 wide (90/90 nominal 90); reference only",
+      "parameter": "Tyre section as drawn 84 (90/90 nominal)",
+      "model": 84,
+      "drawing": 84,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø274.4 +0.2 (disc bore)",
+      "what": "rim centre disc bore, slides over the shell OD",
+      "parameter": "Disc bore 274.4",
+      "model": 274.4,
+      "drawing": 274.4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø316 (TBC) (disc OD)",
+      "what": "disc outside diameter, seats in the rim drop-centre well (well underside modelled at Ø316.2, 0.1 radial seating clearance)",
+      "parameter": "Disc OD 316 (TBC)",
+      "model": 316,
+      "drawing": 316,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "3 (disc thickness, SAPH440 3 mm)",
+      "what": "disc thickness, centred on the shell mid-length",
+      "parameter": "Disc thickness 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -1.5,
+        "to": 1.5
+      }
+    },
+    {
+      "callout": "72 (shell)",
+      "what": "rotor shell length",
+      "parameter": "Shell width 72",
+      "model": 72,
+      "drawing": 72,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -36,
+        "to": 36
+      }
+    },
+    {
+      "callout": "Shell OD Ø274 (note 1)",
+      "what": "rotor shell outside diameter",
+      "parameter": "Shell OD 274",
+      "model": 274,
+      "drawing": 274,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Shell lands Ø258 (note 4)",
+      "what": "bore lands at both shell ends, 13 long each (land length measured off the section)",
+      "parameter": "Shell land diameter 258",
+      "model": 258,
+      "drawing": 258,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Shell middle bore (not dimensioned)",
+      "what": "measured off the section: wall 6.0 vs 7.8 at the lands",
+      "parameter": "Shell middle bore 262 (measured)",
+      "model": 262,
+      "drawing": 262,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Shell land length (not dimensioned)",
+      "what": "measured 12.8 / 13.0 off the section",
+      "parameter": "Shell land width 13 (measured)",
+      "model": 13,
+      "drawing": 13,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 23,
+        "to": 36
+      }
+    },
+    {
+      "callout": "a3 - 6 x 30 stitch, both sides (disc to shell)",
+      "what": "12 fillet welds a3 (leg 4.24), 30 long, 6 per side at 60 deg pitch (note 2); each bead sits on the shell OD and the disc face",
+      "parameter": "Weld throat a3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "60° pitch (note 2)",
+      "what": "6 stitches per side, circularPattern of 6",
+      "parameter": null,
+      "model": 60,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "a3 - 6 x 30 stitch, both sides (disc to rim well)",
+      "what": "12 fillet welds a3, 30 long, 6 per side, staggered 30 deg to the shell welds (note 3)",
+      "parameter": "Weld throat a3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Stagger 30° (note 3)",
+      "what": "rim stitches centred at 30, 90 ... 330 deg; shell stitches at 0, 60 ... 300 deg",
+      "parameter": null,
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Stitch length 30",
+      "what": "arc length at the weld root (shell r137: 12.55 deg; rim r158: 10.88 deg)",
+      "parameter": "Stitch length 30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Rim 14 x 2.15 MT (note 1, ref.)",
+      "what": "bead seat Ø355.6 (14 in), measured r177.8 on the section",
+      "parameter": "Rim bead seat diameter 355.6 (14 in)",
+      "model": 355.6,
+      "drawing": 355.6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Rim width 2.15 in",
+      "what": "between flange inner faces; measured 53.8 on the section",
+      "parameter": "Rim width between flanges 54.6 (2.15 in)",
+      "model": 54.6,
+      "drawing": 54.6,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Rim sheet / flange (not dimensioned, customer free issue)",
+      "what": "rim sheet 2.5, flange 10.4 above the seat, well floor 30.5 wide, walls 17 deg: all measured off the section",
+      "parameter": "Rim sheet thickness 2.5 (measured)",
+      "model": 2.5,
+      "drawing": 2.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Edges broken 0.3 (general note)",
+      "what": "fillet(part, 0.3, 'break') on every part; shell outer corners R1.5 as drawn (not dimensioned)",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "MIN R0.3 - no sharp edges (standing rule; the sheet's note gives 0.3)",
+      "what": "every edge of every part is broken R0.3: disc, shell, rim and tyre pass the sharp-edge gate together (0 sharp of 150 edges) and a weld bead passes alone; the whole-assembly gate still reports 198 edges with 0.55 mm room - the weld toes wher",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "Mass ≈ 0.45 kg (disc)",
+      "what": "the title-block mass is the disc's: annulus 274.4/316 x 3 x 7.85 g/cm3 = 454 g",
+      "parameter": null,
+      "model": 454,
+      "drawing": 450,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Run-out ≤ 0.5 / seat round within 0.1 (notes 2, 4)",
+      "what": "inspection tolerances, not geometry; model is nominal",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 517.6,
+    "d": 84,
+    "h": 517.6,
+    "name": "Rim centre disc welded wheel assembly NEMI-HM254-008",
+    "material": "SAPH440 3 mm (disc)"
+  }
+}

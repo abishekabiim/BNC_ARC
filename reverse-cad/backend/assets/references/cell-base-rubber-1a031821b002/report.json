@@ -1,0 +1,191 @@
+{
+  "changed": true,
+  "summary": "Built as PART DESIGN, not sheet metal: the drawing is an EPDM moulding (set Type ▸ Part design). Lying as drawn: 156 long, 44.4 deep, 14 high, the 15 x 3 steps at the four corners, two cored holes along Y through the end tabs (Ø8 at the faces, Ø7.5 where the pins meet at the parting line), the parting plane at mid-depth with the front half drafted 1.5°, the top end corners R3 and every other edge R1. Size, hole and no-sharp-edge gates pass. One mismatch is the sheet's own: it prints R6 TYP at the top end corners but draws R3 in both views; R3 is built, the slider goes to 6. The R50 round over the 1.5° parting crease lies within 0.004 mm of the crease and is not a separate face.",
+  "callouts": [
+    {
+      "callout": "156",
+      "what": "overall length",
+      "parameter": "Overall length 156",
+      "model": 156,
+      "drawing": 156,
+      "status": "ok",
+      "basis": "measured",
+      "at": { "axis": "x", "overall": true }
+    },
+    {
+      "callout": "Ø44.4±0.5 (critical mark)",
+      "what": "overall depth (top view), front to back",
+      "parameter": "Overall width 44.4",
+      "model": 44.4,
+      "drawing": 44.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": { "axis": "y", "overall": true }
+    },
+    {
+      "callout": "14",
+      "what": "thickness (section A-A) - the back half and the parting line; the drafted front half thins to 13.50 at the tabs' front faces and 13.42 at the front edge",
+      "parameter": "Thickness 14",
+      "model": 14,
+      "drawing": 14,
+      "status": "ok",
+      "basis": "measured",
+      "at": { "axis": "z", "overall": true }
+    },
+    {
+      "callout": "15 TYP",
+      "what": "length of each end tab (the step), 4 places",
+      "parameter": "End step length 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured",
+      "at": { "axis": "x", "from": 63, "to": 78 }
+    },
+    {
+      "callout": "3 TYP",
+      "what": "depth of each step, 4 places",
+      "parameter": "End step depth 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": { "axis": "y", "from": 19.2, "to": 22.2 }
+    },
+    {
+      "callout": "38.4",
+      "what": "end tab depth (section A-A) = 44.4 - 2 x 3",
+      "parameter": null,
+      "model": 38.4,
+      "drawing": 38.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": { "axis": "y", "from": -19.2, "to": 19.2 }
+    },
+    {
+      "callout": "Ø140±2 (critical mark)",
+      "what": "hole centre distance",
+      "parameter": "Hole centres 140",
+      "model": 140,
+      "drawing": 140,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "8 TYP",
+      "what": "hole centre from each end: (156 - 140) / 2",
+      "parameter": null,
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Ø5.4±0.5 (critical mark)",
+      "what": "hole centre above the floor (front view)",
+      "parameter": "Hole centre height 5.4",
+      "model": 5.4,
+      "drawing": 5.4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Ø8±0.5",
+      "what": "hole at the mouths, on the tabs' front and back faces (conical faces R3.99 > R3.75 x4, mouths rounded R0.5)",
+      "parameter": "Hole dia 8 at the mouths",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø8",
+      "what": "hole at the other mouth (section A-A)",
+      "parameter": "Hole dia 8 at the mouths",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø7.5",
+      "what": "hole where the two drafted core pins meet, at the parting line (circular edges R3.75 x2)",
+      "parameter": "Hole dia 7.5 at the parting line",
+      "model": 7.5,
+      "drawing": 7.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "2 holes",
+      "what": "one cored hole through each end tab, front to back",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "1.5°",
+      "what": "moulding draft (section A-A): the front half's top face, end faces and step walls lean 1.5° from the parting plane at mid-depth; the back half stands square (flat faces tilted 1.5° from Y on the solid)",
+      "parameter": "Draft 1.5 deg on the front half",
+      "model": 1.5,
+      "drawing": 1.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R6 TYP",
+      "what": "top end corners (front view). The sheet prints R6, but both views draw R3: the front view's corner arcs and the plan view's tangent lines 3.0 from the ends (the same scan reads Ø8 and the R1 bands exactly). Built R3 as drawn; the slider goes to 6",
+      "parameter": "Top end corner radius (drawn R3, printed R6)",
+      "model": 3,
+      "drawing": 6,
+      "status": "mismatch",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R50",
+      "what": "round over the parting crease on the top face (section A-A). The crease turns 1.5°, so an R50 round is 1.31 wide (the plan view's two lines are 1.3 apart) and lies within 0.004 mm of the crease; the kernel counts so slight a turn as smooth and the crease is the model's surface",
+      "parameter": null,
+      "model": "1.5° crease",
+      "drawing": 50,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R1 TYP",
+      "what": "step-root corners (top view) and the tab's lower front edge (section A-A)",
+      "parameter": "Unspecified fillet R1 (note 1)",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "NOTES 1-2: unspecified fillet 1.0, avoid sharp edges and corners",
+      "what": "every other edge R1 (cylindrical faces R1 x16, spheres R1 x8); the hole mouths R0.5, where 1.4 of wall under the hole leaves 0.4 above the floor's round; no sharp edge left (221 edges checked)",
+      "parameter": "Unspecified fillet R1 (note 1)",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Fin. mass 0.099 kg",
+      "what": "volume 89377 mm3: 98-103 g at an EPDM density of 1.10-1.15 g/cm3",
+      "parameter": null,
+      "model": 99,
+      "drawing": 99,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 156,
+    "d": 44.4,
+    "h": 14,
+    "massG": 99,
+    "name": "Cell Base Rubber 1A031821B002",
+    "material": "EPDM rubber, 75 ± 5 Shore A"
+  }
+}

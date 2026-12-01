@@ -1,0 +1,181 @@
+{
+  "changed": false,
+  "summary": "Ø25 x 154 turned spindle shaft with an 8 P9 x 35 form-A keyway at the drive end, a 98 long Ø25 h6 rotor seat between two 28 long Ø25 k5 bearing seats, and two DIN 471-25 circlip grooves (positions not on the sheet: assumed just outboard of a 7 wide 6805-2RS at each end of the rotor seat); edges broken R0.3.",
+  "callouts": [
+    {
+      "callout": "154 ±0.2",
+      "what": "overall length",
+      "parameter": "Overall length 154",
+      "model": 154,
+      "drawing": 154,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø25 h6",
+      "what": "rotor seat diameter (X 28-126)",
+      "parameter": "Shaft diameter 25 (k5 seats / h6 rotor seat)",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø25 k5 (drive end)",
+      "what": "bearing seat, X 0-28; nominal size modelled (k5 is +0.002/+0.011)",
+      "parameter": "Shaft diameter 25 (k5 seats / h6 rotor seat)",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø25 k5 (far end)",
+      "what": "bearing seat, X 126-154; nominal size modelled",
+      "parameter": "Shaft diameter 25 (k5 seats / h6 rotor seat)",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "drawn jog at X 126 (far seat drawn ~1 px per side smaller, ≈Ø23.8)",
+      "what": "the outline steps in by one pixel where the 98 ends, but the seat is called Ø25 k5, which is LARGER than the Ø25 h6 rotor seat; modelled at the called size, no step",
+      "parameter": "Shaft diameter 25 (k5 seats / h6 rotor seat)",
+      "model": 25,
+      "drawing": 23.8,
+      "status": "unclear",
+      "basis": "measured"
+    },
+    {
+      "callout": "98",
+      "what": "rotor seat length between the bearing seats, X 28-126 (centred on the shaft as drawn: 28 from each end)",
+      "parameter": "Rotor seat length 98",
+      "model": 98,
+      "drawing": 98,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "keyway 8 P9",
+      "what": "keyway width, faces at Y -4 / +4",
+      "parameter": "Keyway width 8 P9",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -4,
+        "to": 4
+      }
+    },
+    {
+      "callout": "keyway × 35",
+      "what": "keyway length, X 4-39, form A (R4 ends)",
+      "parameter": "Keyway length 35",
+      "model": 35,
+      "drawing": 35,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "keyway position (drawn 4 from the drive end)",
+      "what": "start of the keyway, scaled off the view (not dimensioned)",
+      "parameter": "Keyway start from drive end 4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "key DIN 6885 A 8 × 7 × 35 → shaft depth t1 4.0",
+      "what": "keyway floor at Z 21 (top of shaft Z 25)",
+      "parameter": "Keyway depth t1 4.0 (DIN 6885 8x7)",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 21,
+        "to": 25
+      }
+    },
+    {
+      "callout": "form A keyway ends R4",
+      "what": "round ends of the 8 wide keyway",
+      "parameter": "Keyway width 8 P9",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "2 circlip grooves DIN 471 – 25: groove Ø23.9",
+      "what": "two grooves (R11.95 x2 measured)",
+      "parameter": "Circlip groove diameter 23.9 (DIN 471-25)",
+      "model": 23.9,
+      "drawing": 23.9,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "DIN 471 – 25 groove width m 1.3",
+      "what": "groove faces at X 19.7/21 and 133/134.3",
+      "parameter": "Circlip groove width 1.3 (DIN 471-25)",
+      "model": 1.3,
+      "drawing": 1.3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 133,
+        "to": 134.3
+      }
+    },
+    {
+      "callout": "circlip groove positions (not on the sheet)",
+      "what": "assumed just outboard of a 7 wide 6805-2RS bearing at each end of the rotor seat: X 19.7-21 and X 133-134.3",
+      "parameter": "Bearing width 7 (6805-2RS)",
+      "model": 19.7,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "edges broken 0.3",
+      "what": "every edge R0.3 (R0.15 at the groove mouths, where the 1.3 wide groove leaves no room for 0.3); nothing left sharp",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "MASS ≈ 546.9 g",
+      "what": "model volume 74478 mm3 x 7.85 g/cm3 = 584.7 g; the sheet's approximate mass is 37.8 g lower and no callout accounts for it",
+      "parameter": null,
+      "model": 584.7,
+      "drawing": 546.9,
+      "status": "mismatch",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 154,
+    "d": 25,
+    "h": 25,
+    "massG": 546.9,
+    "name": "Shaft, single-side spindle ANV-12060-009",
+    "material": "AISI 4140 QT"
+  }
+}

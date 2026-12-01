@@ -774,29 +774,48 @@ function kernelMirror<H>(k: CadKernel<H>, solid: H, plane: "xy" | "xz" | "yz"): 
 // ── Multi-body evaluator ──────────────────────────────────────────────────────
 
 /**
+ * Above this many parts the invisible merged solid (picking only) is not built:
+ * the N-way union is roughly quadratic in part count (see evaluate()).
+ */
+export const MERGE_PART_LIMIT = 48;
+
+/**
  * Build and tessellate a multi-body result.
  *
  * Each body is built independently from its CadNode subtree, tessellated into
  * its own Three.js mesh, and optionally colored. A merged union shape is built
  * last for raycasting / topology picking — it is invisible in the scene.
+ * Above MERGE_PART_LIMIT bodies (or with skipSelectionMesh) the merge is
+ * skipped, as on the coloured-part path: the HM-254 general arrangement
+ * (183 bodies, 2026-11-02) built every body in seconds and then sat at 0% for
+ * over 20 minutes in this union.
  *
  * This is the entry point when runScript() returns multiBody !== null.
  */
 export function buildMultiBody<H>(
   multiBody: MultiBodyResult,
   kernel:    CadKernel<H>,
+  opts:      EvaluateOptions = {},
 ): MultiBodyMeshResult {
   const resultBodies: MultiBodyMeshResult["bodies"] = [];
   let totalTris = 0;
+  const n = multiBody.bodies.length;
+  const merge = !opts.skipSelectionMesh && n <= MERGE_PART_LIMIT;
+  const progressTotal = n * 2 + (merge ? 1 : 0);
+  let progressDone = 0;
+  const step = () => opts.onProgress?.(++progressDone, progressTotal);
+  opts.onProgress?.(0, progressTotal);
 
   // Build + tessellate each body independently
   const solidHandles: (H | null)[] = [];
-  for (let i = 0; i < multiBody.bodies.length; i++) {
+  for (let i = 0; i < n; i++) {
     const entry = multiBody.bodies[i]!;
     try {
       const solid = build(entry.node, kernel);
       solidHandles.push(solid);
+      step();
       const meshResult = kernel.toMesh(solid);
+      step();
       if (entry.color) {
         meshResult.mesh.material = makeMaterial(entry.color, entry.name);
       }
@@ -816,10 +835,14 @@ export function buildMultiBody<H>(
   }
 
   // Build merged union for topology picking
-  const validHandles = solidHandles.filter((h): h is H => h !== null);
-  let mergedSolid: H | null = validHandles[0] ?? null;
-  for (let i = 1; i < validHandles.length; i++) {
-    if (mergedSolid) mergedSolid = kernel.union(mergedSolid, validHandles[i]!);
+  let mergedSolid: H | null = null;
+  if (merge) {
+    step();
+    const validHandles = solidHandles.filter((h): h is H => h !== null);
+    mergedSolid = validHandles[0] ?? null;
+    for (let i = 1; i < validHandles.length; i++) {
+      if (mergedSolid) mergedSolid = kernel.union(mergedSolid, validHandles[i]!);
+    }
   }
 
   let merged: MeshResult;
@@ -972,7 +995,6 @@ export function evaluate<H>(node: CadNode, kernel: CadKernel<H>, opts: EvaluateO
     // names, so the model, the parts tree and every cdoorN interaction keep
     // working. What is lost is exact edge/face topology picking on very large
     // assemblies — a fair trade against not rendering at all.
-    const MERGE_PART_LIMIT = 48;
     let selectionMesh: MeshResult | null = null;
     if (!opts.skipSelectionMesh && parts.length <= MERGE_PART_LIMIT) {
       step();

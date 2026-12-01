@@ -1,0 +1,262 @@
+{
+  "changed": false,
+  "summary": "Bent sheet-metal clamp, 1.2 mm IS 513, four bends (90, 90, 102.11, 57 deg) built with sheet(); unfolds to the drawing's 72 x 14.85 blank. K 0.264 is worked back from the 72 development length, and the R1.8 blank corners are read off the development view.",
+  "callouts": [
+    {
+      "callout": "21",
+      "what": "overall width at the base, left bend outside to right wall outside",
+      "parameter": "Overall width 21",
+      "model": 21,
+      "drawing": 21,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "14.85",
+      "what": "strip width (side view)",
+      "parameter": "Width 14.85",
+      "model": 14.85,
+      "drawing": 14.85,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "28.4",
+      "what": "overall height, base to the flare tip",
+      "parameter": "Overall height 28.4",
+      "model": 28.4,
+      "drawing": 28.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "24",
+      "what": "right wall: base underside to top of the lip",
+      "parameter": "Right wall height 24",
+      "model": 24,
+      "drawing": 24,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 24
+      }
+    },
+    {
+      "callout": "6.5",
+      "what": "top lip, right wall outside to lip end",
+      "parameter": "Top lip 6.5",
+      "model": 6.5,
+      "drawing": 6.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 14.5,
+        "to": 21
+      }
+    },
+    {
+      "callout": "1.2",
+      "what": "lip thickness (= THK 1.2)",
+      "parameter": "Sheet thickness 1.2",
+      "model": 1.2,
+      "drawing": 1.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 22.8,
+        "to": 24
+      }
+    },
+    {
+      "callout": "THK : 1.2mm",
+      "what": "sheet thickness everywhere",
+      "parameter": "Sheet thickness 1.2",
+      "model": 1.2,
+      "drawing": 1.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 1.2
+      }
+    },
+    {
+      "callout": "18",
+      "what": "right wall outside to the flare tip's top corner (x = 3)",
+      "parameter": "Flare tip from right wall 18",
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "9",
+      "what": "lip end to the outside of the knee (top bend of the left wall). Derived: knee centre x 1.604 + outside R4 = 5.604, so 21 - 6.5 - 5.604 = 8.90, within ISO 2768-m +-0.5",
+      "parameter": null,
+      "model": 8.9,
+      "drawing": 9,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R4 TYP",
+      "what": "outside radius of the two top bends (lip and knee); inside R2.8",
+      "parameter": "Top bends outside R4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R1.8 TYP",
+      "what": "inside radius of the two bottom bends",
+      "parameter": "Bottom bends inside R1.8",
+      "model": 1.8,
+      "drawing": 1.8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "102°",
+      "what": "left wall to base, outside angle (= 102.11 deg bend)",
+      "parameter": "Left wall angle 102.11",
+      "model": 102.11,
+      "drawing": 102,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "90°",
+      "what": "right wall to base",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "∠↑90.00° (lip bend)",
+      "what": "bend 1, development",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "∠↑90.00° (right wall to base)",
+      "what": "bend 2, development",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "∠↑102.11°",
+      "what": "bend 3, base to left wall",
+      "parameter": "Left wall angle 102.11",
+      "model": 102.11,
+      "drawing": 102.11,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "∠↓57.00°",
+      "what": "bend 4, the outward flare at the top of the left wall (opposite direction)",
+      "parameter": "Flare bend 57",
+      "model": 57,
+      "drawing": 57,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "72",
+      "what": "development (flat blank) length; build-cli unfolds to 72.00 with K 0.264",
+      "parameter": "K-factor (from the 72 development)",
+      "model": 72,
+      "drawing": 72,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "15",
+      "what": "development width, written without decimals; it is drawn 14.83 wide, so it is the 14.85 strip",
+      "parameter": "Width 14.85",
+      "model": 14.85,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "5.1 TYP",
+      "what": "blank end to the first bend line (lip bend centre). Derived: lip flat 2.5 + half BA 2.45 = 4.95, within +-0.3",
+      "parameter": null,
+      "model": 4.95,
+      "drawing": 5.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "26.3 TYP",
+      "what": "blank end to the second bend line. Derived: 4.95 + 2.45 + wall flat 17.0 + half BA 1.66 = 26.06, within +-0.5",
+      "parameter": null,
+      "model": 26.06,
+      "drawing": 26.3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Blank corners (drawn rounded in the development and side views, no size given)",
+      "what": "four corners of the blank, read off the development view as about R1.8; cut through the sheet",
+      "parameter": "Blank corner R1.8",
+      "model": 1.8,
+      "drawing": 1.8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Fin. mass 0.010 kg",
+      "what": "volume 1309.6 mm3 x 7.85 g/cm3 = 10.3 g",
+      "parameter": null,
+      "model": 10.3,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "NOTE 1) DEBURR ALL SHARP EDGES",
+      "what": "a shop note; sheet metal is modelled with cut edges as cut (no fillets)",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 21,
+    "d": 14.85,
+    "h": 28.4,
+    "massG": 10,
+    "name": "Brake Hose Clamp 2A040511B072",
+    "material": "IS 513 steel, THK 1.2 mm"
+  }
+}

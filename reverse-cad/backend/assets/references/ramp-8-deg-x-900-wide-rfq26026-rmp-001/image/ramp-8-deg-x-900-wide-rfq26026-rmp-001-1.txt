@@ -1,0 +1,47 @@
+# RFQ26026-RMP-001_RevA.pdf p.1
+ISOMETRIC (not to scale)
+3281
+2695
+2095
+895
+483
+288.4
+119.7
+LEFT SIDE VIEW
+900
+PLAN (below front view, first angle)
+DIMENSIONS WITH TOLERANCE (linked to Params in the FreeCAD file) NOTES REVISIONS
+1. All dimensions in mm. Do not scale the drawing. First-angle projection (IS
+Param Nominal Class Upper Lower Feature REV DESCRIPTION DATE BY
+10711 / ISO 128).
+ramp_h 433 ISO 13920-B +3.000 -3.000 Rise = slat top 2. General tolerances: welded dimensions ISO 13920-BF; machined features ISO A First issue for manufacture 2026-11-11 BNC Engg.
+plat_l 200 ISO 13920-B +2.000 -2.000 Level platform at th 2768-mK.
+ramp_w 900 ISO 13920-B +3.000 -3.000 Width = slat length 3. Material: IS 2062 E250 plate, welded, painted. COMPANY DRAWING / PART NO.
+kerb_h 50 ISO 13920-B +2.000 -2.000 Side kerb height abo
+4. Welding: continuous fillet welds a4 all round at member joints unless stated
+rib_x1 300 ISO 13920-B +2.000 -2.000 Rib 1 position from (ISO 2553 / IS 816), E7018 or ER70S-6; welders qualified to ISO 9606-1.
+rib_x2 900 ISO 13920-B +3.000 -3.000 Rib 2 position from BNC Motors RFQ26026-RMP-001
+5. Stress relieving not required.
+rib_x3 1500 ISO 13920-B +4.000 -4.000 Rib 3 position from TITLE
+6. Remove weld spatter and slag; grind sharp edges.
+rib_x4 2100 ISO 13920-B +6.000 -6.000 Rib 4 position from Ramp 8 deg x 900 wide, 6 mm deck, kerbs and ribs
+7. Finish: shot blast Sa 2.5, epoxy primer 40 um + PU top coat 60 um (colour as
+rib_x5 2700 ISO 13920-B +6.000 -6.000 Rib 5 position from
+agreed); mask machined faces.
+rib_x6 3060 ISO 13920-B +6.000 -6.000 Rib 6 position from
+8. Mark the part number with a tag or paint pen (no stamping on functional faces). MATERIAL MASS QTY / MACHINE
+9. Critical characteristics (fits and geometric tolerances on this drawing) to be
+IS 2062 E250 plate, welded, painted 262.33 kg 2
+measured and reported in the first-article inspection.
+FINISH / TREATMENT SCALE SHEET
+shot blast Sa 2.5, epoxy primer 40 um + PU top coat 60 um 1:20 A3 · 1 / 1
+GENERAL TOLERANCES SURFACE (UNLESS STATED) UNITS / PROJECTION
+ISO 13920-BF as cut / as rolled mm · first angle
+DRAWN CHECKED (sign / date) APPROVED FOR MANUFACTURE (sign / date)
+BNC Engineering · 2026-11-11
+PROJECT / ASSEMBLY MAKE TYPE REV
+RFQ-26-026 · RFQ 25 Weldment A
+Do not scale. Model, drawing and Params sheet are one definition: the FreeCAD file of this part
+carries the same dimensions. Interpret dimensions and tolerances to ISO 128 / ISO 129 / ISO 1101 /
+ISO 2768. Release only when checked and approved above.
+* critical characteristic: measure and record at first-article inspection

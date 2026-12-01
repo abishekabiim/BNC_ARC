@@ -1,0 +1,163 @@
+{
+  "changed": false,
+  "summary": "Rebuilt as SHEET METAL (the chosen type): a flat 3 mm sheet(3, 3, 0.44) blank 230.8 x 166 with the 4-wide band, the four 3 mm corner steps and the 45° corner chamfers cut out; the 1.3-wide groove, the 0.5° draft and the inner R2 corners of the stored moulded model cannot exist on one-thickness sheet metal and are left out.",
+  "callouts": [
+    {
+      "callout": "230.8",
+      "what": "overall length (X), outer straight edges",
+      "parameter": "Overall length 230.8",
+      "model": 230.8,
+      "drawing": 230.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "166",
+      "what": "overall width (Y), outer straight edges",
+      "parameter": "Overall width 166",
+      "model": 166,
+      "drawing": 166,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "3 (Detail A)",
+      "what": "gasket thickness (Z) = the sheet thickness T",
+      "parameter": "Gasket thickness 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 3
+      }
+    },
+    {
+      "callout": "4 (plan)",
+      "what": "band width, outer edge to inner edge",
+      "parameter": "Band width 4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 111.4,
+        "to": 115.4
+      }
+    },
+    {
+      "callout": "3 (plan, vertical)",
+      "what": "corner step: the top/bottom outer edge drops 3 to meet the 45° corner chamfer, all 4 corners",
+      "parameter": "Corner step 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "3 (plan, horizontal)",
+      "what": "corner step: the side outer edge steps in 3 to meet the 45° corner chamfer, all 4 corners",
+      "parameter": "Corner step 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "corner notch 10 (no callout, measured off the plan)",
+      "what": "the straight outer edges stop 10 from each corner; the 45° chamfer runs from (10,3) to (3,10)",
+      "parameter": "Corner notch length 10 (measured)",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 105.4,
+        "to": 115.4
+      }
+    },
+    {
+      "callout": "1.3 (Detail A)",
+      "what": "groove width - NOT BUILT: the model type is SHEET METAL, which has one thickness everywhere; a 1.4-deep groove makes the section two thicknesses and the part un-unfoldable",
+      "parameter": null,
+      "model": null,
+      "drawing": 1.3,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "1.5 (Detail A)",
+      "what": "groove position from the outer edge - no groove on the sheet-metal part (see 1.3)",
+      "parameter": null,
+      "model": null,
+      "drawing": 1.5,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "1.1 (Detail A)",
+      "what": "land between groove and inner edge - no groove on the sheet-metal part (see 1.3); also the chain 1.5 + 1.3 + 1.1 = 3.9 contradicts the plan's 4",
+      "parameter": null,
+      "model": null,
+      "drawing": 1.1,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "groove depth 1.4 (no callout, measured off Detail A at scale 5)",
+      "what": "groove depth - not built, sheet metal is one thickness (see 1.3)",
+      "parameter": null,
+      "model": null,
+      "drawing": 1.4,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "NOTE 2: UNSPECIFIED DRAFT ANGLE 0.5°",
+      "what": "not built: a sheet-metal blank is cut square; the build measured walls only at X -115.4/-111.4/-105.4, Y -83/-79/-73 plus the 45° chamfers, none tilted from Z",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0.5,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "inner corner rounds R2 (no callout, measured off the plan)",
+      "what": "the inner window's corners where the edge turns onto the 45° chamfers are cut sharp in this sheet-metal build (R2 in the stored moulded model)",
+      "parameter": null,
+      "model": 0,
+      "drawing": 2,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "NOTE 1 / 3: FLASHES NOT ALLOWED, HARDNESS 60±5 SHORE A",
+      "what": "material notes, no geometry",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 230.8,
+    "d": 166,
+    "h": 3,
+    "massG": 8,
+    "name": "ETROL 40 TOPCOVER GASKET 1A031821B001",
+    "material": "Silicon rubber, 60±5 Shore A"
+  }
+}

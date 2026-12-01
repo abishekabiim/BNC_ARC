@@ -1,0 +1,69 @@
+# 2a040511b075.pdf p.1
+Do not scale the drg. Nominal Tolerance
+Unless otherwise stated, 1 All dim in mm.
+Dim in μm
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+96
+PICTORIAL VIEW
+61
+R2.5
+106.5
+TYP
+° 40
+4
+34
+20004000
+R6.5
+TYP
+3
+10002000
+⌀11.0
+2.0
+4001000
+TYP
+1.2
+120400 1.5TYP
+15
+0.8
+30120
+6 0.5
+30
+- 6 0.3
+NOTE :
+Permissible Deviations as per ISO 2768-1
+Over
+1) DEVELOPMENT LENGTH : 210mm approx.
+L2-PROTO SAMPLE
+Upto & incl.
+Tolerance2) DEBURR ALL SHARP EDGES.
+Dim
+Material Description,Size,Spec.Std.No
+AISI 1018
+ROD 3.0mm
+Classification of characteristics:
+Critical, Key Instruction
+Major, (None) Minor
+Applies to upper limit 03/11
+NR NEW RELEASE
+Applies to lower limit /2023 NANTHA VIJAY VINOTH
+Satety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+THIS DRAWING IS THE SOLE 2023 SIGN DATE Fin.mass Surface protection as per Std.
+PROPERTYOF BITS (P) LTD in kg
+IT SHOULD NOT BE COPIED OR DRN NANTHA 03/11
+0.011
+COMMUNICATED TO ANY
+PERSON WITHOUT THE WRITTEN CHKD VIJAY 03/11 Tol. as per Std.
+APPROVAL OF BITS (P) LTD
+APPD VINOTH 03/11 Replaces Drg.
+Product/Group No.
+Reference Drg. No.
+Scale: 1.000
+BITS.21.004
+Opp. Hand Drg./ Pt. No.
+Drg./Part Designation Drg./Part No.
+Booma Innovative 2A040511B075
+Transport Solutions (P) Ltd FRONT BRAKE HOSE CLAMP
+Sheet No....1.... of ....1.... Sheets
+A4

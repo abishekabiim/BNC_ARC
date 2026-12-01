@@ -1,0 +1,202 @@
+{
+  "changed": false,
+  "summary": "General arrangement assembled from the stored part models 002-011 (rotor shell, covers, spider, axle, magnets, rim/disc, wound stator, hall PCB) plus the bought-out parts the GA balloons show; the stored parts' own stack-up lands the covers 119 apart and both bearings on their axle shoulders.",
+  "callouts": [
+    {
+      "callout": "215 (axle)",
+      "what": "axle overall length = assembly X extent (x -100 drive end to +115 cable end)",
+      "parameter": "Axle length 215",
+      "model": 215,
+      "drawing": 215,
+      "status": "ok",
+      "basis": "parameter",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø518 tyre (ref.)",
+      "what": "tyre 90/90-14 from part 008, OD 517.6; the sheet rounds the reference size to 518",
+      "parameter": "Tyre OD 518 (ref) 517.6",
+      "model": 517.6,
+      "drawing": 518,
+      "status": "mismatch",
+      "basis": "parameter",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø274 shell",
+      "what": "rotor shell 002 OD",
+      "parameter": "Shell OD 274",
+      "model": 274,
+      "drawing": 274,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "119 (over covers)",
+      "what": "drive cover 003 pilot face (x -61) to cable cover 004 hub end (x +58): shell 72 + cover 003 face-to-flange 25 + cover 004 flange-to-hub 22",
+      "parameter": null,
+      "model": 119,
+      "drawing": 119,
+      "status": "ok",
+      "basis": "derived",
+      "at": {
+        "axis": "x",
+        "from": -61,
+        "to": 58
+      }
+    },
+    {
+      "callout": "145 (drop-outs, inside - assumed)",
+      "what": "drop-outs not modelled (swing arm); inner axle nuts end at the drop-out inner faces x -70 and +75, positions scaled off the sheet (30.2 / 40.6 from the axle ends)",
+      "parameter": "Drop-outs inside 145 (assumed)",
+      "model": 145,
+      "drawing": 145,
+      "status": "ok",
+      "basis": "parameter",
+      "at": {
+        "axis": "x",
+        "from": -70,
+        "to": 75
+      }
+    },
+    {
+      "callout": "Note 2: axle flats 14 (drive side) / 19 (cable side)",
+      "what": "axle 006 flats 14 x 38 long at the M18 end, 19 x 49 long at the M24 end; lock plates and torque arm have matching D-holes",
+      "parameter": null,
+      "model": 14,
+      "drawing": 14,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 3: cover screws 2 x 12 x M5 x 16 12.9 (balloon 19)",
+      "what": "24 socket-head screws at PCD 266, 12 per cover, 8 mm into the shell's M5 tapped ends",
+      "parameter": null,
+      "model": 24,
+      "drawing": 24,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 3: axle nuts M18 / M24 with lock plates (balloons 27, 25)",
+      "what": "M18 nut AF27 x 15 + lock plate + inner thin nut (drive); M24 nut AF36 x 19 + lock plate + inner thin nut (cable); threads plain as drawn",
+      "parameter": null,
+      "model": 24,
+      "drawing": 24,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 3: torque arm (balloon 28)",
+      "what": "5 mm plate on the cable-side flats outside the drop-out (x 83-88), Ø80 boss, arm shape not drawn on the sheet: assumed 30 wide x 110 to an Ø10.5 eye",
+      "parameter": null,
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 4: 6205 floating bearing (balloon 9)",
+      "what": "25x52x15 on the axle Ø25 seat against the Ø35 shoulder (x -47 to -32), in cover 003's Ø52 pocket; the stored pocket is 14.85 long, so the ring overlaps the seal shoulder by 0.15",
+      "parameter": null,
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 4: 6206 fixed bearing (balloon 10)",
+      "what": "30x62x16 on the Ø30 seat against the Ø35 shoulder (x 32 to 48), held by the DIN 471 circlip in the axle groove at 48.2 and the DIN 472 circlip in cover 004",
+      "parameter": null,
+      "model": 16,
+      "drawing": 16,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 4: wave spring Ø52 preloads the 6205",
+      "what": "not modelled: the stored cover 003 pocket (14.85 between seal shoulder and circlip groove) is shorter than the 6205 itself, so it leaves no axial room for a spring; the cover's pocket would have to change first",
+      "parameter": null,
+      "model": null,
+      "drawing": 52,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Shaft seals (balloons 11, 12)",
+      "what": "25x45x7 in cover 003 seal bore (x -53.9), 30x47x7 in cover 004 seal bore (x 50)",
+      "parameter": null,
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "O-ring (balloon 13)",
+      "what": "251 x 2.5 NBR in each cover's spigot groove Ø254, one per side",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Brake disc (balloon 24, dashed)",
+      "what": "Ø220 x 4 disc on cover 003 hub face over the Ø84 pilot, 6 x M8 bolts at PCD 120 into the wire-thread inserts; disc OD scaled off the dashed outline",
+      "parameter": null,
+      "model": 220,
+      "drawing": 220,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 1: Hall 120° elec. (balloon 20)",
+      "what": "3 SS41F sensors on hall PCB 010 at 60° mech pitch; 40 magnets = 20 pole pairs, 60 x 20 = 1200° = 120° elec.",
+      "parameter": null,
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 4: cable leaves through the hollow axle end",
+      "what": "axle 006 Ø14 bore 100 deep from the M24 end + 10 x 12 window inside the motor",
+      "parameter": null,
+      "model": 14,
+      "drawing": 14,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Balloons 1-13, 19, 20, 22-25, 27, 28 (21 items)",
+      "what": "1 rotor shell 002, 2 drive cover 003, 3 cable cover 004, 4 lamination stack, 5 coils (36) + liners, 6 spider 005, 7 centre disc 008, 8 axle 006, 9 6205, 10 6206, 11/12 seals, 13 O-rings, 19 cover screws, 20 hall PCB 010, 22 tyre (ref.), 23 ",
+      "parameter": null,
+      "model": 21,
+      "drawing": 21,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "MIN R0.3 - edges broken 0.3 (sheet note)",
+      "what": "0.3 edge breaks left off in the general assembly on the owner's request for speed (2026-11-02); each part's stored model has them. Drawn fillets (coil tooth-hole R1) kept",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0,
+      "drawing": 0.3,
+      "status": "mismatch",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 215,
+    "d": 517.6,
+    "h": 517.6,
+    "name": "Hub motor HM-254 general arrangement NEMI-HM254-000",
+    "material": "see parts (002-011 + bought-out)"
+  }
+}

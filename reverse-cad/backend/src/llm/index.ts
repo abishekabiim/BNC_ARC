@@ -7,6 +7,22 @@ import { ZhipuProvider } from "./zhipu";
 import { CloudflareProvider } from "./cloudflare";
 import { MockProvider } from "./mock";
 import { LocalProvider } from "./local";
+import { cliAvailable, cliBin } from "./claude-cli";
+
+/**
+ * True when the backend should reach Claude through the installed CLI on the
+ * signed-in subscription instead of the Messages API on an API key.
+ *
+ * Default ON when a CLI is present and no ANTHROPIC_API_KEY is set, so a
+ * deployment that was given only `claude setup-token` works with no further
+ * configuration. `LLM_TRANSPORT=api` forces the key path back on.
+ */
+export function useCliTransport(): boolean {
+  const explicit = process.env.LLM_TRANSPORT;
+  if (explicit === "cli") return true;
+  if (explicit === "api") return false;
+  return !process.env.ANTHROPIC_API_KEY && cliAvailable();
+}
 
 /**
  * Provider factory.
@@ -25,6 +41,21 @@ import { LocalProvider } from "./local";
  *   none                → LocalProvider       (KEYLESS fallback — no crash)
  */
 export function createProvider(): LlmProvider {
+  // Checked before every key-based branch below: on the CLI transport there is
+  // no key to detect, so key auto-detection would otherwise fall through to
+  // the keyless LocalProvider and quietly stop using Claude at all.
+  if (useCliTransport()) {
+    const { bin, source } = cliBin();
+    if (bin) {
+      const model = process.env.CLAUDE_CLI_MODEL ?? "sonnet";
+      console.log(`[CAD] Provider: anthropic via Claude Code CLI (${model}) — subscription, no API key`);
+      console.log(`[CAD]   binary: ${bin} (${source})`);
+      return new AnthropicProvider("", model, "cli");
+    }
+    console.warn(`[CAD] ⚠  LLM_TRANSPORT=cli but no Claude Code binary was found — ${source}`);
+    console.warn("[CAD]    Install Claude Code, or set ARC_CLAUDE_BIN to its full path.");
+  }
+
   if (process.env.LLM_PROVIDER === "local") {
     console.log("[CAD] Provider: local (keyless — procedural generators + templates)");
     return new LocalProvider();
@@ -141,6 +172,13 @@ export function createProviderFromConfig(cfg: {
  * uploaded images, which produces ungrounded/hallucinated geometry.
  */
 export function createVisionFallbackProvider(): LlmProvider | null {
+  // The CLI reads images too (it Reads them off disk), so on that transport it
+  // is the vision path. Without this branch a keyless deployment returns null
+  // here and every uploaded drawing is silently ignored — the exact failure
+  // this function exists to prevent.
+  if (useCliTransport() && cliAvailable()) {
+    return new AnthropicProvider("", process.env.CLAUDE_CLI_MODEL ?? "sonnet", "cli");
+  }
   const anthropicKey = process.env.ANTHROPIC_API_KEY;
   return anthropicKey
     ? new AnthropicProvider(anthropicKey, process.env.LLM_MODEL ?? "claude-sonnet-4-5")

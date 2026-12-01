@@ -1,0 +1,291 @@
+{
+  "changed": false,
+  "summary": "Built as SHEET METAL (2 mm, inside bends R2, K 0.5): the drawing is a bent sheet with a flat pattern, and the solid unfolds to 183.42 x 253.42 exactly as drawn. Every 3D callout agrees; the flat pattern's 70 contradicts the 3D 28.70 by 0.41 mm, and the 28.70 was built.",
+  "callouts": [
+    {
+      "callout": "200",
+      "what": "overall length",
+      "parameter": "Overall length 200",
+      "model": 200,
+      "drawing": 200,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "90",
+      "what": "overall width (outside of the side flanges)",
+      "parameter": "Overall width 90",
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "50 (side view)",
+      "what": "side flange height, outside of the top to the flange edge",
+      "parameter": "Side flange height 50",
+      "model": 50,
+      "drawing": 50,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 50
+      }
+    },
+    {
+      "callout": "30 (front view)",
+      "what": "end flange height, outside of the top to the flange edge",
+      "parameter": "End flange height 30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 20,
+        "to": 50
+      }
+    },
+    {
+      "callout": "2",
+      "what": "sheet thickness",
+      "parameter": "Sheet thickness 2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 48,
+        "to": 50
+      }
+    },
+    {
+      "callout": "120",
+      "what": "side flange length (and the 90-wide middle of the top)",
+      "parameter": "Side flange length 120",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -60,
+        "to": 60
+      }
+    },
+    {
+      "callout": "50 (side view, bottom)",
+      "what": "end arm and end flange width",
+      "parameter": "End arm width 50",
+      "model": 50,
+      "drawing": 50,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -25,
+        "to": 25
+      }
+    },
+    {
+      "callout": "30 (front view, top)",
+      "what": "tab bend line to the far edge of the opening",
+      "parameter": "Opening length 30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 30
+      }
+    },
+    {
+      "callout": "26",
+      "what": "outside face of the up tab to the far edge of the opening",
+      "parameter": null,
+      "model": 26,
+      "drawing": 26,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 4,
+        "to": 30
+      }
+    },
+    {
+      "callout": "70 (front view)",
+      "what": "far edge of the opening to the end of the part",
+      "parameter": null,
+      "model": 70,
+      "drawing": 70,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 30,
+        "to": 100
+      }
+    },
+    {
+      "callout": "18",
+      "what": "up tab height above the top face",
+      "parameter": "Tab height 18",
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 50,
+        "to": 68
+      }
+    },
+    {
+      "callout": "28.70",
+      "what": "depth of the opening down the front side flange, from the top face",
+      "parameter": "Opening depth 28.70",
+      "model": 28.7,
+      "drawing": 28.7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 21.3,
+        "to": 50
+      }
+    },
+    {
+      "callout": "36",
+      "what": "up tab width",
+      "parameter": "Tab width 36",
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -41,
+        "to": -5
+      }
+    },
+    {
+      "callout": "10",
+      "what": "slot centre distance (end centre to end centre)",
+      "parameter": "Slot centre distance 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R2.50",
+      "what": "slot end radius (slot 5 wide)",
+      "parameter": "Slot end radius R2.50",
+      "model": 2.5,
+      "drawing": 2.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "8",
+      "what": "slot centre below the tab top (slot flats at Z 57.5 / 62.5, centre 60, top 68)",
+      "parameter": "Slot centre below tab top 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "23",
+      "what": "slot centre from the part centreline; the tab (Y -41 to -5) is centred on it",
+      "parameter": "Slot centre from centreline 23",
+      "model": 23,
+      "drawing": 23,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R2 (x2 views) / DOWN 90° R 2 (x4) / UP 90° R 2",
+      "what": "inside bend radius of the 4 down bends and the up tab bend (6 R2 bend faces: the front bend is split by the opening)",
+      "parameter": "Inside bend radius R2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R5 (all views)",
+      "what": "17 R5 corners: 4 side-flange and 4 end-flange bottom corners, 4 inside corners where the arms meet the middle, 3 opening corners, 2 tab top corners",
+      "parameter": "Corner radii R5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "183.42 (flat pattern)",
+      "what": "flat width, as unfolded from the solid (K 0.5)",
+      "parameter": null,
+      "model": 183.42,
+      "drawing": 183.42,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "253.42 (flat pattern)",
+      "what": "flat length, as unfolded from the solid (K 0.5)",
+      "parameter": null,
+      "model": 253.42,
+      "drawing": 253.42,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "K-factor (not on the sheet)",
+      "what": "K = 0.5 is the only value that gives both the drawing's flat sizes from 200/90/50/30, T2, R2",
+      "parameter": "K-factor 0.5 (from the flat 183.42 x 253.42)",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "30 (flat pattern)",
+      "what": "opening length in the flat, tab bend line to the far edge",
+      "parameter": "Opening length 30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "70 (flat pattern)",
+      "what": "opening length in the flat, centreline to the end in the side flange: 41 flat + 4.71 bend + 24.70 flange = 70.41 with the 3D depth 28.70 built; a flat 70 would give a depth of 28.29. The two callouts contradict each other by 0.41 mm (K 0.5 ",
+      "parameter": null,
+      "model": 70.41,
+      "drawing": 70,
+      "status": "mismatch",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 200,
+    "d": 90,
+    "h": 68,
+    "name": "Sheet metal cross bracket with slotted up tab 200x90x50"
+  }
+}

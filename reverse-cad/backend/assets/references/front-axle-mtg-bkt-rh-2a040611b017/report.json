@@ -1,0 +1,434 @@
+{
+  "changed": false,
+  "summary": "4 mm joggled sheet-metal bracket with two 90° bends on lines slanted 11.63° and 90° hook tab, all as drawn. 96.5 x 58.5 x 138, the 5 holes and every outline callout match. The two stamped V-gussets make it formed sheet metal, so it has no flat pattern. The title block's THK-6mm and 0.474 kg are the old 6 mm values; revision A changed the thickness to 4 mm.",
+  "callouts": [
+    {
+      "callout": "96.5",
+      "what": "overall width, left lobe to tab outer face",
+      "parameter": "Overall width 96.5",
+      "model": 96.5,
+      "drawing": 96.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "138",
+      "what": "overall height, base to top lobe",
+      "parameter": "Overall height 138",
+      "model": 138,
+      "drawing": 138,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "58.5",
+      "what": "overall depth, upper plate front face to hook tab tip",
+      "parameter": null,
+      "model": 58.5,
+      "drawing": 58.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "38.5±0.2",
+      "what": "joggle offset, upper plate front face to lower plate back face",
+      "parameter": "Joggle offset 38.5",
+      "model": 38.5,
+      "drawing": 38.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 38.5
+      }
+    },
+    {
+      "callout": "4 (rev A)",
+      "what": "sheet thickness",
+      "parameter": "Sheet thickness 4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 4
+      }
+    },
+    {
+      "callout": "THK-6mm (title block)",
+      "what": "Title block thickness. Revision A says 'Thickness 4mm was 6mm changed'; the views, the 4 callout and the development (95.1, 20.1, 30.8) all hold only at 4 mm. Built 4.",
+      "parameter": "Sheet thickness 4",
+      "model": 4,
+      "drawing": 6,
+      "status": "unclear",
+      "basis": "parameter"
+    },
+    {
+      "callout": "78.8",
+      "what": "lower plate left edge to tab outer face",
+      "parameter": "Lower plate width 78.8",
+      "model": 78.8,
+      "drawing": 78.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 78.8
+      }
+    },
+    {
+      "callout": "24 +0.2/0",
+      "what": "hook tab depth from lower plate front face",
+      "parameter": "Tab depth 24",
+      "model": 24,
+      "drawing": 24,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 34.5,
+        "to": 58.5
+      }
+    },
+    {
+      "callout": "Ø18.2 +0.2/0",
+      "what": "centre hole in lower plate",
+      "parameter": "Centre hole dia 18.2",
+      "model": 18.2,
+      "drawing": 18.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø8.5 +0.2/0 4 PLACES",
+      "what": "2 holes in lower plate, 2 in upper plate (HOLE CHECK R4.25 x4)",
+      "parameter": "Hole dia 8.5",
+      "model": 8.5,
+      "drawing": 8.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "48",
+      "what": "centre hole height above base",
+      "parameter": "Centre hole height 48",
+      "model": 48,
+      "drawing": 48,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "30.3",
+      "what": "centre hole from lower plate left edge",
+      "parameter": "Centre hole from left edge 30.3",
+      "model": 30.3,
+      "drawing": 30.3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "28.5",
+      "what": "centre hole to the two small holes",
+      "parameter": "Small holes to centre hole 28.5",
+      "model": 28.5,
+      "drawing": 28.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "15",
+      "what": "pitch of the two small lower holes",
+      "parameter": "Small hole pitch 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "7.5",
+      "what": "upper small hole above centre hole axis",
+      "parameter": "Small hole pitch 15",
+      "model": 7.5,
+      "drawing": 7.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "37.5±0.2",
+      "what": "middle upper hole above centre hole",
+      "parameter": "Middle hole above centre hole 37.5",
+      "model": 37.5,
+      "drawing": 37.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "38.1±0.2",
+      "what": "top hole above middle upper hole",
+      "parameter": "Top hole above middle hole 38.1",
+      "model": 38.1,
+      "drawing": 38.1,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "33.5±0.2",
+      "what": "middle upper hole, horizontal offset left of centre hole",
+      "parameter": "Middle hole offset 33.5",
+      "model": 33.5,
+      "drawing": 33.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "13.7±0.2",
+      "what": "top hole, horizontal offset left of centre hole",
+      "parameter": "Top hole offset 13.7",
+      "model": 13.7,
+      "drawing": 13.7,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "161°",
+      "what": "lower-left edge to vertical left edge (face 19° from Z)",
+      "parameter": "Lower left edge angle 161",
+      "model": 161,
+      "drawing": 161,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "108.1°",
+      "what": "right edge to horizontal (face 18.1° from Z, tangent to top lobe)",
+      "parameter": "Right edge angle 108.1",
+      "model": 108.1,
+      "drawing": 108.1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "60",
+      "what": "left edge line to right edge tangent point. Not a parameter: it follows from 161°, 108.1° and the lobes being tangent around the holes (R14.5 left, R14.4 top).",
+      "parameter": null,
+      "model": 60.03,
+      "drawing": 60,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "(77)",
+      "what": "base to where the right edge meets the joggle's middle-wall face line, worked out from the bend geometry",
+      "parameter": null,
+      "model": 77.2,
+      "drawing": 77,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R4 (side view) / Rx4 (view A)",
+      "what": "hook tab tip, lower corner",
+      "parameter": "Hook corner R4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "18.16",
+      "what": "hook bottom above base (development)",
+      "parameter": "Hook bottom height 18.16",
+      "model": 18.16,
+      "drawing": 18.16,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 18.16
+      }
+    },
+    {
+      "callout": "43.99",
+      "what": "hook bottom to tab top (development)",
+      "parameter": "Tab top height 62.15 (43.99 + 18.16)",
+      "model": 43.99,
+      "drawing": 43.99,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 18.16,
+        "to": 62.15
+      }
+    },
+    {
+      "callout": "20.1",
+      "what": "flat: tab bend centre line to tab tip = 24 - (R+T) + BA/2",
+      "parameter": "K-factor 0.32",
+      "model": 20.15,
+      "drawing": 20.1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "30.8",
+      "what": "flat: distance between the joggle bend lines = BA + straight middle wall 22.5",
+      "parameter": "K-factor 0.32",
+      "model": 30.8,
+      "drawing": 30.8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "62.6",
+      "what": "flat: top lobe tangent to first bend line; places the joggle",
+      "parameter": "Flat lobe top to bend line 62.6",
+      "model": 62.6,
+      "drawing": 62.6,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "164.6",
+      "what": "flat height = 123.6 + 27.1·cos11.63° + 14.4",
+      "parameter": null,
+      "model": 164.55,
+      "drawing": 164.6,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "23.2",
+      "what": "flat: left lobe to lower plate left edge",
+      "parameter": null,
+      "model": 23.16,
+      "drawing": 23.2,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "118.3",
+      "what": "flat overall width",
+      "parameter": null,
+      "model": 118.21,
+      "drawing": 118.3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "90.00° x3 (development)",
+      "what": "two joggle bends (down / up) and the tab bend, inside R4 (not on the drawing: R = T). K 0.32 is fitted to the development's 95.1 / 20.1 / 30.8.",
+      "parameter": "Inside bend radius 4",
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "bend line slant (not dimensioned)",
+      "what": "measured off the development's bend lines (11.63° / 11.93°); 62.6, 164.6, 23.2 and (77) all agree at 11.63",
+      "parameter": "Joggle bend line angle 11.63",
+      "model": 11.63,
+      "drawing": 11.63,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "(34)",
+      "what": "upper gusset length along the plate from the middle-wall face line",
+      "parameter": "Upper gusset length 34",
+      "model": 34,
+      "drawing": 34,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "(13)",
+      "what": "upper gusset depth along the middle wall from the upper plate's inner face",
+      "parameter": "Upper gusset depth 13",
+      "model": 13,
+      "drawing": 13,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "(155°)",
+      "what": "Upper gusset slope as the side view projects it. It follows from 13 and 34: atan(13 / (30·cos11.63°)) gives 156.1°.",
+      "parameter": null,
+      "model": 156.1,
+      "drawing": 155,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "(19)",
+      "what": "Upper gusset reach from the upper plate's front face. The model's straight-sided V gusset reaches 17 (13 + T). The drawing's rounded stamped nose is not modelled.",
+      "parameter": "Upper gusset depth 13",
+      "model": 17,
+      "drawing": 19,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "(18)",
+      "what": "view A: part's left end to the lower gusset centre line",
+      "parameter": "Lower gusset position 18",
+      "model": 18,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "(25)",
+      "what": "view A: lower gusset centre line to upper gusset centre line",
+      "parameter": "Gusset pitch 25",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "lower gusset (no number)",
+      "what": "Measured off the side and front views: 11.3 deep, 28.8 long. Both gussets are straight-sided constant-4 mm V gussets, 10 wide (width measured).",
+      "parameter": "Lower gusset depth 11.3",
+      "model": 11.3,
+      "drawing": 11.3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Fin. mass 0.474 kg",
+      "what": "The model weighs 316 g (40291.5 mm3 of steel at 4 mm). 0.474 kg is exactly this geometry at 6 mm (474 g): the title-block mass was not updated when revision A changed the thickness to 4 mm.",
+      "parameter": "Sheet thickness 4",
+      "model": 316.3,
+      "drawing": 474,
+      "status": "mismatch",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 96.5,
+    "d": 58.5,
+    "h": 138,
+    "massG": 474,
+    "name": "Front Axle Mtg Bkt RH 2A040611B017",
+    "material": "IS 1079 HR5"
+  }
+}

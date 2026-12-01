@@ -1,0 +1,72 @@
+# 2a040511b020.pdf p.1
+1 2 3 4 5 6 7 8 Nominal Tolerance
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+31 203
+A 33.7
+R12B Slot-15x7
+Typ
+R2
+R12 14.7
+A A
+0.5 R8
+B
+67
+134.8
+33.6 84 R1.5
+R4
+27
+39
+4.5 PICTORIAL VIEW
+85
+7
+10
+C B
+50 165 0.5
+265
+SECTION B-B
+0.2
+D
+4
+R2
+2
+4 7
+SECTION A-A
+Material Description,Size,Spec.Std.No
+SPFH 590
+E THK:2mm
+Classification of characteristics:
+Critical, Key Instruction
+Major, (None) Minor
+Applies to upper limit
+05/12 NR NEW RELEASE
+Applies to lower limit PRABHU VIJAY VINOTH
+Safety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+THIS DRAWING IS THE SOLE 2022 SIGN DATE Fin.mass Surface protection as per Std.
+PROPERTYOF BITS (P) LTD NEXT ASSEMBLY: in kg
+DRN PRABHU 18/11
+NOTE: IT SHOULD NOT BE COPIED OR
+2A0405A001 0.490
+COMMUNICATED TO ANY
+CHKD VIJAY 19/11 Tol. as per Std.
+1.DEBURR ALL SHARP EDGES AND CORNERS AS NEEDED. PERSON WITHOUT THE WRITTEN
+APPROVAL OF BITS (P) LTD
+2.FORMING SHAPE AND DIMENSION MAINTAIN AS PER 3D MODEL APPD VINOTH 05/12 Replaces Drg.
+Product/Group No.
+Reference Drg. No.
+Scale: 0.500
+F BITS.21.004
+Opp. Hand Drg./ Pt. No.
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+Drg./Part Designation
+Over - 6 30 120 400 1000 2000
+SECONDARY BATTERY MTG
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A040511B020
+Transport Solutions (P) Ltd
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4 BKT
+Sheet No....1.... of ....1.... Sheets
+A3

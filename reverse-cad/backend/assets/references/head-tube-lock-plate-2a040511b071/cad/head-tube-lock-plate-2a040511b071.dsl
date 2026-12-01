@@ -1,0 +1,86 @@
+T = Param.number("Thickness 2.5", 2.5, 1, 5, 0.1)
+WID = Param.number("Width 32", 32, 20, 50, 0.1)
+DARC = Param.number("Arc inside dia 42", 42, 30, 60, 0.1)
+RS = Param.number("Wing bend inside radius R5", 5, 1, 10, 0.1)
+ABD = Param.number("Arc bend angle 120.45", 120.45, 90, 150, 0.01)
+ASD = Param.number("Wing bend angle 43.73", 43.73, 20, 60, 0.01)
+LDEV = Param.number("Developed length 117.2", 117.2, 100, 140, 0.1)
+KF = Param.number("K-factor 0.3183", 0.3183, 0.25, 0.5, 0.0001)
+SLP = Param.number("Slot pitch from arc centre 34", 34, 20, 45, 0.1)
+SLL = Param.number("Slot length 12.8", 12.8, 8, 20, 0.1)
+SLW = Param.number("Slot width 8.8", 8.8, 4, 12, 0.1)
+SLY = Param.number("Slot centre from straight edge 11", 11, 6, 20, 0.1)
+NW = Param.number("Notch width 19", 19, 10, 30, 0.1)
+ND = Param.number("Notch depth 2", 2, 0.5, 5, 0.1)
+CH = Param.number("Wing taper angle 23", 23, 10, 40, 0.1)
+RC = Param.number("Wing end corner radius 5", 5, 1, 8, 0.1)
+rad = Math.PI / 180
+RB = DARC / 2
+RO = RB + T
+phi = (90 - ABD / 2) * rad
+al = (ABD / 2 - ASD) * rad
+sS = RS * Math.tan(ASD / 2 * rad)
+Ax = RO * Math.cos(phi) + sS * Math.sin(phi)
+Az = RO * Math.sin(phi) - sS * Math.cos(phi)
+Bz = RO / Math.sin(phi)
+LW = (LDEV - 2 * ASD * rad * (RS + KF * T) - ABD * rad * (RB + KF * T)) / 2
+LS = sS + LW
+Ex = Ax + LS * Math.cos(al)
+Ez = Az - LS * Math.sin(al)
+ZB = T * Math.cos(al) - Ez
+tS = SLP + (SLL - SLW) / 2 - (Ax * Math.cos(al) - Az * Math.sin(al))
+yS = SLY - WID / 2
+sm = sheet(T, RS, KF)
+sm.name("Head Tube Lock Plate 2A040511B071")
+sm.profile([[0 - Ex, Ez], [0 - Ax, Az, RS], [0, Bz, RB], [Ax, Az, RS], [Ex, Ez]], WID, "right")
+sm.slot(0, LS - tS, yS, SLL, SLW)
+sm.slot(3, tS, yS, SLL, SLW)
+folded = sm.solid()
+D0 = LW + ASD * rad * (RS + KF * T) / 2
+sl = Math.tan(CH * rad) * Math.cos(al)
+th = Math.atan(sl) / rad
+sc = box(120, 20, 20)
+sc = translate(sc, 0, 10, -10)
+sc = rotateZ(sc, th)
+sc = translate(sc, D0, WID / 2, 0)
+sqa = box(RC + 1, RC + 1, 20)
+sqa = translate(sqa, (RC - 1) / 2, (RC - 1) / 2 - WID / 2, -10)
+cya = cylinder(22, RC)
+cya = translate(cya, RC, RC - WID / 2, -11)
+ca = subtract(sqa, cya)
+yE = WID / 2 - sl * D0
+ux = Math.cos(th * rad)
+uy = Math.sin(th * rad)
+bl = Math.sqrt(ux * ux + (uy - 1) * (uy - 1))
+bx = ux / bl
+by = (uy - 1) / bl
+hb = (90 + th) / 2
+dc = RC / Math.sin(hb * rad)
+Cx = dc * bx
+Cy = yE + dc * by
+tt = Cx * ux + (Cy - yE) * uy
+T2x = tt * ux
+T2y = yE + tt * uy
+Px = 0 - bx
+Py = yE - by
+skb1 = sketch("xy", -10)
+skb1.polygon([[Cx, Cy], [T2x, T2y], [Px, Py], [0, Cy]])
+skb2 = sketch("xy", 10)
+skb2.polygon([[Cx, Cy], [T2x, T2y], [Px, Py], [0, Cy]])
+wb = loft(skb1, skb2)
+cyb = cylinder(22, RC)
+cyb = translate(cyb, Cx, Cy, -11)
+cb = subtract(wb, cyb)
+rcut = union(sc, ca)
+rcut = union(rcut, cb)
+rcut = rotateY(rcut, 180 + al / rad)
+rcut = translate(rcut, Ex, 0, Ez)
+lcut = mirror(rcut, "yz")
+nc = box(NW, 2 * ND, 60)
+nc = translate(nc, 0, 0 - WID / 2, -5)
+part = subtract(folded, rcut)
+part = subtract(part, lcut)
+part = subtract(part, nc)
+part = translate(part, 0, 0, ZB)
+headTubeLockPlate = color(part, "#232323")
+headTubeLockPlate

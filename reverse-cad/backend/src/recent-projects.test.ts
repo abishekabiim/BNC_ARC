@@ -36,7 +36,7 @@ describe("the object's name, as far as a file name tells it", () => {
 
   it("is not the request that was typed, nor the app's stand-in for no name at all", () => {
     for (const file of [
-      "create-a-3d-model-of-this-image-20260924-1445.step", "bnc-arc-model-20260930-1524.step",
+      "create-a-3d-model-of-this-image-20260924-1445.step", "bnc-arc-model-20260930-1524.step", "anvil-draw-3d-model-20261015-1130.step",
       "make-a-model-from-this-drawing-20261001-0900.stl", "model.step", "step (3).step", "-20261001-0900.step",
     ]) {
       expect(objectName(file)).toMatchObject({ name: "Unnamed object", named: false });
@@ -135,7 +135,7 @@ describe("a download the app made", () => {
     expect(list.projects).toEqual([{
       id, name: "Model Mania 2006 knob phase 1", named: true, parametric: false,
       fileName: "create-a-3d-model-of-this-image-20261013-1012.step", format: "STEP", bytes: step(5).length,
-      at: 1_791_800_000_000, folder: null, origin: "download", thumbAt: expect.any(Number), script: true,
+      at: 1_791_800_000_000, folder: null, origin: "download", thumbAt: expect.any(Number), script: true, copies: 1,
     }]);
     expect(recentScript(id!, dir)).toBe("knob = box(92, 60, 32)\nknob\n");
     expect(fs.readFileSync(recentFile(id!, dir)!.file).equals(step(5))).toBe(true);
@@ -184,5 +184,55 @@ describe("a download the app made", () => {
     // A well-formed id that names nothing is not given a picture or a name either.
     expect([saveThumb("0123456789abcdef", png(), dir), renameProject("0123456789abcdef", "x", dir)]).toEqual([false, false]);
     expect(saveThumb(recordDownload({ fileName: "a.step", data: step(9) }, dir)!, Buffer.from("not a picture"), dir)).toBe(false);
+  });
+});
+
+describe("the same object downloaded again", () => {
+  // Every STEP export is another file (its header carries the time), so the same part downloaded twice,
+  // or once from the app and once found in a folder, is two entries - shown as ONE card.
+  it("is one card: the newest download, with how many there are", async () => {
+    const dir = tmp("store"); const folder = tmp("folder");
+    const older = recordDownload({ fileName: "steel-omega-clamp-bracket-r30-20261021-1616.step", data: step(10), name: "steel omega clamp bracket R30", at: 1_792_000_000_000 }, dir)!;
+    const newest = recordDownload({ fileName: "steel-omega-clamp-bracket-r30-20261021-1728.step", data: step(11), name: "Steel Omega Clamp Bracket R30", at: 1_792_000_900_000 }, dir)!;
+    put(folder, "steel-omega-clamp-bracket-r30-20261010-0900.step", step(12), "2026-10-10T09:00:00");
+    recordDownload({ fileName: "knob-20261021-1500.step", data: step(13), name: "Knob", at: 1_792_000_500_000 }, dir);
+    // Two files nobody named are two objects, not one.
+    put(folder, "create-a-3d-model-of-this-image-20260924-1445.step", step(14), "2026-09-24T14:45:00");
+    put(folder, "create-a-3d-model-of-this-image-20260924-1255.step", step(15), "2026-09-24T12:55:00");
+    await addFolder(folder, dir);
+    const list = await listRecentProjects(dir);
+    expect(list.projects.map((p) => [p.name, p.copies])).toEqual([
+      ["Steel Omega Clamp Bracket R30", 3],
+      ["Knob", 1],
+      ["Unnamed object", 1],
+      ["Unnamed object", 1],
+    ]);
+    expect(list.projects[0]!.id).toBe(newest);
+    expect(list.projects.some((p) => p.id === older)).toBe(false);
+  });
+
+  it("is taken off the list as a whole - the next older one does not take its place", async () => {
+    const dir = tmp("store"); const folder = tmp("folder");
+    const kept = recordDownload({ fileName: "cradle-20261021-1200.step", data: step(20), name: "Cradle", at: 1_792_000_000_000 }, dir)!;
+    const newest = recordDownload({ fileName: "cradle-20261022-0900.step", data: step(21), name: "Cradle", at: 1_792_100_000_000 }, dir)!;
+    const file = put(folder, "cradle-20260924-1255.step", step(22), "2026-09-24T12:55:00");
+    recordDownload({ fileName: "knob-20261021-1500.step", data: step(23), name: "Knob", at: 1_792_000_500_000 }, dir);
+    await addFolder(folder, dir);
+    const copy = recentFile(kept, dir)!.file;
+    // (the page lists before anything is removed: that is when the folder's files become known)
+    expect((await listRecentProjects(dir)).projects.map((p) => [p.name, p.copies])).toEqual([["Cradle", 3], ["Knob", 1]]);
+    expect(removeProject(newest, dir)).toBe(true);
+    const after = await listRecentProjects(dir);
+    expect(after.projects.map((p) => p.name)).toEqual(["Knob"]);
+    expect(after.hidden).toBe(1);                              // (the folder's file: hidden, not touched)
+    expect([fs.existsSync(copy), fs.existsSync(file)]).toEqual([false, true]);
+  });
+
+  it("is renamed as a whole, so that it stays one card", async () => {
+    const dir = tmp("store");
+    recordDownload({ fileName: "bracket-20261021-1200.step", data: step(30), name: "Bracket", at: 1_792_000_000_000 }, dir);
+    const newest = recordDownload({ fileName: "bracket-20261022-0900.step", data: step(31), name: "Bracket", at: 1_792_100_000_000 }, dir)!;
+    expect(renameProject(newest, "Twin upright U-back bracket", dir)).toBe(true);
+    expect((await listRecentProjects(dir)).projects.map((p) => [p.name, p.copies])).toEqual([["Twin upright U-back bracket", 2]]);
   });
 });

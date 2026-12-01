@@ -382,11 +382,14 @@ export function verdictBreakdown(v: ReportVerdict): string {
 
 export function buildDimensionReport(input: ReportInput): DimensionReport {
   const kernelNotes = input.kernelNotes ?? [];
-  const densityKey = densityKeyFor(input.target?.material) ?? DEFAULT_DENSITY_KEY;
+  const named = input.target?.material?.trim() || null;
+  const knownKey = densityKeyFor(named);
+  const densityKey = knownKey ?? DEFAULT_DENSITY_KEY;
   const density = DENSITIES[densityKey] ?? DENSITIES[DEFAULT_DENSITY_KEY]!;
-  // Weight is only a statement about the part when the drawing names its material.
+  // Weight is only a statement about the part when the drawing names its material — and the app knows that
+  // material. A named one it does not know is never weighed as the default (aluminium) and called a mismatch.
   const massG = input.metrics ? massGrams(input.metrics.volumeMm3, density.gPerCm3) : null;
-  const overall = overallRows(input, input.target?.material ? massG : null);
+  const overall = overallRows(input, named && knownKey ? massG : null);
   const callouts = (input.comparison?.callouts ?? []).map((c, i) => calloutRow(c, i, input));
   const kinds: Record<CalloutKind, number> = { radius: 0, diameter: 0, angle: 0, length: 0, other: 0 };
   for (const r of callouts) kinds[r.kind]++;
@@ -409,7 +412,8 @@ export function buildDimensionReport(input: ReportInput): DimensionReport {
     model: {
       metrics: input.metrics,
       massG,
-      material: `${density.label} · ${density.gPerCm3} g/cm³${input.target?.material ? "" : " (assumed — the drawing names no material)"}`,
+      material: `${density.label} · ${density.gPerCm3} g/cm³${!named ? " (assumed — the drawing names no material)"
+        : !knownKey ? ` (assumed — "${named}" is not a material this app knows, so the weight is not compared)` : ""}`,
       facts: input.facts,
       params: input.paramDefs.map((d) => {
         const value = input.paramValues[d.label] ?? d.defaultVal;

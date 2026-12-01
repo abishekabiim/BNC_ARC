@@ -1,0 +1,650 @@
+{
+  "changed": false,
+  "summary": "Pressed 1.6 mm CR3 battery box door: tray flanges (35° + 55° bends, R2) on three sides with drawn corners, a stamped 30-wide 3-deep channel, two pressed beads, a bottom flange bent down 20°. It is FORMED sheet metal (drawn corners, stamped channel and beads), so it has no flat pattern; size 236 x 331.6 x 14.8 checked, every hole present.",
+  "callouts": [
+    {
+      "callout": "236",
+      "what": "overall width over the side flanges",
+      "parameter": "Overall width 236",
+      "model": 236,
+      "drawing": 236,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "331.6",
+      "what": "overall length, top flange to bottom-flange tip",
+      "parameter": "Overall length 331.6",
+      "model": 331.6,
+      "drawing": 331.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "14.8",
+      "what": "overall height, side-flange top to bottom-flange tip",
+      "parameter": "Overall height incl. bottom flange 14.8",
+      "model": 14.8,
+      "drawing": 14.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "THK 1.6",
+      "what": "sheet thickness (base plate faces)",
+      "parameter": "Thickness THK 1.6",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 1.6
+      }
+    },
+    {
+      "callout": "9.4",
+      "what": "flange height, base underside to flange top edge",
+      "parameter": "Flange height 9.4",
+      "model": 9.4,
+      "drawing": 9.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 9.4
+      }
+    },
+    {
+      "callout": "3.6",
+      "what": "rise of the 35° flange leg (outer virtual sharp of the 55° bend above the base underside)",
+      "parameter": "Flange slanted rise 3.6",
+      "model": 3.6,
+      "drawing": 3.6,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "5.8 (vertical leg, section B-B)",
+      "what": "upright flange leg from the 55° bend's virtual sharp to the top edge = 9.4 - 3.6",
+      "parameter": "Flange height 9.4",
+      "model": 5.8,
+      "drawing": 5.8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "5.8 (35° leg, section B-B)",
+      "what": "slanted flange leg; with 3.6 rise and 35° its virtual-sharp length is 3.6/sin35 = 6.28 (straight between bend tangents 3.27). The drawing's 3.6, 9.4, 236 and 35° are held, so this leg cannot also be 5.8",
+      "parameter": "Flange slanted rise 3.6",
+      "model": 6.28,
+      "drawing": 5.8,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "145° (section B-B)",
+      "what": "first flange bend 35° (180 - 145)",
+      "parameter": null,
+      "model": 145,
+      "drawing": 145,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "91° (section B-B)",
+      "what": "upright leg to base: 35° + 55° = 90° as on sheet 2; within ISO 2768-m ±1°",
+      "parameter": null,
+      "model": 90,
+      "drawing": 91,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R2 TYP",
+      "what": "inside bend radius of every bend (outer R3.6 = R2 + 1.6); the 20° bottom bend and the channel/bead bends are modelled sharp — on 20° an R2 moves the skin by 0.03 mm",
+      "parameter": "Inside bend radius R2 TYP",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "224",
+      "what": "bottom flange width",
+      "parameter": "Bottom flange width 224",
+      "model": 224,
+      "drawing": 224,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -112,
+        "to": 112
+      }
+    },
+    {
+      "callout": "20°",
+      "what": "bottom flange bent down from the base",
+      "parameter": null,
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "15.4",
+      "what": "bottom flange length along the flange: 15.79 on the underside from the bend's virtual sharp, set so the overall 14.8 and 331.6 hold; within ±0.5 general tolerance",
+      "parameter": "Overall height incl. bottom flange 14.8",
+      "model": 15.79,
+      "drawing": 15.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "13",
+      "what": "lower Ø7 row to the bottom bend line (side flanges end there)",
+      "parameter": "Lower row to bend 13",
+      "model": 13,
+      "drawing": 13,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "7.5 (flange holes)",
+      "what": "Ø4.8 hole row from the flange tip, in plan",
+      "parameter": "Flange hole row from tip 7.5",
+      "model": 7.5,
+      "drawing": 7.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Ø4.8 TYP x4",
+      "what": "holes in the 20° flange, square to it",
+      "parameter": "Flange hole dia 4.8 TYP",
+      "model": 4.8,
+      "drawing": 4.8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "= 50 = / 33",
+      "what": "flange holes at x ±50 and ±83",
+      "parameter": "Flange holes inner 50",
+      "model": 50,
+      "drawing": 50,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "33",
+      "what": "flange hole pitch, outer pair",
+      "parameter": "Flange holes pitch 33",
+      "model": 33,
+      "drawing": 33,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Ø7 TYP x6",
+      "what": "two at ±80 (upper row), two in the middle row, two in the lower row",
+      "parameter": "Hole dia 7 TYP",
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø6 TYP 2 PLACES",
+      "what": "on the centre line: one in the 35° leg of the top flange (square to it), one 20 below",
+      "parameter": "Hole dia 6 TYP 2 places",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "20",
+      "what": "pitch of the two Ø6 holes",
+      "parameter": "Hole pitch 20",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "139.7",
+      "what": "lower Ø6 hole to the middle Ø7 row",
+      "parameter": "Hole B to middle row 139.7",
+      "model": 139.7,
+      "drawing": 139.7,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "120.2",
+      "what": "upper Ø7 row above the middle row",
+      "parameter": "Upper row above middle row 120.2",
+      "model": 120.2,
+      "drawing": 120.2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "139.8 TYP",
+      "what": "middle Ø7 row to lower Ø7 row",
+      "parameter": "Middle row to lower row 139.8",
+      "model": 139.8,
+      "drawing": 139.8,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "= 160 =",
+      "what": "upper Ø7 holes spacing",
+      "parameter": "Upper hole spacing 160",
+      "model": 160,
+      "drawing": 160,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "64.6",
+      "what": "middle/lower Ø7 holes, left of centre",
+      "parameter": "Lower holes left 64.6",
+      "model": 64.6,
+      "drawing": 64.6,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "47.4",
+      "what": "middle/lower Ø7 holes, right of centre",
+      "parameter": "Lower holes right 47.4",
+      "model": 47.4,
+      "drawing": 47.4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "20.8 TYP",
+      "what": "narrow slot length",
+      "parameter": "Narrow slot length 20.8 TYP",
+      "model": 20.8,
+      "drawing": 20.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 116.6,
+        "to": 137.4
+      }
+    },
+    {
+      "callout": "2 TYP",
+      "what": "narrow slot width",
+      "parameter": "Narrow slot width 2 TYP",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 53.5,
+        "to": 55.5
+      }
+    },
+    {
+      "callout": "6.3 TYP",
+      "what": "narrow slot lower end below the upper Ø7 row",
+      "parameter": "Narrow slot end below hole 6.3 TYP",
+      "model": 6.3,
+      "drawing": 6.3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "= 109 =",
+      "what": "narrow slots spacing (centres)",
+      "parameter": "Narrow slot spacing 109",
+      "model": 109,
+      "drawing": 109,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "110",
+      "what": "side notch bottom from the centre line",
+      "parameter": "Notch depth to 110 from centre",
+      "model": 110,
+      "drawing": 110,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "35 TYP",
+      "what": "side notch length, both sides",
+      "parameter": "Notch length 35 TYP",
+      "model": 35,
+      "drawing": 35,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 47.9,
+        "to": 82.9
+      }
+    },
+    {
+      "callout": "R3 TYP",
+      "what": "notch inner corners",
+      "parameter": "Notch corner radius R3 TYP",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "55 TYP",
+      "what": "bead length between end centres (notch centred on it)",
+      "parameter": "Bead length centres 55",
+      "model": 55,
+      "drawing": 55,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "35.2",
+      "what": "bead lower end centre to the middle Ø7 row",
+      "parameter": "Bead end to middle row 35.2",
+      "model": 35.2,
+      "drawing": 35.2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "92.5 / 92.5",
+      "what": "beads from the centre line",
+      "parameter": "Bead offset from centre 92.5",
+      "model": 92.5,
+      "drawing": 92.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R4.5",
+      "what": "bead end radius at the top face (2 + 2/tan38 from 4 floor, 2 deep, 104°); within ±0.3",
+      "parameter": "Bead floor width 4",
+      "model": 4.56,
+      "drawing": 4.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "104° (section A-A)",
+      "what": "bead included angle: walls 38° from the sheet",
+      "parameter": null,
+      "model": 104,
+      "drawing": 104,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "4 (section A-A)",
+      "what": "bead floor width",
+      "parameter": "Bead floor width 4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "2 (section A-A)",
+      "what": "bead depth, underside of the base to underside of the bead",
+      "parameter": "Bead depth 2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": -2,
+        "to": 0
+      }
+    },
+    {
+      "callout": "30 (section B-B)",
+      "what": "channel width at the top face",
+      "parameter": "Channel width 30",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "90° (section B-B)",
+      "what": "channel walls 45° each",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "3 (section B-B / side view)",
+      "what": "channel depth; it runs out into the 20° flange",
+      "parameter": "Channel depth 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": -3,
+        "to": 0
+      }
+    },
+    {
+      "callout": "54 = =",
+      "what": "gap between the upper rectangular holes",
+      "parameter": "Rect holes inner gap 54",
+      "model": 54,
+      "drawing": 54,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -27,
+        "to": 27
+      }
+    },
+    {
+      "callout": "7.5",
+      "what": "rectangular hole width",
+      "parameter": "Rect hole width 7.5",
+      "model": 7.5,
+      "drawing": 7.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 27,
+        "to": 34.5
+      }
+    },
+    {
+      "callout": "17.5",
+      "what": "rectangular hole length",
+      "parameter": "Rect hole length 17.5",
+      "model": 17.5,
+      "drawing": 17.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 46.15,
+        "to": 63.65
+      }
+    },
+    {
+      "callout": "124.3 TYP",
+      "what": "upper rect hole lower edge to lower rect hole upper edge",
+      "parameter": "Upper rect to lower rect 124.3 TYP",
+      "model": 124.3,
+      "drawing": 124.3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -78.15,
+        "to": 46.15
+      }
+    },
+    {
+      "callout": "75 TYP",
+      "what": "upper cut-out length",
+      "parameter": "Upper slot length 75 TYP",
+      "model": 75,
+      "drawing": 75,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 23.3,
+        "to": 98.3
+      }
+    },
+    {
+      "callout": "100 TYP",
+      "what": "lower cut-out length",
+      "parameter": "Lower slot length 100 TYP",
+      "model": 100,
+      "drawing": 100,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -120.3,
+        "to": -20.3
+      }
+    },
+    {
+      "callout": "23",
+      "what": "middle Ø7 row to lower cut-out top",
+      "parameter": "Middle row to lower slot 23",
+      "model": 23,
+      "drawing": 23,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "30 TYP",
+      "what": "cut-out width",
+      "parameter": "Slot width 30 TYP",
+      "model": 30,
+      "drawing": 30,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 45,
+        "to": 75
+      }
+    },
+    {
+      "callout": "45 TYP / 45",
+      "what": "cut-out inner edge from the centre line",
+      "parameter": "Slot inner edge from centre 45 TYP",
+      "model": 45,
+      "drawing": 45,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R10 TYP",
+      "what": "cut-out corner radius (16 faces)",
+      "parameter": "Slot corner radius R10 TYP",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "246 (sheet 2, flat)",
+      "what": "flat width; formed part, so no unfold from the solid - by hand with R2, K 0.44: 2 x 123.18",
+      "parameter": null,
+      "model": 246.36,
+      "drawing": 246,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "337.2 (sheet 2, flat)",
+      "what": "flat length by hand: 331.6 + 5.18 (top flange) + 0.4 (bottom flange)",
+      "parameter": null,
+      "model": 337.18,
+      "drawing": 337.2,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "10.4 / 5.4 TYP (sheet 2)",
+      "what": "flange bend lines from the flat edge; by hand 10.62 / 5.23",
+      "parameter": null,
+      "model": 10.62,
+      "drawing": 10.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "35° / 55° TYP (sheet 2)",
+      "what": "the two flange bends",
+      "parameter": null,
+      "model": 35,
+      "drawing": 35,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "15.8 (sheet 2)",
+      "what": "flat bottom flange, bend to edge; by hand about 15.6",
+      "parameter": null,
+      "model": 15.6,
+      "drawing": 15.8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fin. mass 0.846 kg",
+      "what": "model volume 114440 mm3 x 7.85 g/cm3 = 898 g. The drawing's own flat blank (246 x 337.2 less every cut-out) also gives about 886 g at 1.6 mm, so the title-block mass is below its own blank",
+      "parameter": null,
+      "model": 898,
+      "drawing": 846,
+      "status": "mismatch",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 236,
+    "d": 331.6,
+    "h": 14.8,
+    "massG": 846,
+    "name": "Battery box door 2A041811B003",
+    "material": "IS 513 CR3, THK 1.6 mm"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "changed": false,
+  "summary": "Headed clevis pin from an annotated photo: Ø10 shank, Ø15 x 5 head, 300 overall, Ø5 cross hole 10 from the plain end; one body, standing head up.",
+  "callouts": [
+    {
+      "callout": "300",
+      "what": "overall length, head top to plain end (arrow spans the whole pin)",
+      "parameter": "Overall length 300",
+      "model": 300,
+      "drawing": 300,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø15",
+      "what": "head diameter",
+      "parameter": "Head diameter 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "5",
+      "what": "head thickness",
+      "parameter": "Head thickness 5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 295,
+        "to": 300
+      }
+    },
+    {
+      "callout": "Ø10",
+      "what": "shank diameter",
+      "parameter": "Shank diameter 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø5",
+      "what": "cross hole through the shank (axis along Y)",
+      "parameter": "Cross hole diameter 5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "10",
+      "what": "cross hole centre from the plain end (read as to the hole centre)",
+      "parameter": "Cross hole from end 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "MIN R0.5 — no sharp edges (standing rule, not on the sheet)",
+      "what": "every edge: head rim both sides, head-to-shank shoulder, pin end, cross hole mouths; nothing left sharp",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 15,
+    "d": 15,
+    "h": 300,
+    "name": "Clevis pin 300 x dia10 head dia15 cross hole dia5",
+    "material": "Steel, zinc plated (from the photo, assumed)"
+  }
+}

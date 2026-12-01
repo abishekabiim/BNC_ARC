@@ -1,0 +1,339 @@
+{
+  "changed": false,
+  "summary": "Built as part design, not sheet metal: the drawing is an Al LM-25/ADC12 die casting (draft 1 deg on cast faces, edges broken 0.3) - set Type > Part design. Revolved cover with Ø276 flange, Ø258 spigot + O-ring groove, Ø72 bearing boss (Ø45 seal bore, Ø52 pocket, Ø55.8 circlip groove), 6 drafted M8 insert bosses, 6 drafted ribs and 12 Ø5.5 holes; axis along Y, outside face toward -Y as in View B.",
+  "callouts": [
+    {
+      "callout": "Ø276",
+      "what": "flange OD (section A-A, detail E)",
+      "parameter": "Flange OD 276",
+      "model": 275.96,
+      "drawing": 276,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "27",
+      "what": "overall depth = bearing boss length, outside face to inner boss end (detail D)",
+      "parameter": "Bearing boss length 27",
+      "model": 27,
+      "drawing": 27,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 27
+      }
+    },
+    {
+      "callout": "25",
+      "what": "outside boss face to spigot end face (section A-A)",
+      "parameter": "Depth to spigot face 25",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 25
+      }
+    },
+    {
+      "callout": "Ø258 f7",
+      "what": "spigot OD (measured R129)",
+      "parameter": "Spigot dia 258 f7",
+      "model": 258,
+      "drawing": 258,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "6 (spigot Ø258 f7 x 6)",
+      "what": "spigot length, flange inner face to spigot end",
+      "parameter": "Spigot length 6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 19,
+        "to": 25
+      }
+    },
+    {
+      "callout": "8",
+      "what": "flange thickness (detail E)",
+      "parameter": "Flange thickness 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 11,
+        "to": 19
+      }
+    },
+    {
+      "callout": "groove 3.4 x Ø254",
+      "what": "O-ring groove width, centred on the 6 spigot (1.3 lands each side, as drawn in detail E)",
+      "parameter": "O-ring groove width 3.4",
+      "model": 3.4,
+      "drawing": 3.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 20.3,
+        "to": 23.7
+      }
+    },
+    {
+      "callout": "Ø254 (O-ring groove)",
+      "what": "groove bottom diameter (measured R127)",
+      "parameter": "O-ring groove dia 254",
+      "model": 254,
+      "drawing": 254,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø248",
+      "what": "spigot bore (cast, 1 deg draft): Ø248 at the web face, opening to Ø248.28 at the spigot end (measured cone R124.01>R124.13)",
+      "parameter": "Spigot bore dia 248",
+      "model": 248.02,
+      "drawing": 248,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø72",
+      "what": "bearing boss OD at its root on both sides of the web (cast, 1 deg draft toward the free ends; measured R35.99)",
+      "parameter": "Bearing boss dia 72",
+      "model": 71.98,
+      "drawing": 72,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø52 M7",
+      "what": "bearing pocket for 6205-2RS (measured R26)",
+      "parameter": "Bearing pocket dia 52 M7",
+      "model": 52,
+      "drawing": 52,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø45 H8",
+      "what": "seal bore (measured R22.5)",
+      "parameter": "Seal bore dia 45 H8",
+      "model": 45,
+      "drawing": 45,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "7 (Ø45 H8 x 7)",
+      "what": "seal bore depth, lip inner face to pocket shoulder",
+      "parameter": "Seal bore depth 7",
+      "model": 7,
+      "drawing": 7,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 1,
+        "to": 8
+      }
+    },
+    {
+      "callout": "14.85",
+      "what": "pocket shoulder to circlip groove (detail D)",
+      "parameter": "Circlip groove from shoulder 14.85",
+      "model": 14.85,
+      "drawing": 14.85,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 8,
+        "to": 22.85
+      }
+    },
+    {
+      "callout": "2.15",
+      "what": "circlip groove width (DIN 472-52)",
+      "parameter": "Circlip groove width 2.15",
+      "model": 2.15,
+      "drawing": 2.15,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 22.85,
+        "to": 25
+      }
+    },
+    {
+      "callout": "Ø55.8",
+      "what": "circlip groove diameter (measured R27.9)",
+      "parameter": "Circlip groove dia 55.8",
+      "model": 55.8,
+      "drawing": 55.8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "pocket 15 + 0.85 (note 2)",
+      "what": "note 2 implies 15.85 from shoulder to circlip groove; detail D dimensions and draws 14.85 - built to detail D's 14.85, the note contradicts it",
+      "parameter": "Circlip groove from shoulder 14.85",
+      "model": 14.85,
+      "drawing": 15.85,
+      "status": "unclear",
+      "basis": "parameter"
+    },
+    {
+      "callout": "seal lip Ø28 x 1 (not dimensioned)",
+      "what": "inner lip at the outside face, scaled off detail D (2:1): opening Ø28, 1 thick (measured R14)",
+      "parameter": "Lip opening dia 28 (scaled)",
+      "model": 28,
+      "drawing": 28,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "12 x Ø5.5, PCD Ø266",
+      "what": "through the flange at 0 deg + n x 30 deg (measured R2.75 x12)",
+      "parameter": "Bolt holes dia 5.5",
+      "model": 5.5,
+      "drawing": 5.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "PCD Ø266",
+      "what": "bolt hole pitch circle",
+      "parameter": "Bolt PCD 266",
+      "model": 266,
+      "drawing": 266,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "6 x M8 insert, PCD Ø120",
+      "what": "insert holes Ø8 x 6 deep as drawn in section A-A (depth scaled), at 30 deg + n x 60 deg (measured R4 x6)",
+      "parameter": "M8 insert hole dia 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 2.5,
+        "to": 8.5
+      }
+    },
+    {
+      "callout": "Ø18 bosses (note 5)",
+      "what": "insert bosses Ø18 at the web, 1 deg draft to Ø17.7 at the face (measured R8.99>R8.86); height 8.5 above the web scaled off section A-A",
+      "parameter": "Insert boss dia 18",
+      "model": 17.98,
+      "drawing": 18,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 2.5,
+        "to": 11
+      }
+    },
+    {
+      "callout": "PCD Ø120",
+      "what": "insert boss pitch circle",
+      "parameter": "Insert boss PCD 120",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "6 radial ribs 5 thick at 30 deg + n x 60 deg",
+      "what": "on the inside face, bearing boss to spigot bore, 5 at the root with 1 deg draft; height 6 ASSUMED (not on the sheet, ribs are not in the section)",
+      "parameter": "Rib thickness 5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "parameter",
+      "at": {
+        "axis": "y",
+        "from": 17,
+        "to": 23
+      }
+    },
+    {
+      "callout": "web thickness 6 (scaled, detail D/E)",
+      "what": "web between flange outside face and inside face",
+      "parameter": "Web thickness 6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 11,
+        "to": 17
+      }
+    },
+    {
+      "callout": "draft 1 deg on cast faces (note 6)",
+      "what": "Ø72 boss both sides, Ø18 bosses, rib flanks, Ø248 spigot bore; machined faces (bores, spigot, flange, grooves) square (measured cones half-angle 1 deg, tilted faces 1 deg x12)",
+      "parameter": "Draft on cast faces 1 deg",
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "edges broken 0.3",
+      "what": "every edge rounded R0.3 (0 sharp of 560 edges)",
+      "parameter": "Edges broken 0.3",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø251.6 winding envelope (note 7)",
+      "what": "a clearance check against the stator, not a feature of this part; the spigot bore is Ø248 as drawn",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "mass ≈ 1.15 kg",
+      "what": "model volume 456.4 cm3 x 2.74 g/cm3 (ADC12) = 1.25 kg without inserts; the sheet's value is approximate and the rib height is assumed",
+      "parameter": null,
+      "model": 1250,
+      "drawing": 1150,
+      "status": "mismatch",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 276,
+    "d": 27,
+    "h": 276,
+    "massG": 1150,
+    "name": "Side cover drive side NEMI-HM254-003",
+    "material": "Al LM-25 (ADC12) die-cast, CNC machined"
+  }
+}

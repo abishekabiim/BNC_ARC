@@ -1,0 +1,352 @@
+{
+  "changed": false,
+  "summary": "Formed 2 mm sheet-metal tray (embossed rails, pads and bend gussets, so no flat pattern in the app). The wings bend 45° and 45° about skewed bend lines, and the lips' top edges slope from 48 to 67.1. Overall size and all 10 R4.25 hole/slot faces are measured on the solid; the emboss flank R4 is approximated as a square step, and the model is 6 % heavier than the title block's mass.",
+  "callouts": [
+    {
+      "callout": "262 +1/0",
+      "what": "width over the two vertical lips (outside faces)",
+      "parameter": "Width over lips 262",
+      "model": 262,
+      "drawing": 262,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "134",
+      "what": "overall length, front base edge to the back lip corner",
+      "parameter": "Overall length 134",
+      "model": 134,
+      "drawing": 134,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "126.5",
+      "what": "base length (front edge to back edge at the base)",
+      "parameter": "Base length 126.5",
+      "model": 126.5,
+      "drawing": 126.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "48 (SECTION A-A)",
+      "what": "lip top above the base top face at the back end",
+      "parameter": "Lip top above base at back 48",
+      "model": 48,
+      "drawing": 48,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "67.1 (SECTION A-A)",
+      "what": "lip top above the base top face at the front end",
+      "parameter": "Lip top above base at front 67.1",
+      "model": 67.1,
+      "drawing": 67.1,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "125 (SECTION A-A)",
+      "what": "length of the sloping lip top edge (derived: from y -56.37 at z 69.1 to y 67 at z 50); within the ISO 2768 ±0.8",
+      "parameter": null,
+      "model": 124.84,
+      "drawing": 125,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "90° (SECTION A-A)",
+      "what": "angle between the lip top edge (8.8° from Y, measured) and the back end edge (8.53° from Z, measured); within the angular tolerance",
+      "parameter": null,
+      "model": 90.27,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "81° (SECTION A-A)",
+      "what": "front end edge to the base. The model's end plane passes through the front base edge and the 67.1 corner (8.74° from Z, measured), so it is 81.26°: 48, 67.1, 125 and 81 cannot all hold exactly. It is within the ±0°20' angular tolerance",
+      "parameter": "Front end angle 81",
+      "model": 81.26,
+      "drawing": 81,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "135°",
+      "what": "base to incline (front view). In-section 134.93°; the true bend angle is 45.14° because the bend line is skewed 4.0° in plan",
+      "parameter": "Bend line skew in plan (45.14 / 45.00 bends)",
+      "model": 134.93,
+      "drawing": 135,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "45.14° (development, 2 bends)",
+      "what": "lower bends base to incline: atan(k·sqrt(1+b²)) with b = tan 4.0°, k = 1/sqrt(1-b²)",
+      "parameter": "Bend line skew in plan (45.14 / 45.00 bends)",
+      "model": 45.14,
+      "drawing": 45.14,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "45.00° (development, 2 bends)",
+      "what": "upper bends from the incline to the vertical lip",
+      "parameter": "Bend line skew in plan (45.14 / 45.00 bends)",
+      "model": 45,
+      "drawing": 45,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R11 TYP",
+      "what": "inside radius of all 4 bends (outside R13, concentric)",
+      "parameter": "Inside bend radius R11 TYP",
+      "model": 11,
+      "drawing": 11,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "THK 2.0",
+      "what": "sheet thickness",
+      "parameter": "Sheet thickness THK 2.0",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "2 (front view)",
+      "what": "lip thickness: lip faces at x 129 and 131",
+      "parameter": "Sheet thickness THK 2.0",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "3.9 (front view and SECTION A-A)",
+      "what": "emboss depth from the base top face to the underside of the rails, pads and side beads: underside at z -1.9 (measured), base top at z 2",
+      "parameter": "Emboss depth from base top 3.9",
+      "model": 3.9,
+      "drawing": 3.9,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "R4 (SECTION A-A)",
+      "what": "forming radius on the emboss flanks. The rails, pads and side beads are modelled as square 1.9 mm steps with a 2 mm floor, so this flank radius is not in the model (the pads' plan corners carry R6/R4 instead)",
+      "parameter": null,
+      "model": 0,
+      "drawing": 4,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "18.9 (SECTION A-A)",
+      "what": "raised strip between the two embossed pads, which carries the Ø8.5 holes",
+      "parameter": "Strip between pads 18.9",
+      "model": 18.9,
+      "drawing": 18.9,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -11.95,
+        "to": 6.95
+      }
+    },
+    {
+      "callout": "(13.5) (SECTION A-A)",
+      "what": "height of the 4 bend gussets above the base top. Modelled as R4.8 ridges across the lower bends, clipped to the sheet's outside; the ridge top meets the incline 13.5 above the base",
+      "parameter": "Bend gusset height 13.5",
+      "model": 13.5,
+      "drawing": 13.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "108",
+      "what": "pitch of the two embossed rail beads (centres at y -56 and 52; bead faces at y -62/-50 and 46/58, measured)",
+      "parameter": "Rail bead pitch 108",
+      "model": 108,
+      "drawing": 108,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "2xSLOT 12x16",
+      "what": "slots at the back row, 12 wide (x 75..87, measured) and 16 long (R6 ends 4 apart)",
+      "parameter": null,
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 75,
+        "to": 87
+      }
+    },
+    {
+      "callout": "162±0.5",
+      "what": "pitch of the 12x16 slots (faces at x ±75/±87, measured)",
+      "parameter": "Slot 12x16 pitch 162",
+      "model": 162,
+      "drawing": 162,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "4x Slot - 8.5x18.5",
+      "what": "slot width 8.5 (faces at x 55.75 and 64.25, measured); length 18.5 = R4.25 ends 10 apart; 8 R4.25 slot-end faces are found",
+      "parameter": null,
+      "model": 8.5,
+      "drawing": 8.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 55.75,
+        "to": 64.25
+      }
+    },
+    {
+      "callout": "10",
+      "what": "centre distance of the slot end arcs (18.5 - 8.5)",
+      "parameter": null,
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "120±0.5",
+      "what": "pitch of the 8.5x18.5 slots (centres at x ±60)",
+      "parameter": "Slot 8.5x18.5 pitch 120",
+      "model": 120,
+      "drawing": 120,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø8.5 +0.2/0 (2 holes)",
+      "what": "the two round holes on the centre strip; the HOLE CHECK found 10 R4.25 faces = 2 holes + 8 slot ends",
+      "parameter": null,
+      "model": 8.5,
+      "drawing": 8.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "75±0.3",
+      "what": "pitch of the Ø8.5 holes",
+      "parameter": "Hole 8.5 pitch 75",
+      "model": 75,
+      "drawing": 75,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "22.5",
+      "what": "slot centre (x 60) to Ø8.5 hole centre (x 37.5)",
+      "parameter": null,
+      "model": 22.5,
+      "drawing": 22.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "23.5",
+      "what": "back slot row from the base back edge",
+      "parameter": "Back slot row from base back 23.5",
+      "model": 23.5,
+      "drawing": 23.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "23.3",
+      "what": "front slot row from the front edge",
+      "parameter": "Front slot row from front 23.3",
+      "model": 23.3,
+      "drawing": 23.3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "40.3±0.3",
+      "what": "front slot row to the Ø8.5 hole row",
+      "parameter": "Hole 8.5 row from front slot row 40.3",
+      "model": 40.3,
+      "drawing": 40.3,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "80±0.5",
+      "what": "slot row pitch, which follows from 126.5 - 23.5 - 23.3 = 79.7 and is within ±0.5",
+      "parameter": "Slot row pitch 80",
+      "model": 79.7,
+      "drawing": 80,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "8.8° (plan, front corner)",
+      "what": "taken as the slope of the lip top edge, asin(19.1/125) = 8.79°; the solid has it (tilted faces 8.8° from Y, measured). If it means the plan angle of the wing's front end edge, the model has about 7.5° there",
+      "parameter": null,
+      "model": 8.8,
+      "drawing": 8.8,
+      "status": "unclear",
+      "basis": "measured"
+    },
+    {
+      "callout": "359 (development)",
+      "what": "flat width at the front lip-top corners: neutral length 2 × 179.8 with K 0.48 (assumed, R/T 5.5). The app cannot flatten a formed part, so this is computed by hand from the script's geometry",
+      "parameter": null,
+      "model": 359.6,
+      "drawing": 359,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "132 (development)",
+      "what": "flat height. It is not measurable: a formed part has no flat pattern in the app. In 3D the back lip corner stands 7.5 beyond the base, and the skewed bends move it in the flat",
+      "parameter": null,
+      "model": null,
+      "drawing": 132,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fin. mass 0.682 kg",
+      "what": "model volume 92 095 mm3 × 7.85 g/cm3 = 723 g. That is 6 % heavier: the gussets are solid ridges and the emboss flanks are square steps",
+      "parameter": null,
+      "model": 723,
+      "drawing": 682,
+      "status": "mismatch",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 262,
+    "d": 134,
+    "h": 71,
+    "massG": 682,
+    "name": "B part rear mtg bkt 2A040511B028",
+    "material": "E-34, THK 2.0"
+  }
+}

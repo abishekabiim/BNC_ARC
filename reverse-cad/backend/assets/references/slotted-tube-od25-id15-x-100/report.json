@@ -1,0 +1,62 @@
+{
+  "changed": false,
+  "summary": "Hand-sketched split tube: Ø25 outside, Ø15 bore, 100 long, with a 15-wide slot (the sketch's Ø15 is dimensioned across the opening, so the slot is as wide as the bore) running the full length; one body, every edge rounded R0.5.",
+  "callouts": [
+    {
+      "callout": "100",
+      "what": "tube length, end face to end face",
+      "parameter": "Length 100",
+      "model": 100,
+      "drawing": 100,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -50,
+        "to": 50
+      }
+    },
+    {
+      "callout": "Ø25",
+      "what": "outside diameter of the tube (R12.5 cylindrical face)",
+      "parameter": "Outer diameter 25",
+      "model": 25,
+      "drawing": 25,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø15",
+      "what": "bore diameter (R7.5 cylindrical face); the same arrow spans the slot opening, so the slot is 15 wide, its flat faces tangent to the bore (flat faces at Z 5 and 20)",
+      "parameter": "Bore diameter and slot width 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 5,
+        "to": 20
+      }
+    },
+    {
+      "callout": "MIN R0.5 — no sharp edges (standing rule, not on the sheet)",
+      "what": "every edge: tube end rims, bore mouths, the four slot lips and their corners; nothing left sharp (0 of 38 edges sharp)",
+      "parameter": "Minimum edge radius 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 100,
+    "d": 21.94,
+    "h": 25,
+    "name": "slotted tube OD25 ID15 x 100"
+  }
+}

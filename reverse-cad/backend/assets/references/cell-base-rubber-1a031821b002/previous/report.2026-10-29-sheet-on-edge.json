@@ -1,0 +1,212 @@
+{
+  "changed": false,
+  "summary": "Built as the app's SHEET METAL type: a 14 mm sheet 156 x 44.4 with the 15 x 3 end steps and two Ø8/Ø7.5 core-drafted holes bored lengthwise through the 38.4 tabs at 140 centres; all sizes and holes match, but the in-plane holes make the solid read 'Not sheet metal', and the moulding's 1.5° draft, R6 and R1 rounds were not built because the sheet-metal type forbids fillets and varying thickness.",
+  "callouts": [
+    {
+      "callout": "156",
+      "what": "overall length",
+      "parameter": "Overall length 156",
+      "model": 156,
+      "drawing": 156,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Ø44.4±0.5 (critical mark)",
+      "what": "overall height across the middle",
+      "parameter": "Overall height 44.4",
+      "model": 44.4,
+      "drawing": 44.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "14",
+      "what": "thickness (section A-A)",
+      "parameter": "Thickness 14",
+      "model": 14,
+      "drawing": 14,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "15 TYP",
+      "what": "length of the stepped end tab, 4 places",
+      "parameter": "End step length 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 63,
+        "to": 78
+      }
+    },
+    {
+      "callout": "3 TYP",
+      "what": "depth of each end step, 4 places",
+      "parameter": "End step depth 3",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 41.4,
+        "to": 44.4
+      }
+    },
+    {
+      "callout": "38.4",
+      "what": "end tab height (section A-A) = 44.4 - 2 x 3",
+      "parameter": null,
+      "model": 38.4,
+      "drawing": 38.4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 3,
+        "to": 41.4
+      }
+    },
+    {
+      "callout": "Ø140±2 (critical mark)",
+      "what": "hole centre distance",
+      "parameter": "Hole centres 140",
+      "model": 140,
+      "drawing": 140,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "8 TYP",
+      "what": "hole centre from each end: (156 - 140) / 2",
+      "parameter": null,
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Ø5.4±0.5 (critical mark)",
+      "what": "hole centre from the back face (hole axis at y = 1.6, face at y = 7)",
+      "parameter": "Hole centre from face 5.4",
+      "model": 5.4,
+      "drawing": 5.4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Ø8±0.5",
+      "what": "hole diameter at the mouths, both tabs (circular edges R4 x4)",
+      "parameter": "Hole dia 8 at the mouths",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø8",
+      "what": "hole diameter at the other mouth (section A-A)",
+      "parameter": "Hole dia 8 at the mouths",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø7.5",
+      "what": "hole diameter where the two drafted core pins meet, mid-tab (circular edges R3.75 x2; conical faces R4>R3.75 x4)",
+      "parameter": "Hole dia 7.5 at mid-length",
+      "model": 7.5,
+      "drawing": 7.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "2 holes",
+      "what": "one bored hole through each end tab along the height",
+      "parameter": null,
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "1.5°",
+      "what": "moulding draft from the parting line (section A-A). Not built: the request's SHEET METAL type requires one thickness everywhere, and a draft tapers the 14 mm faces",
+      "parameter": null,
+      "model": 0,
+      "drawing": 1.5,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "R6 TYP",
+      "what": "end corners in the plan view. Not built: the sheet-metal type forbids fillets and a sheet's cut edge cannot carry a round across its thickness",
+      "parameter": null,
+      "model": 0,
+      "drawing": 6,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "R1 TYP",
+      "what": "step-root rounds and edge rounds. Not built: fillets are refused on sheet metal",
+      "parameter": null,
+      "model": 0,
+      "drawing": 1,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "NOTE 1: unspecified fillet size 1.0 mm",
+      "what": "all other edges. Not built: fillets are refused on sheet metal",
+      "parameter": null,
+      "model": 0,
+      "drawing": 1,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "R50",
+      "what": "leader on the outer face in section A-A. It does not match the straight face drawn there: R50 across 38.4 would bow it 3.8 mm. Not modelled",
+      "parameter": null,
+      "model": null,
+      "drawing": 50,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fin. mass 0.099 kg",
+      "what": "volume 90826 mm3 x EPDM ~1.09 g/cm3 ≈ 99 g",
+      "parameter": null,
+      "model": 99,
+      "drawing": 99,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 156,
+    "d": 14,
+    "h": 44.4,
+    "massG": 99,
+    "name": "Cell Base Rubber 1A031821B002",
+    "material": "EPDM rubber 75±5 Shore A"
+  }
+}

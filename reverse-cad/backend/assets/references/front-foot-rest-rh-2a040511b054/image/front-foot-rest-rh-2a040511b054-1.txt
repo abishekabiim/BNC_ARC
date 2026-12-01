@@ -1,0 +1,77 @@
+# 2a040511b054-REV-B.pdf p.1
+1 2 3 4 5 7 8 Nominal Tolerance
+6
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+A
+R5
++0.1
+4x⌀10.2
+A 0
+55.3 a
+°
+R40
+B
+3
+0.5
+± 186
+0.5
+15
+127.8
+±
+93.2
+C
+65.3
+TYP°
+67.5 8
+(22)
+A
+R20 R10
+10
+(20) 50±0.5
+TYP
+2A040511B055
+2A040511B054
+D
+FRONT FOOT REST LH
+90 SECTION A-A FRONT FOOT REST RH
+E
+RH DRAWN LH MIRROR
+Material Description,Size,Spec.Std.No
+E34
+THK:2mm
+Classification of characteristics: 26/03/ Dim 10.2+0.1mm was DIM 10.8+0.2mm
+a B-3
+Critical, Key Instruction 2022 SELVA VIJAY VINOTH
+Major, (None) Minor
+Applies to upper limit
+10/12 NR NEW RELEASE
+Applies to lower limit DINESH VIJAY VINOTH
+Safety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+THIS DRAWING IS THE SOLE 2021 SIGN DATE Fin.mass Surface protection as per Std.
+PROPERTYOF BITS (P) LTD in kg
+Note:- DRN DINESH 08/12
+IT SHOULD NOT BE COPIED OR
+0.271
+COMMUNICATED TO ANY
+CHKD VIJAY 09/12 Tol. as per Std.
+F PERSON WITHOUT THE WRITTEN
+APPROVAL OF BITS (P) LTD
+APPD VINOTH 10/12 Replaces Drg.
+Part free from sharp edges and burr. Product/Group No.
+Reference Drg. No.
+Scale: 4:5
+BITS.21.004
+Opp. Hand Drg./ Pt. No. 2A040511B055
+PICTORIAL VIEW Permissible Deviations as per ISO 2768-1
+Drg./Part Designation Drg./Part No.
+Over - 6 30 120 400 1000 2000
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A040511B054
+FRONT FOOT REST RH
+Transport Solutions (P) Ltd
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4 Sheet No....1.... of ....2.... Sheets
+A2

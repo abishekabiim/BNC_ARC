@@ -8,11 +8,11 @@ import * as os from "os";
 import * as crypto from "crypto";
 import express from "express";
 import cors from "cors";
-import { createProvider, createProviderFromConfig, createVisionFallbackProvider } from "./llm";
+import { createProvider, createProviderFromConfig, createVisionFallbackProvider, useCliTransport } from "./llm";
 import type { LlmProvider } from "./llm/provider";
 import { LocalProvider } from "./llm/local";
 import { pickOllamaModel } from "./llm/ollama";
-import { matchReferenceImages, matchCadContext, findReferenceStepMatch, refreshCategories, listCategories } from "./reference-library";
+import { matchReferenceImages, matchCadContext, findReferenceStepMatch, refreshCategories } from "./reference-library";
 import { analyzeReferenceGeometry, formatGeometrySummary } from "./step-geometry-analyzer";
 import { executeCadQuery } from "./cadquery-executor";
 import { compileAndRender, type OutputFormat } from "./kernel/index";
@@ -20,7 +20,6 @@ import { detectCadTemplate } from "./cad/cadquery-templates";
 import { tryGenerators, isSpecificRequest } from "./cad/generators/dispatch";
 import type { UploadedImage } from "./llm/provider";
 import type { GenerateResult } from "./llm/provider";
-import { generateReferenceImage } from "./llm/image-gen";
 import { McpQueue, type McpRequest } from "./mcp-queue";
 import { saveDrawingModel, slugifyObjectName, storedSheets } from "./reference-save";
 import { createMcpWorker, loadWorkerConfig } from "./mcp-worker";
@@ -141,8 +140,26 @@ let localProvider: ReturnType<typeof createProvider> | null = null;
  * and staying on Groq avoids burning Anthropic credits (and keeps working
  * even when the Anthropic account is out of credits/billing).
  */
+/** Logged once, not per request, when a browser-supplied key is declined. */
+let declinedRequestKey = false;
+
 function resolveBaseProvider(reqProvider?: string, apiKey?: string, model?: string) {
   if (provider.name === "local" || provider.name === "mock") return provider;
+  // On the CLI transport the server runs on a subscription on purpose, and a
+  // key saved in the browser's settings modal must not quietly override that —
+  // it would put generation back on per-token billing with nothing in the
+  // server's own configuration to explain why.
+  if (apiKey && useCliTransport()) {
+    if (!declinedRequestKey) {
+      declinedRequestKey = true;
+      const why = process.env.LLM_TRANSPORT === "cli"
+        ? "LLM_TRANSPORT=cli is set"
+        : "no ANTHROPIC_API_KEY is configured server-side";
+      console.warn(`[CAD] Ignoring an API key sent by the browser — this server runs generation on the Claude Code CLI (${why}).`);
+      console.warn("[CAD]   To bill an API key instead, set ANTHROPIC_API_KEY in the server's environment — not in the browser.");
+    }
+    return provider;
+  }
   return reqProvider && apiKey
     ? createProviderFromConfig({ provider: reqProvider, apiKey, model })
     : provider;
@@ -196,7 +213,53 @@ function isCreditOrBillingError(err: unknown): boolean {
 
 const app = express();
 app.use(cors());
-app.use(express.json({ limit: "40mb" }));
+// A download is recorded in Recent Projects whole, as base64: the 31 MB STEP of the motor with
+// internal gear (ANV-12060-AS) is 41 MB that way, and the app drops a refusal silently (2026-11-14).
+const jsonBody = express.json({ limit: "40mb" });
+const recentDownloadBody = express.json({ limit: "250mb" });
+app.use((req, res, next) =>
+  (req.method === "POST" && req.path === "/api/recent-projects" ? recentDownloadBody : jsonBody)(req, res, next));
+
+/**
+ * Opens a server-sent-event response that survives a proxy.
+ *
+ * Content-Type + flushHeaders alone is enough on a direct connection, which is
+ * why the dev setup never needed more. Deployed behind nginx (or any hosting
+ * router) `proxy_buffering` is on by default: it holds an event-stream in a
+ * buffer and releases nothing until the upstream closes, so the browser sees no
+ * events at all. `X-Accel-Buffering: no` turns that off, the priming comment
+ * makes the EventSource "open" fire at once, and the heartbeat stops an
+ * idle-connection timeout (nginx's proxy_read_timeout defaults to 60 s) cutting
+ * a generation off part-way — these streams can be quiet for minutes.
+ *
+ * `heartbeat` sends that object as a real event instead of an SSE comment, for
+ * a stream whose page needs to SEE the beat (a comment is invisible to
+ * EventSource).
+ */
+function openSse(
+  res: express.Response,
+  opts: { heartbeat?: object } = {},
+): { emit: (data: object) => void; stop: () => void } {
+  res.setHeader("Content-Type", "text/event-stream");
+  res.setHeader("Cache-Control", "no-cache");
+  res.setHeader("Connection", "keep-alive");
+  res.setHeader("X-Accel-Buffering", "no");
+  res.flushHeaders();
+  // Straight away, so the connection is established rather than merely opening.
+  res.write(": connected\n\n");
+
+  const frame = opts.heartbeat ? `data: ${JSON.stringify(opts.heartbeat)}\n\n` : ": ping\n\n";
+  const beat = setInterval(() => {
+    try { res.write(frame); } catch { /* closing */ }
+  }, 15_000);
+  const stop = () => clearInterval(beat);
+  res.on("close", stop);
+
+  return {
+    emit: (data: object) => { res.write(`data: ${JSON.stringify(data)}\n\n`); },
+    stop,
+  };
+}
 
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", provider: provider.name });
@@ -405,14 +468,7 @@ app.post("/api/generate", async (req, res) => {
 
   // SSE streaming path — used by the frontend for live status updates.
   if (req.headers.accept?.includes("text/event-stream")) {
-    res.setHeader("Content-Type", "text/event-stream");
-    res.setHeader("Cache-Control", "no-cache");
-    res.setHeader("Connection", "keep-alive");
-    res.flushHeaders();
-
-    const emit = (data: object) => {
-      res.write(`data: ${JSON.stringify(data)}\n\n`);
-    };
+    const { emit } = openSse(res);
 
     // The AI engine grounds a text prompt on the local reference library when a
     // category strongly matches: it feeds the reference's real measured
@@ -644,34 +700,6 @@ app.post("/api/generate", async (req, res) => {
 });
 
 /**
- * POST /api/generate-image
- * Body: { prompt: string, apiKey?: string }
- *
- * Generates a reference photo from a text description via the OpenAI Images
- * API, so the frontend's "Generate Image" mode can feed the result into the
- * same photo-to-3D pipeline an uploaded photo goes through. `apiKey` is the
- * user's OpenAI key from Settings (independent of whichever provider is
- * active for CAD generation) — falls back to the server's own env key.
- */
-app.post("/api/generate-image", async (req, res) => {
-  const { prompt, apiKey } = req.body as { prompt?: string; apiKey?: string };
-  const p = String(prompt ?? "").trim();
-  if (!p) return res.status(400).json({ error: "Missing 'prompt'." });
-
-  const key = apiKey || process.env.OPENAI_API_KEY;
-  if (!key) {
-    return res.status(400).json({ error: "No OpenAI API key configured. Add one in Settings → OpenAI." });
-  }
-
-  try {
-    const img = await generateReferenceImage(p, key);
-    res.json(img);
-  } catch (err) {
-    res.status(502).json({ error: (err as Error).message || "Image generation failed." });
-  }
-});
-
-/**
  * POST /api/cq-exec
  * Body: { code: string, params?: Record<string, number> }
  *
@@ -783,12 +811,7 @@ app.post("/api/modify", async (req, res) => {
   const activeProvider = resolveProvider(reqProvider, apiKey, model);
 
   if (req.headers.accept?.includes("text/event-stream")) {
-    res.setHeader("Content-Type", "text/event-stream");
-    res.setHeader("Cache-Control", "no-cache");
-    res.setHeader("Connection", "keep-alive");
-    res.flushHeaders();
-
-    const emit = (data: object) => res.write(`data: ${JSON.stringify(data)}\n\n`);
+    const { emit } = openSse(res);
 
     try {
       if (rerouteAsCreation) {
@@ -1130,23 +1153,12 @@ const mcpWorker = createMcpWorker({
  * Browser subscribes once on startup; stays open to receive pushed DSL.
  */
 app.get("/api/preview/stream", (req, res) => {
-  res.setHeader("Content-Type", "text/event-stream");
-  res.setHeader("Cache-Control", "no-cache");
-  res.setHeader("Connection", "keep-alive");
-  // Disable proxy/middleware buffering so the browser's EventSource opens
-  // immediately (Vite dev proxy otherwise delays the "open" event).
-  res.setHeader("X-Accel-Buffering", "no");
-  res.flushHeaders();
-  // Emit a comment line right away so the connection is established instantly.
-  res.write(": connected\n\n");
-  previewClients.add(res);
-  // A heartbeat the page can see (a comment line is invisible to EventSource): a tab whose
+  // A heartbeat the page can SEE (a comment line is invisible to EventSource): a tab whose
   // stream has gone quiet knows it is dead and connects again, instead of waiting for a model
   // that can no longer reach it.
-  const beat = setInterval(() => {
-    try { res.write('data: {"type":"ping"}\n\n'); } catch { /* closing */ }
-  }, 15_000);
-  req.on("close", () => { clearInterval(beat); previewClients.delete(res); });
+  openSse(res, { heartbeat: { type: "ping" } });
+  previewClients.add(res);
+  req.on("close", () => previewClients.delete(res));
 });
 
 /**
@@ -1411,18 +1423,11 @@ app.post("/api/reference-parts/combine", async (req, res) => {
 });
 
 // ── Training module ──────────────────────────────────────────────────────────
-// "Training" here means: the user uploads several reference photos of an
-// object under a name, they're stored on disk as a new reference-image
-// category (the SAME folder shape the curated categories like "royal enfield"
-// already use), and categories.json is updated so the existing
-// matchReferenceImages/matchCadContext pipeline picks the object up on a
-// future prompt — no server restart, no actual neural-net training involved.
+// Folders added to the reference library at run time (an image build saved by the ARC engine) are
+// registered here and in categories.json, so matchReferenceImages / matchCadContext pick them up on the
+// next prompt without a restart. (The file keeps its old name from the removed Training module, which
+// registered its uploads the same way; folders it added stay in the library.)
 const TRAINING_MANIFEST_PATH = path.join(REFERENCES_ROOT, "training-manifest.json");
-const TRAINING_IMAGE_EXT: Record<string, string> = {
-  "image/png": "png", "image/jpeg": "jpg", "image/jpg": "jpg",
-  "image/webp": "webp", "image/gif": "gif",
-};
-const MAX_TRAINING_IMAGES = 30;
 
 interface TrainingEntry { slug: string; name: string; createdAt: number; }
 
@@ -1454,64 +1459,6 @@ function mergeCategoryKeywords(slug: string, name: string): void {
 }
 
 /**
- * POST /api/training/upload   Body: { name: string, images: { base64, mimeType }[] }
- * Stores the photos under assets/references/<slug>/image/, registers the
- * object in categories.json + training-manifest.json, and refreshes the
- * in-memory category cache so it's matchable on the very next prompt.
- */
-app.post("/api/training/upload", (req, res) => {
-  const { name, images } = req.body as { name?: string; images?: { base64: string; mimeType: string }[] };
-  const trimmed = String(name ?? "").trim();
-  if (!trimmed) return res.status(400).json({ error: "Missing 'name'." });
-  if (!images?.length) return res.status(400).json({ error: "Missing 'images' — attach at least one photo." });
-  if (images.length > MAX_TRAINING_IMAGES) {
-    return res.status(400).json({ error: `Too many images — max ${MAX_TRAINING_IMAGES} per upload.` });
-  }
-
-  const slug = slugifyObjectName(trimmed);
-  const imageDir = path.join(REFERENCES_ROOT, slug, "image");
-  fs.mkdirSync(imageDir, { recursive: true });
-
-  let saved = 0;
-  for (const img of images) {
-    const ext = TRAINING_IMAGE_EXT[String(img.mimeType ?? "").toLowerCase()];
-    if (!ext || !img.base64) continue; // skip unsupported/empty entries rather than fail the whole batch
-    const b64 = img.base64.replace(/^data:[^;]+;base64,/, "");
-    const file = path.join(imageDir, `train-${Date.now()}-${saved}.${ext}`);
-    fs.writeFileSync(file, Buffer.from(b64, "base64"));
-    saved++;
-  }
-  if (saved === 0) return res.status(400).json({ error: "No valid images (supported: png/jpeg/webp/gif)." });
-
-  mergeCategoryKeywords(slug, trimmed);
-  const manifest = readTrainingManifest();
-  if (!manifest.some((e) => e.slug === slug)) {
-    manifest.push({ slug, name: trimmed, createdAt: Date.now() });
-    writeTrainingManifest(manifest);
-  }
-  refreshCategories();
-
-  const totalImages = fs.readdirSync(imageDir).length;
-  return res.json({ ok: true, slug, name: trimmed, imageCount: totalImages });
-});
-
-/** GET /api/training/objects — list every trained object + its photo counts. */
-app.get("/api/training/objects", (_req, res) => {
-  const countFiles = (dir: string): number => {
-    try { return fs.readdirSync(dir).length; } catch { return 0; }
-  };
-  const manifest = readTrainingManifest();
-  const objects = manifest.map((e) => ({
-    slug: e.slug,
-    name: e.name,
-    createdAt: e.createdAt,
-    imageCount: countFiles(path.join(REFERENCES_ROOT, e.slug, "image")),
-    validateCount: countFiles(path.join(REFERENCES_ROOT, e.slug, "validate")),
-  }));
-  return res.json({ objects });
-});
-
-/**
  * GET /api/reference-sheet/:slug/:file — a drawing sheet kept with a stored part
  * (assets/references/<slug>/image/), for the dimension report. Only files that
  * are actually in that folder are served.
@@ -1525,89 +1472,6 @@ app.get("/api/reference-sheet/:slug/:file", (req, res) => {
   if (!files.includes(file)) return res.status(404).end();
   res.setHeader("Cache-Control", "no-store");
   return res.sendFile(path.join(dir, file));
-});
-
-/** GET /api/training/:slug/thumb — first training photo, for object cards. */
-app.get("/api/training/:slug/thumb", (req, res) => {
-  const { slug } = req.params;
-  if (!SAFE_NAME.test(slug) || slug.includes("..")) return res.status(400).end();
-  const dir = path.join(REFERENCES_ROOT, slug, "image");
-  const imgExt = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif"]);
-  let files: string[] = [];
-  try { files = fs.readdirSync(dir).filter((f) => imgExt.has(path.extname(f).toLowerCase())); } catch { /* none */ }
-  if (files.length === 0) return res.status(404).end();
-  res.setHeader("Cache-Control", "no-store");
-  return res.sendFile(path.join(dir, files[0]!));
-});
-
-/**
- * POST /api/training/:slug/validate   Body: { images: { base64, mimeType }[] }
- * Store VALIDATION photos for an already-trained object under
- * assets/references/<slug>/validate/. These are kept separate from the
- * training photos in image/ (which feed reference matching) — validation
- * photos are the ground truth the worker checks the generated model against
- * to make it exact, so they must NOT leak into the grounding set.
- */
-app.post("/api/training/:slug/validate", (req, res) => {
-  const { slug } = req.params;
-  if (!SAFE_NAME.test(slug) || slug.includes("..")) return res.status(400).json({ error: "Bad slug." });
-  const { images } = req.body as { images?: { base64: string; mimeType: string }[] };
-  if (!images?.length) return res.status(400).json({ error: "Missing 'images'." });
-  if (images.length > MAX_TRAINING_IMAGES) {
-    return res.status(400).json({ error: `Too many images — max ${MAX_TRAINING_IMAGES} per upload.` });
-  }
-  // Only attach validation photos to an object that was actually trained — never
-  // create a bare validate/ folder for a curated category or an unknown slug.
-  const manifest = readTrainingManifest();
-  if (!manifest.some((e) => e.slug === slug)) {
-    return res.status(404).json({ error: "Train the object with photos first, then add validation images." });
-  }
-
-  const validateDir = path.join(REFERENCES_ROOT, slug, "validate");
-  fs.mkdirSync(validateDir, { recursive: true });
-  let saved = 0;
-  for (const img of images) {
-    const ext = TRAINING_IMAGE_EXT[String(img.mimeType ?? "").toLowerCase()];
-    if (!ext || !img.base64) continue;
-    const b64 = img.base64.replace(/^data:[^;]+;base64,/, "");
-    fs.writeFileSync(path.join(validateDir, `val-${Date.now()}-${saved}.${ext}`), Buffer.from(b64, "base64"));
-    saved++;
-  }
-  if (saved === 0) return res.status(400).json({ error: "No valid images (supported: png/jpeg/webp/gif)." });
-
-  return res.json({ ok: true, slug, validateCount: fs.readdirSync(validateDir).length });
-});
-
-/**
- * DELETE /api/training/:slug — remove a trained object's photos + registry
- * entries. Only ever deletes slugs present in training-manifest.json, so this
- * can never touch a pre-seeded curated category (Royal Enfield, etc.) even if
- * a slug were to collide.
- */
-app.delete("/api/training/:slug", (req, res) => {
-  const { slug } = req.params;
-  if (!SAFE_NAME.test(slug) || slug.includes("..")) return res.status(400).json({ error: "Bad slug." });
-
-  const manifest = readTrainingManifest();
-  const entry = manifest.find((e) => e.slug === slug);
-  if (!entry) return res.status(404).json({ error: "Not a trained object." });
-
-  fs.rmSync(path.join(REFERENCES_ROOT, slug), { recursive: true, force: true });
-  writeTrainingManifest(manifest.filter((e) => e.slug !== slug));
-  try {
-    const map = JSON.parse(fs.readFileSync(CATEGORIES_JSON_PATH, "utf8")) as Record<string, string[]>;
-    delete map[slug];
-    fs.writeFileSync(CATEGORIES_JSON_PATH, JSON.stringify(map, null, 2));
-  } catch { /* categories.json missing — nothing to clean up */ }
-  refreshCategories();
-
-  return res.json({ ok: true });
-});
-
-// Exposed so the Training UI can show what's already known (curated + trained)
-// without needing a second source of truth for category matching.
-app.get("/api/training/categories", (_req, res) => {
-  return res.json({ categories: listCategories() });
 });
 
 // ── MCP request bridge ──────────────────────────────────────────────────────
@@ -1664,8 +1528,10 @@ function publicRequest(r: McpRequest) {
  * worker will pick it up or it is waiting for a manual Claude Code session.
  */
 app.post("/api/mcp-request", (req, res) => {
-  const { prompt, effort, imageBase64, imageMimeType, images: rawImages, kind: rawKind, modelDsl, reportOnly: rawReportOnly } = req.body as {
+  const { prompt, effort, imageBase64, imageMimeType, images: rawImages, kind: rawKind, modelDsl, reportOnly: rawReportOnly, modelType } = req.body as {
     prompt?: string; effort?: string; imageBase64?: string; imageMimeType?: string;
+    /** What kind of object to make (top bar ▸ Type): "part", "sheet" or "assembly". */
+    modelType?: string;
     images?: Array<{ base64?: string; mimeType?: string; name?: string; text?: string }>;
     /** "drawing-check": compare `modelDsl` (the model on screen, as its script) with the attached drawing and correct it. */
     kind?: string; modelDsl?: string;
@@ -1763,9 +1629,10 @@ app.post("/api/mcp-request", (req, res) => {
     // A 2D → 3D build accounts for every callout of its drawing before it pushes (the stem is this
     // request's own, so nothing of an earlier run can be lying there).
     reportPath: !kind && imagePath ? reportFile(imagePath) : undefined,
+    modelType,
   });
   const attached = imagePath ? `, +${imagePaths.length} image${imagePaths.length === 1 ? "" : "s"}${textPaths.length ? ` +${textPaths.length} text layer${textPaths.length === 1 ? "" : "s"}` : ""}` : "";
-  console.log(`[MCP] queued request #${reqObj.id} (effort=${reqObj.effort}${attached}): ${reqObj.prompt.slice(0, 60)}`);
+  console.log(`[MCP] queued request #${reqObj.id} (effort=${reqObj.effort}${reqObj.modelType ? `, type=${reqObj.modelType}` : ""}${attached}): ${reqObj.prompt.slice(0, 60)}`);
   // Wake the auto worker right away (it also polls every 2 s as a safety net).
   // kick() claims and launches synchronously, so the status we return below is
   // already "claimed" when the worker was free — that is what lets the browser
@@ -2268,8 +2135,53 @@ app.delete("/api/recent-projects/:id", (req, res) => {
   return res.json({ ok: true });
 });
 
+// ─── The built app, served from this same origin ───────────────────────────
+// In dev, Vite serves the page on :5174 and proxies /api here (its `server.proxy`
+// in frontend/vite.config.ts). That proxy is DEV ONLY — `vite build` emits plain
+// static files with no proxy in them. A deployed page then asks for a relative
+// "/api/…" — the EventSource on /api/preview/stream before anything else —
+// reaches whatever host serves those files, gets index.html back, and the browser
+// drops the stream for not being text/event-stream. Serving the build from this
+// process puts the page and the API on one origin, so every relative path
+// resolves with no proxy to configure anywhere.
+//
+// Point WEB_ROOT at a build kept elsewhere. With no build present this whole
+// block is skipped, so running the backend alongside `vite dev` is unchanged.
+const WEB_ROOT = process.env.WEB_ROOT
+  ? path.resolve(process.env.WEB_ROOT)
+  : path.join(__dirname, "..", "..", "frontend", "dist");
+const servingWeb = fs.existsSync(path.join(WEB_ROOT, "index.html"));
+
+if (servingWeb) {
+  // An unmatched /api path has to stay JSON. Letting it fall through to the page
+  // would hand the frontend an HTML body everywhere it parses JSON, which reads
+  // as "Unexpected token '<'" rather than as the 404 it is.
+  app.use("/api", (_req, res) => {
+    res.status(404).json({ ok: false, error: "No such endpoint." });
+  });
+  // Vite's asset filenames carry a content hash, so they can be cached hard.
+  // index.html must NOT be, or a redeploy keeps serving a page that points at
+  // asset hashes which no longer exist.
+  app.use(express.static(WEB_ROOT, {
+    index: false,
+    setHeaders: (res, filePath) => {
+      if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+        res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+      }
+    },
+  }));
+  // Everything else is the single-page app, which routes client-side.
+  app.get("*", (_req, res) => {
+    res.setHeader("Cache-Control", "no-store");
+    res.sendFile(path.join(WEB_ROOT, "index.html"));
+  });
+}
+
 const server = app.listen(PORT, () => {
   console.log(`CAD-as-Code backend  :${PORT}  provider=${provider.name}`);
+  console.log(servingWeb
+    ? `Serving the built app from ${WEB_ROOT} — open http://localhost:${PORT}`
+    : "No frontend build found; API only (run `npm run build` in frontend/ to serve the app from here).");
   // Start claiming browser prompts only once we can accept the worker's own
   // callbacks (its MCP server pushes to /api/preview on this port).
   mcpWorker.start(mcpAdoptable);

@@ -1,0 +1,52 @@
+# 2a040511b054-REV-B.pdf p.2
+1 2 3 4 5 7 8 Nominal Tolerance
+6
+Dim in μm
+Do not scale the drg.
+Unless otherwise stated, 1 All dim in mm.
+2 Drg. drawn to first angle projection
+If in doubt, Ask
+A
+103.57
+103.57
+B
+⌀10.2
+C
+199.44
+199.45
+D
+E
+Material Description,Size,Spec.Std.No
+E34
+THK:2mm
+Classification of characteristics:
+Critical, Key Instruction
+Major, (None) Minor
+Applies to upper limit
+12/11 NR NEW RELEASE
+Applies to lower limit DINESH VIJAY VINOTH
+Safety / Regulation
+A Appearance Item Date Mod. No.Sl.No. Zone Modification Modified By Chkd Appd
+THIS DRAWING IS THE SOLE 2020 SIGN DATE Fin.mass Surface protection as per Std.
+PROPERTYOF BITS (P) LTD in kg
+DRN DINESH 12/11
+IT SHOULD NOT BE COPIED OR
+0.271
+COMMUNICATED TO ANY
+CHKD VIJAY 14/11 Tol. as per Std.
+F PERSON WITHOUT THE WRITTEN
+APPROVAL OF BITS (P) LTD
+APPD VINOTH 14/11 Replaces Drg.
+Product/Group No.
+Reference Drg. No.
+Scale: 4:5
+BITS.21.004
+Opp. Hand Drg./ Pt. No.
+Permissible Deviations as per ISO 2768-1 Drg./Part No.
+Drg./Part Designation
+Over - 6 30 120 400 1000 2000
+Dim Upto & incl. 6 30 120 400 1000 2000 4000 Booma Innovative 2A040511B054
+FRONT FOOT REST RH
+Transport Solutions (P) Ltd
+Tolerance 0.3 0.5 0.8 1.2 2.0 3 4 Sheet No....2.... of ....2.... Sheets
+A2
