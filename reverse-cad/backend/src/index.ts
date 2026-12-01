@@ -140,29 +140,24 @@ let localProvider: ReturnType<typeof createProvider> | null = null;
  * and staying on Groq avoids burning Anthropic credits (and keeps working
  * even when the Anthropic account is out of credits/billing).
  */
-/** Logged once, not per request, when a browser-supplied key is declined. */
-let declinedRequestKey = false;
+/** Logged once, not per request, when a browser-supplied key takes over. */
+let notedRequestKey = false;
 
 function resolveBaseProvider(reqProvider?: string, apiKey?: string, model?: string) {
   if (provider.name === "local" || provider.name === "mock") return provider;
-  // On the CLI transport the server runs on a subscription on purpose, and a
-  // key saved in the browser's settings modal must not quietly override that —
-  // it would put generation back on per-token billing with nothing in the
-  // server's own configuration to explain why.
-  if (apiKey && useCliTransport()) {
-    if (!declinedRequestKey) {
-      declinedRequestKey = true;
-      const why = process.env.LLM_TRANSPORT === "cli"
-        ? "LLM_TRANSPORT=cli is set"
-        : "no ANTHROPIC_API_KEY is configured server-side";
-      console.warn(`[CAD] Ignoring an API key sent by the browser — this server runs generation on the Claude Code CLI (${why}).`);
-      console.warn("[CAD]   To bill an API key instead, set ANTHROPIC_API_KEY in the server's environment — not in the browser.");
+  // A key configured in the app's API Settings WINS over the server's own
+  // choice. That is the product behaviour, not an accident: the toolbar's
+  // AI / ARC switch is how a user picks between paths, so AI with a key must
+  // reach that key's API even on a server that would otherwise run the CLI.
+  // (ARC never arrives here at all — it goes to the MCP queue instead.)
+  if (reqProvider && apiKey) {
+    if (!notedRequestKey) {
+      notedRequestKey = true;
+      console.log(`[CAD] AI requests are using the ${reqProvider} key configured in the app — billed to that key, not the server's own provider.`);
     }
-    return provider;
+    return createProviderFromConfig({ provider: reqProvider, apiKey, model });
   }
-  return reqProvider && apiKey
-    ? createProviderFromConfig({ provider: reqProvider, apiKey, model })
-    : provider;
+  return provider;
 }
 
 // Set true once an Anthropic call fails for credits/billing this session, so we
@@ -188,10 +183,21 @@ function resolveProvider(reqProvider?: string, apiKey?: string, model?: string, 
   // online references. Skipped once its credits are known-exhausted this
   // session; falls back to the selected provider on credit failure (see
   // usingPreferredProvider in /api/generate & /api/modify).
+  //
+  // Narrowed: this preference may NOT quietly move a request the user aimed at
+  // their own key onto the subscription CLI. The toolbar's AI / ARC switch is
+  // how the path is chosen — AI with a key configured in API Settings means
+  // "use that key", so swapping the transport underneath would bill the wrong
+  // meter and make the switch a lie. The preference still applies when the
+  // server picked the provider itself (no key in the request).
+  const chosenInApp = !!(reqProvider && apiKey);
   if (!anthropicResearchDisabled && resolved.name !== "anthropic") {
     const research = createVisionFallbackProvider(); // env Anthropic, or null
-    if (research) return research;
+    if (research && !(chosenInApp && research.name === "anthropic" && useCliTransport())) return research;
   }
+  // Images are the exception, and deliberately so: a provider that cannot see
+  // the drawing does not "ignore the image", it invents geometry from the text
+  // alone. Reading it on whatever CAN see it beats a confidently wrong part.
   if (hasImages && resolved.name !== "anthropic" && resolved.name !== "groq") {
     const visionProvider = createVisionFallbackProvider();
     if (visionProvider) return visionProvider;

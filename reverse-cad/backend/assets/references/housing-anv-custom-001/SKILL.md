@@ -32,3 +32,4 @@ the wrong way all pass those checks. If the model is being revised, re-validate 
 ## Revision history
 
 - 2026-12-01 04:21 — request #166: built from the attached reference image (housing-anv-custom-001-1.jpg); pushed model saved as `cad/housing-anv-custom-001.dsl`; drawing dimensions 41.8 × 122.81 × 122.81 mm (W × D × H) · mass 202 g · Al 6061-T6.
+- 2026-12-01 05:57 — request #168: built from the attached reference image (housing-anv-custom-001-2.jpg); pushed model saved as `cad/housing-anv-custom-001.dsl`; drawing dimensions 41.8 × 122.81 × 122.81 mm (W × D × H) · mass 202 g · Al 6061-T6.

@@ -187,10 +187,26 @@ Four things it does that are easy to get wrong if you touch it:
 id the subscription doesn't carry fails the whole call with *"It may not exist or you may not have access
 to it"* — `claude-sonnet-4-5` does exactly that today. Use an alias on the CLI path.
 
-A key sent by the browser's settings modal is **declined** while the server is on the CLI transport
-(`resolveBaseProvider` in `backend/src/index.ts`), so a stale key saved in someone's browser cannot quietly
-put the server back on per-token billing. The server's own environment is the only place a key is honoured
-— which is also what makes the local/hosted split above reliable.
+### The toolbar's AI / ARC switch decides the path — not the server
+
+Everything above is the server's *default*. In the app the user picks explicitly, and that choice wins:
+
+| Toolbar | Endpoint | Runs on |
+|---|---|---|
+| **AI** + a key in API Settings | `POST /api/generate` with `provider`/`apiKey`/`model` | **that key's API** — "Premium" is Anthropic (`lib/settings.ts`), shown brand-free in the UI |
+| **AI** with no key | `POST /api/generate`, no credentials | the server default (the CLI when no server key) |
+| **ARC** | `POST /api/mcp-request` — `{prompt, effort, …}`, **never a key** | the ARC worker: **Claude Code CLI + the MCP CAD tools** |
+
+So a key configured in the app must be honoured even on a server whose own default is the CLI, or the
+switch would be a lie and the wrong meter would be billed. `resolveBaseProvider` does that, and
+`resolveProvider`'s "prefer Anthropic for research" rule is narrowed so it cannot move an explicitly-chosen
+key onto the subscription CLI. The one deliberate exception is **images with a provider that cannot see
+them**: those still route to whatever can, because such a provider does not ignore the drawing, it invents
+geometry from the text alone.
+
+Verified 2026-12-01 on a server whose own default was the CLI: an AI request carrying a deliberately
+invalid Premium key returned `401 invalid x-api-key` from the API rather than quietly succeeding via the
+CLI — i.e. the key really is used.
 
 **Python is still required for chat generation.** That path emits CadQuery, and the backend executes it to
 build the STEP the viewer shows. Without `python` + `cadquery` the request returns 200 with the code, no

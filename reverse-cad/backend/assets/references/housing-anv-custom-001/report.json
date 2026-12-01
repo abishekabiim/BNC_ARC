@@ -1,6 +1,6 @@
 {
   "changed": false,
-  "summary": "Turned Al 6061-T6 housing tube Ø122.81 / Ø115.46 x 41.8 with an 11 mm inner land at each end carrying 6 x M4 x 8 tapped holes on PCD Ø111. The axis runs along X, as the section A-A front view draws it. One body. The land bore is opened from the scaled Ø107.9 to Ø106 so that the stated M4 holes on PCD 111 stay in metal.",
+  "summary": "Byte-identical drawing already in the library: the stored Al 6061-T6 housing tube (Ø122.81 / Ø115.46 x 41.8, an 11 mm inner land at each end carrying 6 x M4 x 8 on PCD Ø111) was re-checked against section A-A and view B and pushed unchanged as a one-body assembly.",
   "callouts": [
     {
       "callout": "41.8",
@@ -17,7 +17,7 @@
     },
     {
       "callout": "Ø122.81",
-      "what": "outside diameter",
+      "what": "outside diameter (cylindrical face R61.41 measured; Z extent 122.81)",
       "parameter": "Outside diameter 122.81",
       "model": 122.81,
       "drawing": 122.81,
@@ -39,7 +39,7 @@
     },
     {
       "callout": "6 × M4 ↧8 on PCD Ø111, both ends",
-      "what": "12 tapped holes, 6 per end face at 60° pitch, one at top and one at bottom as in view B. They are drawn plain, so they are built plain at the Ø3.3 tap drill the view draws. The 'Cut the M4 x 0.7 thread' switch cuts the form. HOLE CHECK foun",
+      "what": "12 holes, 6 per end face at 60° pitch, one at the top and one at the bottom as in view B. The drawing shows them plain, so they are built plain at the Ø3.3 tap drill; the 'Cut the M4 x 0.7 thread' switch cuts the thread form. HOLE CHECK fou",
       "parameter": "Tapped hole PCD 111",
       "model": 12,
       "drawing": 12,
@@ -70,7 +70,7 @@
       }
     },
     {
-      "callout": "End land length (not dimensioned, scaled 11.0 off section A-A)",
+      "callout": "End land length (not dimensioned; measured 10.9 off section A-A at 3.025 px/mm)",
       "what": "inner land at each end; land faces measured at X 11 and X 30.8",
       "parameter": "End land length 11.0 (scaled)",
       "model": 11,
@@ -84,8 +84,8 @@
       }
     },
     {
-      "callout": "End land inside diameter (not dimensioned, scaled Ø107.9 off section A-A)",
-      "what": "At the scaled Ø107.9 the stated Ø3.3 tap drill on PCD 111 (r 53.85) breaks through the land bore (r 53.95), so the first build had an open slit. The land bore is held at Ø106: 0.85 mm of wall under the tap drill and 0.5 mm under the M4 majo",
+      "callout": "End land inside diameter (not dimensioned; measured Ø107.8-107.9 off section A-A",
+      "what": "At the scaled Ø107.9 the drawn Ø3.3 tap drill on PCD 111 (inner edge r 53.85) breaks through the land bore (r 53.95) and leaves an open slit. The land bore is held at Ø106, which leaves 0.85 mm of wall under the tap drill. View B draws no l",
       "parameter": "End land inside diameter 106 (scaled 107.9, held under PCD 111 for the M4)",
       "model": 106,
       "drawing": 107.9,
@@ -103,7 +103,7 @@
     },
     {
       "callout": "edges broken 0.3 (general note) — no sharp edges",
-      "what": "every undimensioned edge rounded R0.3 with fillet(part, 0.3, \"break\"); the SHARP EDGE CHECK passed. 8 edges are left sharp: each has only 0.21 mm of face beside it, at hole mouths next to the land bore round.",
+      "what": "every undimensioned edge rounded R0.3 with fillet(part, 0.3, \"break\"); SHARP EDGE CHECK passed. 8 edges are left sharp because each has only 0.21 mm of face beside it, at hole mouths next to the land bore round.",
       "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
       "model": 0.3,
       "drawing": 0.3,
@@ -112,7 +112,7 @@
     },
     {
       "callout": "MASS ≈ 202 g",
-      "what": "Built volume is 92 848 mm³, which is ≈ 251 g at 2.70 g/cm³. The plain tube alone would be ≈ 155 g. Lands built at the drawn length and depth take the mass above the sheet's approximate figure, and the sheet does not dimension the lands.",
+      "what": "Built volume 92 848 mm³ is ≈ 251 g at 2.70 g/cm³; the bare tube alone is ≈ 155 g. The sheet's 202 g matches 11 mm lands with a Ø111 bore, but that bore would cut the PCD 111 holes in half and does not match the drawn Ø107.9. So the lands ar",
       "parameter": null,
       "model": 251,
       "drawing": 202,
@@ -121,7 +121,7 @@
     },
     {
       "callout": "Material Al 6061-T6, clear anodise",
-      "what": "machined part, so no draft",
+      "what": "machined part, so no draft is applied",
       "parameter": null,
       "model": null,
       "drawing": null,
