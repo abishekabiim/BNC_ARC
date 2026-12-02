@@ -70,6 +70,34 @@ missing — run the frontend build, or point `WEB_ROOT` at the build.
 **Rebuild the frontend on every deploy.** The server serves whatever is in
 `dist`; a stale build is served happily and silently.
 
+### Restart, then prove the new process is the one answering
+
+A build changes files on disk; the running server keeps what it loaded at
+startup, `.env` included. Restart it (`systemctl restart …`, `nssm restart …`,
+or stop and `npm start`), and then check — do not assume:
+
+```bash
+curl -s https://your-host/2dto3d/api/health
+# {"status":"ok","provider":"anthropic"}   ← "groq" here means the old process is still up
+```
+
+If the old process is still holding the port, the new one exits at startup
+with *"Port 4001 is already in use"* and nothing visibly changes. That is the
+single most common way a correct deploy appears not to have worked.
+
+### Verify the whole thing
+
+```bash
+node reverse-cad/scripts/deploy-doctor.mjs                                  # on the server
+node reverse-cad/scripts/deploy-doctor.mjs https://your-host/2dto3d/        # through the proxy
+```
+
+It checks the build output, the `.env` (setting names only — it never prints a
+key), whether an engine is available, `/api` routing, the page and its bundle,
+SSE content-type and time to first byte, and the engine's own auth state. Each
+`[FAIL]` names its fix; it exits 1 on any failure, so it can gate a deploy
+script. Makes no model call, so nothing is billed.
+
 ## Environment
 
 Set these in the host's environment or in `backend/.env`, never in a committed
