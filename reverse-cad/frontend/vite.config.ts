@@ -25,7 +25,27 @@ const raiseKeepAliveTimeout = {
   },
 };
 
+/**
+ * Where the app is mounted. "/" unless VITE_BASE says otherwise:
+ *
+ *     VITE_BASE=/2dto3d/ npm run build
+ *
+ * This is what makes the built page work under a sub-path — Vite rewrites the
+ * JS chunks, the 50 MB wasm and the web-worker URLs from it. The hand-written
+ * absolute "/api/…" strings it cannot see are handled by src/base-path.ts,
+ * which reads the same value back out of import.meta.env.BASE_URL.
+ *
+ * Normalised to a leading and trailing slash, because Vite requires both and
+ * an operator writing "2dto3d" should not get a silently broken build.
+ */
+const base = (() => {
+  const raw = process.env.VITE_BASE?.trim();
+  if (!raw || raw === "/") return "/";
+  return `/${raw.replace(/^\/+|\/+$/g, "")}/`;
+})();
+
 export default defineConfig({
+  base,
   plugins: [react(), raiseKeepAliveTimeout],
   // opencascade.js ships a large Emscripten glue module + 50MB wasm; keep it out
   // of Vite's dependency pre-bundling (esbuild) which mishandles it.

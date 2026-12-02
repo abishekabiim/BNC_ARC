@@ -28,6 +28,35 @@ npm run build          # -> backend/dist
 npm start              # serves the API *and* the page
 ```
 
+### Serving it under a sub-path
+
+The commands above build for the site root. If the app is mounted somewhere
+else — the AWC deployment serves it at `/2dto3d/` — build the page with
+`VITE_BASE` and everything follows from it:
+
+```bash
+cd frontend
+VITE_BASE=2dto3d npm run build          # -> /2dto3d/assets/…, /2dto3d/api/…
+```
+
+**Write it without slashes.** `VITE_BASE=/2dto3d/` works in PowerShell and on
+Linux, but Git Bash on Windows rewrites a leading-slash value into a local
+path, and the build then silently ships asset URLs like
+`/C:/Users/you/AppData/Local/Programs/Git/2dto3d/assets/…`. The config accepts
+`2dto3d`, `/2dto3d` and `/2dto3d/` and normalises all three, so the slash-free
+form is the one that cannot go wrong.
+
+What it covers: Vite rewrites the JS chunks, the 50 MB wasm and the web-worker
+URLs; `src/base-path.ts` prefixes the ~36 absolute `/api/…` strings the code
+contains, including the `EventSource` that carries the model push — that one
+does not go through `fetch`, so a fetch-only prefix leaves the stream pointing
+at the site root.
+
+Verify before shipping: `frontend/dist/index.html` should reference
+`/2dto3d/assets/…`, and the bundle should contain the base once as
+`"/2dto3d/".replace(…)`. At the root (no `VITE_BASE`) none of this is
+installed — `fetch` is left untouched.
+
 The server prints which build it is serving:
 
 ```
