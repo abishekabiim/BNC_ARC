@@ -1,0 +1,113 @@
+{
+  "changed": false,
+  "summary": "Three 12 AWG silicone phase leads (U yellow, V green, W blue), each with a marker sleeve at the motor end and an M6 ring terminal 12 mm from the sleeve to the terminal centre, laid out as the NTS sheet draws them; sizes the sheet does not give (wire OD, sleeve, ring terminal, lead pitch) are standard values, stated as assumed.",
+  "callouts": [
+    {
+      "callout": "Overall 28 x 64 x 6 (not on the sheet: NTS layout)",
+      "what": "envelope of the three leads as laid out",
+      "parameter": null,
+      "model": 28,
+      "drawing": null,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "12 ±10 (to the terminal centre)",
+      "what": "sleeve end (X 0) to the ring terminal's centre (X 12), each lead",
+      "parameter": "Lead length sleeve to terminal centre 12",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Note 1: 3 x 12 AWG silicone, 12 long",
+      "what": "three leads, 12 to the terminal centre",
+      "parameter": null,
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "12 AWG silicone 200 °C (wire OD, assumed 3.9)",
+      "what": "insulation Ø3.9 (standard 12 AWG silicone), conductor Ø2.06 (12 AWG); measured R1.95 and R1.03",
+      "parameter": "12 AWG silicone OD/2 1.95",
+      "model": 3.9,
+      "drawing": 3.9,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "U - yellow / V - green / W - blue",
+      "what": "lead colours",
+      "parameter": null,
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 2: motor end sleeve marked U / V / W",
+      "what": "one marker sleeve per lead, Ø6 x 10 (assumed, not dimensioned); the U/V/W marking is printed, carried in the part names",
+      "parameter": "Marker sleeve length 10",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -10,
+        "to": 0
+      }
+    },
+    {
+      "callout": "Note 1: strip 10, crimp + solder to the winding leads, double heat-shrink",
+      "what": "the winding leads are not part of this drawing; the joint is represented by the 10-long sleeve over the lead end, the 10 mm bare strip under it is not modelled",
+      "parameter": "Marker sleeve length 10",
+      "model": 10,
+      "drawing": 10,
+      "status": "mismatch",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Note 2: controller end ring terminal M6",
+      "what": "3 ring terminals, stud hole Ø6.4 (M6 standard), ring Ø12 x 1, crimp barrel Ø5 (assumed standard 10-12 AWG terminal)",
+      "parameter": "Ring terminal M6 hole radius 3.2",
+      "model": 6.4,
+      "drawing": 6.4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Edges broken 0.3 (general note)",
+      "what": "every edge rounded R0.3 (R0.15 where narrow); left sharp: the crimp barrel/tongue junction and steps under 0.3",
+      "parameter": "Minimum edge radius 0.3",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Mass ≈ 30 g",
+      "what": "title block value, sent as the target",
+      "parameter": null,
+      "model": null,
+      "drawing": 30,
+      "status": "unclear",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 28,
+    "d": 64,
+    "h": 6,
+    "massG": 30,
+    "name": "Phase lead set ANV-custom-019",
+    "material": "Cu / silicone 200 °C"
+  }
+}

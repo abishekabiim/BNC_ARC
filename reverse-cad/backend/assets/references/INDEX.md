@@ -231,3 +231,5 @@ revision history) and `cad/<object>.dsl` (the exact model last pushed).
 | `magnet-arc-segment-anv-custom-009` | Magnet, arc segment ANV-custom-009 | 1 | Magnet, arc segment ANV-custom-009 | 2D → 3D from uploaded drawing · 2026-12-02 04:46 · request #181 |
 | `shaft-single-side-spindle-anv-custom-010` | Shaft single-side spindle ANV-custom-010 | 1 | Shaft single-side spindle ANV-custom-010 | 2D → 3D from uploaded drawing · 2026-12-02 05:25 · request #184 |
 | `hall-sensor-pcb-anv-custom-017` | Hall sensor PCB ANV-custom-017 | 1 | Hall sensor PCB ANV-custom-017 | 2D → 3D from uploaded drawing · 2026-12-02 05:59 · request #186 |
+| `phase-lead-set-anv-custom-019` | Phase lead set ANV-custom-019 | 1 | Phase lead set ANV-custom-019 | 2D → 3D from uploaded drawing · 2026-12-02 06:07 · request #187 |
+| `nameplate-anv-custom-021` | NAMEPLATE ANV-custom-021 | 1 | NAMEPLATE ANV-custom-021 | 2D → 3D from uploaded drawing · 2026-12-02 06:09 · request #188 |

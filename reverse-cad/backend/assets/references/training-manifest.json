@@ -1093,5 +1093,15 @@
     "slug": "hall-sensor-pcb-anv-custom-017",
     "name": "Hall sensor PCB ANV-custom-017",
     "createdAt": 1796191140293
+  },
+  {
+    "slug": "phase-lead-set-anv-custom-019",
+    "name": "Phase lead set ANV-custom-019",
+    "createdAt": 1796191651549
+  },
+  {
+    "slug": "nameplate-anv-custom-021",
+    "name": "NAMEPLATE ANV-custom-021",
+    "createdAt": 1796191780896
   }
 ]

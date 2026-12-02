@@ -1,0 +1,108 @@
+{
+  "changed": false,
+  "summary": "Flat 80 x 50 x 0.5 anodised aluminium nameplate with 4 x Ø3.2 rivet holes 4 mm in from each edge, every edge broken per the 0.3 note; the laser-marked text has no depth and is not geometry.",
+  "callouts": [
+    {
+      "callout": "80",
+      "what": "plate length (X)",
+      "parameter": "Nameplate length 80",
+      "model": 80,
+      "drawing": 80,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "50",
+      "what": "plate height (Y)",
+      "parameter": "Nameplate height 50",
+      "model": 50,
+      "drawing": 50,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Al 0.5 (note 1)",
+      "what": "sheet thickness (Z)",
+      "parameter": "Sheet thickness Al 0.5",
+      "model": 0.5,
+      "drawing": 0.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 0.5
+      }
+    },
+    {
+      "callout": "4 x Ø3.2 (note 1)",
+      "what": "rivet holes for Ø3 rivets, through; HOLE CHECK R1.6 x 4 found 4",
+      "parameter": "Rivet hole dia 3.2",
+      "model": 3.2,
+      "drawing": 3.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "hole count 4",
+      "what": "one hole at each corner, as drawn",
+      "parameter": null,
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "hole centre from edge (not dimensioned, scaled)",
+      "what": "scaled off the 2.2:1 view at 6.65 px/mm (both overall callouts agree): 3.98 / 4.00 left-right, 3.97 / 4.00 top-bottom; holes on a 72 x 42 pitch",
+      "parameter": "Hole centre from edge 4 (scaled)",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "edges broken 0.3 (general note)",
+      "what": "every edge rounded with fillet break: plan corners R0.3; the plate's face edges and the hole mouths take R0.15 because a 0.5 sheet has no room for two R0.3 rounds; nothing left sharp (sharp edges 0 of 84)",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "MASS ≈ 5 g",
+      "what": "title block; the model is 1984 mm3, i.e. 5.4 g at 2.7 g/cm3",
+      "parameter": null,
+      "model": 5.4,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Laser-marked text (NEMI · BLDC DRONE PROPELLER DRIVE … S/N / Date)",
+      "what": "laser marking has no depth, so it is not geometry; it is not modelled",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 80,
+    "d": 50,
+    "h": 0.5,
+    "massG": 5,
+    "name": "NAMEPLATE ANV-custom-021",
+    "material": "Anodised Al 0.5, laser marked"
+  }
+}
