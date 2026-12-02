@@ -110,7 +110,9 @@ export function createProvider(): LlmProvider {
 
   const anthropicKey = process.env.ANTHROPIC_API_KEY;
   if (anthropicKey) {
-    const model = process.env.LLM_MODEL ?? "claude-sonnet-4-5";
+    // claude-sonnet-4-5 was RETIRED on 2026-11-30 and now 404s, so it cannot
+    // be a default. Opus 5.5 is current and the strongest at geometry.
+    const model = process.env.LLM_MODEL ?? "claude-opus-5-5";
     console.log(`[CAD] Provider: anthropic (${model})`);
     return new AnthropicProvider(anthropicKey);
   }
@@ -181,7 +183,7 @@ export function createVisionFallbackProvider(): LlmProvider | null {
   }
   const anthropicKey = process.env.ANTHROPIC_API_KEY;
   return anthropicKey
-    ? new AnthropicProvider(anthropicKey, process.env.LLM_MODEL ?? "claude-sonnet-4-5")
+    ? new AnthropicProvider(anthropicKey, process.env.LLM_MODEL ?? "claude-opus-5-5")
     : null;
 }
 

@@ -96,7 +96,7 @@ export class AnthropicProvider implements LlmProvider {
       model ||
       (transport === "cli"
         ? process.env.CLAUDE_CLI_MODEL || "sonnet"
-        : process.env.LLM_MODEL || "claude-sonnet-4-6");
+        : process.env.LLM_MODEL || "claude-opus-5-5");
   }
 
   /**
