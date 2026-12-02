@@ -19,6 +19,7 @@ import * as fs from "fs";
 import * as path from "path";
 import type { McpQueue, McpRequest, McpRunInfo } from "./mcp-queue";
 import { briefLibrary } from "./reference-folders";
+import { runArcApiAgent } from "./llm/arc-api-agent";
 
 // ── Configuration ─────────────────────────────────────────────────────────────
 
@@ -87,6 +88,25 @@ export type WorkerConfig = {
   refineAfterDone: boolean;
   /** Run a 1-turn login check before claiming anything. */
   preflight: boolean;
+  /**
+   * What actually runs a job.
+   *
+   *   "cli" — the installed Claude Code binary with the MCP CAD tools. What ARC
+   *           has always used; needs the binary and a login (or an API key with
+   *           passApiKey).
+   *   "api" — the same method over the Claude API (llm/arc-api-agent.ts). Needs
+   *           nothing but ANTHROPIC_API_KEY: no binary, no login, no shell. This
+   *           is what makes a deployment with only a key work.
+   *
+   * ARC_ENGINE_TRANSPORT forces one. Left unset it picks "api" when there is a
+   * key but no usable binary, and "cli" otherwise — so an existing machine keeps
+   * behaving exactly as it did, and a bare server still runs.
+   */
+  engineTransport: "cli" | "api";
+  /** The key the API transport authenticates with (never logged). */
+  apiKey?: string;
+  /** Model for the API transport. */
+  apiModel: string;
 };
 
 export const DEFAULT_ALLOWED_TOOLS = [
@@ -211,7 +231,25 @@ export function loadWorkerConfig(
     killGraceMs: numEnv(env.ARC_KILL_GRACE_MS, 15_000),
     refineAfterDone: env.ARC_REFINE_AFTER_DONE === "1",
     preflight: env.ARC_WORKER_PREFLIGHT !== "0",
+    engineTransport: resolveEngineTransport(env, bin),
+    apiKey: env.ANTHROPIC_API_KEY,
+    apiModel: env.ARC_API_MODEL ?? env.LLM_MODEL ?? "claude-opus-5-5",
   };
+}
+
+/**
+ * Which transport runs a job. Explicit setting wins; otherwise a key with no
+ * binary means the API (the deployed case), and anything else means the CLI
+ * (every machine that has Claude Code installed, which is how ARC has always
+ * run and must keep running).
+ */
+export function resolveEngineTransport(
+  env: NodeJS.ProcessEnv,
+  bin: string | null,
+): "cli" | "api" {
+  const forced = env.ARC_ENGINE_TRANSPORT?.trim().toLowerCase();
+  if (forced === "api" || forced === "cli") return forced;
+  return !bin && env.ANTHROPIC_API_KEY ? "api" : "cli";
 }
 
 // ── Pure helpers (unit-tested) ────────────────────────────────────────────────
@@ -890,6 +928,13 @@ type Current = {
   timedOut: boolean;
   adopted?: boolean;
   tracker?: ClaudeStreamTracker;
+  /**
+   * The API engine's live step. The CLI path reads this off its stream-json
+   * events via ClaudeStreamTracker; the API agent has no such stream, so it
+   * reports each tool call here instead. Without it an AI run shows "creating…"
+   * for its whole duration and never reaches "almost done".
+   */
+  apiActivity?: WorkerActivity;
   /** When we first asked this run to stop; set once, so we neither re-log nor re-kill. */
   ending?: number;
 };
@@ -982,6 +1027,14 @@ export class McpWorker {
       else this.queue.requeue(r.id, "worker child lost across a backend restart", { interrupted: true });
     }
     if (!this.cfg.enabled) this.log("disabled via ARC_AUTO_WORKER=0 — browser prompts wait for a Claude Code session");
+    // The API transport answers before the binary is considered at all: on a
+    // host with no Claude Code, "disabled — no binary" would be flatly wrong,
+    // since that is the very case this transport exists to serve.
+    else if (this.cfg.engineTransport === "api") {
+      this.log(this.cfg.apiKey
+        ? `transport=api · model=${this.cfg.apiModel} · maxTurns=${this.cfg.maxTurns} · timeout=${Math.round(this.cfg.timeoutMs / 60_000)}min — no Claude Code binary needed`
+        : "transport=api but ANTHROPIC_API_KEY is not set — the engine will refuse every job until it is");
+    }
     else if (!this.cfg.claudeBin) this.log(`disabled — ${this.cfg.binSource}`);
     // The model is logged because it is the dominant term in how long a build
     // takes — wall time is per-turn latency x turns, and the CLI default was
@@ -1223,14 +1276,49 @@ export class McpWorker {
     this.kick();
   }
 
+  /**
+   * Which transport runs this request: the one the app asked for, else the
+   * server's own setting.
+   *
+   * A request asking for "api" on a server with no key would stall forever, so
+   * it falls back to the CLI and vice versa — a job is better run on the other
+   * transport than not at all, and the run's own log says which one it used.
+   */
+  transportFor(req: McpRequest): "cli" | "api" {
+    const want = req.transport ?? this.cfg.engineTransport;
+    if (want === "api" && !this.cfg.apiKey) return "cli";
+    if (want === "cli" && !this.cfg.claudeBin) return this.cfg.apiKey ? "api" : "cli";
+    return want;
+  }
+
+  /** The API transport needs a key and nothing else: no binary, no login. */
+  private apiRunnable(): boolean {
+    return !!this.cfg.apiKey;
+  }
+
+  /** The CLI transport needs the binary AND a login the preflight accepted. */
+  private cliRunnable(): boolean {
+    return !!this.cfg.claudeBin && this.auth === "ok";
+  }
+
   isActive(): boolean {
-    return this.cfg.enabled && !this.paused && !!this.cfg.claudeBin && this.auth === "ok";
+    if (!this.cfg.enabled || this.paused) return false;
+    // Active if EITHER transport can run. A box with a key but a broken CLI
+    // login still serves AI requests, and one with a login but no key still
+    // serves ARC — reporting the whole engine dead because one half is
+    // unavailable would strand jobs the other half could do.
+    return this.apiRunnable() || this.cliRunnable();
   }
 
   inactiveReason(): string | undefined {
     if (!this.cfg.enabled) return "disabled (ARC_AUTO_WORKER=0)";
-    if (!this.cfg.claudeBin) return this.cfg.binSource;
     if (this.paused) return "paused via POST /api/worker/enabled";
+    if (this.apiRunnable() || this.cliRunnable()) return undefined;
+    // Neither half can run. Say what each one is missing, since the fix
+    // differs: the API side wants a key, the CLI side a binary or a login.
+    if (!this.cfg.claudeBin) {
+      return `no engine available — ${this.cfg.binSource}, and ANTHROPIC_API_KEY is not set for the API engine`;
+    }
     if (this.auth === "not_logged_in") {
       // Three ways to authenticate, and on a server only the last two are
       // possible. The API-key route is the one that needs no subscription at
@@ -1267,7 +1355,9 @@ export class McpWorker {
               const r = this.queue.get(cur.req.id);
               return r?.status === "done" || r?.status === "error";
             })(),
-            activity: cur.tracker?.activity, lastText: cur.tracker?.lastText,
+            // Whichever engine is running: the CLI fills tracker.activity, the
+            // API agent fills apiActivity. The app reads one field either way.
+            activity: cur.tracker?.activity ?? cur.apiActivity, lastText: cur.tracker?.lastText,
           }
         : undefined,
       pending: this.queue.counts().pending,
@@ -1282,7 +1372,8 @@ export class McpWorker {
   /** Live step for a request the worker is running right now (null otherwise). */
   activityFor(id: string): WorkerActivity | null {
     const cur = this.current;
-    return cur && cur.req.id === id ? cur.tracker?.activity ?? null : null;
+    if (!cur || cur.req.id !== id) return null;
+    return cur.tracker?.activity ?? cur.apiActivity ?? null;
   }
 
   // ── internals ──────────────────────────────────────────────────────────────
@@ -1305,6 +1396,11 @@ export class McpWorker {
   }
 
   private async ensureAuth(): Promise<void> {
+    // The preflight runs the CLI to see whether it is logged in. On the API
+    // transport there is no CLI to ask and nothing to log into, so skip it —
+    // leaving it in would spawn a binary that may not exist and park the
+    // worker at auth="error" with a reason about a login it does not need.
+    if (this.cfg.engineTransport === "api") { this.auth = "ok"; return; }
     if (this.auth === "ok" || !this.cfg.enabled || !this.cfg.claudeBin || this.stopped) return;
     if (!this.cfg.preflight) { this.auth = "ok"; return; }
     if (this.preflightInFlight) return;
@@ -1371,6 +1467,18 @@ export class McpWorker {
     let standardsPath: string | null = null;
     try { standardsPath = this.getStandardsPath?.() ?? null; } catch { standardsPath = null; }
     const prompt = composeRequestPrompt(req, briefing, { refineAfterDone: this.cfg.refineAfterDone, standardsPath });
+
+    // Same request, same prompt, same bookkeeping — only the thing that runs it
+    // differs. Everything after this point in the CLI path (push gate,
+    // attribution, timeout, finish) has a counterpart in launchApi.
+    //
+    // The request's own transport wins: that is the app's AI / ARC switch,
+    // chosen per message. Without one, the server's setting applies.
+    if (this.transportFor(req) === "api") {
+      void this.launchApi(req, state, prompt, briefing);
+      return;
+    }
+
     let child: ChildProcess;
     try {
       const sp = this.systemPromptArgs();
@@ -1433,6 +1541,100 @@ export class McpWorker {
     };
     child.on("error", (e) => { stderr += `\n${e.message}`; settle(null); });
     child.on("exit", (code) => settle(code));
+  }
+
+  /**
+   * Run a job through the Claude API instead of the CLI.
+   *
+   * Deliberately mirrors launch()'s bookkeeping rather than sharing it: the two
+   * have genuinely different failure modes (an exit code and a stderr tail
+   * versus a thrown API error), and decideOutcome() is written around a child
+   * process. What they DO share is what matters — the same prompt, the same
+   * `pushed` test, the same finish() call, so a run is indistinguishable in the
+   * app whichever transport produced it.
+   */
+  private async launchApi(
+    req: McpRequest,
+    state: Current,
+    prompt: string,
+    briefing: string | null,
+  ): Promise<void> {
+    const startedAt = state.startedAt;
+    if (!this.cfg.apiKey) {
+      this.clearCurrent();
+      this.finish(req, { kind: "error", error: "the API engine has no ANTHROPIC_API_KEY" }, { exitCode: null });
+      return;
+    }
+
+    const abort = new AbortController();
+    state.onTimeout = () => {
+      state.timedOut = true;
+      this.log(`#${req.id} exceeded its time limit (${Math.round(this.cfg.timeoutMs / 60_000)} min) — stopping the API run`);
+      abort.abort();
+    };
+    state.deadline = startedAt + this.cfg.timeoutMs;
+    state.timer = setTimeout(state.onTimeout, this.cfg.timeoutMs);
+    state.timer.unref();
+
+    const asked = req.transport ?? "(server default)";
+    this.log(`#${req.id} → API engine [${this.cfg.apiModel}, asked=${asked}] (effort=${req.effort}${req.imagePath ? ", +image" : ""}): ${req.prompt.slice(0, 70)}`);
+    if (briefing) this.log(`#${req.id} ${briefing.split("\n")[0]}`);
+
+    const sp = this.systemPromptArgs();
+    let systemPrompt = sp.text;
+    if (sp.file) {
+      try { systemPrompt = fs.readFileSync(sp.file, "utf8"); }
+      catch { systemPrompt = FALLBACK_SYSTEM_PROMPT; }
+    }
+
+    let outcome: Awaited<ReturnType<typeof runArcApiAgent>>;
+    try {
+      outcome = await runArcApiAgent({
+        req,
+        systemPrompt,
+        userPrompt: prompt,
+        backendUrl: this.cfg.backendUrl,
+        apiKey: this.cfg.apiKey,
+        model: this.cfg.apiModel,
+        repoRoot: this.cfg.repoRoot,
+        maxTurns: this.cfg.maxTurns,
+        signal: abort.signal,
+        log: (m: string) => this.log(m),
+        onActivity: (a: { tool: string; step: string; toolCalls: number }) => {
+          // Same field the CLI path fills, so the app needs no second code path.
+          state.apiActivity = { step: a.step, tool: a.tool, at: this.now(), toolCalls: a.toolCalls };
+          this.log(`#${req.id} ${a.step}`);
+        },
+      });
+    } catch (e) {
+      outcome = { kind: "error", error: (e as Error).message, turns: 0, toolCalls: 0 };
+    }
+
+    if (state.timer) clearTimeout(state.timer);
+
+    // Same test the CLI path uses: a run counts as successful when the model
+    // actually reached the viewer (or, for a drawing check, wrote its report).
+    const pushed = this.getPushCount() > state.pushCountAtStart || this.reported(req);
+    let verdict: Outcome;
+    if (state.timedOut) {
+      verdict = { kind: "error", error: `the run exceeded its ${Math.round(this.cfg.timeoutMs / 60_000)} minute limit` };
+    } else if (outcome.kind === "error") {
+      verdict = { kind: "error", error: outcome.error };
+    } else if (!pushed) {
+      verdict = { kind: "error", error: "the run finished without pushing a model" };
+    } else {
+      verdict = { kind: "done", summary: outcome.summary };
+    }
+
+    if (this.current === state) this.clearCurrent();
+    this.finish(req, verdict, {
+      exitCode: outcome.kind === "done" ? 0 : 1,
+      numTurns: outcome.turns,
+      durationMs: this.now() - startedAt,
+      summary: verdict.kind === "done" ? verdict.summary : undefined,
+      toolCalls: outcome.toolCalls,
+    });
+    this.kick();
   }
 
   /**

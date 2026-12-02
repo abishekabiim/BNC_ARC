@@ -42,7 +42,14 @@ function elapsed(ts: number): string {
 
 type Status = { ok: boolean; clients: number; lastPushAt: number | null; worker?: ArcWorkerStatus };
 
-export function McpStatusBadge() {
+/**
+ * `engine` is the toolbar switch, so the badge names the engine the user
+ * chose. Both positions drive the SAME worker — only the credential differs —
+ * so the state shown is identical; calling it "ARC" to someone on AI would
+ * read as the wrong engine having run.
+ */
+export function McpStatusBadge({ engine = "mcp" }: { engine?: string } = {}) {
+  const E = engine === "ai" ? "AI" : "ARC";
   const [connected, setConnected] = useState(false);
   const [clients, setClients] = useState(0);
   const [lastPushAt, setLastPushAt] = useState<number | null>(null);
@@ -93,17 +100,17 @@ export function McpStatusBadge() {
     return () => { alive = false; clearInterval(id); clearInterval(tick); };
   }, []);
 
-  let label = "ARC: Off";
+  let label = `${E}: Off`;
   let dot = "engine-dot off";
   if (connected) {
-    if (worker?.busy) { label = "ARC: Building…"; dot = "engine-dot mcp-active"; }
+    if (worker?.busy) { label = `${E}: Building…`; dot = "engine-dot mcp-active"; }
     // The login check takes up to 90 s at backend startup, and during it the
     // worker is not yet "enabled". Reporting that as "No worker" reads as
     // broken and sends people off to fix a worker that is simply starting.
-    else if (worker && !worker.enabled && worker.auth === "unknown") { label = "ARC: Starting…"; dot = "engine-dot pending"; }
-    else if (worker && !worker.enabled) { label = "ARC: No worker"; dot = "engine-dot pending"; }
-    else if (toast) { label = "ARC Live"; dot = "engine-dot mcp-active"; }
-    else { label = "ARC Live"; dot = "engine-dot ok"; }
+    else if (worker && !worker.enabled && worker.auth === "unknown") { label = `${E}: Starting…`; dot = "engine-dot pending"; }
+    else if (worker && !worker.enabled) { label = `${E}: No worker`; dot = "engine-dot pending"; }
+    else if (toast) { label = `${E} Live`; dot = "engine-dot mcp-active"; }
+    else { label = `${E} Live`; dot = "engine-dot ok"; }
   }
 
   const tabs = `${clients} tab${clients === 1 ? "" : "s"} subscribed`;

@@ -63,6 +63,18 @@ export interface LlmProvider {
      * skipGenerators, which is about bypassing canned shapes, not review.
      */
     isRepairCall?: boolean,
+    /**
+     * Which language to generate. "dsl" is the default and what every new
+     * model is built in — the OCCT kernel compiles it and no Python is needed.
+     *
+     * "python" exists only for an in-place edit of a model that was ALREADY
+     * generated as CadQuery, before the switch to the DSL. Such an edit must
+     * come back in the same language it went out in: the request embeds the
+     * existing Python source and asks for it modified, and the result is
+     * compiled by the CadQuery executor. Generating DSL for that call would
+     * both contradict the instruction and fail the compile step.
+     */
+    language?: "dsl" | "python",
   ): Promise<GenerateResult>;
 }
 

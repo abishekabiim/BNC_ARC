@@ -110,20 +110,25 @@ catalogue, and an API-style id the subscription doesn't carry fails the entire
 call with *"It may not exist or you may not have access to it"* —
 `claude-sonnet-4-5` does exactly that today. Use an alias on the CLI path.
 
-### Python and CadQuery
+### Python and CadQuery — only for legacy models
 
-Chat generation emits **CadQuery** (Python), and the backend executes it to
-produce the STEP the viewer shows. Without Python the request still returns
-200, with the code, no geometry, and a warning — easy to mistake for a model
-that failed to render:
+**Since 2026-12-02 chat generation emits the DSL, not CadQuery.** Both paths —
+AI chat and the ARC engine's drawing → 3D — now compile through the OpenCascade
+kernel, so a fresh deployment needs **no Python at all**.
+
+Python is still needed for exactly one thing: an **in-place edit of a model
+generated as CadQuery before that change**. Such an edit goes back to the model
+as Python (the call carries `language: "python"`) and is compiled by the
+CadQuery executor. Without Python it returns 200 with the code, no geometry,
+and a warning — easy to mistake for a model that failed to render:
 
 ```
 [cadquery] attempt 1 failed: Python + CadQuery not found. Tried: py, python, python3
 ```
 
-So install Python 3 and `pip install cadquery` on the VM. (The ARC engine's
-drawing → 3D path does not need it — that one goes through the OpenCascade
-kernel.)
+So install Python 3 and `pip install cadquery` only if the library carries
+Python-era models you still want to edit in place. For a new deployment, skip
+it — nothing else on either path uses Python.
 
 ## Behind nginx, Cloudflare, or a hosting router
 
@@ -192,7 +197,8 @@ So it cannot run on a PaaS container. It needs a VM you keep.
 
 ### Install (Windows)
 
-Install **Node 20+**, **Python 3 + CadQuery**, **BNC CAD** (or FreeCAD), and
+Install **Node 20+**, **BNC CAD** (or FreeCAD), **Python 3 + CadQuery** only if
+you need the legacy-model edits above, and
 **Claude Code** — the CLI is not optional any more, it is how the app reaches
 Claude at all — then:
 

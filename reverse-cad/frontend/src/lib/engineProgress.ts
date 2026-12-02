@@ -21,16 +21,33 @@ export type EnginePhase = "creating" | "almost";
  * researching, writing DSL) is still the middle of the job.
  */
 const CLOSING_TOOLS = new Set([
+  // ARC, through the MCP CAD tools.
   "mcp__bnc-arc-cad__validate_cad",
   "mcp__bnc-arc-cad__preview_in_browser",
   "mcp__bnc-arc-cad__mark_request_done",
   "mcp__bnc-arc-cad__export_fcstd",
+  // AI, through the API engine: the same tools, without the MCP prefix (they
+  // are called in-process, so there is no server name to qualify them with).
+  // Without these an AI run shows "creating…" to the very end and never says
+  // it is almost done.
+  "validate_cad",
+  "preview_in_browser",
+  "mark_request_done",
+  "export_fcstd",
 ]);
 
 export function enginePhase(activity?: ArcWorkerActivity | null): EnginePhase {
   return activity?.tool && CLOSING_TOOLS.has(activity.tool) ? "almost" : "creating";
 }
 
-export function enginePhaseLabel(phase: EnginePhase): string {
-  return phase === "almost" ? "ARC is almost done…" : "ARC is creating…";
+/**
+ * What to call the engine on screen. Both switch positions run the same
+ * engine, so the name follows the switch the user is looking at rather than
+ * the machinery underneath: saying "ARC" to someone who chose AI reads as the
+ * wrong thing having run.
+ */
+export type EngineName = "ARC" | "AI";
+
+export function enginePhaseLabel(phase: EnginePhase, engine: EngineName = "ARC"): string {
+  return phase === "almost" ? `${engine} is almost done…` : `${engine} is creating…`;
 }

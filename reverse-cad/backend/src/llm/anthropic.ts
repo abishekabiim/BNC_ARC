@@ -1,6 +1,7 @@
 import { CQ_SPEC } from "../cadquery-spec";
+import { DSL_SPEC } from "../dsl-spec";
 import { validateDsl } from "../dsl-validator";
-import { extractPythonCode, type GenerateResult, type LlmProvider, type ReferenceImage } from "./provider";
+import { extractCode, extractPythonCode, type GenerateResult, type LlmProvider, type ReferenceImage } from "./provider";
 import { sanitizeAiError } from "./ai-error";
 import { callClaudeCli, type CliMessage } from "./claude-cli";
 import { isSpecificRequest } from "../cad/generators/dispatch";
@@ -397,7 +398,11 @@ export class AnthropicProvider implements LlmProvider {
     skipGenerators?: boolean,
     cadContext?: string,
     isRepairCall?: boolean,
+    language: "dsl" | "python" = "dsl",
   ): Promise<GenerateResult> {
+    // Only an in-place edit of a pre-existing CadQuery model asks for python
+    // (see the interface doc). Everything else — every new model — is DSL.
+    const isPy = language === "python";
     const hasImages = (images?.length ?? 0) > 0;
     // Mutable — the image branch below appends local assets/references/ matches
     // once the object is identified from the photo (see "local reference-folder
@@ -591,7 +596,7 @@ export class AnthropicProvider implements LlmProvider {
       }
 
       // Deterministic fast-path: a toothed timing-belt pulley is common enough,
-      // and freehand LLM CadQuery unreliable enough for it (teeth collapsing to
+      // and freehand LLM generation unreliable enough for it (teeth collapsing to
       // rods, duplicated flanges across repeat attempts on the identical photo
       // — see pulley-generator.ts's generateTimingPulleyDsl doc comment), that
       // it's worth checking for before falling through to freehand generation.
@@ -629,7 +634,7 @@ export class AnthropicProvider implements LlmProvider {
           ? `--- Real-World Dimensions (web research) ---\n${visualRef}\n--- End Dimensions ---\n\n`
           : "") +
         `STRICT GENERATION RULES (image-based):\n` +
-        `1. You can see the reference image(s) — match them exactly using CadQuery Python, using the most ` +
+        `1. You can see the reference image(s) — match them exactly using the CAD DSL, using the most ` +
         `detailed/clearest view for parts that appear in more than one image. If a single image is a drawing ` +
         `SHEET with multiple panels (front view, section view, isometric render, etc.), those panels are ` +
         `different views of ONE part — model exactly ONE object reconciling all panels, never one object per panel.\n` +
@@ -646,7 +651,7 @@ export class AnthropicProvider implements LlmProvider {
         `.cut() operations at the given count/radius/angle. Never collapse several listed features into one ` +
         `primitive shape — if the part list has 5 lines, your code must have 5 corresponding operations.\n` +
         `3. Use the SIZE and dimension values from the part list above exactly — they were read directly off the ` +
-        `drawing/image. Use CadQuery for realistic curved shapes.\n` +
+        `drawing/image. Use loft(), revolve() and sweep() for realistic curved shapes — never a stack of boxes.\n` +
         `4. IF this is a WHEELED VEHICLE, first decide which construction below actually matches what's visible ` +
         `— an open tube frame you can see through, or a solid sheet-metal shell — and follow ONLY that one. ` +
         `Using the wrong one is the single most common failure mode (a car rendered as a plain box).\n` +
@@ -679,24 +684,29 @@ export class AnthropicProvider implements LlmProvider {
         `has continuously curved surfaces (sloped hood, raked windshield, tapering roofline, flared rear haunches) ` +
         `that one extruded rectangle cannot represent no matter how it's filleted. If your code's tallest, ` +
         `widest shape is a single box/extrude for the whole body, you have built the wrong thing — restart the body.\n` +
-        `       - Build the body as a LOFT through 4-6 cross-section profiles along the vehicle's length (front ` +
-        `bumper, front wheel/A-pillar, windshield base, roof peak, rear wheel/C-pillar, rear bumper), each a ` +
-        `closed rounded-rectangle wire sized from the reference image's silhouette at that station:\n` +
-        "```python\n" +
-        "stations = [(x0, w0, h0), (x1, w1, h1), (x2, w2, h2), (x3, w3, h3), (x4, w4, h4)]  # front to rear\n" +
-        "body = cq.Workplane(\"YZ\")\n" +
-        "loft_wires = []\n" +
-        "for x, w, h in stations:\n" +
-        "    loft_wires.append(cq.Workplane(\"YZ\", origin=(x, 0, h / 2)).rect(w, h).val())\n" +
-        "body = cq.Workplane(\"XY\").add(loft_wires).toPending().loft(ruled=False)\n" +
+        `       - Build the body by drawing its SIDE SILHOUETTE as one closed xz sketch (nose, hood, raked ` +
+        `windscreen, roofline, rear haunch, tail — read off the reference image) and LOFTING it across the ` +
+        `vehicle width. extrude() must NOT be used: it builds side walls with no end caps, so the body comes ` +
+        `out a see-through trough:\n` +
         "```\n" +
-        "       (adjust to however your CadQuery version's loft API takes multiple wires — the point is a SINGLE " +
-        "smooth shell through several stations, not a box).\n" +
-        `       - GREENHOUSE (windshield + side windows + roof): cut a second, smaller loft (the cabin volume, ` +
-        `tapered inward above the beltline) out of the TOP of the body. Windows are a boolean .cut() that removes ` +
-        `material down to the glass plane — never leave them as flat uncut 2D sketch lines/rectangles drawn on ` +
-        `the surface; that reads as scratches, not glazing.\n` +
-        `       - WHEEL ARCHES: BEFORE placing each wheel, .cut() a partial cylinder (radius = wheel radius + ` +
+        "sk = sketch(\"xz\", -W / 2)\n" +
+        "sk.line(-2050, 120, 1850, 120)        // ONE closed loop: every segment's end point must be\n" +
+        "sk.arc(1650, 300, 200, 0, 90)         // exactly the next one's start, and the last returns\n" +
+        "sk.line(1650, 500, 650, 560)          // to the first. Use cardinal arc angles (0/90/180/270)\n" +
+        "// … the rest of the silhouette …     // so arc endpoints land on the adjoining line endpoints.\n" +
+        "sk2 = sketch(\"xz\", W / 2)             // the SAME profile on the far side\n" +
+        "// … repeat the identical segments …\n" +
+        "body = loft(sk, sk2)\n" +
+        "body = fillet(body, 60)\n" +
+        "```\n" +
+        `       For a body that genuinely tapers in plan (a boat hull, a wing), loft through 3+ parallel ` +
+        `profiles instead — loft(sk1, sk2, sk3) — each sketch() given its own plane offset. The point either ` +
+        `way is a SINGLE smooth shell, not a box and not a stack of boxes.\n` +
+        `       - GREENHOUSE (windshield + side windows + roof): subtract() a second, smaller loft (the cabin ` +
+        `volume, tapered inward above the beltline) from the TOP of the body. Windows are a real subtract() ` +
+        `that removes material down to the glass plane — never leave them as flat uncut 2D sketch lines drawn ` +
+        `on the surface; that reads as scratches, not glazing.\n` +
+        `       - WHEEL ARCHES: BEFORE placing each wheel, subtract() a partial cylinder (radius = wheel radius + ` +
         `30-50mm clearance) into the lower body at that wheel's position, so the body has a visible curved recess ` +
         `— a flat-sided body with wheels merely touching its bottom face is wrong.\n` +
         `       - WHEELS: a tire cylinder plus a smaller inset rim cylinder (different color), one at each of the ` +
@@ -721,21 +731,23 @@ export class AnthropicProvider implements LlmProvider {
         `as a ring of thin rods, dots, or holes with visible gaps of bare cylinder between them (that reads as ` +
         `a bobbin/birdcage, not a toothed wheel — a real timing/gear tooth ring has almost no flat cylinder ` +
         `showing between teeth). Use this pattern:\n` +
-        "```python\n" +
-        "base = cq.Workplane(\"XY\").circle(pitch_radius).extrude(width)\n" +
-        "# CRITICAL: tooth_width must be wide enough that adjacent teeth's bases touch/overlap — a tooth\n" +
-        "# narrower than this leaves a visible gap of bare `base` cylinder between every tooth. Compute the\n" +
-        "# minimum here rather than guessing a width; only go WIDER than this if the part list explicitly\n" +
-        "# gives a larger tooth width.\n" +
-        "min_tooth_width = 2 * pitch_radius * math.tan(math.pi / num_teeth) * 1.15  # 15% overlap margin\n" +
-        "tooth_width = max(tooth_width, min_tooth_width)\n" +
-        "tooth = (cq.Workplane(\"XY\").rect(tooth_width, tooth_height).extrude(width)\n" +
-        "         .translate((pitch_radius + tooth_height / 2, 0, 0)))\n" +
-        "for i in range(num_teeth):\n" +
-        "    base = base.union(tooth.rotate((0, 0, 0), (0, 0, 1), i * 360 / num_teeth))\n" +
         "```\n" +
-        `   Take num_teeth from an explicit count in the part list if given; otherwise pick a count (commonly ` +
-        `16-30 for small timing pulleys) that matches the described tooth spacing. The min_tooth_width line ` +
+        "base = cylinder(width, pitchRadius)\n" +
+        "// CRITICAL: toothWidth must be wide enough that adjacent teeth's bases touch/overlap — a tooth\n" +
+        "// narrower than this leaves a visible gap of bare `base` cylinder between every tooth. Compute\n" +
+        "// the minimum here rather than guessing a width; only go WIDER than this if the part list\n" +
+        "// explicitly gives a larger tooth width.\n" +
+        "minToothWidth = 2 * pitchRadius * Math.tan(Math.PI / numTeeth) * 1.15  // 15% overlap margin\n" +
+        "toothWidth = Math.max(toothWidth, minToothWidth)\n" +
+        "tooth = box(toothHeight, toothWidth, width)   // X = radial, Y = tangential, Z = along the axis\n" +
+        "tooth = translate(tooth, pitchRadius + toothHeight / 2, 0, 0)   // radially out BEFORE patterning\n" +
+        "teeth = circularPattern(tooth, numTeeth)\n" +
+        "gear = union(base, teeth)\n" +
+        "```\n" +
+        `   circularPattern copies the shape around Z, so the tooth MUST be translated radially away from ` +
+        `the origin first — without that every copy lands on top of the others at the centre.\n` +
+        `   Take numTeeth from an explicit count in the part list if given; otherwise pick a count (commonly ` +
+        `16-30 for small timing pulleys) that matches the described tooth spacing. The minToothWidth line ` +
         `above is not optional — skipping it is exactly what produces the wrong "rods on a drum" look. The ` +
         `smooth (non-toothed) flange section, if any, is a separate plain cylinder unioned on — do not put ` +
         `teeth across the whole width if the part list says only part of it is toothed.\n` +
@@ -760,7 +772,7 @@ export class AnthropicProvider implements LlmProvider {
       textContent +=
         "\n\n--- CAD Reference Geometry (STEP/STL) ---\n" + cadContext +
         "\n--- End CAD Reference ---\n" +
-        "Match these component names, part counts, and approximate proportions in your CadQuery output.";
+        "Match these component names, part counts, and approximate proportions in your DSL output.";
     }
 
     // Build first user message — embed user images + reference images for visual context
@@ -831,16 +843,28 @@ export class AnthropicProvider implements LlmProvider {
         onProgress?.(`Fixing error… (attempt ${attempt} / ${MAX_ATTEMPTS})`);
       }
 
-      const raw = await this.callApi(messages);
-      lastCode = extractPythonCode(raw);
+      const raw = await this.callApi(messages, undefined, language);
+      lastCode = isPy ? extractPythonCode(raw) : extractCode(raw);
 
-      if (lastCode) {
+      // Validate before the critique, not after: a critique round on code that
+      // cannot compile spends a call reviewing geometry that does not exist,
+      // and its "issues" then compete with the real syntax error for the one
+      // retry slot. The validator's message is specific enough to fix from
+      // (undefined variable at line N, unclosed wire, last line not a shape),
+      // which is exactly what the retry below feeds back.
+      // A python edit is not DSL, so the DSL validator must not judge it — its
+      // compile check is the CadQuery executor, back in the route.
+      const validation = isPy
+        ? { ok: !!lastCode, error: "" }
+        : lastCode ? validateDsl(lastCode) : { ok: false, error: "" };
+
+      if (lastCode && validation.ok) {
         // Self-critique pass: catch incomplete output. For image uploads, checked
         // against the extracted part list so missing features are caught by name.
         if (wantsCritique && critiqueCount < maxCritiques && attempt < MAX_ATTEMPTS) {
           critiqueCount++;
           onProgress?.("Reviewing quality…");
-          const verdict = await this.critiqueCq(lastCode, prompt, hasImages ? visionPartList : undefined);
+          const verdict = await this.critiqueDsl(lastCode, prompt, hasImages ? visionPartList : undefined, language);
           if (verdict.needsWork && verdict.issues) {
             console.log(`[generate] "${prompt.slice(0, 60)}" — critique requested rework: ${verdict.issues}`);
             messages.push({ role: "assistant", content: raw });
@@ -848,10 +872,10 @@ export class AnthropicProvider implements LlmProvider {
               role: "user",
               content:
                 `A quality review of your model found these issues:\n${verdict.issues}\n\n` +
-                `Regenerate the COMPLETE improved CadQuery code that fixes every issue. ` +
+                `Regenerate the COMPLETE improved DSL that fixes every issue. ` +
                 `Keep all the parts that were already correct. Add any missing parts. ` +
                 `Make shapes realistic with fillets and proper geometry. ` +
-                `Return ONLY the corrected Python code, nothing else.`,
+                `Return ONLY the corrected DSL, nothing else.`,
             });
             continue;
           }
@@ -864,69 +888,78 @@ export class AnthropicProvider implements LlmProvider {
           model: this.model,
           provider: "anthropic",
           attempts: attempt,
-          codeLanguage: "python",
+          codeLanguage: language,
           sourceNote,
         };
       }
 
-      lastError = "No valid CadQuery Python code found in response";
+      lastError = lastCode
+        ? validation.error ?? "the DSL failed validation"
+        : isPy ? "no CadQuery Python found in the response" : "no DSL found in the response";
 
       if (attempt < MAX_ATTEMPTS) {
         messages.push({ role: "assistant", content: raw });
         messages.push({
           role: "user",
-          content:
-            "Your response did not contain valid CadQuery Python code. " +
-            "Return ONLY Python code that assigns a CadQuery solid to `result`. No prose, no markdown.",
+          content: isPy
+            ? "Your response did not contain valid CadQuery Python code. " +
+              "Return ONLY Python code that assigns a CadQuery solid to `result`. No prose, no markdown."
+            : lastCode
+            // The specific fault, fed back verbatim. A generic "try again" here
+            // reliably produced the same error a second time.
+            ? `That DSL did not validate:\n${lastError}\n\n` +
+              `Fix exactly that and return the COMPLETE corrected DSL. No prose, no markdown.`
+            : "Your response did not contain any DSL. " +
+              "Return ONLY CAD DSL, ending in a shape expression or assignment. No prose, no markdown.",
         });
       }
     }
 
     throw new Error(
-      `CadQuery generation failed after ${MAX_ATTEMPTS} attempts for prompt "${prompt}". ` +
+      `${isPy ? "CadQuery" : "DSL"} generation failed after ${MAX_ATTEMPTS} attempts for prompt "${prompt}". ` +
         `Last error: ${lastError}`,
     );
   }
 
   /**
-   * Quality self-critique: ask the model to review CadQuery code for completeness.
+   * Quality self-critique: ask the model to review the generated DSL for completeness.
    * When partList is provided (image-based generation), the review is a strict
    * checklist match against every extracted PART/FEATURE line rather than a
    * generic "does this look reasonable" judgment — reference-image fidelity
    * depends on catching a silently-dropped recess/boss/hole, not just gross errors.
    */
-  private async critiqueCq(code: string, prompt: string, partList?: string): Promise<{ needsWork: boolean; issues: string }> {
-    // The executor prepends a fixed PYTHON_HEADER (see cadquery-executor.ts)
-    // defining _sf, _sc, _tube_xz, and _make_wheel BEFORE this code runs — the
-    // reviewer only ever sees the LLM's own snippet, not that header, so it
-    // has no way to know these calls resolve. Without this note it reliably
-    // (mis)flags them as "undefined helper functions" every single review,
-    // which then makes the model discard the good built-in wheel/tube helpers
-    // in favor of reinventing worse ad-hoc versions across rework rounds —
-    // a large, avoidable source of the exact defects this review exists to catch.
-    const helperNote =
-      `NOTE: _sf(shape, r), _sc(shape, d), _tube_xz(x1, z1, x2, z2, r, t, y), and _make_wheel(cx, wr, tw, ...) ` +
-      `are pre-defined by the execution environment before this code runs — they are NOT undefined just because ` +
-      `they have no def in the snippet shown. Never flag a call to one of these four as a missing/undefined ` +
-      `function. Flag any OTHER helper name that isn't one of these four and also has no def in the code.\n`;
+  private async critiqueDsl(
+    code: string,
+    prompt: string,
+    partList?: string,
+    language: "dsl" | "python" = "dsl",
+  ): Promise<{ needsWork: boolean; issues: string }> {
+    // The reviewer is told which language it is reading, so it does not report
+    // the other one's operations as missing.
+    const langName = language === "python" ? "CadQuery Python code" : "CAD DSL";
+    // No helper-function note is needed here, unlike the CadQuery path this
+    // replaced: the DSL has no injected preamble, so every name the reviewer
+    // sees either resolves to a documented DSL operation or is genuinely
+    // undefined — and the validator has already rejected the latter before any
+    // review runs.
     const system = partList
       ? `You are a strict CAD model reviewer verifying fidelity to a reference image. You are given the ` +
-        `part/feature list extracted from that image and the CadQuery Python code generated from it. ` +
-        helperNote +
+        `part/feature list extracted from that image and the ${langName} generated from it. ` +
         `Go through the part list LINE BY LINE and check the code contains a corresponding geometry operation ` +
-        `(extrude, cut, union, etc.) for it:\n` +
+        `(box, cylinder, loft, revolve, subtract, union, circularPattern, etc.) for it:\n` +
         `- Every PART line must be represented (its own shape/operation, not merged away into another part)\n` +
         `- Every FEATURE line (recess, bore, boss, bolt-hole pattern, fillet, chamfer) must appear as its own ` +
         `operation with a dimension matching the SIZE given\n` +
-        `- A protruding boss/hub nested inside a recess must actually clear the recess opening (its extrude ` +
-        `height, from the recess floor, must exceed the recess depth) — flag it if the arithmetic doesn't work out\n` +
+        `- A protruding boss/hub nested inside a recess must actually clear the recess opening (its height, ` +
+        `measured from the recess floor, must exceed the recess depth) — flag it if the arithmetic doesn't work out\n` +
         `- If the reference showed multiple drawing panels/views of ONE object, the code must build exactly ONE ` +
         `object — flag it if the code appears to duplicate the object (e.g. two unioned copies of the same shape)\n` +
         `- If the part list describes a unibody vehicle (car, SUV, van, truck, bus — a painted shell, not a ` +
-        `visible tube frame), its body MUST be built from a loft/spline through several cross-sections, not a ` +
-        `single box or extruded rectangle (even if filleted/chamfered) — flag this as a critical issue if found, ` +
-        `since it means the whole shape is wrong, not just one missing feature. Also flag windows represented as ` +
-        `flat uncut 2D sketch lines instead of an actual .cut() into the body, and missing wheel-arch cutouts.\n` +
+        `visible tube frame), its body MUST be built from a loft() through profile sketches, not a ` +
+        `single box (even if filleted/chamfered) — flag this as a critical issue if found, ` +
+        `since it means the whole shape is wrong, not just one missing feature. Also flag a body built with ` +
+        `extrude() (that yields a hollow shell with no end caps, not a solid), windows represented as flat ` +
+        `uncut 2D sketch lines instead of an actual subtract() into the body, and missing wheel-arch cutouts.\n` +
         `- If the part list describes a BICYCLE/MOTORCYCLE, any wheel built as a plain flat cylinder/disc with ` +
         `no visible hub/spoke/rim structure is a critical issue (real wheels are open, not solid discs), as is a ` +
         `frame reduced to a sparse set of disconnected floating tubes instead of a closed triangulated structure ` +
@@ -934,7 +967,7 @@ export class AnthropicProvider implements LlmProvider {
         `full-suspension bike, also flag a rear triangle welded rigidly to the seat tube with no pivot/shock ` +
         `tube when the reference photo clearly shows a linkage and shock absorber.\n` +
         `- If any part is described as transparent/glass/glazing/window (a display case, vending machine, ` +
-        `refrigerator, ATM, cabinet, or vehicle window): read the actual box()/rect()/circle() dimensions used ` +
+        `refrigerator, ATM, cabinet, or vehicle window): read the actual box()/cylinder()/sketch dimensions used ` +
         `for that part in the code and compare them to the main body/cabinet part's dimensions. Flag it as a ` +
         `CRITICAL issue if the glazing's width, height, or depth is equal to or larger than the body's — a real ` +
         `glazing panel must be strictly smaller than the body it's set into (visible frame margin on all sides), ` +
@@ -945,8 +978,7 @@ export class AnthropicProvider implements LlmProvider {
         `Do NOT nitpick colors, exact dimensions (small estimation drift is fine), or stylistic choices.\n` +
         `Respond with ONLY a JSON object: {"needsWork": boolean, "issues": "short bullet list of the missing/wrong features, or empty string"}\n\n` +
         `--- Extracted Part List ---\n${partList}\n--- End Part List ---`
-      : `You are a strict CAD model reviewer. You are given a user request and CadQuery Python code a generator produced. ` +
-        helperNote +
+      : `You are a strict CAD model reviewer. You are given a user request and the ${langName} a generator produced. ` +
         `Judge ONLY real quality problems that would make the 3D result look wrong or incomplete:\n` +
         `- Missing major parts the object obviously needs (e.g. a car with no wheels)\n` +
         `- An object modelled as a plain box with no detail\n` +
@@ -962,7 +994,7 @@ export class AnthropicProvider implements LlmProvider {
         temperature: 0,
         system,
         messages: [
-          { role: "user", content: `User request: "${prompt}"\n\nGenerated CadQuery code:\n${code}` },
+          { role: "user", content: `User request: "${prompt}"\n\nGenerated ${langName}:\n${code}` },
         ],
       });
       if (!data) return { needsWork: false, issues: "" };
@@ -976,14 +1008,22 @@ export class AnthropicProvider implements LlmProvider {
     }
   }
 
-  private async callApi(messages: Message[], useThinking = supportsThinking(this.model)): Promise<string> {
+  private async callApi(
+    messages: Message[],
+    useThinking = supportsThinking(this.model),
+    language: "dsl" | "python" = "dsl",
+  ): Promise<string> {
+    // The system prompt IS the language choice: DSL_SPEC teaches the DSL the
+    // OCCT kernel compiles, CQ_SPEC the CadQuery an existing python model must
+    // stay in. Sending the wrong one produces code the compile step rejects.
+    const spec = language === "python" ? CQ_SPEC : DSL_SPEC;
     // The CLI path: no streaming to reassemble (the binary buffers the run and
     // prints one JSON document) and no thinking budget to set — the CLI owns
     // its own reasoning via --effort. Failures THROW here, unlike post(),
     // because this is the generation itself: there is nothing to degrade to.
     if (this.transport === "cli") {
       const res = await callClaudeCli({
-        system: CQ_SPEC,
+        system: spec,
         messages: messages as CliMessage[],
         model: this.model,
         // Geometry is the long call. Generous, and still bounded.
@@ -1001,7 +1041,7 @@ export class AnthropicProvider implements LlmProvider {
     const body: Record<string, unknown> = {
       model: this.model,
       max_tokens: MAX_TOKENS,
-      system: CQ_SPEC,
+      system: spec,
       messages,
       // Streamed, and not optional at this size. A MAX_TOKENS-sized reply can
       // hold one socket silent for many minutes; Anthropic warns against a
@@ -1038,7 +1078,7 @@ export class AnthropicProvider implements LlmProvider {
       // the error says so: retrying on any 400 at all hid genuine request
       // faults behind a second, identical failure.
       if (useThinking && detail.toLowerCase().includes("thinking")) {
-        return this.callApi(messages, false);
+        return this.callApi(messages, false, language);
       }
       throw sanitizeAiError(res.status, detail);
     }

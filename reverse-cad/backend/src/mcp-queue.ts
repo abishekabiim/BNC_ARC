@@ -75,6 +75,17 @@ export type McpRequest = {
   modelType?: McpModelType;
   /** What the engine asked the user (the draft angle of a plastic or cast part), and the answer once given. */
   question?: McpQuestion;
+  /**
+   * Which engine transport runs this one — the app's toolbar switch.
+   *
+   *   "cli" — ARC: the installed Claude Code binary, on a subscription.
+   *   "api" — AI:  the same method over the Claude API, on an API key.
+   *
+   * Unset means "whatever the server is configured for", which is how every
+   * request behaved before the switch existed and how an externally claimed
+   * request still behaves.
+   */
+  transport?: "cli" | "api";
   /** How many times this request has been claimed. A requeue after a stale or
    *  lost claim lets it be claimed again, up to MCP_MAX_ATTEMPTS. */
   attempts: number;
@@ -186,7 +197,7 @@ export class McpQueue {
   enqueue(input: {
     prompt: string; effort?: unknown; imagePath?: string; imageHash?: string; imagePaths?: string[]; textPaths?: string[];
     kind?: "drawing-check"; modelPath?: string; checkPath?: string; reportOnly?: boolean; reportPath?: string;
-    modelType?: unknown;
+    modelType?: unknown; transport?: unknown;
   }): McpRequest {
     const req: McpRequest = {
       id: String(++this.counter),
@@ -196,6 +207,9 @@ export class McpQueue {
       createdAt: this.now(),
       attempts: 0,
     };
+    // Only the two known values are accepted; anything else falls through to
+    // the server's own setting rather than being stored and acted on later.
+    if (input.transport === "cli" || input.transport === "api") req.transport = input.transport;
     if (input.imagePath) req.imagePath = input.imagePath;
     if (input.imageHash) req.imageHash = input.imageHash;
     if (input.imagePaths?.length) req.imagePaths = input.imagePaths;

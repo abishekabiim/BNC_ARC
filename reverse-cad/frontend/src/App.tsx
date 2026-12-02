@@ -127,13 +127,21 @@ const DELETE_RE = /^(delete|clear|remove|reset|erase|wipe)\b.{0,40}$/i;
  *            (normally milliseconds; longer only if the worker is busy).
  * CREATING — a worker has the request and is building the model.
  */
-const ARC_CLAIMING = "ARC is claiming the request…";
+/**
+ * What the engine is called on screen. Both switch positions run the SAME
+ * engine; only the credential differs. So the name follows the switch the
+ * user chose — telling someone who picked AI that "ARC is creating" reads
+ * as the wrong thing having run.
+ */
+type EngineWord = "ARC" | "AI";
+const engineWord = (e: string): EngineWord => (e === "ai" ? "AI" : "ARC");
+const ARC_CLAIMING = (w: EngineWord) => `${w} is claiming the request…`;
 /** While a drawing check runs: nothing is being created, a model is being held against its drawing. */
-const ARC_CHECKING = "✓ Your request was accepted · ARC is checking the model against the drawing…";
+const ARC_CHECKING = (w: EngineWord) => `✓ Your request was accepted · ${w} is checking the model against the drawing…`;
 /** The same, when nothing is to be corrected: the model is only held against the drawing (top bar ▸ Report). */
-const ARC_COMPARING = "✓ Your request was accepted · ARC is comparing the model with the drawing…";
+const ARC_COMPARING = (w: EngineWord) => `✓ Your request was accepted · ${w} is comparing the model with the drawing…`;
 /** The engine has asked something (a plastic or cast part's draft angle) and builds once it is answered. */
-const ARC_ASKING = "ARC is waiting for your answer…";
+const ARC_ASKING = (w: EngineWord) => `${w} is waiting for your answer…`;
 
 /** The drawing a comparison was made with, as the Report window shows and exports it. */
 type ReportDrawing = { name: string; images: Array<{ name: string; url: string; dataUrl: string }> };
@@ -175,14 +183,14 @@ const MAX_EDITABLE_STEP_B64 = 12_000_000;
  * so the acceptance is never a flash you can miss — claiming takes about a
  * millisecond, while the build that follows takes seconds to minutes.
  */
-const ARC_CREATING = "✓ Your request was accepted · ARC is creating…";
+const ARC_CREATING = (w: EngineWord) => `✓ Your request was accepted · ${w} is creating…`;
 /**
  * Same two phases the viewport banner shows, so the chat never sits on
  * "creating…" while the banner already says the build is wrapping up.
  */
-const ARC_ALMOST = "✓ Your request was accepted · ARC is almost done…";
-const arcCreatingLabel = (phase: EnginePhase): string =>
-  phase === "almost" ? ARC_ALMOST : ARC_CREATING;
+const ARC_ALMOST = (w: EngineWord) => `✓ Your request was accepted · ${w} is almost done…`;
+const arcCreatingLabel = (phase: EnginePhase, w: EngineWord): string =>
+  phase === "almost" ? ARC_ALMOST(w) : ARC_CREATING(w);
 /**
  * A request can be PENDING for two completely different reasons, and saying
  * "claiming" for both is what makes a queued prompt look like a dead app: the
@@ -190,10 +198,10 @@ const arcCreatingLabel = (phase: EnginePhase): string =>
  * model and simply not up to yours. The second case is a wait with an end in
  * sight, so it says so — and says where in the line you are.
  */
-function arcQueuedLabel(position: number | null | undefined): string {
-  if (position == null || position <= 0) return ARC_CLAIMING;
-  if (position === 1) return "ARC is finishing an earlier request · yours is next…";
-  return `ARC is busy · your request is #${position} in the queue…`;
+function arcQueuedLabel(position: number | null | undefined, w: EngineWord): string {
+  if (position == null || position <= 0) return ARC_CLAIMING(w);
+  if (position === 1) return `${w} is finishing an earlier request · yours is next…`;
+  return `${w} is busy · your request is #${position} in the queue…`;
 }
 
 /** Chunked to avoid "Maximum call stack size exceeded" from spreading a large Uint8Array. */
@@ -1140,7 +1148,14 @@ export default function App() {
       // Hand the prompt to Claude Code (running in VS Code) via the backend
       // request bridge. The model itself arrives through the live-preview SSE
       // (preview_in_browser), so here we just queue + poll for completion.
-      if (engine === "mcp" && (trimmed || hasImages)) {
+      // Both switch positions take this path now. They differ only in the
+      // transport passed below — AI on the Claude API, ARC on the installed
+      // Claude Code — so a model is created, built, checked and pushed the
+      // same way either way.
+      if ((engine === "mcp" || engine === "ai") && (trimmed || hasImages)) {
+        // What to call the engine in this run's messages: the switch the user
+        // is looking at, not the machinery underneath.
+        const w = engineWord(engine);
         const uid = ++historyIdCounter;
         const aid = ++historyIdCounter;
         // Forward EVERY attached image (a PDF's pages, several views) with any
@@ -1149,7 +1164,7 @@ export default function App() {
         const refImages = images && images.length > 0
           ? images.map((i) => ({ base64: i.base64, mimeType: i.mimeType, name: i.label, text: i.text }))
           : null;
-        const workingLabel = () => (opts?.check ? (opts.check.reportOnly ? ARC_COMPARING : ARC_CHECKING) : arcCreatingLabel(enginePhaseRef.current));
+        const workingLabel = () => (opts?.check ? (opts.check.reportOnly ? ARC_COMPARING(w) : ARC_CHECKING(w)) : arcCreatingLabel(enginePhaseRef.current, w));
         // PARAMS as the checked script has it (a check sends the script with these values written in).
         const paramsAtRequest = paramValuesNowRef.current;
         if (!opts?.check) {
@@ -1165,7 +1180,7 @@ export default function App() {
           { id: aid, role: "assistant" as const, text: "", status: "pending" as const, kind: "generate" },
         ]);
         setBusy(true); setGenFailed(false); setError(null);
-        setGenStatus(ARC_CLAIMING);
+        setGenStatus(ARC_CLAIMING(w));
         setArcPhase("claiming");
         setPrompt(trimmed);
         setModelTitle(null);
@@ -1176,7 +1191,13 @@ export default function App() {
         try {
           previewArrivedRef.current = false;
           previewRenderedRef.current = false;
-          const { id, status: submitStatus, worker } = await submitMcpRequest(trimmed, chatEffort, refImages, opts?.check ?? null, modelTypeRef.current);
+          const { id, status: submitStatus, worker } = await submitMcpRequest(
+            trimmed, chatEffort, refImages, opts?.check ?? null, modelTypeRef.current,
+            // The switch decides the credential, not the method: ARC runs the
+            // installed Claude Code on the subscription, AI runs the same
+            // engine over the Claude API.
+            engine === "ai" ? "api" : "cli",
+          );
           // One steady line while the engine works — "ARC is creating…" and
           // nothing else. It used to report the elapsed minutes and the live
           // tool step ("reading electric-motor.dsl"); the user asked for the
@@ -1194,7 +1215,7 @@ export default function App() {
             claimedOnSubmit
               ? workingLabel()
               : autoWorker || !worker
-                ? ARC_CLAIMING
+                ? ARC_CLAIMING(w)
                 : `No ARC worker (${worker.reason ?? "unavailable"}) — waiting for a Claude Code session…`,
           );
           let done = false;
@@ -1251,7 +1272,7 @@ export default function App() {
                   : m)));
               }
               const waitingForAnswer = !!q && !q.answered && !q.gaveUp;
-              setGenStatus(waitingForAnswer ? ARC_ASKING : workingLabel());
+              setGenStatus(waitingForAnswer ? ARC_ASKING(w) : workingLabel());
               setArcPhase(waitingForAnswer ? "asking" : "creating");
               // (the time the user takes to answer is not the engine's)
               if (waitingForAnswer) claimedAt = Date.now();
@@ -1262,7 +1283,7 @@ export default function App() {
               // able to tell them apart — repeatedly re-sending a prompt that
               // was merely queued is what killed three builds in a row. The
               // engine's live tool step still stays on the badge, out of the chat.
-              setGenStatus(arcQueuedLabel(s.position));
+              setGenStatus(arcQueuedLabel(s.position, w));
               setArcPhase("claiming");
               if (Date.now() - startedAt > PENDING_BUDGET_MS) timedOut = true;
             }
@@ -2185,7 +2206,8 @@ export default function App() {
         return;
       }
       const what = w.current.prompt ? `“${w.current.prompt}”` : `request #${w.current.id}`;
-      setEngineActivity(`ARC is creating ${what}…`);
+      // (`w` here is the worker status, not the engine word — hence the call.)
+      setEngineActivity(`${engineWord(chatEngine)} is creating ${what}…`);
       const phase = enginePhase(w.current.activity);
       setEnginePhaseNow(phase);
       enginePhaseRef.current = phase;
@@ -2924,7 +2946,7 @@ export default function App() {
       setDrawingToParametric("building");
       const images: SentImage[] = refs.images.map((r) => ({ base64: r.base64, mimeType: r.mime, label: r.name, text: r.text }));
       const arrived = await onSend(
-        "Create a 3D model of this drawing", images, refs.images.map((r) => r.objectUrl), { engine: "mcp" },
+        "Create a 3D model of this drawing", images, refs.images.map((r) => r.objectUrl), { engine: chatEngine },
       );
       setDrawingToParametric(arrived === true ? "ready" : null);  // a failed build has said why in the chat
     },
@@ -3221,7 +3243,7 @@ export default function App() {
         </div>
         <div className="topbar-right">
           <UndoButton />
-          <McpStatusBadge />
+          <McpStatusBadge engine={chatEngine} />
           <EngineStatusBadge />
           <TypeMenu type={modelType} onType={onModelType} onScreen={typeOnScreen} />
           <ExportMenu
@@ -3424,7 +3446,7 @@ export default function App() {
                   // then "almost done". Nothing more: the tool step it reports
                   // ("reading req-1788501240738-p1.jpg") is diagnostic noise to
                   // someone waiting for a model.
-                  : enginePhaseLabel(enginePhaseNow)}
+                  : enginePhaseLabel(enginePhaseNow, engineWord(chatEngine))}
               </span>
             </div>
           )}

@@ -208,6 +208,17 @@ Verified 2026-12-01 on a server whose own default was the CLI: an AI request car
 invalid Premium key returned `401 invalid x-api-key` from the API rather than quietly succeeding via the
 CLI — i.e. the key really is used.
 
-**Python is still required for chat generation.** That path emits CadQuery, and the backend executes it to
-build the STEP the viewer shows. Without `python` + `cadquery` the request returns 200 with the code, no
-geometry, and a warning — which reads like a rendering bug. The ARC drawing→3D path does not need it.
+**Both paths emit the DSL since 2026-12-02.** AI chat and ARC drawing→3D now compile through the
+OpenCascade kernel, so a deployment needs no Python. Every provider sends `DSL_SPEC` and validates the
+reply with `validateDsl` before returning it; `codeLanguage` comes back `"dsl"`.
+
+The one exception is an **in-place edit of a model generated as CadQuery before that change**: the route
+passes `language: "python"` (8th arg of `generate`), which switches the system prompt back to `CQ_SPEC`,
+uses `extractPythonCode`, skips the DSL validator and compiles with the CadQuery executor. `python` +
+`cadquery` are needed only for that; without them the request returns 200 with the code, no geometry and
+a warning, which reads like a rendering bug.
+
+Note: **Groq's free tier can no longer be used for generation.** `DSL_SPEC` is ~11,800 tokens and the free
+tier checks prompt + `max_tokens` against a 12,000 TPM cap before generating, so every call 413s. The
+CadQuery spec was ~6,100 tokens and fit. A paid tier or another provider is the fix — see the comment in
+`llm/groq.ts`.

@@ -53,6 +53,10 @@ function cfg(over: Partial<WorkerConfig> = {}): WorkerConfig {
     // the refinement-off tests opt out explicitly.
     refineAfterDone: true,
     preflight: false,
+    // The CLI is what these tests exercise (they assert on spawned args); the
+    // API transport has its own tests.
+    engineTransport: "cli",
+    apiModel: "claude-opus-5-5",
     ...over,
   };
 }
@@ -1147,5 +1151,62 @@ describe("engine auth via ANTHROPIC_API_KEY", () => {
     h.worker.start();
     expect(h.logs.find((l) => /ARC_WORKER_USE_API_KEY is not/.test(l))).toBeUndefined();
     h.worker.stop();
+  });
+});
+
+// ── transport: which engine runs a request ────────────────────────────────────
+//
+// The app's AI / ARC switch rides on the request. These pin down that the
+// switch is honoured, and that a request asking for an engine the server
+// cannot provide still runs on the other one rather than stalling.
+
+describe("McpWorker — transportFor", () => {
+  const req = (transport?: "cli" | "api") => {
+    const h = harness();
+    const r = h.queue.enqueue({ prompt: "a mug", ...(transport ? { transport } : {}) });
+    return r;
+  };
+
+  it("honours the transport the request asked for", () => {
+    const h = harness({ claudeBin: "C:/fake/claude.exe", apiKey: "sk-ant-x", engineTransport: "cli" });
+    expect(h.worker.transportFor(req("api"))).toBe("api");
+    expect(h.worker.transportFor(req("cli"))).toBe("cli");
+  });
+
+  it("falls back to the server's setting when the request does not say", () => {
+    const cliBox = harness({ claudeBin: "C:/fake/claude.exe", apiKey: "sk-ant-x", engineTransport: "cli" });
+    expect(cliBox.worker.transportFor(req())).toBe("cli");
+    const apiBox = harness({ claudeBin: "C:/fake/claude.exe", apiKey: "sk-ant-x", engineTransport: "api" });
+    expect(apiBox.worker.transportFor(req())).toBe("api");
+  });
+
+  it("runs an AI request on the CLI when the server has no key, rather than stalling it", () => {
+    const h = harness({ claudeBin: "C:/fake/claude.exe", apiKey: undefined, engineTransport: "cli" });
+    expect(h.worker.transportFor(req("api"))).toBe("cli");
+  });
+
+  it("runs an ARC request on the API when the box has no binary — the deployed case", () => {
+    const h = harness({ claudeBin: null, apiKey: "sk-ant-x", engineTransport: "api" });
+    expect(h.worker.transportFor(req("cli"))).toBe("api");
+  });
+
+  it("leaves an ARC request on the CLI when there is neither, so the reason names the binary", () => {
+    const h = harness({ claudeBin: null, apiKey: undefined, engineTransport: "cli" });
+    expect(h.worker.transportFor(req("cli"))).toBe("cli");
+  });
+});
+
+describe("McpWorker — active when EITHER engine can run", () => {
+  it("is active on a key alone, with no binary and no login", () => {
+    const h = harness({ claudeBin: null, apiKey: "sk-ant-x", engineTransport: "api" });
+    expect(h.worker.isActive()).toBe(true);
+    expect(h.worker.inactiveReason()).toBeUndefined();
+  });
+
+  it("is inactive with neither, and the reason names both halves", () => {
+    const h = harness({ claudeBin: null, binSource: "no Claude Code binary found", apiKey: undefined });
+    expect(h.worker.isActive()).toBe(false);
+    expect(h.worker.inactiveReason()).toContain("no Claude Code binary found");
+    expect(h.worker.inactiveReason()).toContain("ANTHROPIC_API_KEY");
   });
 });

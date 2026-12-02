@@ -15,7 +15,8 @@ import { pickOllamaModel } from "./llm/ollama";
 import { matchReferenceImages, matchCadContext, findReferenceStepMatch, refreshCategories } from "./reference-library";
 import { analyzeReferenceGeometry, formatGeometrySummary } from "./step-geometry-analyzer";
 import { executeCadQuery } from "./cadquery-executor";
-import { compileAndRender, type OutputFormat } from "./kernel/index";
+import { type OutputFormat } from "./kernel/index";
+import { compileDslSafe } from "./dsl-compile";
 import { detectCadTemplate } from "./cad/cadquery-templates";
 import { tryGenerators, isSpecificRequest } from "./cad/generators/dispatch";
 import type { UploadedImage } from "./llm/provider";
@@ -70,42 +71,9 @@ function normalizeUploadedImages(body: {
   return [];
 }
 
-// ── DSL compile resource limits ───────────────────────────────────────────────
-const DSL_MAX_BYTES = 32 * 1024;       // 32 KB input cap
-const DSL_TIMEOUT_MS = 30_000;         // 30 s per compile job
-const DSL_MAX_CONCURRENT = 2;          // max simultaneous OCCT jobs
-
-let _activeCompiles = 0;
-const _compileQueue: Array<() => void> = [];
-
-function _acquireCompileSlot(): Promise<void> {
-  if (_activeCompiles < DSL_MAX_CONCURRENT) {
-    _activeCompiles++;
-    return Promise.resolve();
-  }
-  return new Promise((resolve) => _compileQueue.push(() => { _activeCompiles++; resolve(); }));
-}
-
-function _releaseCompileSlot(): void {
-  _activeCompiles--;
-  const next = _compileQueue.shift();
-  if (next) next();
-}
-
-async function compileDslSafe(code: string, fmt: OutputFormat): Promise<Buffer> {
-  if (Buffer.byteLength(code, "utf8") > DSL_MAX_BYTES) {
-    throw new Error(`DSL input exceeds ${DSL_MAX_BYTES / 1024} KB limit`);
-  }
-  await _acquireCompileSlot();
-  try {
-    const timeout = new Promise<never>((_, reject) =>
-      setTimeout(() => reject(new Error("DSL compile timed out (30 s)")), DSL_TIMEOUT_MS),
-    );
-    return await Promise.race([compileAndRender(code, fmt), timeout]);
-  } finally {
-    _releaseCompileSlot();
-  }
-}
+// The DSL compile gate now lives in dsl-compile.ts, so the API engine agent
+// shares this process's one OCCT limit instead of opening a second, unlimited
+// path to the kernel. Same caps, same timeout, same queue.
 
 // The active provider. Starts from env (cloud if a key is set, else local) and
 // can be switched at runtime from the web app via POST /api/engine/mode.
@@ -379,6 +347,10 @@ async function repairCadQuery(
       undefined, undefined,
       /* skipGenerators */ true, undefined,
       /* isRepairCall */ true,
+      // This repairs a CadQuery crash in CadQuery source, so it must be asked
+      // for python: on the DSL default the reply would be DSL, fail the
+      // codeLanguage check below, and silently disable auto-repair entirely.
+      /* language */ "python",
     );
     if (fixed.codeLanguage === "python" && fixed.code) return fixed.code;
   } catch (e) {
@@ -828,13 +800,13 @@ app.post("/api/modify", async (req, res) => {
       const rerouteCtx = rerouteAsCreation ? await matchCadContext(genPrompt) : undefined;
       let result: GenerateResult;
       try {
-        result = await activeProvider.generate(genPrompt, (msg) => emit({ type: "status", message: msg }), undefined, undefined, true, rerouteCtx);
+        result = await activeProvider.generate(genPrompt, (msg) => emit({ type: "status", message: msg }), undefined, undefined, true, rerouteCtx, false, forcePython ? "python" : "dsl");
       } catch (genErr) {
         const base = resolveBaseProvider(reqProvider, apiKey, model);
         if (base === activeProvider || !isCreditOrBillingError(genErr)) throw genErr;
         noteProviderCreditFailure();
         emit({ type: "status", message: "Cloud research provider is out of credits — falling back to the selected provider…" });
-        result = await base.generate(genPrompt, (msg) => emit({ type: "status", message: msg }), undefined, undefined, true, rerouteCtx);
+        result = await base.generate(genPrompt, (msg) => emit({ type: "status", message: msg }), undefined, undefined, true, rerouteCtx, false, forcePython ? "python" : "dsl");
       }
       if (forcePython) result.codeLanguage = "python";
       // Compile according to the result's language (python → CadQuery executor,
@@ -878,12 +850,12 @@ app.post("/api/modify", async (req, res) => {
   try {
     let result: GenerateResult;
     try {
-      result = await activeProvider.generate(genPrompt, undefined, undefined, undefined, true);
+      result = await activeProvider.generate(genPrompt, undefined, undefined, undefined, true, undefined, false, forcePython ? "python" : "dsl");
     } catch (genErr) {
       const base = resolveBaseProvider(reqProvider, apiKey, model);
       if (base === activeProvider || !isCreditOrBillingError(genErr)) throw genErr;
       noteProviderCreditFailure();
-      result = await base.generate(genPrompt, undefined, undefined, undefined, true);
+      result = await base.generate(genPrompt, undefined, undefined, undefined, true, undefined, false, forcePython ? "python" : "dsl");
     }
     if (forcePython) result.codeLanguage = "python";
     if (result.codeLanguage === "python") {
@@ -1632,6 +1604,10 @@ app.post("/api/mcp-request", (req, res) => {
     modelPath,
     checkPath,
     reportOnly,
+    // The app's AI / ARC switch, per message: "api" runs the engine on the
+    // Claude API, "cli" on the installed Claude Code. Validated in enqueue();
+    // anything else leaves the server's own setting in charge.
+    transport: (req.body as { transport?: unknown }).transport,
     // A 2D → 3D build accounts for every callout of its drawing before it pushes (the stem is this
     // request's own, so nothing of an earlier run can be lying there).
     reportPath: !kind && imagePath ? reportFile(imagePath) : undefined,

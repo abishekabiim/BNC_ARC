@@ -55,9 +55,20 @@ export async function submitMcpRequest(
   check?: { modelDsl: string; reportOnly?: boolean } | null,
   /** What kind of object to make (top bar ▸ Type): "part", "sheet" or "assembly". */
   modelType?: string,
+  /**
+   * Which engine runs it — the toolbar's AI / ARC switch.
+   *
+   *   "cli" (ARC) — the installed Claude Code, on the subscription.
+   *   "api" (AI)  — the same engine over the Claude API, on an API key.
+   *
+   * Both do the same work: read the drawing, build DSL, compile it on the
+   * kernel, check it, push it. Only the credential differs.
+   */
+  transport?: "cli" | "api",
 ): Promise<{ id: string; status?: string; duplicateOf?: string; worker?: ArcWorkerStatus }> {
   const body: Record<string, unknown> = { prompt, effort };
   if (modelType) body.modelType = modelType;
+  if (transport) body.transport = transport;
   if (check) { body.kind = "drawing-check"; body.modelDsl = check.modelDsl; if (check.reportOnly) body.reportOnly = true; }
   const valid = (images ?? []).filter((i) => i.base64);
   if (valid.length) body.images = valid;
