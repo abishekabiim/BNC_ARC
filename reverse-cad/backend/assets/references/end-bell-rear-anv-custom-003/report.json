@@ -1,0 +1,231 @@
+{
+  "changed": false,
+  "summary": "Rear end bell ANV-custom-003 built as one turned Al 6061-T6 part (assembly of 1 body): Ø122.8 x 6.3 flange, Ø115.5 x 4 spigot, Ø40 x 2 bearing boss with Ø24 x 6 bearing pocket, Ø8 centre bore, 6 x Ø4.5 on PCD 117.8, M8 x 1 cable gland at R20 / 45°; edges broken 0.3. The section hatches the bearing seat as a Ø24-Ø36 ring groove, which contradicts its own 'Ø24 H7' hole fit, note 1 and View B; it was built as the Ø24 pocket. The stated mass (≈193.8 g) does not agree with the drawn geometry (≈310 g).",
+  "callouts": [
+    {
+      "callout": "Ø122.8",
+      "what": "flange outside diameter",
+      "parameter": "Flange OD 122.8",
+      "model": 122.8,
+      "drawing": 122.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Overall axial length (not dimensioned: 6.3 + 4 + boss 2)",
+      "what": "rear face to bearing-boss face",
+      "parameter": null,
+      "model": 12.3,
+      "drawing": 12.3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "6.3",
+      "what": "flange thickness, rear face to spigot shoulder",
+      "parameter": "Flange thickness 6.3",
+      "model": 6.3,
+      "drawing": 6.3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 6.3
+      }
+    },
+    {
+      "callout": "Ø115.5 f7",
+      "what": "spigot diameter (built at nominal; f7 = -0.036/-0.071)",
+      "parameter": "Spigot OD 115.5 f7",
+      "model": 115.5,
+      "drawing": 115.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Spigot Ø115.5 f7 × 4 (note 3)",
+      "what": "spigot length into the housing",
+      "parameter": "Spigot length 4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 6.3,
+        "to": 10.3
+      }
+    },
+    {
+      "callout": "Ø24 H7",
+      "what": "bearing pocket diameter for 6802-2RS (built at nominal)",
+      "parameter": "Bearing pocket OD 24 H7",
+      "model": 24,
+      "drawing": 24,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Bearing pocket × 6 (note 1)",
+      "what": "pocket depth from the boss face; pocket floor lies on the flange/spigot shoulder plane",
+      "parameter": "Bearing pocket depth 6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 6.3,
+        "to": 12.3
+      }
+    },
+    {
+      "callout": "Section A-A: bearing seat hatched as a ring groove Ø24-Ø36 × 6 with a solid core",
+      "what": "the section's hatching leaves material inside Ø24 and cuts a Ø24-Ø36 annulus; that contradicts 'Ø24 H7' (an H fit is a HOLE), note 1 (a 6802 bearing, OD 24, seats in a Ø24 pocket) and View B (only a hidden Ø24 circle, no Ø36). Built as the ",
+      "parameter": null,
+      "model": null,
+      "drawing": 36,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "Bearing boss Ø40 (not dimensioned, scaled off section A-A)",
+      "what": "boss around the bearing pocket, line centres read at 3.02 px/mm",
+      "parameter": "Bearing boss OD 40 (scaled)",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Bearing boss height 2 (not dimensioned, scaled)",
+      "what": "boss stands proud of the spigot face; 6 deep pocket then ends on the shoulder plane, as drawn",
+      "parameter": "Bearing boss height 2 (scaled)",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 10.3,
+        "to": 12.3
+      }
+    },
+    {
+      "callout": "Centre bore Ø8 (not dimensioned, scaled off both views)",
+      "what": "through bore behind the bearing pocket",
+      "parameter": "Centre bore 8 (scaled)",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "6 × Ø4.5 (note 2)",
+      "what": "bolt clearance holes, through; HOLE CHECK R2.25 x6. They pass through the whole part: at PCD 117.8 they nick the Ø115.5 spigot by 1.1 mm, which a through clearance hole for an M4 × 14 screw must clear (the section draws the hole in the flan",
+      "parameter": "Bolt hole 4.5",
+      "model": 4.5,
+      "drawing": 4.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "6 × (count)",
+      "what": "bolt holes at 30°, 90°, 150°, 210°, 270°, 330° as View B places them",
+      "parameter": "Bolt hole count 6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "PCD Ø117.8 (note 2)",
+      "what": "bolt circle; leaves a 0.25 mm ligament to the Ø122.8 OD, as drawn",
+      "parameter": "Bolt PCD 117.8",
+      "model": 117.8,
+      "drawing": 117.8,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "ISO 4762 M4 × 14 (note 2)",
+      "what": "the screw that goes through the Ø4.5 holes - a purchased part, not modelled on this part drawing",
+      "parameter": null,
+      "model": null,
+      "drawing": 14,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "cable gland M8 × 1",
+      "what": "Ø8 through hole at the M8 major diameter, drawn plain (a cosmetic thread); the switch 'Cut the M8 x 1 thread' cuts the form",
+      "parameter": "Cut the M8 x 1 thread (0 = plain as drawn, 1 = cut)",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Cable gland position (not dimensioned, scaled off View B)",
+      "what": "centre at R20 from the axis, 45° up-right in View B (read 14.2 / 14.1 mm off the centre lines)",
+      "parameter": "Cable gland radius 20 (scaled)",
+      "model": 20,
+      "drawing": 20,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "edges broken 0.3 (general note) — no sharp edges",
+      "what": "every undimensioned edge rounded R0.3 (fillet break); the bolt-hole mouths and the OD edges at the 0.25 mm hole-to-OD ligament carry R0.1 because 0.3 cannot fit there; left sharp: the spigot-crescent edges beside the bolt holes (0.13 mm of ",
+      "parameter": "Minimum edge radius 0.3",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "concentric to the spigot within 0.02 (note 1)",
+      "what": "bearing pocket and spigot are one revolved profile on one axis",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0.02,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Al 6061-T6 machined (or die-cast for series)",
+      "what": "built as the machined part: no draft",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "MASS ≈ 193.8 g",
+      "what": "the drawn geometry measures 114,765 mm3, i.e. about 310 g in 6061 (2.70 g/cm3); the stated mass would need about 71,800 mm3, which no reading of the section gives",
+      "parameter": null,
+      "model": 309.9,
+      "drawing": 193.8,
+      "status": "mismatch",
+      "basis": "measured"
+    }
+  ],
+  "part": {
+    "w": 122.8,
+    "d": 12.3,
+    "h": 122.8,
+    "massG": 193.8,
+    "name": "End bell rear ANV-custom-003",
+    "material": "Al 6061-T6"
+  }
+}

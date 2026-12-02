@@ -1,0 +1,213 @@
+{
+  "changed": false,
+  "summary": "One-piece turned end bell ANV-custom-002, built from section A-A and view B. It has a Ø122.8 x 6.3 flange, a Ø115.5 x 4 spigot, the section's 6 deep recess around a Ø24 hub, a Ø17 bore, and 6 x Ø4.5 holes on PCD 117.8. Every size, hole and edge-break gate passes. Three points disagree with the sheet: the stated mass, the hole/spigot overlap, and the note 1 bearing pocket compared with the drawn section.",
+  "callouts": [
+    {
+      "callout": "Ø122.8",
+      "what": "flange OD = overall diameter (X and Z extent)",
+      "parameter": "Flange OD 122.8",
+      "model": 122.8,
+      "drawing": 122.8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "6.3",
+      "what": "flange thickness, back face to the face the spigot rises from",
+      "parameter": "Flange thickness 6.3",
+      "model": 6.3,
+      "drawing": 6.3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 0,
+        "to": 6.3
+      }
+    },
+    {
+      "callout": "Ø115.5 f7",
+      "what": "spigot OD (cylindrical face R57.75), built at nominal size; it carries 6 shallow scallops where the fixing holes run through its edge (see note 2 row)",
+      "parameter": "Spigot OD 115.5 f7",
+      "model": 115.5,
+      "drawing": 115.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Spigot × 4 (note 3)",
+      "what": "spigot length into the housing",
+      "parameter": "Spigot length 4",
+      "model": 4,
+      "drawing": 4,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 6.3,
+        "to": 10.3
+      }
+    },
+    {
+      "callout": "Ø24 H7",
+      "what": "as drawn in section A-A, the extension lines land on the hub OD, which is also the inner wall of the 6 deep recess (cylindrical face R12); built at nominal size",
+      "parameter": "Bearing pocket D24 H7 (hub OD)",
+      "model": 24,
+      "drawing": 24,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Bearing pocket × 6 (note 1)",
+      "what": "recess depth, measured from the hub/lip face down to the recess floor (the recess floor is level with the flange face)",
+      "parameter": "Bearing pocket depth 6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 6.3,
+        "to": 12.3
+      }
+    },
+    {
+      "callout": "Ø17 shaft clearance (note 3)",
+      "what": "through bore (R8.5)",
+      "parameter": "Shaft clearance D17",
+      "model": 17,
+      "drawing": 17,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "6 × Ø4.5 (note 2)",
+      "what": "fixing holes, HOLE CHECK R2.25 x 6 found 6",
+      "parameter": "Fixing hole D4.5",
+      "model": 4.5,
+      "drawing": 4.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "6 × (count, note 2)",
+      "what": "holes at 30°, 90°, 150°, 210°, 270° and 330° in view B: one at the top, one at the bottom, and two on each side 30° off the horizontal",
+      "parameter": "Fixing hole count 6",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "PCD Ø117.8 (note 2)",
+      "what": "fixing-hole pitch circle",
+      "parameter": "Fixing hole PCD 117.8",
+      "model": 117.8,
+      "drawing": 117.8,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Holes vs spigot (note 2: Ø4.5 on PCD 117.8 for ISO 4762 M4 × 14)",
+      "what": "On the sheet's numbers each hole spans r 56.65-61.15, so it runs 1.1 mm into the Ø115.5 spigot and leaves a 0.25 mm wall to the Ø122.8 rim. Section A-A draws the spigot unbroken. A hole that stopped at the flange would leave a knife-edge pi",
+      "parameter": "Fixing hole PCD 117.8",
+      "model": 117.8,
+      "drawing": 117.8,
+      "status": "mismatch",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Note 1: bearing pocket Ø24 H7 × 6 for 6802-2RS",
+      "what": "Section A-A does not draw a plain Ø24 pocket. It draws an annular recess 6 deep between Ø24 (a hub around the Ø17 bore) and Ø36, inside a Ø40 lip; hub and lip both stand 2 proud of the spigot face. A 6802 (OD 24) could not seat in that rece",
+      "parameter": "Recess OD 36 (scaled)",
+      "model": 24,
+      "drawing": 24,
+      "status": "unclear",
+      "basis": "derived"
+    },
+    {
+      "callout": "(not dimensioned) recess OD Ø36",
+      "what": "scaled off section A-A at 3.03 px/mm (r 54.5 px = 17.99)",
+      "parameter": "Recess OD 36 (scaled)",
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "(not dimensioned) lip OD Ø40",
+      "what": "scaled off section A-A (r 60-60.5 px = 19.8-20.0)",
+      "parameter": "Lip OD 40 (scaled)",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "(not dimensioned) hub and lip proud of spigot 2",
+      "what": "scaled off section A-A (6 px = 1.98)",
+      "parameter": "Hub and lip proud of spigot 2 (scaled)",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": 10.3,
+        "to": 12.3
+      }
+    },
+    {
+      "callout": "(derived) overall length along the axis 12.3",
+      "what": "6.3 flange + 4 spigot + 2 hub and lip",
+      "parameter": null,
+      "model": 12.3,
+      "drawing": 12.3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Edges broken 0.3 (general note)",
+      "what": "Every undimensioned edge is rounded at R0.3, except the 6 hole mouths and the Ø122.8 rim edges. Those are R0.1, because the hole leaves only a 0.25 mm wall to the rim. The gate reports 0 sharp edges of 245.",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "mismatch",
+      "basis": "measured"
+    },
+    {
+      "callout": "Mass ≈ 193.8 g (title block)",
+      "what": "The model's volume is 112177 mm3 (measured), which gives 302.9 g at 2.70 g/cm3 for Al 6061. The sheet's mass does not fit its own geometry: the flange and spigot alone are about 117 cm3.",
+      "parameter": null,
+      "model": 302.9,
+      "drawing": 193.8,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Al 6061-T6 machined (note 4)",
+      "what": "Machined part, so no draft angle is applied (die-cast is named only as the option for series production)",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 122.8,
+    "d": 12.3,
+    "h": 122.8,
+    "massG": 193.8,
+    "name": "End bell front drive ANV-custom-002",
+    "material": "Al 6061-T6"
+  }
+}

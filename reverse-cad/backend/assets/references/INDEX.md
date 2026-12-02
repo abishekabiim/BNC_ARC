@@ -105,6 +105,7 @@ revision history) and `cad/<object>.dsl` (the exact model last pushed).
 | `gearbox-housing-half-220x475` | gearbox housing half 220x475 | 1 | gearbox housing half 220x475 | 2D → 3D from uploaded drawing · 2026-10-06 11:37 · request #124 |
 | `protective-shell` | Protective Shell | 1 | Protective Shell | 2D → 3D from uploaded drawing · 2026-10-06 11:50 · request #125 |
 | `pet-bottle-1000-ml-300-tall` | PET bottle 1000 ml 300 tall | 1 | PET bottle 1000 ml 300 tall | 2D → 3D from uploaded drawing · 2026-10-07 05:41 · request #128 |
+| `bottle-500-ml-pet-screw-cap` | bottle 500 ml PET with screw cap (bottle, water bottle, soda bottle, pet bottle 500ml, plastic bottle) | 4 | bottle 500 ml PET with screw cap | text prompt · researched · 2026-12-01 · request #170 |
 | `vented-surface-shell-exercise-117` | vented surface shell exercise 117 | 1 | vented surface shell exercise 117 | 2D → 3D from uploaded drawing · 2026-10-08 03:52 · request #129 |
 | `model-mania-2006-knob-phase-1` | Model Mania 2006 knob phase 1 | 1 | Model Mania 2006 knob phase 1 | 2D → 3D from uploaded drawing · 2026-10-09 06:21 · request #1 |
 | `relay-enclosure-top-box` | Relay enclosure top box | 1 | Relay enclosure top box | 2D → 3D from uploaded drawing · 2026-10-12 05:08 · request #4 |
@@ -220,3 +221,13 @@ revision history) and `cad/<object>.dsl` (the exact model last pushed).
 | `stopper-rh-steering-swing-2a040611b004` | STOPPER RH - STEERING SWING 2A040611B004 | 1 | STOPPER RH - STEERING SWING 2A040611B004 | 2D → 3D from uploaded drawing · 2026-11-20 04:17 · request #151 |
 | `front-axle-mtg-bkt-rh-2a040611b017` | Front Axle Mtg Bkt RH 2A040611B017 | 1 | Front Axle Mtg Bkt RH 2A040611B017 | 2D → 3D from uploaded drawing · 2026-11-20 04:42 · request #152 |
 | `housing-anv-custom-001` | Housing ANV-custom-001 | 1 | Housing ANV-custom-001 | 2D → 3D from uploaded drawing · 2026-12-01 04:21 · request #166 |
+| `end-bell-front-drive-anv-custom-002` | End bell front drive ANV-custom-002 | 1 | End bell front drive ANV-custom-002 | 2D → 3D from uploaded drawing · 2026-12-01 10:50 · request #171 |
+| `end-bell-rear-anv-custom-003` | End bell rear ANV-custom-003 | 1 | End bell rear ANV-custom-003 | 2D → 3D from uploaded drawing · 2026-12-01 11:05 · request #172 |
+| `stator-carrier-spider-anv-custom-004` | Stator carrier spider ANV-custom-004 | 1 | Stator carrier spider ANV-custom-004 | 2D → 3D from uploaded drawing · 2026-12-01 11:13 · request #173 |
+| `stator-lamination-anv-custom-005` | Stator lamination ANV-custom-005 | 1 | Stator lamination ANV-custom-005 | 2D → 3D from uploaded drawing · 2026-12-01 11:24 · request #174 |
+| `wound-stator-phase-winding-anv-custom-006` | Wound stator phase winding ANV-custom-006 | 1 | Wound stator phase winding ANV-custom-006 | 2D → 3D from uploaded drawing · 2026-12-01 11:56 · request #175 |
+| `slot-liner-anv-custom-007` | Slot liner ANV-custom-007 | 1 | Slot liner ANV-custom-007 | 2D → 3D from uploaded drawing · 2026-12-02 04:41 · request #179 |
+| `rotor-core-can-anv-custom-008` | Rotor core can ANV-custom-008 | 1 | Rotor core can ANV-custom-008 | 2D → 3D from uploaded drawing · 2026-12-02 04:43 · request #180 |
+| `magnet-arc-segment-anv-custom-009` | Magnet, arc segment ANV-custom-009 | 1 | Magnet, arc segment ANV-custom-009 | 2D → 3D from uploaded drawing · 2026-12-02 04:46 · request #181 |
+| `shaft-single-side-spindle-anv-custom-010` | Shaft single-side spindle ANV-custom-010 | 1 | Shaft single-side spindle ANV-custom-010 | 2D → 3D from uploaded drawing · 2026-12-02 05:25 · request #184 |
+| `hall-sensor-pcb-anv-custom-017` | Hall sensor PCB ANV-custom-017 | 1 | Hall sensor PCB ANV-custom-017 | 2D → 3D from uploaded drawing · 2026-12-02 05:59 · request #186 |

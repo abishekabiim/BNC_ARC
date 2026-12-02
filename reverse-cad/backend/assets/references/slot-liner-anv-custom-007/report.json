@@ -1,0 +1,130 @@
+{
+  "changed": false,
+  "summary": "Nomex 410 0.25 slot liner built as bent sheet (sheet(), 2 x 90 deg folds) that unfolds to the drawing's 32.9 x 38 blank; one side is 16.5 not 14.4, as the drawn fold lines place it, and the 2 mm cuffs are left in line (not folded).",
+  "callouts": [
+    {
+      "callout": "38 (stack + 2 x 2 cuff)",
+      "what": "liner length along the slot (X), flat-blank width",
+      "parameter": "Liner length 38 (stack + 2 x 2 cuff)",
+      "model": 38,
+      "drawing": 38,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "32.9 developed",
+      "what": "developed (flat) length across the folds; build-cli unfolds the solid to 32.90 x 38.00",
+      "parameter": null,
+      "model": 32.9,
+      "drawing": 32.9,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Nomex 410 0.25 (class H)",
+      "what": "sheet thickness",
+      "parameter": "Nomex 410 thickness 0.25",
+      "model": 0.25,
+      "drawing": 0.25,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 0.25
+      }
+    },
+    {
+      "callout": "Note 1: folds at the slot bottom 2 wide",
+      "what": "the two dashed fold lines are 2 apart on the blank (measured 1.99 on the sheet); bend centre lines 2.0 apart, outside width of the formed bottom 2.45 (R0.25 inside, T0.25)",
+      "parameter": "Slot bottom between folds 2",
+      "model": 2,
+      "drawing": 2,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 1: sides 14.4 deep (side A)",
+      "what": "first fold line 14.4 from the blank's edge (measured 14.42 on the sheet); side A stands 14.62 outside / 14.37 inside the bottom",
+      "parameter": "Side A to first fold 14.4",
+      "model": 14.4,
+      "drawing": 14.4,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 1: sides 14.4 deep (side B)",
+      "what": "the drawn second fold line sits 16.41 from the edge, leaving 16.49 for side B (14.4 + 2 + 16.5 = 32.9 developed); two 14.4 sides would develop to only ~30.8. Built as the fold lines are drawn: side B 16.5 from its fold, 16.72 outside height",
+      "parameter": "Side B from second fold 16.5 (32.9 developed)",
+      "model": 16.5,
+      "drawing": 14.4,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 1: 2 mm cuffs both ends (dashed lines 2 from each end)",
+      "what": "cuff fold lines measured 1.99 / 1.90 from the ends; the cuffs are NOT folded: turning the ends of a U across its two folds needs corner reliefs the blank does not show, and sheet() has no end flange on a bent profile, so the 2 mm cuffs stay",
+      "parameter": "Liner length 38 (stack + 2 x 2 cuff)",
+      "model": 2,
+      "drawing": 2,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Fold inside radius (not on the sheet)",
+      "what": "assumed R = T = 0.25 for a creased Nomex fold; K 0.41 from R/T = 1 (SHEET_METAL_FORMING.md table)",
+      "parameter": "Fold inside radius (assumed = T)",
+      "model": 0.25,
+      "drawing": 0.25,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Fold angle (not on the sheet)",
+      "what": "assumed 90 deg U (sides parallel); build-cli reads 2 bends of 90.0 deg",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "edges broken 0.3 (general note)",
+      "what": "not applied: the liner is a sheet part (cut Nomex paper), and sheet parts carry no fillets; the folds carry R0.25",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0.3,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "Note 2: 36 per motor",
+      "what": "one liner modelled, as drawn; quantity 36 per motor",
+      "parameter": null,
+      "model": 1,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "MASS approx 1 g",
+      "what": "38 x 32.9 x 0.25 = 0.31 cm3; at Nomex 410 density ~0.96 g/cm3 that is ~0.3 g, which the sheet rounds to 'approx 1 g'",
+      "parameter": null,
+      "model": 0.3,
+      "drawing": 1,
+      "status": "unclear",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 38,
+    "d": 2.45,
+    "h": 16.72,
+    "name": "Slot liner ANV-custom-007",
+    "material": "Nomex 410, 0.25 mm"
+  }
+}

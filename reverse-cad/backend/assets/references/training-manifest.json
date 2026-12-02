@@ -1043,5 +1043,55 @@
     "slug": "housing-anv-custom-001",
     "name": "Housing ANV-custom-001",
     "createdAt": 1796098894542
+  },
+  {
+    "slug": "end-bell-front-drive-anv-custom-002",
+    "name": "End bell front drive ANV-custom-002",
+    "createdAt": 1796122243359
+  },
+  {
+    "slug": "end-bell-rear-anv-custom-003",
+    "name": "End bell rear ANV-custom-003",
+    "createdAt": 1796123150943
+  },
+  {
+    "slug": "stator-carrier-spider-anv-custom-004",
+    "name": "Stator carrier spider ANV-custom-004",
+    "createdAt": 1796123630820
+  },
+  {
+    "slug": "stator-lamination-anv-custom-005",
+    "name": "Stator lamination ANV-custom-005",
+    "createdAt": 1796124249026
+  },
+  {
+    "slug": "wound-stator-phase-winding-anv-custom-006",
+    "name": "Wound stator phase winding ANV-custom-006",
+    "createdAt": 1796126207331
+  },
+  {
+    "slug": "slot-liner-anv-custom-007",
+    "name": "Slot liner ANV-custom-007",
+    "createdAt": 1796186477526
+  },
+  {
+    "slug": "rotor-core-can-anv-custom-008",
+    "name": "Rotor core can ANV-custom-008",
+    "createdAt": 1796186598346
+  },
+  {
+    "slug": "magnet-arc-segment-anv-custom-009",
+    "name": "Magnet, arc segment ANV-custom-009",
+    "createdAt": 1796186780127
+  },
+  {
+    "slug": "shaft-single-side-spindle-anv-custom-010",
+    "name": "Shaft single-side spindle ANV-custom-010",
+    "createdAt": 1796189157329
+  },
+  {
+    "slug": "hall-sensor-pcb-anv-custom-017",
+    "name": "Hall sensor PCB ANV-custom-017",
+    "createdAt": 1796191140293
   }
 ]

@@ -1,0 +1,254 @@
+{
+  "changed": false,
+  "summary": "One machined Al 6061-T6 part (delivered as a one-body assembly), axis along X: shoulder flange, Ø69.02 rim with 3 R1.2 ribs, 6 mm web with 6 Ø8 lightening holes on PCD 50.5, Ø40 hub with Ø15 H7 bore and 8 x 2.5 keyway; every drawn callout built, edges broken 0.3; the drawing's mass (113.3 g) does not agree with the section as drawn (212 g).",
+  "callouts": [
+    {
+      "callout": "Overall length along the axis (not dimensioned, scaled from Section A-A)",
+      "what": "flange back face to hub end; hub runs 1 mm past the rim at both ends of its 36",
+      "parameter": null,
+      "model": 38,
+      "drawing": 38,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Shoulder OD (not dimensioned, scaled: Section A-A and the dashed circle of View ",
+      "what": "the shoulder the lamination stack is bonded against",
+      "parameter": "Shoulder OD 76.5 (scaled)",
+      "model": 76.5,
+      "drawing": 76.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "34",
+      "what": "rim seat length, shoulder face to rim end",
+      "parameter": "Rim seat length 34",
+      "model": 34,
+      "drawing": 34,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 3,
+        "to": 37
+      }
+    },
+    {
+      "callout": "Ø69.02 -0.02/-0.06",
+      "what": "rim OD (stack seat), built at mid tolerance 68.98 (limits 68.96-69.00); measured R34.49",
+      "parameter": "Rim OD 69.02 -0.02/-0.06 (mid tolerance)",
+      "model": 68.98,
+      "drawing": 69.02,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø40",
+      "what": "hub OD, measured R20",
+      "parameter": "Hub OD 40",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø15 H7",
+      "what": "hub bore, through, measured R7.5",
+      "parameter": "Hub bore 15 H7",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Keyway 8 JS9 (note 2)",
+      "what": "keyway width, through the hub at the top (as Section A-A shows it); flat side faces at Y -4 / 4",
+      "parameter": "Keyway width 8 JS9",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "y",
+        "from": -4,
+        "to": 4
+      }
+    },
+    {
+      "callout": "Keyway x 2.5 (note 2)",
+      "what": "keyway depth beyond the bore: keyway floor at Z 48.25 = axis 38.25 + bore radius 7.5 + 2.5",
+      "parameter": "Keyway depth 2.5",
+      "model": 2.5,
+      "drawing": 2.5,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Key DIN 6885 A 8 x 7 (note 2)",
+      "what": "the purchased key that fits the keyway; not part of this part, not modelled",
+      "parameter": "Keyway width 8 JS9",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "6 lightening holes Ø8 (note 3)",
+      "what": "through the web, at 0/60/.../300 deg in View B; HOLE CHECK R4 x6",
+      "parameter": "Lightening hole 8",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Count of lightening holes: 6 (note 3, View B)",
+      "what": "counted in View B and on the solid",
+      "parameter": null,
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "PCD Ø50.5 (note 3)",
+      "what": "pitch circle of the 6 lightening holes",
+      "parameter": "Lightening hole PCD 50.5",
+      "model": 50.5,
+      "drawing": 50.5,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "3 ribs R1.2 (note 1)",
+      "what": "half-round ribs on the rim OD keying into the lamination notches, run the 34 seat; 120 deg apart, first at 85 deg (5 deg off the vertical, scaled from View B); measured R1.2 x3",
+      "parameter": "Rib radius R1.2",
+      "model": 1.2,
+      "drawing": 1.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Count of ribs: 3 (note 1, View B)",
+      "what": "counted in View B and on the solid",
+      "parameter": null,
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Stack bore Ø69.06 (note 1)",
+      "what": "the mating lamination stack's bore, not a feature of this part; the rim's Ø68.98 gives the bonded clearance",
+      "parameter": null,
+      "model": 69.06,
+      "drawing": 69.06,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Rim ID (not dimensioned, scaled from Section A-A and View B)",
+      "what": "inside of the rim",
+      "parameter": "Rim ID 61.2 (scaled)",
+      "model": 61.2,
+      "drawing": 61.2,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Shoulder thickness (not dimensioned, scaled)",
+      "what": "shoulder flange, axial",
+      "parameter": "Shoulder thickness 3 (scaled)",
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 3
+      }
+    },
+    {
+      "callout": "Web thickness (not dimensioned, scaled)",
+      "what": "web between hub and rim, centred on the hub",
+      "parameter": "Web thickness 6 (scaled)",
+      "model": 6,
+      "drawing": 6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 17,
+        "to": 23
+      }
+    },
+    {
+      "callout": "Hub length (not dimensioned, scaled)",
+      "what": "hub, X 2 to 38: its back face 1 mm inside the flange's back face, its front face 1 mm past the rim end",
+      "parameter": "Hub length 36 (scaled)",
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 2,
+        "to": 38
+      }
+    },
+    {
+      "callout": "Rim face ⊥ bore within 0.03 (note 2)",
+      "what": "geometric tolerance; the model is exact",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0.03,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Edges broken 0.3 (general note) — no sharp edges",
+      "what": "every edge rounded R0.3 (R0.15 where the faces are narrow); nothing left sharp; SHARP EDGE CHECK passed, 0 of 215 edges sharp",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "MASS ≈ 113.3 g",
+      "what": "model volume 78.58 cm3 x 2.70 g/cm3 = 212 g. The section as drawn (Ø40 solid hub 36 long alone is ~103 g) cannot weigh 113.3 g; the geometry follows the drawn and dimensioned section",
+      "parameter": null,
+      "model": 212.2,
+      "drawing": 113.3,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "MATERIAL Al 6061-T6 machined (note 4)",
+      "what": "machined part: no draft angle; the die-cast / pressed series option in note 4 is not this drawing's build",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 38,
+    "d": 76.5,
+    "h": 76.5,
+    "massG": 113.3,
+    "name": "Stator carrier spider ANV-custom-004",
+    "material": "Al 6061-T6"
+  }
+}

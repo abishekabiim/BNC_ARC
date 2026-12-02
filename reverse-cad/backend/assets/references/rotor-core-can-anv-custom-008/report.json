@@ -1,0 +1,91 @@
+{
+  "changed": false,
+  "summary": "One part, a plain back-iron ring Ø115.85 / Ø111.12 × 36 with every edge broken 0.3. It stands as section A-A draws it, axis along X. Every size agrees with the drawing. The stated mass of ≈420.2 g does not: the drawn ring of AISI 1010 weighs about 239 g.",
+  "callouts": [
+    {
+      "callout": "36",
+      "what": "axial length of the ring (section A-A)",
+      "parameter": "Axial length 36",
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": -18,
+        "to": 18
+      }
+    },
+    {
+      "callout": "Ø115.85",
+      "what": "outside diameter (build-cli measured cylinder R57.93 → Ø115.85)",
+      "parameter": "Outside diameter 115.85",
+      "model": 115.85,
+      "drawing": 115.85,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Ø111.12 (magnet seat H8, note 1)",
+      "what": "bore / magnet seat, measured cylinder R55.56. The text is partly hidden by the centre line; the scaled read (110.9) confirms 111.12, not 110.12",
+      "parameter": "Magnet seat bore 111.12 H8",
+      "model": 111.12,
+      "drawing": 111.12,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "wall 2.365 (from Ø115.85 − Ø111.12)",
+      "what": "radial wall thickness, derived from the two diameters",
+      "parameter": null,
+      "model": 2.365,
+      "drawing": 2.365,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "edges broken 0.3 (general note)",
+      "what": "all 4 ring edges rounded R0.3 with fillet(break); the sharp-edge gate passed with 0 of 14 edges sharp; nothing left sharp",
+      "parameter": "Edge break 0.3 (general note)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "concentricity 0.02 to the bearing axis (note 1)",
+      "what": "the model is exactly concentric (one revolved profile)",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0.02,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "MASS ≈ 420.2 g",
+      "what": "build volume 30326.9 mm3 × 7.87 g/cm3 (AISI 1010) = 238.7 g. 420.2 g would need a bore of about Ø107.4, which the drawn wall (scaled 2.3 mm) and the Ø111.12 callout both rule out. The title-block mass looks wrong (or covers more than this r",
+      "parameter": null,
+      "model": 238.7,
+      "drawing": 420.2,
+      "status": "mismatch",
+      "basis": "derived"
+    },
+    {
+      "callout": "AISI 1010 / IS 2062, black oxide outside (note 2)",
+      "what": "material and finish; dark colour used; the finish is not geometry",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "ok",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 36,
+    "d": 115.85,
+    "h": 115.85,
+    "massG": 420.2,
+    "name": "Rotor core can ANV-custom-008",
+    "material": "AISI 1010 steel"
+  }
+}

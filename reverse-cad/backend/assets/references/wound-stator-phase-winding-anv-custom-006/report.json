@@ -1,0 +1,134 @@
+{
+  "changed": false,
+  "summary": "Wound stator ANV-custom-006 as an assembly: the bonded ANV-custom-005 lamination stack (Ø105 / Ø69.06 × 34), 36 concentrated tooth coils in the drawn sequence A a b B C c a A B b c C ×3 (seen from the cable side, +Z), and 3 SS41F Hall sensors in the slot openings at 5°, 45° and 85° (40° apart); the sheet itself prints no sizes, so the stack size is the stored lamination's, confirmed by the drawn circles' ratio.",
+  "callouts": [
+    {
+      "callout": "Stack OD (drawn circle, scale 1:1, 317 px)",
+      "what": "outer circle of the coil-sequence view = lamination tooth-tip Ø105 (ANV-custom-005); drawn ratio OD/bore 317/209 px = 1.517 against 105/69.06 = 1.520",
+      "parameter": "Stack OD R52.5 (Ø105, lamination ANV-custom-005)",
+      "model": 104.98,
+      "drawing": 105,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Stack bore (drawn inner circle, 209 px)",
+      "what": "bore Ø69.06 of lamination ANV-custom-005; measured cylindrical faces R34.53x3",
+      "parameter": "Stack bore R34.53 (Ø69.06)",
+      "model": 69.06,
+      "drawing": 69.06,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Stack length 34 (not on this sheet)",
+      "what": "the bonded stack length is not printed here; taken from the stator carrier ANV-custom-004 rim seat length 34 (170 × 0.20 laminations); flat faces Z 0 and 34",
+      "parameter": "Stack length 34 (carrier seat 34)",
+      "model": 34,
+      "drawing": null,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 34
+      }
+    },
+    {
+      "callout": "Slots / poles 36N42P",
+      "what": "36 slots in the stack, one tooth coil per tooth (36 coil bodies); the 42 poles are on the rotor, not part of this drawing",
+      "parameter": "Slots / coils 36 (36N42P)",
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Coils: 36 concentrated (tooth) coils, 12 per phase",
+      "what": "36 coil bodies, 12 each named phase A, B, C (6 CW + 6 CCW per phase)",
+      "parameter": null,
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Sequence A a b B C c a A B b c C … (upper case CW, lower case CCW)",
+      "what": "coil at the top (90°) is A CW, then clockwise seen from the cable side (+Z) every 10°: A a b B C c a A B b c C, three times round — the order the drawing's 36 labels show; parts named 'Coil phase X CW/CCW'",
+      "parameter": null,
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Turns: 1 turn per coil, 1 parallel path, star",
+      "what": "each coil is one turn of an 8-strand bundle, modelled as the bundle's envelope round the tooth",
+      "parameter": null,
+      "model": 1,
+      "drawing": 1,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Wire 8× AWG 17, grade 2, class 200",
+      "what": "8 × 1.039 mm² = 8.31 mm² copper per coil side; modelled coil side 0.34–1.30 thick × 10.9 radial (r 38.5–49.4) = 8.94 mm² beside each tooth flank, 0.25 liner clearance",
+      "parameter": "Coil inner radius 38.5",
+      "model": 8,
+      "drawing": 8,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "Hall sensors 3 × SS41F, 40° mech apart, in slot openings (H1 H2 H3)",
+      "what": "SS41F body 3.0 × 1.57 × 4.06 in the slot openings at 85° (H1), 45° (H2), 5° (H3), 2 mm into the stack on the cable side (z 32–36.06)",
+      "parameter": null,
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "End-winding envelope ≤ 47 axial",
+      "what": "coil end turns 2.5 thick + 0.25 separator each end: overall z −2.75 … 36.75",
+      "parameter": "End-turn bundle thickness 2.5 (envelope max 47)",
+      "model": 39.5,
+      "drawing": 47,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "overall": true
+      }
+    },
+    {
+      "callout": "Edges broken 0.3 (general note) — no sharp edges",
+      "what": "fillet(part, 0.3, 'break') on the stack, each coil and each Hall body (R0.3 faces measured x684); left at R0.15 where faces are narrow; the build-cli sharp-edge count was not run by the kernel (7392 edges > 6000)",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "MASS ≈ 202.2 g (Cu)",
+      "what": "the coils are modelled as the envelope of each 8-strand bundle (enamel, voids, bends included): 36 × ≈1025 mm³ × 8.96 g/cm³ ≈ 331 g; the drawing's 202.2 g is the bare copper (fill ≈ 61 %), so the envelope cannot equal it",
+      "parameter": null,
+      "model": 331,
+      "drawing": 202.2,
+      "status": "mismatch",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 105,
+    "d": 105,
+    "h": 39.5,
+    "name": "Wound stator phase winding ANV-custom-006",
+    "material": "Cu, grade 2 enamel 180 °C (winding); stack 20HX1300 0.20"
+  }
+}

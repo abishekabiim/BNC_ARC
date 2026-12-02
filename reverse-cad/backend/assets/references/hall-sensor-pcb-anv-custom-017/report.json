@@ -1,0 +1,205 @@
+{
+  "changed": false,
+  "summary": "12-body assembly: the 92° FR4 arc board R37.5–R49.5 x 1.6 with 9 foot holes, 3 TO-92S hall sensors on 13 mm legs at 40° spacing with their sensing faces at R51.7, 3 silicone leg sleeves and 5 solder-side wire pads; edges broken 0.3. Leg geometry above the sleeve (a radial jog that carries each body out to R51.7) is assumed, because legs perpendicular to the board at the foot holes (R46.5) cannot otherwise put the face at R51.7.",
+  "callouts": [
+    {
+      "callout": "92° · chord 71.2",
+      "what": "overall width, chord across the board's outer sharp corners (2 x 49.5 x sin46° = 71.21). The solid measures 70.96 overall because the 0.3 edge break rounds those two corners in plan",
+      "parameter": "PCB span 92 deg",
+      "model": 71.21,
+      "drawing": 71.2,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "92°",
+      "what": "angular span of the board",
+      "parameter": "PCB span 92 deg",
+      "model": 92,
+      "drawing": 92,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "R37.5",
+      "what": "board inner edge",
+      "parameter": "PCB inner radius R37.5",
+      "model": 37.5,
+      "drawing": 37.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "R49.5",
+      "what": "board outer edge",
+      "parameter": "PCB outer radius R49.5",
+      "model": 49.5,
+      "drawing": 49.5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "(12 wide)",
+      "what": "radial width of the board, R49.5 - R37.5",
+      "parameter": "PCB outer radius R49.5",
+      "model": 12,
+      "drawing": 12,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "FR4 1.6",
+      "what": "board thickness, flat faces Z 0 and 1.6",
+      "parameter": "PCB thickness FR4 1.6",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 1.6
+      }
+    },
+    {
+      "callout": "1.6 (side view)",
+      "what": "board thickness in the developed side view",
+      "parameter": "PCB thickness FR4 1.6",
+      "model": 1.6,
+      "drawing": 1.6,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 0,
+        "to": 1.6
+      }
+    },
+    {
+      "callout": "40° (32.5 arc)",
+      "what": "H1-H2 and H2-H3 spacing; arc at the foot-hole radius R46.5 = 32.46",
+      "parameter": "Sensor spacing 40 deg",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "Spacing 40° mech = 120° elec (note 2)",
+      "what": "same spacing, three sensors H1 H2 H3",
+      "parameter": "Sensor spacing 40 deg",
+      "model": 40,
+      "drawing": 40,
+      "status": "ok",
+      "basis": "parameter"
+    },
+    {
+      "callout": "H1 / H2 / H3 sensor face R51.7",
+      "what": "sensing (front) face of each TO-92S body; H2's face is the flat face at Y 51.7, H1/H3 the same rotated ±40°",
+      "parameter": "Sensor face radius R51.7",
+      "model": 51.7,
+      "drawing": 51.7,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "13 legs",
+      "what": "leg length from board top (Z 1.6) to sensor body underside (Z 14.6)",
+      "parameter": "Sensor leg height 13",
+      "model": 13,
+      "drawing": 13,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 1.6,
+        "to": 14.6
+      }
+    },
+    {
+      "callout": "3 x A3144L / SS41F, TO-92S (note 1)",
+      "what": "3 sensor bodies 4.06 x 1.52 x 3.05 (TO-92S datasheet size, not on the sheet; side view scales 4.1 x 3.0)",
+      "parameter": null,
+      "model": 3,
+      "drawing": 3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "legs ⊥ board (note 1)",
+      "what": "legs run along Z from the foot holes; above the sleeve a radial jog (assumed) takes them out to the body so its face sits at R51.7",
+      "parameter": null,
+      "model": 90,
+      "drawing": 90,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "silicone sleeves (note 1)",
+      "what": "one 3-bore sleeve per sensor, 4.2 x 1.6 x 10, from 2 to 12 above the board (scaled off the side view)",
+      "parameter": null,
+      "model": 10,
+      "drawing": 10,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "z",
+        "from": 3.6,
+        "to": 13.6
+      }
+    },
+    {
+      "callout": "foot holes ±0.1 (note 4)",
+      "what": "9 holes, 3 per sensor at TO-92S pitch 1.27 (1.32 scaled), at R46.5 (scaled); dia 0.8 assumed (not on the sheet)",
+      "parameter": "Foot hole dia 0.8 (assumed)",
+      "model": 9,
+      "drawing": 9,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "5 wire pads + - A B C (note 3)",
+      "what": "solder side, 3 x 2 (scaled) at R40.5 (scaled), at 40°, 20°, 0°, -20°, -40°; 0.05 copper",
+      "parameter": "Wire pad radius R40.5 (measured)",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "no mounting holes (note 3)",
+      "what": "no other holes in the board",
+      "parameter": null,
+      "model": 0,
+      "drawing": 0,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "edges broken 0.3 — no sharp edges (general note; standing rule)",
+      "what": "every undimensioned edge R0.3 (R0.15 on the 0.45 legs); left sharp: the 0.05 copper pads' top edges and the leg-to-sleeve bore steps, too small for a round",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "MASS ≈ 4 g",
+      "what": "title-block mass, sent to the app's weight check; not computed from the model here",
+      "parameter": null,
+      "model": null,
+      "drawing": 4,
+      "status": "unclear",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 71.2,
+    "d": 25.65,
+    "h": 17.7,
+    "massG": 4,
+    "name": "Hall sensor PCB ANV-custom-017",
+    "material": "FR4 1.6 mm"
+  }
+}

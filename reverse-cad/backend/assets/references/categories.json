@@ -1549,5 +1549,96 @@
     "anv",
     "custom",
     "001"
+  ],
+  "end-bell-front-drive-anv-custom-002": [
+    "end bell front drive anv-custom-002",
+    "end",
+    "bell",
+    "front",
+    "drive",
+    "anv",
+    "custom",
+    "002"
+  ],
+  "end-bell-rear-anv-custom-003": [
+    "end bell rear anv-custom-003",
+    "end",
+    "bell",
+    "rear",
+    "anv",
+    "custom",
+    "003"
+  ],
+  "stator-carrier-spider-anv-custom-004": [
+    "stator carrier spider anv-custom-004",
+    "stator",
+    "carrier",
+    "spider",
+    "anv",
+    "custom",
+    "004"
+  ],
+  "stator-lamination-anv-custom-005": [
+    "stator lamination anv-custom-005",
+    "stator",
+    "lamination",
+    "anv",
+    "custom",
+    "005"
+  ],
+  "wound-stator-phase-winding-anv-custom-006": [
+    "wound stator phase winding anv-custom-006",
+    "wound",
+    "stator",
+    "phase",
+    "winding",
+    "anv",
+    "custom",
+    "006"
+  ],
+  "slot-liner-anv-custom-007": [
+    "slot liner anv-custom-007",
+    "slot",
+    "liner",
+    "anv",
+    "custom",
+    "007"
+  ],
+  "rotor-core-can-anv-custom-008": [
+    "rotor core can anv-custom-008",
+    "rotor",
+    "core",
+    "can",
+    "anv",
+    "custom",
+    "008"
+  ],
+  "magnet-arc-segment-anv-custom-009": [
+    "magnet, arc segment anv-custom-009",
+    "magnet",
+    "arc",
+    "segment",
+    "anv",
+    "custom",
+    "009"
+  ],
+  "shaft-single-side-spindle-anv-custom-010": [
+    "shaft single-side spindle anv-custom-010",
+    "shaft",
+    "single",
+    "side",
+    "spindle",
+    "anv",
+    "custom",
+    "010"
+  ],
+  "hall-sensor-pcb-anv-custom-017": [
+    "hall sensor pcb anv-custom-017",
+    "hall",
+    "sensor",
+    "pcb",
+    "anv",
+    "custom",
+    "017"
   ]
 }
