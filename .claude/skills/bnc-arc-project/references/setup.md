@@ -146,6 +146,13 @@ through one of two transports. The model is the same; what pays for it is not.
 | `LLM_TRANSPORT=cli` | the CLI, overriding a key that is present |
 | `LLM_TRANSPORT=api` | the key path, even with no key configured |
 
+**Owner's rule (2026-12-02): localhost never uses the API.** On the dev machine, keep `ANTHROPIC_API_KEY`
+and `ARC_WORKER_USE_API_KEY` commented out of `reverse-cad/backend/.env`, and set `LLM_TRANSPORT=cli` and
+`ARC_ENGINE_TRANSPORT=cli`. AI mode then runs on the subscription too, because an AI request's
+`transport: "api"` falls back to the CLI when there is no key. Only the live server holds the key. A key in
+the local `.env` with `ARC_WORKER_USE_API_KEY=1` makes the ARC CLI bill that key. When the key's account
+runs dry, a build dies mid-run with *"Claude Code: Credit balance is too low"* (request #191 did).
+
 So the intended split needs no switching: locally the key is commented out of `.env` and everything runs on
 the subscription with the MCP CAD tools; on a host, add `ANTHROPIC_API_KEY` and generation moves to the API
 on its own. `llm/claude-cli.ts` is the transport; `llm/anthropic.ts` holds both and picks between them in
