@@ -233,3 +233,4 @@ revision history) and `cad/<object>.dsl` (the exact model last pushed).
 | `hall-sensor-pcb-anv-custom-017` | Hall sensor PCB ANV-custom-017 | 1 | Hall sensor PCB ANV-custom-017 | 2D → 3D from uploaded drawing · 2026-12-02 05:59 · request #186 |
 | `phase-lead-set-anv-custom-019` | Phase lead set ANV-custom-019 | 1 | Phase lead set ANV-custom-019 | 2D → 3D from uploaded drawing · 2026-12-02 06:07 · request #187 |
 | `nameplate-anv-custom-021` | NAMEPLATE ANV-custom-021 | 1 | NAMEPLATE ANV-custom-021 | 2D → 3D from uploaded drawing · 2026-12-02 06:09 · request #188 |
+| `drone-propeller-drive-ga-anv-custom-ga` | Drone propeller drive GA ANV-custom-GA | 1 | Drone propeller drive GA ANV-custom-GA | 2D → 3D from uploaded drawing · 2026-12-02 09:07 · request #192 |

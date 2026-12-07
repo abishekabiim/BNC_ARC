@@ -1,0 +1,195 @@
+{
+  "changed": false,
+  "summary": "Outrunner drone propeller drive (ANV-custom-GA) built as an 8-kind, 49-body assembly of the parts the GA section balloons: stator carrier, 36-slot stator core with winding, rotor can, 42 arc magnets, shaft and two 6802 bearings. The axis runs along X as drawn, with x = 0 at the carrier flange face. The drawing dimensions only 62 and Ø105, so the other sizes were scaled off the 1:1 section at 12.06 px/mm; the 62 and Ø105 callouts agree on that one scale.",
+  "callouts": [
+    {
+      "callout": "62",
+      "what": "carrier flange left face to rotor end-bell outer face (extension lines at both)",
+      "parameter": "Overall length 62 (carrier face to rotor end)",
+      "model": 62,
+      "drawing": 62,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 0,
+        "to": 62
+      }
+    },
+    {
+      "callout": "Ø105 stator",
+      "what": "stator core OD (tooth tips)",
+      "parameter": "Stator OD 105",
+      "model": 105,
+      "drawing": 105,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Note 2: stator Ø105 x 34",
+      "what": "lamination stack length, x 17 to 51",
+      "parameter": "Stator stack length 34",
+      "model": 34,
+      "drawing": 34,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 17,
+        "to": 51
+      }
+    },
+    {
+      "callout": "Note 2: air gap 0.56",
+      "what": "stator OD R52.5 to magnet inner face R53.06 (measured R52.5 and R53.06)",
+      "parameter": "Air gap 0.56",
+      "model": 0.56,
+      "drawing": 0.56,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Note 2: 36N42P - 36 slots",
+      "what": "slots in the stator core (measured R52.5 x36 tooth-tip faces)",
+      "parameter": "Slot count 36",
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Note 2: 36N42P - 42 poles / BOM item 9 qty 42",
+      "what": "magnet arc segments, each its own body named 'Magnet, arc segment'",
+      "parameter": null,
+      "model": 42,
+      "drawing": 42,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Note 2: bearings 2 x 6802-2RS - bore 15",
+      "what": "bearing bore = shaft Ø15",
+      "parameter": "Bearing 6802 bore 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Note 2: bearings 2 x 6802-2RS - OD 24",
+      "what": "bearing OD = carrier bore Ø24 (HOLE CHECK R12 x3)",
+      "parameter": "Bearing 6802 OD 24",
+      "model": 24,
+      "drawing": 24,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "Note 2: bearings 2 x 6802-2RS - width 5",
+      "what": "rear bearing x 8.54 to 13.54, front x 53.65 to 58.65",
+      "parameter": "Bearing 6802 width 5",
+      "model": 5,
+      "drawing": 5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 8.54,
+        "to": 13.54
+      }
+    },
+    {
+      "callout": "Edges broken 0.3 (general note)",
+      "what": "minimum edge radius on every edge of every part (fillet break; gate passed on all 8 distinct bodies). Nothing left sharp.",
+      "parameter": "Minimum edge radius 0.3 (edges broken 0.3)",
+      "model": 0.3,
+      "drawing": 0.3,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "(scaled) overall length incl. shaft",
+      "what": "shaft x -2.9 to 84.6, not dimensioned, scaled off the 1:1 view",
+      "parameter": null,
+      "model": 87.5,
+      "drawing": 87.5,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "overall": true
+      }
+    },
+    {
+      "callout": "(scaled) rotor can OD",
+      "what": "not dimensioned, scaled off the 1:1 view; can wall 2.44, end bell 2.25",
+      "parameter": null,
+      "model": 116,
+      "drawing": 116,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "(scaled) shaft diameter",
+      "what": "matches the 6802 bore",
+      "parameter": "Bearing 6802 bore 15",
+      "model": 15,
+      "drawing": 15,
+      "status": "ok",
+      "basis": "measured"
+    },
+    {
+      "callout": "(scaled) carrier flange Ø97.3 x 8.54, hub Ø69.2 to x 58.65",
+      "what": "stator carrier (spider) flange and hub; hub OD = stator bore",
+      "parameter": null,
+      "model": 97.3,
+      "drawing": 97.3,
+      "status": "ok",
+      "basis": "derived"
+    },
+    {
+      "callout": "(scaled) magnet 2.5 thick x 36 long",
+      "what": "magnets R53.06 to R55.56, x 16 to 52",
+      "parameter": null,
+      "model": 36,
+      "drawing": 36,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 16,
+        "to": 52
+      }
+    },
+    {
+      "callout": "(scaled) winding end turns x 10.4 to 57.6, R36.9 to R51.3",
+      "what": "phase winding, 6.6 overhang each side of the stack",
+      "parameter": null,
+      "model": 47.2,
+      "drawing": 47.2,
+      "status": "ok",
+      "basis": "measured",
+      "at": {
+        "axis": "x",
+        "from": 10.4,
+        "to": 57.6
+      }
+    },
+    {
+      "callout": "BOM items 1, 2, 3, 7, 13-21",
+      "what": "housing, end bells, slot liners, wave washer, circlips, key, cap screws, Hall PCB, gland, leads, adhesive and nameplate appear in the BOM only. The GA section neither draws nor balloons them, so there is no geometry to build them from.",
+      "parameter": null,
+      "model": null,
+      "drawing": null,
+      "status": "unclear",
+      "basis": "derived"
+    }
+  ],
+  "part": {
+    "w": 87.5,
+    "d": 116,
+    "h": 116,
+    "massG": 1400,
+    "name": "Drone propeller drive GA ANV-custom-GA"
+  }
+}

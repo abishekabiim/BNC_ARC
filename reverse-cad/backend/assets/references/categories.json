@@ -1656,5 +1656,13 @@
     "anv",
     "custom",
     "021"
+  ],
+  "drone-propeller-drive-ga-anv-custom-ga": [
+    "drone propeller drive ga anv-custom-ga",
+    "drone",
+    "propeller",
+    "drive",
+    "anv",
+    "custom"
   ]
 }
